@@ -124,6 +124,11 @@
    "prokazanych": 26,
    "slepych": 16,
    "nalezu": 1
+  },
+  "2026-11-29": {
+   "prokazanych": 28,
+   "slepych": 17,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2642,9 +2647,95 @@
    ],
    "otisk": "404086d110e2",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-okraje.mjs": {
+   "kdy": "2026-11-29",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "7eb4f6163dcf",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-okres-na-mape.mjs": {
+   "kdy": "2026-11-29",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "91f4fabcbcc5",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-okres-poloha.mjs": {
+   "kdy": "2026-11-29",
+   "hlidá": 2,
+   "chytila": 2,
+   "nechytila": 4,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "zahozená pojistka (if … continue) v scripts/okres-podle-gps.mjs",
+    "posunutá konstanta (+1) v scripts/okres-podle-gps.mjs",
+    "obrácené porovnání (>= na >) v scripts/fetch-opportunities.mjs",
+    "obrácené porovnání (<= na <) v scripts/fetch-opportunities.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "d82515a159ed",
+   "poznamka": ""
+  },
+  "test-okres-stranka.mjs": {
+   "kdy": "2026-11-29",
+   "hlidá": 5,
+   "chytila": 1,
+   "nechytila": 5,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/generate-parcel-pages.mjs",
+    "obrácené porovnání (<= na <) v scripts/generate-parcel-pages.mjs",
+    "obrácená rovnost (=== na !==) v scripts/generate-parcel-pages.mjs",
+    "zahozená pojistka (if … continue) v scripts/generate-parcel-pages.mjs",
+    "a místo nebo (&& na ||) v scripts/generate-parcel-pages.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "531ddc0d6c4b",
+   "poznamka": ""
+  },
+  "test-okres.mjs": {
+   "kdy": "2026-11-29",
+   "hlidá": 6,
+   "chytila": 3,
+   "nechytila": 3,
+   "rovnocenne": [],
+   "slepa": [
+    "obrácené porovnání (>= na >)"
+   ],
+   "mlcela": [
+    "zahozená pojistka (if … continue) v scripts/okres-podle-gps.mjs",
+    "posunutá konstanta (+1) v scripts/okres-podle-gps.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "d91ba4d560fb",
+   "poznamka": ""
   }
  },
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -2716,7 +2807,8 @@
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
      "test-nove-pozemky.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-okres-stranka.mjs"
     ],
     "hlidacu": 26
    },
@@ -2728,7 +2820,8 @@
      "test-kam-dal.mjs",
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-okres-stranka.mjs"
     ],
     "hlidacu": 26
    },
@@ -2740,7 +2833,8 @@
      "test-kam-dal.mjs",
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-okres-stranka.mjs"
     ],
     "hlidacu": 26
    },
@@ -2752,7 +2846,8 @@
      "test-kam-dal.mjs",
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-okres-stranka.mjs"
     ],
     "hlidacu": 26
    },
@@ -2764,13 +2859,15 @@
      "test-kam-dal.mjs",
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-okres-stranka.mjs"
     ],
     "hlidacu": 26
    },
    "posunutá konstanta (+1)": {
     "chytily": [
-     "test-kam-dal.mjs"
+     "test-kam-dal.mjs",
+     "test-okres-stranka.mjs"
     ],
     "mlcely": [
      "test-json-ve-strance.mjs",
@@ -2801,7 +2898,8 @@
      "test-hlidka-zdroju.mjs",
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-okres-poloha.mjs"
     ],
     "hlidacu": 31
    },
@@ -2815,7 +2913,8 @@
      "test-hlidka-zdroju.mjs",
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-okres-poloha.mjs"
     ],
     "hlidacu": 31
    },
@@ -3130,27 +3229,39 @@
   "scripts/okres-podle-gps.mjs": {
    "obrácená rovnost (=== na !==)": {
     "chytily": [
-     "test-data.mjs"
+     "test-data.mjs",
+     "test-okres-poloha.mjs",
+     "test-okres.mjs"
     ],
-    "mlcely": []
+    "mlcely": [],
+    "hlidacu": 1
    },
    "zahozená pojistka (if … continue)": {
     "chytily": [],
     "mlcely": [
-     "test-data.mjs"
-    ]
+     "test-data.mjs",
+     "test-okres-poloha.mjs",
+     "test-okres.mjs"
+    ],
+    "hlidacu": 3
    },
    "a místo nebo (&& na ||)": {
     "chytily": [
-     "test-data.mjs"
+     "test-data.mjs",
+     "test-okres-poloha.mjs",
+     "test-okres.mjs"
     ],
-    "mlcely": []
+    "mlcely": [],
+    "hlidacu": 1
    },
    "posunutá konstanta (+1)": {
     "chytily": [],
     "mlcely": [
-     "test-data.mjs"
-    ]
+     "test-data.mjs",
+     "test-okres-poloha.mjs",
+     "test-okres.mjs"
+    ],
+    "hlidacu": 3
    }
   },
   "js/hlidani-logika.js": {
@@ -4163,6 +4274,22 @@
      "test-okoli-okresu.mjs"
     ],
     "hlidacu": 6
+   }
+  },
+  "scripts/generate-okresy-hrube.mjs": {
+   "obrácené porovnání (>= na >)": {
+    "chytily": [],
+    "mlcely": [
+     "test-okres.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-okres.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
    }
   }
  }
