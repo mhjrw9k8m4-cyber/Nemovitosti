@@ -134,6 +134,11 @@
    "prokazanych": 28,
    "slepych": 17,
    "nalezu": 1
+  },
+  "2026-12-02": {
+   "prokazanych": 28,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2752,9 +2757,58 @@
    "pomucky": [],
    "otisk": "bde927d0b325",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-okruh.mjs": {
+   "kdy": "2026-12-02",
+   "hlidá": 8,
+   "chytila": 4,
+   "nechytila": 2,
+   "rovnocenne": [],
+   "slepa": [
+    "zahozený filter(Boolean)",
+    "a místo nebo (&& na ||)"
+   ],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "0e67d354c46b",
+   "poznamka": ""
+  },
+  "test-opakovana.mjs": {
+   "kdy": "2026-12-02",
+   "hlidá": 1,
+   "chytila": 2,
+   "nechytila": 3,
+   "rovnocenne": [],
+   "slepa": [
+    "obrácené porovnání (<= na <)",
+    "a místo nebo (&& na ||)",
+    "posunutá konstanta (+1)"
+   ],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "5f3cbb219742",
+   "poznamka": ""
+  },
+  "test-oprav.mjs": {
+   "kdy": "2026-12-02",
+   "hlidá": 1,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "5908927c28ae",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: zemku-nabidky.html, index.html, nove-pozemky.html, pozemek-pardubice-pardubice-13nda36.html, pozemek-pardubice-pardubice-1ex1qwp.html, pozemek-pardubice-pardubice-1ex1qwr.html, pozemek-pardubice-pardubice-55h8xp.html, pozemek-pardubice-pardubice-eautcl.html … a další Spusťte: node scripts/oprav.mjs "
   }
  },
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -4308,6 +4362,87 @@
      "test-okres.mjs"
     ],
     "mlcely": [],
+    "hlidacu": 1
+   }
+  },
+  "js/okruh.js": {
+   "obrácené porovnání (>= na >)": {
+    "chytily": [
+     "test-okruh.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-okruh.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "zahozená pojistka (if … continue)": {
+    "chytily": [
+     "test-okruh.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "zahozený filter(Boolean)": {
+    "chytily": [],
+    "mlcely": [
+     "test-okruh.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [],
+    "mlcely": [
+     "test-okruh.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [
+     "test-okruh.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   }
+  },
+  "js/opakovana-kontrola.js": {
+   "obrácené porovnání (>= na >)": {
+    "chytily": [
+     "test-opakovana.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "obrácené porovnání (<= na <)": {
+    "chytily": [],
+    "mlcely": [
+     "test-opakovana.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-opakovana.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [],
+    "mlcely": [
+     "test-opakovana.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [],
+    "mlcely": [
+     "test-opakovana.mjs"
+    ],
     "hlidacu": 1
    }
   }
