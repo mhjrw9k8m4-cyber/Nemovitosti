@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-06",
- "katalogu": 34,
- "sad": 1245,
- "nepreceteno": 1536,
+ "updated": "2026-12-02",
+ "katalogu": 33,
+ "sad": 1222,
+ "nepreceteno": 1573,
  "chyby": [
   "http://www.w3.org/2000/svg: odpověď není JSON",
   "https://data.mf.gov.cz/: odpověď není JSON",
@@ -22,6 +22,8 @@
   "https://lkod.mzp.cz/output/lkod-sfzp/lkod-sfzp.jsonld: robots.txt nedovoluje (robots.txt se nepodařilo přečíst: fetch failed)",
   "https://lkod.msmt.gov.cz/: odpověď není JSON",
   "https://data.sukl.gov.cz: odpověď není JSON",
+  "http://localhost/base/opendata@mzcr.cz: robots.txt nedovoluje (robots.txt se nepodařilo přečíst: fetch failed)",
+  "https://www.nzip.cz/modul/datove-zpravodajstvi/katalog-dat: odpověď není JSON",
   "https://www.mzcr.cz: odpověď není JSON",
   "https://dataor.justice.cz/: odpověď není JSON",
   "https://kiosek.justice.cz/opendata/: robots.txt nedovoluje (robots.txt odpověděl 403)",
@@ -31,14 +33,12 @@
   "https://csu.gov.cz/otevrena_data: odpověď není JSON",
   "https://geodata.csu.gov.cz/as/odslkodapi/api/lod/catalog: robots.txt nedovoluje (robots.txt odpověděl 503)",
   "https://www.czso.cz/csu/czso/otevrena_data: odpověď není JSON",
-  "https://vdb.czso.cz/pll/eweb/lkod_ld.katalog: robots.txt nedovoluje (Disallow: /)",
-  "https://atom.cuzk.cz: HTTP 406",
-  "https://micka.geology.cz: robots.txt nedovoluje (robots.txt se nepodařilo přečíst: fetch failed)"
+  "https://vdb.czso.cz/pll/eweb/lkod_ld.katalog: robots.txt nedovoluje (Disallow: /)"
  ],
  "nalezeno": [],
  "zahozeno": {
   "uzMame": 0,
-  "nizkeSkore": 1213,
+  "nizkeSkore": 1190,
   "bezPrevodu": 32,
   "bezAdresy": 0
  },
@@ -166,7 +166,8 @@
  ],
  "dny": {
   "2026-11-04": 0,
-  "2026-11-06": 0
+  "2026-11-06": 0,
+  "2026-12-02": 0
  },
  "noveKandidaty": []
 }
