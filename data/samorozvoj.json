@@ -149,6 +149,11 @@
    "prokazanych": 28,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-05": {
+   "prokazanych": 28,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2888,9 +2893,25 @@
    "pomucky": [],
    "otisk": "68fb158efb89",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-parcely-z-textu.mjs": {
+   "kdy": "2026-12-05",
+   "hlidá": 5,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [
+    "scripts/vzorek-pozemku.mjs"
+   ],
+   "otisk": "0e416ca05b35",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
