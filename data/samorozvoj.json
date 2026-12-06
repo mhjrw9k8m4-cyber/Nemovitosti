@@ -154,6 +154,11 @@
    "prokazanych": 28,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-06": {
+   "prokazanych": 28,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2909,9 +2914,86 @@
    ],
    "otisk": "0e416ca05b35",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-paticka.mjs": {
+   "kdy": "2026-12-06",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "96e99ce7ee2d",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-pisma.mjs": {
+   "kdy": "2026-12-06",
+   "hlidá": 3,
+   "chytila": 0,
+   "nechytila": 6,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácená rovnost (=== na !==) v scripts/rozdel-styly.mjs",
+    "zahozená pojistka (if … continue) v scripts/rozdel-styly.mjs",
+    "zahozený filter(Boolean) v scripts/rozdel-styly.mjs",
+    "a místo nebo (&& na ||) v scripts/rozdel-styly.mjs",
+    "posunutá konstanta (+1) v scripts/rozdel-styly.mjs",
+    "obrácené porovnání (>= na >) v scripts/fetch-opportunities.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "46b5a68dedad",
+   "poznamka": ""
+  },
+  "test-pismo-ovladacu.mjs": {
+   "kdy": "2026-12-06",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "293aac21b1e5",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-pismo.mjs": {
+   "kdy": "2026-12-06",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "c05011454e02",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-platba.mjs": {
+   "kdy": "2026-12-06",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "aeace6ef0301",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -3075,7 +3157,8 @@
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-okres-poloha.mjs"
+     "test-okres-poloha.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 31
    },
@@ -4131,35 +4214,40 @@
      "test-mrtve-styly.mjs"
     ],
     "mlcely": [
-     "test-minifikace.mjs"
+     "test-minifikace.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 6
    },
    "zahozená pojistka (if … continue)": {
     "chytily": [],
     "mlcely": [
-     "test-mrtve-styly.mjs"
+     "test-mrtve-styly.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 6
    },
    "zahozený filter(Boolean)": {
     "chytily": [],
     "mlcely": [
-     "test-mrtve-styly.mjs"
+     "test-mrtve-styly.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 6
    },
    "a místo nebo (&& na ||)": {
     "chytily": [],
     "mlcely": [
-     "test-mrtve-styly.mjs"
+     "test-mrtve-styly.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 6
    },
    "posunutá konstanta (+1)": {
     "chytily": [],
     "mlcely": [
-     "test-mrtve-styly.mjs"
+     "test-mrtve-styly.mjs",
+     "test-pisma.mjs"
     ],
     "hlidacu": 6
    }
