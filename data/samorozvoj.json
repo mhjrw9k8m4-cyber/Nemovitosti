@@ -159,6 +159,11 @@
    "prokazanych": 28,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-07": {
+   "prokazanych": 29,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2991,9 +2996,71 @@
    "pomucky": [],
    "otisk": "aeace6ef0301",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-plynulost.mjs": {
+   "kdy": "2026-12-07",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "0a0081405924",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-pod-hlavickou.mjs": {
+   "kdy": "2026-12-07",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "52bb3a7c2e0e",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-podil-v-nazvu.mjs": {
+   "kdy": "2026-12-07",
+   "hlidá": 1,
+   "chytila": 1,
+   "nechytila": 5,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/generate-parcel-pages.mjs",
+    "obrácené porovnání (<= na <) v scripts/generate-parcel-pages.mjs",
+    "obrácená rovnost (=== na !==) v scripts/generate-parcel-pages.mjs",
+    "zahozená pojistka (if … continue) v scripts/generate-parcel-pages.mjs",
+    "a místo nebo (&& na ||) v scripts/generate-parcel-pages.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "914bb52b7939",
+   "poznamka": ""
+  },
+  "test-podklad-mapy.mjs": {
+   "kdy": "2026-12-07",
+   "hlidá": 1,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "98f1b02bdbcf",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -3066,7 +3133,8 @@
      "test-nabidka-pro-stroje.mjs",
      "test-nove-pozemky.mjs",
      "test-odhad-regiony.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "hlidacu": 26
    },
@@ -3079,7 +3147,8 @@
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "hlidacu": 26
    },
@@ -3092,7 +3161,8 @@
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "hlidacu": 26
    },
@@ -3105,7 +3175,8 @@
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "hlidacu": 26
    },
@@ -3118,14 +3189,16 @@
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "hlidacu": 26
    },
    "posunutá konstanta (+1)": {
     "chytily": [
      "test-kam-dal.mjs",
-     "test-okres-stranka.mjs"
+     "test-okres-stranka.mjs",
+     "test-podil-v-nazvu.mjs"
     ],
     "mlcely": [
      "test-json-ve-strance.mjs",
