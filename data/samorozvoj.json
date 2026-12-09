@@ -169,6 +169,11 @@
    "prokazanych": 29,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-09": {
+   "prokazanych": 30,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -3091,9 +3096,64 @@
    "pomucky": [],
    "otisk": "f7b3c2990c15",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-popisy.mjs": {
+   "kdy": "2026-12-09",
+   "hlidá": 4,
+   "chytila": 0,
+   "nechytila": 6,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/fetch-opportunities.mjs",
+    "obrácené porovnání (<= na <) v scripts/fetch-opportunities.mjs",
+    "obrácená rovnost (=== na !==) v scripts/fetch-opportunities.mjs",
+    "zahozená pojistka (if … continue) v scripts/fetch-opportunities.mjs",
+    "zahozený filter(Boolean) v scripts/fetch-opportunities.mjs",
+    "a místo nebo (&& na ||) v scripts/fetch-opportunities.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "03de00753e9d",
+   "poznamka": ""
+  },
+  "test-poptavka.mjs": {
+   "kdy": "2026-12-09",
+   "hlidá": 5,
+   "chytila": 3,
+   "nechytila": 3,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v js/ceny.js",
+    "a místo nebo (&& na ||) v js/ceny.js",
+    "posunutá konstanta (+1) v js/ceny.js"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "a8f3f582fb03",
+   "poznamka": ""
+  },
+  "test-poradi-pozemku.mjs": {
+   "kdy": "2026-12-09",
+   "hlidá": 2,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [
+    "scripts/vzorek-pozemku.mjs"
+   ],
+   "otisk": "8fb36c5ea233",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -3264,7 +3324,8 @@
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
      "test-okres-poloha.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    },
@@ -3279,7 +3340,8 @@
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-okres-poloha.mjs"
+     "test-okres-poloha.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    },
@@ -3293,7 +3355,8 @@
      "test-hlidka-zdroju.mjs",
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    },
@@ -3305,7 +3368,8 @@
      "test-dvojnici.mjs",
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    },
@@ -3317,7 +3381,8 @@
      "test-dvojnici.mjs",
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    },
@@ -3329,7 +3394,8 @@
      "test-dvojnici.mjs",
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
-     "test-geokoder-pamet.mjs"
+     "test-geokoder-pamet.mjs",
+     "test-popisy.mjs"
     ],
     "hlidacu": 31
    }
@@ -3682,12 +3748,15 @@
     ],
     "mlcely": [
      "test-mericka-odhadu.mjs",
-     "test-nahodne.mjs"
+     "test-nahodne.mjs",
+     "test-poptavka.mjs"
     ],
     "hlidacu": 29
    },
    "obrácené porovnání (<= na <)": {
-    "chytily": [],
+    "chytily": [
+     "test-poptavka.mjs"
+    ],
     "mlcely": [
      "test-doporuceni.mjs",
      "test-nahodne.mjs"
@@ -3696,7 +3765,8 @@
    },
    "obrácená rovnost (=== na !==)": {
     "chytily": [
-     "test-doporuceni.mjs"
+     "test-doporuceni.mjs",
+     "test-poptavka.mjs"
     ],
     "mlcely": [
      "test-nahodne.mjs"
@@ -3706,7 +3776,8 @@
    "zahozená pojistka (if … continue)": {
     "chytily": [
      "test-doporuceni.mjs",
-     "test-nahodne.mjs"
+     "test-nahodne.mjs",
+     "test-poptavka.mjs"
     ],
     "mlcely": [],
     "hlidacu": 1
@@ -3715,7 +3786,8 @@
     "chytily": [],
     "mlcely": [
      "test-doporuceni.mjs",
-     "test-nahodne.mjs"
+     "test-nahodne.mjs",
+     "test-poptavka.mjs"
     ],
     "hlidacu": 29
    },
@@ -3723,7 +3795,8 @@
     "chytily": [],
     "mlcely": [
      "test-doporuceni.mjs",
-     "test-nahodne.mjs"
+     "test-nahodne.mjs",
+     "test-poptavka.mjs"
     ],
     "hlidacu": 29
    }
