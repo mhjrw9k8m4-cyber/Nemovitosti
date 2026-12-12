@@ -3267,6 +3267,91 @@
    "pomucky": [],
    "otisk": "1442a368cb5f",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-prebiti.mjs": {
+   "kdy": "2026-12-12",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "e0c329e68ff5",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-prechody.mjs": {
+   "kdy": "2026-12-12",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [
+    "scripts/adresa-pozemku.mjs"
+   ],
+   "otisk": "0a439ae4b4ee",
+   "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/adresa-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
+  },
+  "test-predloha.mjs": {
+   "kdy": "2026-12-12",
+   "hlidá": 1,
+   "chytila": 0,
+   "nechytila": 5,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácená rovnost (=== na !==) v scripts/rozdel-styly.mjs",
+    "zahozená pojistka (if … continue) v scripts/rozdel-styly.mjs",
+    "zahozený filter(Boolean) v scripts/rozdel-styly.mjs",
+    "a místo nebo (&& na ||) v scripts/rozdel-styly.mjs",
+    "posunutá konstanta (+1) v scripts/rozdel-styly.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "24a5b66611bc",
+   "poznamka": ""
+  },
+  "test-predpis-zdroje.mjs": {
+   "kdy": "2026-12-12",
+   "hlidá": 2,
+   "chytila": 0,
+   "nechytila": 6,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/cteni-zdroje.mjs",
+    "obrácené porovnání (<= na <) v scripts/cteni-zdroje.mjs",
+    "obrácená rovnost (=== na !==) v scripts/cteni-zdroje.mjs",
+    "zahozená pojistka (if … continue) v scripts/cteni-zdroje.mjs",
+    "zahozený filter(Boolean) v scripts/cteni-zdroje.mjs",
+    "a místo nebo (&& na ||) v scripts/cteni-zdroje.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "6fba73cda0b3",
+   "poznamka": ""
+  },
+  "test-predvyplneni.mjs": {
+   "kdy": "2026-12-12",
+   "hlidá": 1,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "d0c0324c0bca",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
  "updated": "2026-12-12",
@@ -3595,38 +3680,56 @@
    "obrácené porovnání (>= na >)": {
     "chytily": [],
     "mlcely": [
-     "test-cteni-zdroje.mjs"
-    ]
+     "test-cteni-zdroje.mjs",
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    },
    "obrácené porovnání (<= na <)": {
     "chytily": [],
     "mlcely": [
-     "test-cteni-zdroje.mjs"
-    ]
+     "test-cteni-zdroje.mjs",
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    },
    "obrácená rovnost (=== na !==)": {
     "chytily": [
      "test-cteni-zdroje.mjs"
     ],
-    "mlcely": []
+    "mlcely": [
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    },
    "zahozená pojistka (if … continue)": {
     "chytily": [],
     "mlcely": [
-     "test-cteni-zdroje.mjs"
-    ]
+     "test-cteni-zdroje.mjs",
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    },
    "a místo nebo (&& na ||)": {
     "chytily": [],
     "mlcely": [
-     "test-cteni-zdroje.mjs"
-    ]
+     "test-cteni-zdroje.mjs",
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    },
    "posunutá konstanta (+1)": {
     "chytily": [],
     "mlcely": [
      "test-cteni-zdroje.mjs"
     ]
+   },
+   "zahozený filter(Boolean)": {
+    "chytily": [],
+    "mlcely": [
+     "test-predpis-zdroje.mjs"
+    ],
+    "hlidacu": 5
    }
   },
   "scripts/cti-pdf.mjs": {
@@ -4510,7 +4613,8 @@
     ],
     "mlcely": [
      "test-minifikace.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-predloha.mjs"
     ],
     "hlidacu": 6
    },
@@ -4518,7 +4622,8 @@
     "chytily": [],
     "mlcely": [
      "test-mrtve-styly.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-predloha.mjs"
     ],
     "hlidacu": 6
    },
@@ -4526,7 +4631,8 @@
     "chytily": [],
     "mlcely": [
      "test-mrtve-styly.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-predloha.mjs"
     ],
     "hlidacu": 6
    },
@@ -4534,7 +4640,8 @@
     "chytily": [],
     "mlcely": [
      "test-mrtve-styly.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-predloha.mjs"
     ],
     "hlidacu": 6
    },
@@ -4542,7 +4649,8 @@
     "chytily": [],
     "mlcely": [
      "test-mrtve-styly.mjs",
-     "test-pisma.mjs"
+     "test-pisma.mjs",
+     "test-predloha.mjs"
     ],
     "hlidacu": 6
    }
