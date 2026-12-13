@@ -184,6 +184,11 @@
    "prokazanych": 31,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-13": {
+   "prokazanych": 31,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -3352,9 +3357,37 @@
    "pomucky": [],
    "otisk": "d0c0324c0bca",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-pridat.mjs": {
+   "kdy": "2026-12-13",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "d9cd9cac79ef",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-prihlaseni.mjs": {
+   "kdy": "2026-12-13",
+   "hlidá": 3,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "4ff7807a9d67",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
