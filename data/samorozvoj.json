@@ -189,6 +189,11 @@
    "prokazanych": 31,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-15": {
+   "prokazanych": 31,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -3385,9 +3390,51 @@
    "pomucky": [],
    "otisk": "4ff7807a9d67",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-pro-realitky.mjs": {
+   "kdy": "2026-12-15",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "69702ee0f8ae",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-probuzeni.mjs": {
+   "kdy": "2026-12-15",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "5ed345bda2d4",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-profil-ulozene.mjs": {
+   "kdy": "2026-12-15",
+   "hlidá": 1,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "b18e6e2f941f",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   }
  },
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
