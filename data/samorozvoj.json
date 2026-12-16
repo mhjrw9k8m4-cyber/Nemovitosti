@@ -196,7 +196,7 @@
    "nalezu": 1
   },
   "2026-12-16": {
-   "prokazanych": 31,
+   "prokazanych": 33,
    "slepych": 20,
    "nalezu": 1
   }
@@ -3512,6 +3512,86 @@
    "pomucky": [],
    "otisk": "efd70f1657da",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-radce.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 4,
+   "chytila": 3,
+   "nechytila": 3,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (<= na <) v js/radce.js",
+    "a místo nebo (&& na ||) v js/radce.js",
+    "obrácené porovnání (>= na >) v js/ceny.js"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "d80e015fd176",
+   "poznamka": ""
+  },
+  "test-ramovani.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "944722b90e8e",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-razeni.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "cba2d49cd458",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-roadmap.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 1,
+   "chytila": 1,
+   "nechytila": 5,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v js/hlidani-logika.js",
+    "obrácené porovnání (<= na <) v js/hlidani-logika.js",
+    "zahozená pojistka (if … continue) v js/hlidani-logika.js",
+    "a místo nebo (&& na ||) v js/hlidani-logika.js",
+    "posunutá konstanta (+1) v js/hlidani-logika.js"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "6be087384e00",
+   "poznamka": ""
+  },
+  "test-robot-dojede.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "4111786d3c03",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
  "updated": "2026-12-16",
@@ -3520,7 +3600,7 @@
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
    "tiha": 1,
-   "dukaz": "293 z 338 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
+   "dukaz": "292 z 338 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
    "co": "Zkouška, která nikdy nic nechytila, je slib, ne důkaz (§369)."
   }
  ],
@@ -4079,7 +4159,8 @@
     "chytily": [],
     "mlcely": [
      "test-data.mjs",
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "hlidacu": 41
    },
@@ -4087,13 +4168,15 @@
     "chytily": [],
     "mlcely": [
      "test-data.mjs",
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "hlidacu": 41
    },
    "obrácená rovnost (=== na !==)": {
     "chytily": [
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "mlcely": [],
     "hlidacu": 1
@@ -4101,21 +4184,24 @@
    "zahozená pojistka (if … continue)": {
     "chytily": [],
     "mlcely": [
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "hlidacu": 41
    },
    "a místo nebo (&& na ||)": {
     "chytily": [],
     "mlcely": [
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "hlidacu": 41
    },
    "posunutá konstanta (+1)": {
     "chytily": [],
     "mlcely": [
-     "test-model-vstup.mjs"
+     "test-model-vstup.mjs",
+     "test-roadmap.mjs"
     ],
     "hlidacu": 41
    }
@@ -4128,7 +4214,8 @@
     "mlcely": [
      "test-mericka-odhadu.mjs",
      "test-nahodne.mjs",
-     "test-poptavka.mjs"
+     "test-poptavka.mjs",
+     "test-radce.mjs"
     ],
     "hlidacu": 29
    },
@@ -5269,6 +5356,43 @@
    "posunutá konstanta (+1)": {
     "chytily": [
      "test-prvni-videno.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   }
+  },
+  "js/radce.js": {
+   "obrácené porovnání (>= na >)": {
+    "chytily": [
+     "test-radce.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "obrácené porovnání (<= na <)": {
+    "chytily": [],
+    "mlcely": [
+     "test-radce.mjs"
+    ],
+    "hlidacu": 3
+   },
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-radce.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [],
+    "mlcely": [
+     "test-radce.mjs"
+    ],
+    "hlidacu": 3
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [
+     "test-radce.mjs"
     ],
     "mlcely": [],
     "hlidacu": 1
