@@ -194,6 +194,11 @@
    "prokazanych": 31,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-16": {
+   "prokazanych": 31,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -3432,9 +3437,84 @@
    "pomucky": [],
    "otisk": "b18e6e2f941f",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
+  },
+  "test-profil-vypadek.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "b588e757dc09",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-profil-vzhled.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "78c29b9ccaaf",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-prvni-obrazovka.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "dee3ded847d0",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-prvni-videno.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 2,
+   "chytila": 2,
+   "nechytila": 4,
+   "rovnocenne": [],
+   "slepa": [
+    "obrácené porovnání (>= na >)",
+    "zahozená pojistka (if … continue)",
+    "zahozený filter(Boolean)",
+    "a místo nebo (&& na ||)"
+   ],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "c31e7c9b652b",
+   "poznamka": ""
+  },
+  "test-push-opakovani.mjs": {
+   "kdy": "2026-12-16",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "efd70f1657da",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -5148,6 +5228,50 @@
      "test-poradi.mjs"
     ],
     "hlidacu": 2
+   }
+  },
+  "scripts/prvni-videno.mjs": {
+   "obrácené porovnání (>= na >)": {
+    "chytily": [],
+    "mlcely": [
+     "test-prvni-videno.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-prvni-videno.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "zahozená pojistka (if … continue)": {
+    "chytily": [],
+    "mlcely": [
+     "test-prvni-videno.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "zahozený filter(Boolean)": {
+    "chytily": [],
+    "mlcely": [
+     "test-prvni-videno.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [],
+    "mlcely": [
+     "test-prvni-videno.mjs"
+    ],
+    "hlidacu": 1
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [
+     "test-prvni-videno.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
    }
   }
  }
