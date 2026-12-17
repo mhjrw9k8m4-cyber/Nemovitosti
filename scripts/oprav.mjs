@@ -87,13 +87,41 @@ let selhalo = 0;
 for (const [skript, co] of KROKY) {
   process.stdout.write(`• ${co}\n`);
   try {
-    const vystup = execFileSync('node', [path.join(KOREN, 'scripts', skript)], {
+    /* STROP HALDY, PROTOŽE JEDEN KROK SE DO VÝCHOZÍHO NEVEJDE (17. 12.).
+       Naměřeno: `rozdel-styly.mjs` má na dnešním webu (15 226 stránek)
+       špičku 4 191 MB. Runner GitHubu dává Nodu výchozí strop kolem
+       4 GB, takže tam V8 umřel na haldě — v logu po něm zbylo jen
+       „<--- Last few GCs --->". Od 29. 11. 2026 tím padal každý běh
+       robota update-data a web osmnáct dní nedostal nová data.
+       Šest gigabajtů je strop, ne spotřeba: runner má 7 GB a skript
+       si vezme svoje čtyři. Je to podpěra, ne oprava — skript drží
+       celý web v paměti naráz a patří přepsat na proud; dokud se to
+       nestane, ať aspoň nebere data jako rukojmí. */
+    const vystup = execFileSync('node', ['--max-old-space-size=6144', path.join(KOREN, 'scripts', skript)], {
       cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
     });
     for (const r of vystup.split('\n')) if (r.trim()) console.log('    ' + r.trim());
   } catch (e) {
     selhalo++;
-    console.log(`    ✕ ${skript} spadl: ${String(e.stderr || e.message).trim().split('\n')[0]}`);
+    /* CELÝ DŮVOD, NE JEN PRVNÍ ŘÁDEK (17. 12.).
+       Stálo tu `.split('\n')[0]` nad `e.stderr || e.message` — a stálo
+       to osmnáct dní dat. Robot update-data padal od 29. 11. každých
+       šest hodin a v logu po něm zbylo jen
+         „✕ cisla-do-textu.mjs spadl: Command failed: node …/cisla-do-textu.mjs"
+       a „✕ rozdel-styly.mjs spadl: <--- Last few GCs --->".
+       Ani jedno neřekne proč: ten první skript píše svůj důvod přes
+       `console.log` na STDOUT, který se tady zahazoval celý, a druhému
+       došla paměť, takže podstatné řádky („JavaScript heap out of
+       memory") přišly až za tím prvním.
+       Vypisuje se proto obojí a víc řádků. Strop je kvůli tomu, aby
+       jeden ukecaný skript nezasypal log ostatních kroků; když se
+       ořízne, je to vidět. */
+    const duvod = [String(e.stdout || '').trim(), String(e.stderr || '').trim()]
+      .filter(Boolean).join('\n') || String(e.message || '').trim();
+    const radky = duvod.split('\n').filter((r) => r.trim());
+    console.log(`    ✕ ${skript} spadl:`);
+    for (const r of radky.slice(0, 40)) console.log('      ' + r.trim());
+    if (radky.length > 40) console.log(`      … a dalších ${radky.length - 40} řádků`);
   }
 }
 

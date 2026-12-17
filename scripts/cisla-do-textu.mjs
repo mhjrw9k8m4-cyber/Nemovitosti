@@ -80,6 +80,29 @@ function hodnoty() {
       kdy: (m && den) ? `${Number(den)}. ${Number(m)}.` : '',
     };
     for (const [kz, nz] of poZdroji) ven[PREDPONA_ZDROJ + kz] = sazba(nz);
+    /* ZDROJ, KTERÝ DNES NIC NEPŘINESL, JE NULA — NE PÁD SESTAVENÍ.
+       ====================================================================
+       Počty výš se berou z nabídek, takže zdroj s nulovým výnosem mezi
+       nimi není a jeho značka na stránce vyšla jako „neznámá" — a ta
+       sestavení shodí (viz konec souboru). Zdůvodnění toho pádu znělo,
+       že tiše doplněná nula by u PŘEJMENOVANÉHO zdroje lhala. To platí.
+       Jenže u zdroje, který prostě jeden den nic nenabídl, to vzalo
+       celý web jako rukojmí: robot update-data padal od 29. 11. 2026
+       každých šest hodin a web osmnáct dní nedostal nová data —
+       návštěvníkům se na kartách ukazovalo „zkontrolováno 29. 11.".
+       ROZDÍL SE POZNAT DÁ, a je v datech: `sources` v mapa.json nese
+       KAŽDÝ zdroj, který robot obešel, i s `pocet` a `stav`, tedy
+       i tehdy, když je ten počet nula. Jméno, které je tam, je živý
+       zdroj a jeho dnešní číslo je pravda. Jméno, které tam NENÍ, je
+       pořád chyba — překlep nebo přejmenování — a sestavení ho shodí
+       dál. Nula se tedy doplňuje jen tam, kde opravdu znamená nulu. */
+    const zZdroju = Array.isArray(d.sources) ? d.sources : [];
+    for (const z of zZdroju) {
+      if (!z || !z.nazev) continue;
+      const klic = PREDPONA_ZDROJ + String(z.nazev);
+      if (ven[klic] != null) continue;          // z nabídek je to přesnější
+      ven[klic] = sazba(Number(z.pocet) || 0);
+    }
     return ven;
   } catch (e) { return null; }
 }

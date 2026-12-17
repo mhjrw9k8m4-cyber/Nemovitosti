@@ -1013,7 +1013,22 @@ export function opravUliceVObci(nabidky) {
     if (!ps || !m[1].includes(ps)) continue;
     const zbytek = m[1].slice(m[1].indexOf(ps) + ps.length).replace(/^-/, '');
     if (!zbytek) continue;
-    const jmeno = zname.get(zbytek);
+    /* ZÁLOŽKA: OKRES TÉHOŽ ZÁZNAMU. `zname` se učí jen z PRÁVĚ STAŽENÉ
+       dávky, takže obec, která se v ní ani jednou neobjeví jako
+       `place`, není z čeho vzít — a oprava se tiše neudělá. Je to
+       past, která sklapne přesně tam, kde je nejvíc ulic: v Praze
+       nese skoro každý inzerát místo obce ulici, takže „praha" se
+       v dávce nemusí vyskytnout vůbec.
+       Naměřeno 17. 12. 2026 na uložených datech z 29. 11.: jeden
+       takový záznam — „Do Zahrádek I" (byt, okres Praha), adresa
+       inzerátu …-do-zahradek-i-praha. Hlídač scripts/test-misto-prahy.mjs
+       ho hlásí jako „oprava ulice na obec v robotovi je mrtvá".
+       Záložka je úzká schválně: bere se JEN okres TOHOTO záznamu a jen
+       tehdy, když se zbytek adresy rovná přesně jeho jménu. Tím se
+       nedá splést obec se sousedním okresem — ulice se přepíše jen
+       tehdy, když to sám inzerát v adrese napsal. */
+    const jmeno = zname.get(zbytek)
+      || (bezD(o.okres) === zbytek ? String(o.okres) : null);
     if (!jmeno || bezD(jmeno) === ps) continue;
     /* ULICE SE OD 8. 11. UKLÁDÁ — a je to obrat proti tomu, co tu stálo
        („zavést pole jen proto, aby leželo nepřečtené"). Čtenář se našel:
