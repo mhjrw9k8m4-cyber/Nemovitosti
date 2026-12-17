@@ -2653,15 +2653,13 @@ h1 em{ color:var(--znacka-svetla);
 .map-controls-panel .map-search input{background:var(--plocha-plovouci-plna);
   color:var(--text); border-color:var(--line-ui);}
 .map-controls-panel .ms-lupa{color:var(--text-zastupny);}
-/* Co stojí VEDLE pole, je ovladač na desce: tlumená výplň, světlý obrys
-   (--pas-obrys má na desce 3,97 : 1) a zelená značka na ikoně. */
-/* OTVÍRAČ FILTRŮ MÁ NA DESCE TÝŽ OBRYS JAKO „NABÍDKY V OKOLÍ" VEDLE.
-   Deska je bílá (--plocha-karta), takže bílý ovladač na ní nevymezí
-   plocha, ale linka — a je to tatáž linka, jakou má tlačítko vedle
-   (--obrys-tlacitka). Dvě různé plochy pro dva ovladače v jedné liště
-   už tu jednou byly a hlídač vzhledu je právem shodil (viz „BÍLÉ JAKO
-   ČIPY VEDLE" o kus níž). */
-.map-controls-panel .mf-btn{border-color:var(--obrys-tlacitka); color:var(--text);}
+/* PRAVIDLA PRO SUMMARY PILULEK TU UŽ NEJSOU (17. 12.).
+   `.mf-btn`, `.mf-ic`, `.mf-jm`, `.mf-jm-k` a `.mf-chev` kreslily
+   hlavičku jedné z pěti pilulek filtrů. Majitel vrátil filtrování do
+   podoby z fotky — jeden otvírač „Druh, cena, výměra a další"
+   (`.ms-filters`), takže pilulky zmizely a těchto čtrnáct pravidel
+   (4,9 kB) nemělo na čem platit; našel to scripts/test-mrtve-styly.mjs.
+   Samotné `.mf`, `.mf-panel` a `.mf-n` zůstávají: ta se používají dál. */
 /* Panel skupiny je bílá karta — text v ní se nesmí nakazit barvou,
    kterou deska dává svým potomkům. */
 .map-controls-panel .mf-panel{color:var(--text);}
@@ -2944,78 +2942,9 @@ h1 em{ color:var(--znacka-svetla);
    texty hlídání), zůstává. */
 .mc-rada{position:relative; display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
 .mc-rada > *{flex:none;}
-/* Otvírač je týž ovladač jako ostatní bílé ovladače nad výpisem:
-   44 px na prst, --r-ovladani, obrys --line-ui.
-   Barva se ZÁLOŽNÍ hodnotou. Kdyby proměnná u tohohle prvku z jakéhokoli
-   důvodu nebyla k dispozici, `color` by se nestalo výchozím tmavým, ale
-   ZDĚDILO by se po rodiči — a na bílém panelu uvnitř světlé sekce to
-   znamená bílý text na bílém pozadí. Přesně tak vypadal snímek, na kterém
-   z lišty zbyla jen ikona a odznak; text ani šipka (ta dědí currentColor)
-   vidět nebyly. */
-/* VÝPLŇ MÍSTO OBRYSU — ŠABLONA VELKÝCH WEBŮ.
-   Nad výpisem stálo jedenáct bílých pilulek s obrysem pod sebou
-   (hledání, přepínač, okolí, pět filtrů, tři nářadí) a majitel to
-   12. 11. shrnul: „tohle se nedá pozerat, srovnej to podle nějakého
-   velkého webu." Na Srealitách, Zillow i Idealistě je nad výsledky
-   JEDEN výrazný prvek (hledání) a kolem něj TICHÉ čipy: světlá
-   výplň, žádná linka. Obrys na každém z nich dělal z jedenácti
-   ovladačů jedenáct stejně hlasitých krabic.
-   OBRYS TÍM NECHYBÍ: byl tu kvůli odlišení ovladače od podkladu
-   (WCAG 1.4.11) a tu práci dělá výplň sama — --plocha-jemna proti
-   bílé stránce. Hlídá scripts/test-okraje.mjs. */
-/* OBRYS SE 12. 11. VEČER VRÁTIL, A JE TO MĚŘENÍ, NE ÚSTUPEK.
-   Zkusil jsem ho zrušit úplně a nechat jen světlou výplň, jak to
-   vypadá na předlohách. Hlídač okrajů (scripts/test-okraje.mjs) to
-   shodil a měl pravdu: výplň --plocha-jemna dává proti bílé stránce
-   1,11 : 1, kdežto norma pro ovladač žádá 3 : 1 (WCAG 1.4.11).
-   Světlou výplní se téhle meze dosáhnout nedá — musela by ztmavnout
-   do šedi. Zůstává tedy vlasový obrys, ale odchází všechno ostatní,
-   co ty ovladače dělalo hlasitými: bílá plocha, přeliv a stín. */
-.mf-btn{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 12px;
-  border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
-  background:var(--plocha-jemna); color:var(--text, #12241A);
-  font-family:var(--font-ui); font-size:14px; font-weight:600; line-height:1;
-  white-space:nowrap; cursor:pointer; list-style:none;
-  -webkit-tap-highlight-color:transparent; user-select:none; transition:var(--prechod);}
-.mf-btn::-webkit-details-marker{display:none;}
-/* Po najetí se mění OBRYS, ne barva textu. Bílý text po najetí byl
-   zbytek po tmavém motivu a na světlém ovladači zmizel popisek i šipka
-   (kreslí se currentColor) — zůstala jen ikona s odznakem. Na telefonu
-   je to horší než bliknutí: :hover tam po klepnutí visí, dokud člověk
-   neklepne jinam. Hlídá scripts/test-najeti.mjs. */
-.mf-btn:hover{border-color:var(--znacka-svetla);}
-.mf-btn:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
-/* Otevřený otvírač a otvírač se zapnutou volbou se poznají od
-   ostatních: jedno je akce, druhé stav. */
-.mf[open] > .mf-btn{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
-.mf:has(.mf-n:not([hidden])) > .mf-btn{border-color:var(--znacka-svetla);}
-/* IKONY: TAH SE VYKRESLUJE VŽDY 1,5 px.
-   Čísla u stroke-width se proto u každé velikosti LIŠÍ a je to tak
-   správně: ikony jsou kreslené do viewBoxu 24, takže tah se musí
-   zmenšovat spolu s ikonou. Vykreslený tah = šířka × stroke-width ÷ 24
-   a ten má vyjít 1,5. Jedno společné číslo by znamenalo, že malé ikony
-   jsou vlasové a velké tučné. Hlídá to zkouška test-tahy.mjs, která
-   tah měří v prohlížeči. */
-.mf-ic{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah); flex:none;}
-/* KRÁTKÁ PODOBA POPISKU DO 1040 px — zdůvodnění i čísla jsou u řádku
-   v index.html. Mez je tatáž, na které se mění celé rozvržení lišty
-   (od 1041 px má lišta mřížku a řádek filtrů vlastní pruh), a je
-   změřená: s dlouhými popisky měří otvírače 856 px plus mezery, takže
-   se na 768 px zalomily do dvou řádků a lišta měla 374 px. S krátkými
-   měří 501 px, tedy jeden řádek do 1040 px i na tabletu. */
-.mf-jm-k{display:none;}
-@media (max-width:1040px){
-  .mf-jm{display:none;}
-  .mf-jm-k{display:inline;}
-  /* Šipka je ozdoba stavu, který už nese obrys a plocha otvírače;
-     na úzkém displeji stojí 21 px z 358 a kvůli ní by řada zabrala
-     o jeden řádek víc. */
-  .mf-chev{display:none;}
-}
-.mf-chev{width:var(--ik-xs); height:var(--ik-xs); flex:none; fill:none; stroke:currentColor;
-  stroke-width:var(--ik-xs-tah); stroke-linecap:round; stroke-linejoin:round;
-  transition:var(--prechod);}
-.mf[open] > .mf-btn .mf-chev{transform:rotate(180deg);}
+/* (Mediablok do 1040 px, ve kterém se skrývala šipka pilulky, odešel
+   celý: s pilulkami zmizel i jeho jediný obsah — viz poznámka
+   o `.mf-btn` níž.) */
 /* POČET ZAPNUTÝCH FILTRŮ. Nese ho celkové číslo u akcí (#msf-badge)
    i počet u každého otvírače (.mf-n) — jedna deska na jednu práci.
    `[hidden]` TU MUSÍ BÝT VYPSANÉ: `display:inline-flex` z autorského
@@ -3028,7 +2957,11 @@ h1 em{ color:var(--znacka-svetla);
    Pravidla jsou přenesená z té podoby beze změny až na jedno:
    `.mc-rada` je dnes flexová řada s `flex:none` na dětech, takže
    otvírač by se smrštil na šířku textu — proto `flex:1 1 100%`. */
-.ms-filters{margin-top:12px; border:1px solid var(--line-strong); border-radius:var(--r-ovladani); background:var(--plocha-karta); overflow:hidden;}
+/* RÁM JE --line, NE --line-strong. V podobě do 11. 11. tu stála silná
+   linka, jenže od té doby platí, že deska na webu má rám 0,14 (hlídá
+   scripts/test-deska.mjs) a --line-strong je na OVLADAČE, které musí
+   mít proti ploše 3:1. Otvírač je deska s obsahem, ne ovladač. */
+.ms-filters{margin-top:12px; border:1px solid var(--line); border-radius:var(--r-ovladani); background:var(--plocha-karta); overflow:hidden;}
 .mc-rada > .ms-filters{flex:1 1 100%; margin-top:0;}
 /* Barva se ZÁLOŽNÍ hodnotou: bez ní by se `color` zdědilo po rodiči a na
    bílém panelu by z řádku zbyla jen ikona s odznakem (vyfoceno kdysi). */
@@ -10883,11 +10816,23 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .pz-hist-zmena.nahoru{color:var(--c-drazba-ink);}
 .pz-hist-zmena.overit{color:#7C5105;}
 .pz-hist-pozn{margin:8px 0 0; font-size:13px; line-height:1.5; color:var(--muted);}
-/* Sleva proti okolí: zelená jako jediná „dobrá zpráva" na kartě.
-   Obrys z currentColor byl plná zelená linka, kdežto ostatní odznaky
-   mají linku jen naznačenou — odtud ten rozdíl v síle. */
-.opp-zlevneno{color:var(--c-ok-ink); background:var(--c-ok-plocha, rgba(var(--brand-live-rgb),0.10)); border-color:rgba(var(--brand-live-rgb),0.3);}
-.opp-zdrazeno{color:var(--c-drazba-ink); border:1px solid currentColor;}
+/* POHYB CENY JE TEXT, NE KRABIČKA (17. 12.).
+   Majitel poslal výřez karty: „tato část se mi nelíbí, tu je potřeba
+   trochu předělat." Na snímku je pod cenou řada tří odznaků a jeden
+   z nich — „Zdraženo o 3 %" — sedí v pravoúhlém rámečku, kdežto
+   „−58 % proti okolí" a „Doporučujeme" jsou prostý text.
+   Naměřeno na kartě: rám 1 px v barvě textu, ZAOBLENÍ 0 px, odsazení
+   4/8. Je to zbytek z doby, kdy odznaky byly pilulky; přestavba karty
+   12. 11. z nich udělala text (`.opp-chips > *` má padding:0,
+   border:0, background:none), jenže tahle dvě pravidla stojí v
+   souboru níž a rám i výplň si vracela zpátky. Na celé kartě tak
+   zbyl jediný pravoúhlý tvar, a to na webu, kde je všechno ostatní
+   zaoblené na 14 px.
+   Zůstává jen barva. Která z nich je ta hlasitá, rozhoduje dál
+   jednaBarva() v js/main.js — na snímku je to zelená sleva, a proto
+   je „Zdraženo" tiché. */
+.opp-zlevneno{color:var(--c-ok-ink);}
+.opp-zdrazeno{color:var(--c-drazba-ink);}
 .por-pozn{font-size:13px; line-height:1.6; color:var(--muted);
   margin:12px 0 0; max-width:var(--m-text);}
 .por-nacitam{font-size:14px; color:var(--muted);}

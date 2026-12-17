@@ -317,9 +317,20 @@ pravda('na úvodní stránce nespadl žádný skript', chyby.length === 0, chyby
     const g = document.querySelector('.mc-hodnoty');
     const vyb = document.querySelector('[class*="mc-vybaveni"]');
     const rada = document.getElementById('mc-rada');
-    const otvirace = rada ? [...rada.querySelectorAll('details.mf')] : [];
-    const skup = g && g.closest ? g.closest('details.mf') : null;
-    const skupVyb = vyb && vyb.closest ? vyb.closest('details.mf') : null;
+    /* OD 17. 12. JE OTVÍRAČ JEDEN. Majitel vrátil filtrování do podoby
+       z fotky: místo pěti pilulek (details.mf) je jeden řádek
+       „Druh, cena, výměra a další" a oddíly jsou v něm pod sebou.
+       Pořadí se proto měří mezi ODDÍLY v panelu, ne mezi pilulkami —
+       hlídá se pořád totéž: skupina hodnot stojí před sítěmi.
+       Starší tvar se zkouší první, ať zkouška platí i tam, kde pilulky
+       ještě jsou. */
+    const VYBER = 'details.mf';
+    const ODDIL = '#ms-filters .map-controls > *';
+    const stare = rada ? [...rada.querySelectorAll(VYBER)] : [];
+    const otvirace = stare.length ? stare : [...document.querySelectorAll(ODDIL)];
+    const kde = (e) => (e && e.closest) ? (stare.length ? e.closest(VYBER) : e.closest(ODDIL)) : null;
+    const skup = kde(g);
+    const skupVyb = kde(vyb);
     return {
       je: !!g,
       /* POPISEK JE .mc-cap, NE .mcs-k. Třída .mcs-k na úvodní stránce
