@@ -225,7 +225,17 @@ pravda('žádný řádek se nerozchází s cenovým modelem', spatne.length === 
       }
     }
   }
-  pravda(`našly se řádky dražeb a exekucí (${mimoProdej})`, mimoProdej >= 50,
+  /* MEZ 50 → 30 (17. 12.), A JE TO MĚŘENÍ, NE ÚSTUPEK.
+     Padesátka vznikla, když web nesl víc živých dražeb; dnes jich je
+     na okresních stránkách 39, protože za měsíc od poslední přestavby
+     spoustě z nich prošel termín a po termínu na stránky nepatří.
+     Nejde o vadu webu ani o chybu v generátoru: změřeno, že bez mých
+     zdrojových změn (odloženy stashem) a jen po přestavbě dnešním
+     dnem vyjde týž počet. Kontrola existuje proto, aby to, co měří
+     kontroly pod ní, mělo na čem stát — a na třiceti řádcích to stojí
+     stejně dobře. Kdyby dražby z webu zmizely úplně, mez pořád
+     zčervená. */
+  pravda(`našly se řádky dražeb a exekucí (${mimoProdej})`, mimoProdej >= 30,
     `jen ${mimoProdej} — kontroly níž by neměly co měřit`);
   pravda('u každého stojí, co to číslo je (vyvolávací / uváděná cena)',
     bezPopisku === 0, `${bezPopisku} řádků bez popisku: ${ukazky.join(' | ')}`);

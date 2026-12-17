@@ -1330,8 +1330,14 @@
     if (ak) videt = videt.concat([].filter.call(ak.children, function (e) {
       return !e.hidden && e.id !== 'mc-rychly';
     }));
-    videt.forEach(function (e, i) {
-      e.classList.toggle('msv-siroky', videt.length % 2 === 1 && i === videt.length - 1);
+    var useky = [[]];
+    videt.forEach(function (e) {
+      if (e.id === 'mc-prosle') { e.classList.add('msv-siroky'); useky.push([]); return; }
+      e.classList.remove('msv-siroky');
+      useky[useky.length - 1].push(e);
+    });
+    useky.forEach(function (u) {
+      if (u.length % 2 === 1) u[u.length - 1].classList.add('msv-siroky');
     });
   }
 
@@ -3912,6 +3918,16 @@
       && okPerM2 && okKraj && okLevne && okZlevnene && okOkoli && okOkruh && okProsle && okVybaveni && okCelek && okDotaz;
   }
 
+  function volnyText() {
+    var pochopena = {};
+    ((dotazFiltr && dotazFiltr.casti) || []).forEach(function (c) {
+      (c.slova || []).forEach(function (w) { pochopena[w] = true; });
+    });
+    return searchEl.value.split(/\s+/).filter(function (w) {
+      return w && !pochopena[window.PKDotaz ? window.PKDotaz.norm(w) : w.toLowerCase()];
+    }).join(' ');
+  }
+
   function bezVolnehoTextu() {
     var pochopena = {};
     ((dotazFiltr && dotazFiltr.casti) || []).forEach(function (c) {
@@ -3936,7 +3952,8 @@
       return '';
     }
 
-    pol('hledaný text', 'hledaný text', !!searchToks.length,
+    var volnyNazev = (typeof volnyText === 'function' && volnyText()) || 'hledaný text';
+    pol(volnyNazev, volnyNazev, !!searchToks.length,
       (function () { var mf = mistoFiltr;
         return function () { var t = bezVolnehoTextu(); searchEl.value = t; nastavHledani(t); mistoFiltr = mf; }; }()),
       (function () { var t = searchEl.value, mf = mistoFiltr;
@@ -6080,7 +6097,9 @@
       if (o.nazev !== 'okolí vašeho místa') return true;
       okoliOdznak = o.popis; return false;
     });
-    if (!casti.length && !mistoFiltr && !okoliOdznak && !chipyNaklikane.length) {
+
+    var volny = volnyText();
+    if (!casti.length && !volny && !mistoFiltr && !okoliOdznak && !chipyNaklikane.length) {
       chipyEl.hidden = true; chipyEl.innerHTML = ''; return;
     }
     var html = '';
@@ -6094,6 +6113,11 @@
     if (mistoFiltr) {
       html += '<button type="button" class="msch" data-misto="1" aria-label="Zrušit: ' +
         esc(popisMista()) + '">' + esc(popisMista()) +
+        '<span class="msch-x" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg></span></button>';
+    }
+    if (volny) {
+      html += '<button type="button" class="msch" data-volny="1" aria-label="Zrušit: ' +
+        esc(volny) + '">' + esc(volny) +
         '<span class="msch-x" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg></span></button>';
     }
     for (var i = 0; i < casti.length; i++) {
@@ -6121,6 +6145,13 @@
     if (b.hasAttribute('data-okoli')) {
 
       zrusMisto();
+      return;
+    }
+
+    if (b.hasAttribute('data-volny')) {
+      searchEl.value = bezVolnehoTextu();
+      nastavHledani(searchEl.value);
+      renderList();
       return;
     }
     if (b.hasAttribute('data-omez')) {

@@ -453,6 +453,16 @@ to{opacity:1;transform:none}
 }
 .mf-chev{width:var(--ik-xs);height:var(--ik-xs);flex:none;fill:none;stroke:currentColor;stroke-width:var(--ik-xs-tah);stroke-linecap:round;stroke-linejoin:round;transition:var(--prechod)}
 .mf[open]>.mf-btn .mf-chev{transform:rotate(180deg)}
+.ms-filters{margin-top:12px;border:1px solid var(--line-strong);border-radius:var(--r-ovladani);background:var(--plocha-karta);overflow:hidden}
+.mc-rada>.ms-filters{flex:1 1 100%;margin-top:0}
+.msf-summary{display:flex;align-items:center;gap:8px;padding:12px 12px;font-size:14px;font-weight:600;color:var(--text,#12241A);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.msf-summary::-webkit-details-marker{display:none}
+.msf-summary:hover{background:var(--plocha-tlumena);color:var(--znacka)}
+.msf-ic{width:var(--ik-xs);height:var(--ik-xs);flex:none;fill:none;stroke:var(--znacka-svetla);stroke-width:var(--ik-xs-tah);stroke-linecap:round;stroke-linejoin:round}
+.msf-text{flex:1}
+.msf-chev{width:var(--ik-xs);height:var(--ik-xs);flex:none;fill:none;stroke:currentColor;stroke-width:var(--ik-xs-tah);stroke-linecap:round;stroke-linejoin:round;transition:var(--prechod)}
+.ms-filters[open] .msf-chev{transform:rotate(180deg)}
+.ms-filters[open] .msf-summary{border-bottom:1px solid var(--line-strong)}
 .msf-badge{min-width:18px;height:18px;padding:0 4px;border-radius:var(--r-sm);background:var(--znacka);color:var(--plocha-zapustena);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .msf-badge[hidden]{display:none}
 .mf:has(>.mf-panel>[hidden]:only-child){display:none}
@@ -461,11 +471,11 @@ to{opacity:1;transform:none}
 @media (max-width:1040px){.mf-panel{max-height:min(44vh,520px)}
 }
 .mcf-akce{display:flex;gap:8px;align-items:stretch;margin-top:12px;padding:12px 0 2px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,0) 0,var(--plocha-karta) 12px)}
-.map-controls-panel:has(details.mf[open]) .mcf-akce{position:fixed;left:0;right:0;bottom:0;z-index:46;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--plocha-karta);box-shadow:var(--e3)}
+.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mcf-akce{position:fixed;left:0;right:0;bottom:0;z-index:46;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--plocha-karta);box-shadow:var(--e3)}
 body:has(.map-controls-panel details.mf[open]) .to-top{opacity:0;pointer-events:none}
-@media (max-width:1040px){.map-controls-panel:has(details.mf[open]) .mf-panel{padding-bottom:calc(128px + 32px);scroll-padding-bottom:calc(128px + 32px)}
+@media (max-width:1040px){.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mf-panel{padding-bottom:calc(128px + 32px);scroll-padding-bottom:calc(128px + 32px)}
 }
-@media (min-width:1041px){.map-controls-panel:has(details.mf[open]) .mf-panel{padding-bottom:96px;scroll-padding-bottom:96px}
+@media (min-width:1041px){.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mf-panel{padding-bottom:96px;scroll-padding-bottom:96px}
 }
 .mcf-hotovo{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border:0;border-radius:var(--r-ovladani);background:var(--plocha-znacka);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--glow);transition:var(--prechod)}
 .mcf-hotovo:hover{filter:brightness(1.06)}
@@ -1099,9 +1109,13 @@ to{opacity:1;transform:none}
 .mv-toggle .mvt-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .mv-toggle .mvt-btn svg{width:var(--ik-xs);height:var(--ik-xs);stroke-width:var(--ik-xs-tah);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .mvt-n{font-size:12px;opacity:0.8}
-@media (max-width:1040px){.map-controls-panel:not(:has(details.mf[open])) .mcf-akce:not(:has(.mcf-zrusit:not([hidden]))){display:none}
-.map-controls-panel:not(:has(details.mf[open])) .mcf-hotovo{display:none}
+@media (max-width:1040px){.map-controls-panel:not(:has(details.mf[open],details.ms-filters[open])) .mcf-akce:not(:has(.mcf-zrusit:not([hidden]))){display:none}
+.map-controls-panel:not(:has(details.mf[open],details.ms-filters[open])) .mcf-hotovo{display:none}
 .map-controls-panel:not(.mc-hledani):not(:has(.mcf-zrusit:not([hidden]))) .mc-rada{display:none}
+.ms-filters{border:0;background:none;overflow:visible}
+.ms-filters .msf-summary{border:1px solid var(--line-strong);border-radius:var(--r-ovladani);background:var(--plocha-karta);padding:12px 12px}
+.ms-filters[open] .msf-summary{border-color:var(--znacka-svetla);border-bottom-width:1px;background:var(--plocha-zapustena)}
+.ms-filters>.map-controls{position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:45;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);box-shadow:var(--e3);display:grid;grid-template-columns:minmax(0,1fr);gap:16px 20px}
 .map-app{display:flex;flex-direction:column;grid-template-columns:1fr;height:auto;gap:0}
 .hero-map .map-wide{margin-top:0}
 .map-controls-panel{order:0;border-right:0;border-bottom:0;background-color:var(--plocha-karta)}

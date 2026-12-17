@@ -64,8 +64,8 @@ export async function otevriPanel(p, cekani = 300) {
          nespočítá správné rozvržení — naměřeno, že panel ceny vyšel
          89 px široký (šířka svého otvírače) místo 358. Panely se
          proto opravdu otevřou. */
-      st.textContent = '.mf[open] > .mf-panel{max-height:none !important;'
-        + 'overflow:visible !important;}';
+      st.textContent = '.mf[open] > .mf-panel, .ms-filters[open] > .map-controls'
+        + '{max-height:none !important; overflow:visible !important;}';
       document.head.appendChild(st);
     }
     /* ŘADA FILTRŮ JE OD 13. 11. NA TELEFONU ZA ROZKLIKNUTÝM HLEDÁNÍM.
@@ -78,7 +78,12 @@ export async function otevriPanel(p, cekani = 300) {
        vyrobit taky. Na monitoru od 1041 px je bez účinku. */
     var pnl = document.querySelector('.map-controls-panel');
     if (pnl) pnl.classList.add('mc-hledani');
-    var d = document.querySelectorAll('details.mf');
+    /* OD 17. 12. JE OTVÍRAČ JEDEN. Majitel vrátil filtrování do podoby
+       z fotky: místo pěti pilulek (details.mf) je jeden řádek
+       „Druh, cena, výměra a další" (details.ms-filters) a oddíly jsou
+       v něm pod sebou. Pomůcky proto otevírají obojí — starší stránky
+       a zkoušky psané na pilulky tím nepadnou. */
+    var d = document.querySelectorAll('details.mf, details.ms-filters');
     d.forEach(function (x) { x.open = true; });
     return d.length;
   });
@@ -109,8 +114,8 @@ export async function otevriSkupinu(p, sel, cekani = 300) {
     if (!document.getElementById(ZNACKA)) {
       const st = document.createElement('style');
       st.id = ZNACKA;
-      st.textContent = '.mf[open] > .mf-panel{max-height:none !important;'
-        + 'overflow:visible !important;}';
+      st.textContent = '.mf[open] > .mf-panel, .ms-filters[open] > .map-controls'
+        + '{max-height:none !important; overflow:visible !important;}';
       document.head.appendChild(st);
     }
     /* ŘADA FILTRŮ JE OD 13. 11. NA TELEFONU ZA ROZKLIKNUTÝM HLEDÁNÍM.
@@ -123,9 +128,14 @@ export async function otevriSkupinu(p, sel, cekani = 300) {
        vyrobit taky. Na monitoru od 1041 px je bez účinku. */
     var pnl = document.querySelector('.map-controls-panel');
     if (pnl) pnl.classList.add('mc-hledani');
+    /* OD 17. 12. JE OTVÍRAČ JEDEN. Majitel vrátil filtrování do podoby
+       z fotky: místo pěti pilulek (details.mf) je jeden řádek
+       „Druh, cena, výměra a další" (details.ms-filters) a oddíly jsou
+       v něm pod sebou. Pomůcky proto otevírají obojí — starší stránky
+       a zkoušky psané na pilulky tím nepadnou. */
     const el = document.querySelector(kam);
-    const skupina = el && el.closest ? el.closest('details.mf') : null;
-    document.querySelectorAll('details.mf').forEach(function (x) {
+    const skupina = el && el.closest ? el.closest('details.mf, details.ms-filters') : null;
+    document.querySelectorAll('details.mf, details.ms-filters').forEach(function (x) {
       x.open = x === skupina;
     });
     return !!skupina;
@@ -147,7 +157,7 @@ export async function otevriSkupinu(p, sel, cekani = 300) {
    filtrů nesáhl. */
 export async function zavriSkupiny(p, cekani = 200) {
   const kolik = await p.evaluate(() => {
-    const d = document.querySelectorAll('details.mf');
+    const d = document.querySelectorAll('details.mf, details.ms-filters');
     d.forEach(function (x) { x.open = false; });
     return d.length;
   });

@@ -209,9 +209,17 @@ try {
     pravda(`${sirka} px: „Procházet po jednom" je úplně nahoře`,
       v.rychly.y < v.ulozene.y && v.rychly.y < v.vyvoz.y && v.rychly.y < v.razeni.y,
       `rychlý ${v.rychly.y} px, uložené ${v.ulozene.y} px, vývoz ${v.vyvoz.y} px, řazení ${v.razeni.y} px`);
+    /* CELÝ ŘÁDEK SE MĚŘÍ PROTI ŘÁDKU, NE PROTI SOUSEDOVI (17. 12.).
+       Stálo tu „rychlý je o 20 px širší než Uložené" — což dokazovalo
+       celý řádek jen tak dlouho, dokud byl soused půlka. Od 17. 12.
+       má „Dražby po termínu" celý řádek (nápis se do půlky nevejde,
+       viz srovnejOvladani v js/main.js) a dorovnání parity po úsecích
+       dalo celý řádek i „Uloženým" — obě šířky pak vyšly 358 a
+       kontrola spadla na stavu, který je v pořádku.
+       Měří se proto proti řazení, které řádek drží vždycky celý. */
     pravda(`${sirka} px: a bere celý řádek`,
-      v.rychly.w > v.ulozene.w + 20,
-      `„Procházet po jednom" ${v.rychly.w} px, „Uložené" ${v.ulozene.w} px`);
+      v.rychly.w >= v.razeni.w - 1,
+      `„Procházet po jednom" ${v.rychly.w} px, celý řádek je ${v.razeni.w} px`);
     pravda(`${sirka} px: „Uložené" i „Stáhnout výběr" stojí uprostřed`,
       v.ulozene.y > v.rychly.y && v.vyvoz.y > v.rychly.y
       && v.ulozene.y < v.razeni.y && v.vyvoz.y < v.razeni.y,

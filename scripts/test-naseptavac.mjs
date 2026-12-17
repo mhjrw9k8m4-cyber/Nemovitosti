@@ -655,8 +655,17 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
     'scénář nedrží — po zrušení místa by nezbylo nic, a pak nelze říct, který filtr omezuje');
   const dotaz = `les ${obecBezLesa.obec} do ${mezTis} tis`;
   const c = await prazdno(dotaz);
-  pravda(`u volného textu se hlásí text (dotaz „${dotaz}")`,
-    /Nejvíc omezuje/.test(c.zprava) && /hledaný text/.test(c.zprava),
+  /* HLÁSÍ SE SLOVO, KTERÉ ČLOVĚK NAPSAL — ne „hledaný text" (17. 12.).
+     Do té chvíle tu stálo /hledaný text/ a zpráva zněla „Nejvíc
+     omezuje hledaný text". Majitel nad hledáním: „je to nepřehledné
+     a nefunguje." Na „zahrada Zlín" je vidět proč: odpověď je věcně
+     správná (zahrad je 124, ve Zlíně žádná), ale člověk se z ní
+     nedozví, že na vině je obec, kterou sám napsal. Omezení se proto
+     jmenuje tím slovem a kontrola hlídá přesně to: ve zprávě stojí
+     název obce z dotazu a obecná náhražka tam není. */
+  pravda(`u volného textu se hlásí napsané slovo (dotaz „${dotaz}")`,
+    /Nejvíc omezuje/.test(c.zprava) && c.zprava.includes(obecBezLesa.obec)
+      && !/hledaný text/.test(c.zprava),
     `zpráva: „${c.zprava}"`);
   {
     const slib = parseInt(((c.zprava.match(/bez tohoto filtru by (?:jich bylo|zbyla)\s*([\d\s\u00a0]+)/) || [])[1] || '0').replace(/\D/g, ''), 10);

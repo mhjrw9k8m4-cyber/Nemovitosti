@@ -2376,12 +2376,37 @@
        „Procházet po jednom" se do počtu NEPOČÍTÁ: má vlastní řádek
        úplně nahoře (majitel barvami: „pozemky po jednom buď úplně
        nahoře"), takže o sudost dvojic nezavadí. */
+    /* A „DRAŽBY PO TERMÍNU" MAJÍ CELÝ ŘÁDEK VŽDYCKY — NÁPIS SE DO PŮLKY
+       NEVEJDE. Majitel vyfotil 17. 12. pruh nad výpisem: ikona hodin
+       čouhala vlevo z pilulky a „(63)" bylo uříznuté pravým okrajem.
+       Naměřeno na 390 px: nápis „Dražby po termínu (63)" potřebuje
+       189 px, pilulka v půlce řádku má uvnitř 173 — přetéká o 16.
+       A je to tak na KAŽDÉ šířce telefonu, protože užší displej dá
+       půlce ještě míň; 13. 11. totéž přetékalo i s číslem (2).
+       ŘEŠÍ SE ROZVRŽENÍM, NE SLOVEM. Zkrácení nápisu na „Po termínu"
+       majitel týž den nechal vrátit, takže text zůstává, jak ho chce,
+       a mění se jen šířka buňky. V listopadu to nešlo (celý řádek
+       navíc posouval první nabídku z 592 na 740 px a shodil sedm
+       kontrol v test-prvni-obrazovka); od 13. 12. jsou z pruhu pryč
+       filtry, první nabídka je na 507 px a řádek navíc se tam vejde.
+       A PARITA SE POČÍTÁ PO ÚSECÍCH, NE PŘES CELOU ŘADU. Napoprvé
+       jsem ho z počtu prostě vyškrtl a naměřil dvě díry: „Uložené"
+       i „Stáhnout výběr" zbyly každý sám v půlce řádku. Je to tím, že
+       ovladač přes celý řádek řadu PŘETNE — mřížka přes něj dvojici
+       nespáruje. Řada se proto rozdělí na úseky mezi širokými a liché
+       se dorovnávají uvnitř každého z nich. */
     var videt = [].filter.call(ov.children, function (e) { return !e.hidden; });
     if (ak) videt = videt.concat([].filter.call(ak.children, function (e) {
       return !e.hidden && e.id !== 'mc-rychly';
     }));
-    videt.forEach(function (e, i) {
-      e.classList.toggle('msv-siroky', videt.length % 2 === 1 && i === videt.length - 1);
+    var useky = [[]];
+    videt.forEach(function (e) {
+      if (e.id === 'mc-prosle') { e.classList.add('msv-siroky'); useky.push([]); return; }
+      e.classList.remove('msv-siroky');
+      useky[useky.length - 1].push(e);
+    });
+    useky.forEach(function (u) {
+      if (u.length % 2 === 1) u[u.length - 1].classList.add('msv-siroky');
     });
   }
   /* PŘEPÍNAČ „HISTORIE" BYL ZRUŠENÝ V DEN, KDY VZNIKL (30. 10.).
@@ -6489,6 +6514,22 @@
      u nich odznaky). Zbytek je volný text, podle kterého se hledá obec.
      Používá se při rušení „hledaného textu": zrušit se má jen to
      hledání místa, ne celá věta. */
+  /* CO WEB Z VĚTY NEPOCHOPIL, V SUROVÉM TVARU. Opak bezVolnehoTextu():
+     slova z políčka, která si žádná rozpoznaná část nevzala. Je to
+     skoro vždycky MÍSTO („Brno", „Kroměříž") — tedy ta část dotazu,
+     která výpis zužuje nejvíc, a do 17. 12. jediná, po které v pruhu
+     odznaků nezbyla ani stopa. Vrací se surově, jak to člověk napsal,
+     ne normalizovaně: odznak „olomouc" by vypadal jako chyba. */
+  function volnyText() {
+    var pochopena = {};
+    ((dotazFiltr && dotazFiltr.casti) || []).forEach(function (c) {
+      (c.slova || []).forEach(function (w) { pochopena[w] = true; });
+    });
+    return searchEl.value.split(/\s+/).filter(function (w) {
+      return w && !pochopena[window.PKDotaz ? window.PKDotaz.norm(w) : w.toLowerCase()];
+    }).join(' ');
+  }
+
   function bezVolnehoTextu() {
     var pochopena = {};
     ((dotazFiltr && dotazFiltr.casti) || []).forEach(function (c) {
@@ -6542,7 +6583,16 @@
        nesmí zrušit nic jiného, než co se právě zkouší — jinak by se
        úleva přičetla textu, i když ji způsobilo místo. A hlavně: bez
        obnovení by vybrané místo po každé takové zkoušce tiše zmizelo. */
-    pol('hledaný text', 'hledaný text', !!searchToks.length,
+    /* JMENUJE SE TÍM, CO ČLOVĚK NAPSAL (17. 12.).
+       U prázdného výpisu stálo „Nejvíc omezuje hledaný text" a pod tím
+       tlačítko „Zrušit hledaný text". Naměřeno na „zahrada Zlín":
+       zahrad je na webu 124, ve Zlíně žádná — odpověď je tedy správná,
+       ale člověk se z ní nedozvěděl, že na vině je slovo „Zlín", které
+       sám napsal. Majitel to shrnul: „je to nepřehledné a nefunguje."
+       Název se proto bere z políčka. „Hledaný text" zbyde jen tehdy,
+       když se do volného textu nedá ukázat prstem (prázdné zbylo). */
+    var volnyNazev = (typeof volnyText === 'function' && volnyText()) || 'hledaný text';
+    pol(volnyNazev, volnyNazev, !!searchToks.length,
       (function () { var mf = mistoFiltr;
         return function () { var t = bezVolnehoTextu(); searchEl.value = t; nastavHledani(t); mistoFiltr = mf; }; }()),
       (function () { var t = searchEl.value, mf = mistoFiltr;
@@ -10193,7 +10243,17 @@
       if (o.nazev !== 'okolí vašeho místa') return true;
       okoliOdznak = o.popis; return false;
     });
-    if (!casti.length && !mistoFiltr && !okoliOdznak && !chipyNaklikane.length) {
+    /* ODZNAK PRO TO, CO WEB NEPOCHOPIL (17. 12.).
+       Majitel: „hledání je nepřehledné a nefunguje." Naměřeno na
+       úvodu: po napsání „Brno" spadne výpis z 3 930 na 80 a v pruhu
+       odznaků NENÍ NIC — nejsilnější část dotazu není vidět a nedá se
+       zrušit jinak než smazáním celého políčka. U „dražba Olomouc"
+       svítí jen „Dražba", kdežto „Olomouc" (kvůli kterému je výsledek
+       prázdný, protože v okrese Olomouc žádná dražba není) chybí.
+       Teď má odznak i zbytek věty a jeho křížek z políčka vezme
+       přesně ta slova, nic víc. */
+    var volny = volnyText();
+    if (!casti.length && !volny && !mistoFiltr && !okoliOdznak && !chipyNaklikane.length) {
       chipyEl.hidden = true; chipyEl.innerHTML = ''; return;
     }
     var html = '';
@@ -10210,6 +10270,11 @@
     if (mistoFiltr) {
       html += '<button type="button" class="msch" data-misto="1" aria-label="Zrušit: ' +
         esc(popisMista()) + '">' + esc(popisMista()) +
+        '<span class="msch-x" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg></span></button>';
+    }
+    if (volny) {
+      html += '<button type="button" class="msch" data-volny="1" aria-label="Zrušit: ' +
+        esc(volny) + '">' + esc(volny) +
         '<span class="msch-x" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg></span></button>';
     }
     for (var i = 0; i < casti.length; i++) {
@@ -10237,6 +10302,15 @@
     if (b.hasAttribute('data-okoli')) {
       /* Jediný křížek, který zruší celé hlídané místo — viz zrusMisto(). */
       zrusMisto();
+      return;
+    }
+    /* Křížek u nepochopeného zbytku vezme z políčka PŘESNĚ ta slova,
+       která na odznaku stojí, a nic jiného: zbytek věty („les do 500
+       tis") má své vlastní odznaky a ty se tím rušit nesmí. */
+    if (b.hasAttribute('data-volny')) {
+      searchEl.value = bezVolnehoTextu();
+      nastavHledani(searchEl.value);
+      renderList();
       return;
     }
     if (b.hasAttribute('data-omez')) {
