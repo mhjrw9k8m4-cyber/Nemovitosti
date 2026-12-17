@@ -199,6 +199,11 @@
    "prokazanych": 33,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2026-12-17": {
+   "prokazanych": 33,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2275,7 +2280,7 @@
    "poznamka": ""
   },
   "test-naseptavac.mjs": {
-   "kdy": "2026-11-20",
+   "kdy": "2026-12-17",
    "hlidá": 1,
    "chytila": 0,
    "nechytila": 0,
@@ -2287,7 +2292,7 @@
    "pomucky": [
     "scripts/rozbal-hledani.mjs"
    ],
-   "otisk": "c4f79886ba10",
+   "otisk": "40ecf490745c",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-nastroje-v-dosahu.mjs": {
@@ -3594,13 +3599,13 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
    "tiha": 1,
-   "dukaz": "292 z 338 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
+   "dukaz": "290 z 338 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
    "co": "Zkouška, která nikdy nic nechytila, je slib, ne důkaz (§369)."
   }
  ],
