@@ -2376,6 +2376,29 @@
       '</div>' +
       '</div>' +
 
+      /* HLAVNÍ AKCE HNED POD CENOU (17. 12.).
+         Majitel poslal vyfocenou stránku inzerátu: „tlačítko na inzerát
+         je vždy dole, je lepší, když bude úplně nahoře."
+         NAMĚŘENO PŘED ZÁSAHEM na 390 px: cena na 545 px, tlačítko
+         „Inzerát" a „Uložit" na 2 644 px ze 3 622 — tedy ve třech
+         čtvrtinách stránky. Komentář, který tu stál, přitom tvrdil, že
+         akce je „pořád v první polovině" (1 640 z 3 879); od té doby
+         stránce přibyl vývoj ceny, verdikt, mapa i popis inzerenta
+         a to číslo zestárlo, aniž si toho kdokoli všiml.
+         CO SE TÍM OPOUŠTÍ: pořadí „co to je → za kolik → co o tom říká
+         člověk, který to zná → co s tím chci dělat". Dávalo smysl, ale
+         platilo jen pro toho, kdo stránku čte celou odshora; kdo na ni
+         přišel z výpisu a chce k inzerátu, musel odrolovat tři čtvrtiny
+         obsahu. Majitel rozhodl pro druhé.
+         NA MONITORU SE NEMĚNÍ NIC: `.pz-akce-hlavni` si vedle ceny
+         vyzvedne připnutý pruh vpravo (třída `pz-akce-v-boku`, viz
+         funkce o dva tisíce řádků výš), takže tam akce stála u ceny
+         i dosud. Tohle je změna pro telefon. */
+      '<div class="pz-akce-hlavni">' + hlavniAkce +
+        '<button class="pz-btn ulozit' + (favOn ? ' on' : '') + '" type="button" id="pz-fav">'
+          + HEART_SVG + '<span>' + (favOn ? 'Uloženo' : 'Uložit') + '</span></button>' +
+      '</div>' +
+
       /* „NEKUPUJETE JEN TUHLE PARCELU" PATŘÍ ZA CENU, NE PŘED NI.
          Blok o okolí stál mezi řádkem místa a cenou — tedy přesně
          uprostřed trojice CO → KDE → ZA KOLIK, kterou má podle
@@ -2531,14 +2554,6 @@
          daleko: na telefonu je pořád v první polovině stránky (změřeno
          1 352 → 1 640 px z 3 879). */
       pzPopisInzerentaHtml(d) +
-
-      /* ROZHODNUTÍ A AKCE HNED POD POPISEM. Nahoře jsou dvě tlačítka a ne
-         víc: jít na nabídku a schovat si ji. Ostatní cesty ven čekají
-         dole, kde se po nich sáhne, až když pozemek zaujme. */
-      '<div class="pz-akce-hlavni">' + hlavniAkce +
-        '<button class="pz-btn ulozit' + (favOn ? ' on' : '') + '" type="button" id="pz-fav">'
-          + HEART_SVG + '<span>' + (favOn ? 'Uloženo' : 'Uložit') + '</span></button>' +
-      '</div>' +
 
       /* SOUKROMÁ POZNÁMKA. Kdo obchází deset pozemků, po týdnu si
          nepamatuje, který měl rozbitý plot. Web uměl jen „uložit",

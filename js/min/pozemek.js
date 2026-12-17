@@ -1308,6 +1308,11 @@
       '</div>' +
       '</div>' +
 
+      '<div class="pz-akce-hlavni">' + hlavniAkce +
+        '<button class="pz-btn ulozit' + (favOn ? ' on' : '') + '" type="button" id="pz-fav">'
+          + HEART_SVG + '<span>' + (favOn ? 'Uloženo' : 'Uložit') + '</span></button>' +
+      '</div>' +
+
       blokHtml() +
 
       '<button type="button" class="pz-pozn-skok" id="pz-pozn-skok" hidden>'
@@ -1358,11 +1363,6 @@
       pzMapaHtml(d) +
 
       pzPopisInzerentaHtml(d) +
-
-      '<div class="pz-akce-hlavni">' + hlavniAkce +
-        '<button class="pz-btn ulozit' + (favOn ? ' on' : '') + '" type="button" id="pz-fav">'
-          + HEART_SVG + '<span>' + (favOn ? 'Uloženo' : 'Uložit') + '</span></button>' +
-      '</div>' +
 
       pzPopisHtml(d) +
 
