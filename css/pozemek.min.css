@@ -471,6 +471,7 @@ to{opacity:1;transform:none}
 
 
 .okr-foto .okr-badge.t-obec::before{background:var(--c-obec)}
+.okr-item .okr-urad{font-weight:600;color:var(--muted)}
 .okr-item .okr-bezceny{font-size:13px;color:var(--muted);font-style:italic}
 .okr-badge.t-obec{color:var(--c-obec-ink)}
 .rules-sect>:is(h2,h3) + .rules-note{margin-top:0}
