@@ -8282,16 +8282,6 @@
    "dr": "trvalý travní porost",
    "t": "sale"
   },
-  "Hrušky|—|Břeclav|48.791|16.976#8y8rp": {
-   "od": "2026-12-18",
-   "videno": "2026-12-18",
-   "c": 70000,
-   "v": 1484,
-   "m": "Hrušky",
-   "o": "Břeclav",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Morkůvky|—|Břeclav|48.963|16.864#m2rm": {
    "od": "2026-09-14",
    "videno": "2026-12-18",
@@ -21042,16 +21032,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Pod Laznou|—|České Budějovice|48.900|14.444#91bls": {
-   "od": "2026-11-18",
-   "videno": "2026-12-18",
-   "c": 13800000,
-   "v": 200,
-   "m": "Pod Laznou",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Kouřim|—|Kolín|50.005|14.980#92y91": {
    "od": "2026-11-24",
    "videno": "2026-12-18",
@@ -32471,6 +32451,26 @@
    "o": "Litoměřice",
    "dr": "orná půda",
    "t": "exekuce"
+  },
+  "Hrušky|—|Vyškov|49.128|16.835#8y8rp": {
+   "od": "2026-12-18",
+   "videno": "2026-12-18",
+   "c": 70000,
+   "v": 1484,
+   "m": "Hrušky",
+   "o": "Břeclav",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Bukovec|—|Plzeň-jih|49.588|13.000#91bls": {
+   "od": "2026-11-18",
+   "videno": "2026-12-18",
+   "c": 13800000,
+   "v": 200,
+   "m": "Pod Laznou",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
   }
  }
 }
