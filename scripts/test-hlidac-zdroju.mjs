@@ -24,7 +24,7 @@ import { porovnejZdroje, PRAH_SLEDOVANI, PRAH_PROPADU,
   nejvyssiOkdZDat, nejnizsiOkdZDat, oknoOkd, OKD_OKNO, OKD_OKNO_STROP,
   medianyCenZdroju, porovnejCeny, PRAH_CEN, PRAH_CEN_KUSU, DNU_CEN,
   porovnejTotoznost, PRAH_TOTOZNOSTI, PRAH_TOTOZNOSTI_KUSU,
-  PRAH_NAROSTU, PRAH_NAROSTU_KUSU, zapisMimoProvoz, MIMO_SE_NEPOCITA,
+  PRAH_NAROSTU, PRAH_NAROSTU_KUSU, zapisMimoProvoz, MIMO_SE_NEPOCITA, hlaskaZdroje,
   prirazPrvniVideni } from './fetch-opportunities.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 
@@ -459,6 +459,36 @@ pravda('první běh bez minulých čísel projde tiše',
     porovnejSHistorii(H, uplny, '2026-10-20').length === 1);
   pravda('  (a zapíše se)',
     zapisDoHistorie(H, uplny, '2026-10-20').dny['2026-10-20']['OK dražby'] === 45);
+
+  /* TOTÉŽ PRO NULU, KTERÁ JE STAVEM SVĚTA. Naměřeno 18. 12. 2026: SPÚ
+     ukončil 2. 12. nabídku pozemků (1 076 parcel) a novou zatím nemá —
+     úřad zrovna neprodává nic. Čtečka správně nepřinesla nic, jenže
+     hlídač viděl 0 proti mediánu 549, hlásil „pokles" a po třech bězích
+     shodil celý běh. Poplach, který se nedá odstranit nijak, se přestane
+     číst. Stav „nenabizi" tedy musí projít celým řetězcem bez následků —
+     a zkouší se to na všech čtyřech koncích naráz, protože kdyby se
+     kterýkoli z nich řídil něčím jiným než stavem, projde to tiše. */
+  const nenabizejici = [{ nazev: 'SPÚ', stav: 'nenabizi', pocet: 0,
+    chyba: 'z 527 kampaní zrovna neběží ani jedna' }];
+  const HS = { verze: 2, dny: {} };
+  for (let i = 1; i <= 10; i++) HS.dny['2026-12-' + String(i).padStart(2, '0')] = { 'SPÚ': 549 };
+  pravda('ze zdroje, který zrovna nenabízí, se nehlásí úbytek',
+    porovnejSHistorii(HS, nenabizejici, '2026-12-20').length === 0,
+    JSON.stringify(porovnejSHistorii(HS, nenabizejici, '2026-12-20')));
+  pravda('  a nula se nezapíše do historie (nepokazí medián)',
+    zapisDoHistorie(HS, nenabizejici, '2026-12-20').dny['2026-12-20']['SPÚ'] === undefined);
+  pravda('  a hlídka z toho nedělá červený běh',
+    MIMO_SE_NEPOCITA.has('nenabizi')
+      && Object.keys(zapisMimoProvoz({ mimoProvoz: {} }, nenabizejici, '2026-12-20')).length === 0,
+    JSON.stringify(zapisMimoProvoz({ mimoProvoz: {} }, nenabizejici, '2026-12-20')));
+  pravda('  a hláška jde do logu, ne mezi chyby, a řekne proč',
+    hlaskaZdroje(nenabizejici[0]).kam === 'log'
+      && /neběží ani jedna/.test(hlaskaZdroje(nenabizejici[0]).text),
+    JSON.stringify(hlaskaZdroje(nenabizejici[0])));
+  /* Pojistka: týž nulový počet BEZ toho stavu se hlásit musí. Jinak by
+     kontroly výš prošly i tehdy, kdyby se poplach vypnul úplně. */
+  pravda('  (a tatáž nula bez toho stavu se ohlásí)',
+    porovnejSHistorii(HS, [{ nazev: 'SPÚ', stav: 'ok', pocet: 0 }], '2026-12-20').length === 1);
 
   /* A kdo ten stav vlastně nastaví. Bez téhle kontroly by kontroly výš
      hlídaly stav, který by do dat nikdo nikdy nenapsal. */

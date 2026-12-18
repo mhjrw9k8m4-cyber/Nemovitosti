@@ -534,19 +534,30 @@ sedi(C.prectiJakkoli(sMikrodaty, ZAKLAD).nabidky, 'stránka s mikrodaty', 'mikro
     { id: 455, typeId: 4, typeName: 'Loňská nabídka', isCurrent: false, isCancelled: false },
     { id: 457, typeId: 6, typeName: 'Zrušená nabídka', isCurrent: true, isCancelled: true },
     { id: 151, typeId: 3, typeName: 'Nabídka pachtu', isCurrent: true, isCancelled: false },
+    { id: 700, typeId: 7, typeName: 'Pozemky k prodeji podle § 12', isCurrent: true, isCancelled: false },
   ];
   const PRILOHY = {
     '4|456': [
       { id: 459, name: 'Text k nabídce', downloadUrl: '/api/v1/property-offers/attachments/459/download', extension: 'pdf' },
       { id: 460, name: 'soubor csv', downloadUrl: '/api/v1/property-offers/attachments/460/download', extension: 'csv' },
     ],
-    '3|151': [{ id: 999, name: 'jen pdf', downloadUrl: '/x/999/download', extension: 'pdf' }],
+    '3|151': [{ id: 997, name: 'csv pachtu', downloadUrl: '/x/997/download', extension: 'csv' }],
+    '7|700': [{ id: 999, name: 'jen pdf', downloadUrl: '/x/999/download', extension: 'pdf' }],
     '6|457': [{ id: 998, name: 'csv zrušené', downloadUrl: '/x/998/download', extension: 'csv' }],
   };
+  /* Kódy jsou to, podle čeho se prodej pozná — jméno typu se dá
+     přejmenovat, číslo přečíslovat. */
+  const TYPY = [
+    { id: 3, code: 'N', name: 'Nabídka pachtu/pronájmu' },
+    { id: 4, code: 'pozemky', name: 'Nabídky pozemků pro oprávněné osoby' },
+    { id: 6, code: 'budovy', name: 'Veřejná nabídka věcí k vydání' },
+    { id: 7, code: 'paragraf7', name: 'Nabídky pozemků k prodeji podle § 12' },
+  ];
   const dotazy = [];
   const json = async (cesta) => {
     dotazy.push(cesta);
     if (cesta === '/terms') return TERMS;
+    if (cesta === '/types') return TYPY;
     const m = cesta.match(/typeId=(\d+)&termId=(\d+)/);
     return m ? (PRILOHY[`${m[1]}|${m[2]}`] || []) : [];
   };
@@ -559,11 +570,28 @@ sedi(C.prectiJakkoli(sMikrodaty, ZAKLAD).nabidky, 'stránka s mikrodaty', 'mikro
     !dotazy.some((d) => /termId=455/.test(d)) && !v.adresy.some((a) => /998/.test(a.url)),
     'dotazy: ' + dotazy.join(' ') + ' · ' + JSON.stringify(v.adresy));
   pravda('SPÚ: a kampaň bez csv se řekne jménem',
-    (v.bezCsv || []).some((z) => /Nabídka pachtu/.test(z)), JSON.stringify(v.bezCsv));
-  const nic = await O.spuCsvAdresy({ json: async (c) => (c === '/terms'
-    ? [{ id: 1, typeId: 4, isCurrent: false, isCancelled: false }] : []) });
+    (v.bezCsv || []).some((z) => /§ 12/.test(z)), JSON.stringify(v.bezCsv));
+  /* PACHT A PRONÁJEM SE NESTAHUJÍ, i když csv mají. Naměřeno 18. 12.:
+     ze tří běžících kampaní nesla soubor jediná — „Oznámení o zamýšleném
+     převodu podle § 20", tedy úřední vyhláška — a z jejích 54 řádků
+     neprošel ani jeden, protože prodejní cena v nich není. */
+  pravda('SPÚ: a pacht ani pronájem se nestahuje, i když csv má',
+    !v.adresy.some((a) => /997/.test(a.url))
+      && (v.jine || []).some((z) => /Nabídka pachtu/.test(z)),
+    JSON.stringify({ adresy: v.adresy, jine: v.jine }));
+  const nic = await O.spuCsvAdresy({ json: async (c) => {
+    if (c === '/terms') {
+      return [{ id: 1, typeId: 4, isCurrent: false, isCancelled: false },
+        { id: 2, typeId: 4, isScheduled: true, isCancelled: false, startsOn: '2027-03-01' }];
+    }
+    return c === '/types' ? TYPY : [];
+  } });
   pravda('SPÚ: když neběží žádná kampaň, řekne se to slovy',
     /neběží/.test(nic.chyba || '') && nic.adresy.length === 0, JSON.stringify(nic));
+  /* „Úřad zrovna nic neprodává" je stav světa, ne vada čtečky — a dá
+     se doložit datem, odkdy platí příští nabídka. */
+  pravda('SPÚ: a u prázdna stojí, odkdy platí příští prodejní nabídka',
+    nic.prazdnoPravem === true && /2027-03-01/.test(nic.chyba || ''), JSON.stringify(nic));
   const spatne = await O.spuCsvAdresy({ json: async () => ({ items: [] }) });
   pravda('SPÚ: a když rozhraní vrátí jiný tvar, taky',
     /tvar pole/.test(spatne.chyba || '') && spatne.adresy.length === 0, JSON.stringify(spatne));

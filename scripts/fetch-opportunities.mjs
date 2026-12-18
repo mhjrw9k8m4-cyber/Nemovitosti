@@ -1495,6 +1495,34 @@ export function ztratyZdroje(nazev) {
   return PRESKOCENO.get(nazev) || { pocet: 0, prvni: null };
 }
 
+/* NULA, KTERÁ JE STAVEM SVĚTA, NE VADOU ČTEČKY.
+ *
+ * Naměřeno 18. 12. 2026 na SPÚ: nabídka pozemků pro oprávněné osoby
+ * (1 076 parcel) skončila 2. 12. a nová ještě neběží — úřad zrovna
+ * neprodává nic. Čtečka tedy správně nepřinesla nic, jenže hlídač vidí
+ * 0 proti mediánu 549, hlásí „pokles" a po třech bězích shodí celý běh.
+ * Poplach, který se nedá odstranit nijak, se přestane číst — a to je
+ * horší než žádný.
+ *
+ * Řeší se to po vzoru `oznacNeuplne`: zdroj dostane vlastní stav, který
+ * projde celým řetězcem bez následků. „nenabizi" není v ODPOVEDEL (0 se
+ * tedy nezapíše do historie a nepokazí medián), není „ok" (poplach
+ * o úbytku si ho nevšimne), je v MIMO_SE_NEPOCITA (hlídka z něj nedělá
+ * červený běh) a nedrží se u něj včerejší nabídky — úřad sám řekl, že
+ * je nevede, a ukazovat je dál by znamenalo postavit se proti jeho
+ * vlastní odpovědi.
+ *
+ * Hlásí to ČTEČKA, ne odhad z čísla: jen ona ví, že seznam kampaní
+ * přečíst šlo a žádná prodejní v něm neběží. Dokud to neřekne, platí
+ * nula za vadu — tak to má být. */
+const NENABIZI = new Map();
+export function nenabizi(zdroj, duvod) {
+  NENABIZI.set(zdroj, String(duvod || '').slice(0, 160));
+}
+export function proNenabizi(nazev) {
+  return NENABIZI.has(nazev) ? (NENABIZI.get(nazev) || 'bez uvedené příčiny') : null;
+}
+
 /* ROZPAD, KTERÝ SI ČTEČKA VEDE SAMA — A MUSÍ SKONČIT V DATECH.
    Čtečka dražeb počítá, co zahodila schválně (nezveřejněná dražba, bez
    pozemku, bez výměry) a vypisuje to do logu. Jenže log po běhu zmizí,
@@ -2405,7 +2433,10 @@ export function porovnejSHistorii(historie, ted, dnes) {
  * „druhá cesta" se taky nepočítá — to je stav, kdy zdroj FUNGUJE,
  * jen se čte jinak; právě proto ta cesta vznikla. */
 export const BEHU_NEZ_SE_OZVEME = 3;
-export const MIMO_SE_NEPOCITA = new Set(['ok', 'druhá cesta', 'vypnuto']);
+/* „nenabizi" se nepočítá ze stejného důvodu jako „vypnuto": nic se
+   nerozbilo. Úřad má zavřenou nabídku a bude ji mít zavřenou týdny —
+   hlásit to čtyřikrát denně znamená vychovat si slepotu vůči hlídce. */
+export const MIMO_SE_NEPOCITA = new Set(['ok', 'druhá cesta', 'vypnuto', 'nenabizi']);
 
 export function zapisMimoProvoz(predchozi, ted, kdy) {
   const ven = {};
@@ -2901,6 +2932,10 @@ export function hlaskaZdroje(z) {
       + ` ${z.pocet} záznamů, zahozeno ${z.preskoceno || 0}.`
       + ' Příčina stojí v hlášce POZOR výš; pád to není.' };
   }
+  if (stav === 'nenabizi') {
+    return { kam: 'log', text: `Zdroj ${nazev}: zrovna nenabízí nic — ${z.chyba || 'bez uvedené příčiny'}.`
+      + ' Čtečka je v pořádku, jen není co číst.' };
+  }
   if (stav === 'neuplne') {
     return { kam: 'chyba', text: `Zdroj ${nazev}: SKEN NEBYL ÚPLNÝ, ${z.pocet} záznamů se`
       + ' proto nebere za měření. Kolik dotazů chybělo, stojí v hlášce POZOR výš.' };
@@ -3322,20 +3357,64 @@ function spuPlna(u) {
   return 'https://spu.gov.cz' + (t.startsWith('/') ? t : '/' + t);
 }
 
+/* KTERÉ KAMPANĚ JSOU PRODEJ. Úřad jich vypisuje devět a většina z nich
+   na tenhle web nepatří: pacht, pronájem bytů, pronájem nebytových
+   prostor, pronájem stavebních pozemků a „Oznámení o zamýšleném
+   převodu podle § 20" — tedy úřední vyhláška, ne nabídka ke koupi.
+   Naměřeno 18. 12. 2026: běžely tři kampaně a jediná, která nesla csv,
+   bylo právě to oznámení — 54 řádků, z nich 54 bez prodejní ceny.
+   Stahovat ho je tedy práce pro nic a v logu z toho vzniká hláška,
+   která vypadá jako vada.
+   Jede se podle `code`, ne podle `id`: jméno typu se dá přejmenovat
+   (a stalo se), číslo se dá přečíslovat, kdežto kód je to, čím se na
+   sebe odkazuje samo rozhraní. Co v seznamu není, se vynechá a řekne
+   se to — nový typ prodeje má být vidět, ne tiše propadnout. */
+const SPU_PRODEJNI_KODY = new Set([
+  'pozemky',        // Nabídky pozemků pro oprávněné osoby (zák. 229/1991)
+  'budovy',         // Veřejná nabídka věcí k vydání oprávněným osobám (229/1991)
+  'paragraf7',      // Nabídky pozemků k prodeji podle § 12 zákona 503/2012
+  'prodejmajetku',  // Veřejná soutěž o nejvhodnější nabídku na prodej majetku
+]);
+
 export async function spuCsvAdresy({ json }) {
   const terms = await json('/terms');
   if (!Array.isArray(terms)) {
     return { chyba: 'číselník kampaní nemá tvar pole (čeká se pole s typeId a isCurrent)', adresy: [] };
   }
+  let typy = [];
+  try { typy = await json('/types'); } catch (e) { typy = []; }
+  const kodTypu = new Map();
+  for (const t of (Array.isArray(typy) ? typy : [])) {
+    if (t && t.id != null) kodTypu.set(t.id, String(t.code || ''));
+  }
   /* Zrušené kampaně se vynechávají: soubor u nich zůstává, ale nabídka
      neplatí, a web by ukazoval pozemky, které se neprodávají. */
   const bezici = terms.filter((t) => t && t.isCurrent && !t.isCancelled);
   if (!bezici.length) {
-    return { chyba: `z ${terms.length} kampaní zrovna neběží ani jedna`, adresy: [] };
+    /* Že zrovna neběží žádná kampaň, je STAV ÚŘADU, ne vada čtečky —
+       a dá se to doložit: u příští se ví, odkdy platí. */
+    const pristi = terms.filter((t) => t && t.isScheduled && !t.isCancelled
+      && SPU_PRODEJNI_KODY.has(kodTypu.get(t.typeId) || ''))
+      .map((t) => t.startsOn).filter(Boolean).sort()[0] || null;
+    return { chyba: `z ${terms.length} kampaní zrovna neběží ani jedna`
+      + (pristi ? ` (nejbližší prodejní začíná ${pristi})` : ''), adresy: [], prazdnoPravem: true };
+  }
+  /* A teď jen ty prodejní. Když po zúžení nezbude nic, není to vada:
+     pacht i pronájem běží skoro pořád, prodejní nabídka jen v termínu. */
+  const prodejni = bezici.filter((t) => SPU_PRODEJNI_KODY.has(kodTypu.get(t.typeId) || ''));
+  const jine = bezici.filter((t) => !SPU_PRODEJNI_KODY.has(kodTypu.get(t.typeId) || ''))
+    .map((t) => `${t.typeName || t.typeId} (${kodTypu.get(t.typeId) || 'kód neznámý'})`);
+  if (!prodejni.length) {
+    const pristi = terms.filter((t) => t && t.isScheduled && !t.isCancelled
+      && SPU_PRODEJNI_KODY.has(kodTypu.get(t.typeId) || ''))
+      .map((t) => t.startsOn).filter(Boolean).sort()[0] || null;
+    return { chyba: `z ${bezici.length} běžících kampaní není prodejní ani jedna`
+      + (pristi ? ` (nejbližší začíná ${pristi})` : ''),
+      adresy: [], prazdnoPravem: true, jine, bezicich: bezici.length, kampani: terms.length };
   }
   const adresy = [];
   const bezCsv = [];
-  for (const t of bezici) {
+  for (const t of prodejni) {
     let prilohy;
     try { prilohy = await json(`/attachments?typeId=${encodeURIComponent(t.typeId)}&termId=${encodeURIComponent(t.id)}`); }
     catch (e) { bezCsv.push(`${t.typeName || t.typeId}: přílohy nešlo přečíst (${e.message})`); continue; }
@@ -3344,7 +3423,8 @@ export async function spuCsvAdresy({ json }) {
     if (!csv.length) { bezCsv.push(`${t.typeName || t.typeId}: žádná příloha csv`); continue; }
     for (const a of csv) adresy.push({ url: spuPlna(a.downloadUrl), kampan: t.typeName || String(t.typeId) });
   }
-  return { adresy, bezCsv, bezicich: bezici.length, kampani: terms.length };
+  return { adresy, bezCsv, jine, bezicich: bezici.length,
+    prodejnich: prodejni.length, kampani: terms.length };
 }
 
 async function fetchProdejSPU() {
@@ -3355,10 +3435,19 @@ async function fetchProdejSPU() {
       + '. Dokud se nepřečte, nelze zjistit, která nabídka běží, a čtečka nemá co stáhnout.');
     return [];
   }
-  if (nalez.chyba) { console.log('SPÚ: ' + nalez.chyba + ' — stahovat není co.'); return []; }
+  for (const z of nalez.jine || []) console.log('SPÚ — běží, ale není to prodej: ' + z + '.');
+  if (nalez.chyba) {
+    /* Rozdíl, na kterém záleží: „úřad zrovna nic neprodává" je stav
+       světa, „čtečka nenašla soubor" je vada. Hláška to říká tak, aby
+       se to v logu nedalo splést. */
+    console.log('SPÚ: ' + nalez.chyba
+      + (nalez.prazdnoPravem ? ' — není to vada čtečky, prodávat zrovna není co.' : ' — stahovat není co.'));
+    if (nalez.prazdnoPravem) nenabizi('SPÚ', nalez.chyba);
+    return [];
+  }
   for (const z of nalez.bezCsv || []) console.log('SPÚ — ' + z + '.');
   if (!nalez.adresy.length) {
-    console.log(`SPÚ: z ${nalez.bezicich} běžících kampaní nenese csv ani jedna`
+    console.log(`SPÚ: z ${nalez.prodejnich} běžících prodejních kampaní nenese csv ani jedna`
       + ' — buď je úřad přestal přikládat, nebo se změnilo jméno přípony.');
     return [];
   }
@@ -3426,7 +3515,7 @@ async function fetchProdejSPU() {
    } catch (e) { preskoc('SPÚ', e); }
   }
   console.log(`SPÚ: z ${ztraty.radku} řádků (${nalez.adresy.length} souborů`
-    + ` z ${nalez.bezicich} běžících kampaní) zůstalo ${out.length}`
+    + ` z ${nalez.prodejnich} běžících prodejních kampaní) zůstalo ${out.length}`
     + ` (krátký řádek ${ztraty.kratky}, staženo ${ztraty.stazeno}, bez prodejní ceny ${ztraty.bezCeny},`
     + ` spoluvlastnický podíl ${ztraty.podil}, vypadá na nájem ${ztraty.najem},`
     + ` podruhé v jiné kampani ${ztraty.dvakrat}).`);
@@ -4899,10 +4988,16 @@ async function fetchNabidkyStatu() {
     /* Tři stavy, ne dva: „ok", „chyba" (zdroj neodpověděl) a „vypnuto"
        (chybí klíč, takže se ani nezkoušel). Dřív bylo vypnuto totéž co
        prázdná odpověď a web i log tvrdily, že je zdroj v pořádku. */
-    stav: r.status === 'fulfilled' ? 'ok' : (r.reason && r.reason.vypnuto ? 'vypnuto' : 'chyba'),
+    stav: r.status === 'fulfilled'
+      /* Prázdno, o kterém čtečka sama řekla, že je právem (viz
+         `nenabizi` výš) — jinak „ok". */
+      ? ((r.value || []).length === 0 && proNenabizi(SOURCES[i][0]) ? 'nenabizi' : 'ok')
+      : (r.reason && r.reason.vypnuto ? 'vypnuto' : 'chyba'),
     pocet: r.status === 'fulfilled' ? (r.value || []).length : 0,
     cas: new Date().toISOString(),
-    chyba: r.status === 'rejected' ? String((r.reason && r.reason.message) || r.reason).slice(0, 140) : null,
+    chyba: r.status === 'rejected'
+      ? String((r.reason && r.reason.message) || r.reason).slice(0, 140)
+      : proNenabizi(SOURCES[i][0]),
     /* Kolik nabídek se u toho zdroje muselo přeskočit a proč ta první. */
     preskoceno: ztratyZdroje(SOURCES[i][0]).pocet,
     prvniPreskocena: ztratyZdroje(SOURCES[i][0]).prvni,
