@@ -4328,12 +4328,14 @@
   });
 
   var NEZAVIRA_PANEL = '.rv-vrstva, .vm-ov, .modal, [role="dialog"], #nav';
+
+  var PANELY_FILTRU = 'details.mf, details.ms-filters';
   function zavriPanely(krome) {
-    var p = document.querySelectorAll('details.mf');
+    var p = document.querySelectorAll(PANELY_FILTRU);
     for (var i = 0; i < p.length; i++) if (p[i] !== krome && p[i].open) p[i].open = false;
   }
   (function zavirani() {
-    var panely = document.querySelectorAll('details.mf');
+    var panely = document.querySelectorAll(PANELY_FILTRU);
     if (!panely.length) return;
     for (var i = 0; i < panely.length; i++) {
 
@@ -4343,7 +4345,7 @@
       }(panely[i]));
     }
     function otevreny() {
-      var p = document.querySelectorAll('details.mf');
+      var p = document.querySelectorAll(PANELY_FILTRU);
       for (var j = 0; j < p.length; j++) if (p[j].open) return p[j];
       return null;
     }
@@ -4377,7 +4379,7 @@
     document.addEventListener('click', function (e) {
       var cil = e.target;
       if (!cil || !cil.closest) return;
-      if (cil.closest('details.mf') || cil.closest(NEZAVIRA_PANEL)) return;
+      if (cil.closest(PANELY_FILTRU) || cil.closest(NEZAVIRA_PANEL)) return;
       zavriPanely(null);
     }, true);
   })();

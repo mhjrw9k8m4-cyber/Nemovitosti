@@ -411,7 +411,7 @@ try {
          je vidět v ŘÁDKU a v liště kolem něj. */
       skrytychOvladacu: [...document.querySelectorAll('.map-controls-panel button, .map-controls-panel summary, .map-controls-panel input, .map-controls-panel select')]
         .filter((e) => !e.closest('details:not([open]) > *:not(summary)')
-          && !(e.closest('.mf-panel'))
+          && !(e.closest('.mf-panel')) && !(e.closest('#ms-filters .map-controls'))
           /* A ANI OVLADAČE SCHOVANÉ STAVEM: křížek v hledání, dokud
              se nic nenapsalo, a „Zrušit filtry", dokud není co rušit.
              Ty se neschovávají, aby se musely odhalit klepnutím —

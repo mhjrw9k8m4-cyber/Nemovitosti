@@ -7183,12 +7183,24 @@
      ceny se zavírá tlačítkem uvnitř sebe, a to leží mimo panel
      (test-naseptavac). */
   var NEZAVIRA_PANEL = '.rv-vrstva, .vm-ov, .modal, [role="dialog"], #nav';
+  /* CO JE „PANEL FILTRŮ". Dvě třídy, a je to oprava vady, kterou
+     nahlásil majitel 18. 12. 2026: „když dám zobrazit, menu na výběr
+     se nezavře a je tam pořád a musím ho zavřít ručně."
+     Filtry bývaly řada rozbalovátek `details.mf` (druh, typ, cena…);
+     dnes je to JEDEN panel `details.ms-filters` („Druh, cena, výměra
+     a další") a skupiny v něm jsou obyčejné bloky. Stylopis se na tu
+     změnu přepsal (`:has(details.mf[open], details.ms-filters[open])`
+     na šesti místech), skript ne — a protože `details.mf` v stránce
+     není ANI JEDNO, přestalo panel zavírat všechno naráz: tlačítko
+     „Zobrazit N nemovitostí", Escape, klepnutí vedle i odchod
+     klávesnicí. Všechna čtyři místa čtou tenhle jeden výběr. */
+  var PANELY_FILTRU = 'details.mf, details.ms-filters';
   function zavriPanely(krome) {
-    var p = document.querySelectorAll('details.mf');
+    var p = document.querySelectorAll(PANELY_FILTRU);
     for (var i = 0; i < p.length; i++) if (p[i] !== krome && p[i].open) p[i].open = false;
   }
   (function zavirani() {
-    var panely = document.querySelectorAll('details.mf');
+    var panely = document.querySelectorAll(PANELY_FILTRU);
     if (!panely.length) return;
     for (var i = 0; i < panely.length; i++) {
       /* ZAVÍRÁ SE PŘI KLEPNUTÍ NA SOUHRN, NE V `toggle`.
@@ -7214,7 +7226,7 @@
       }(panely[i]));
     }
     function otevreny() {
-      var p = document.querySelectorAll('details.mf');
+      var p = document.querySelectorAll(PANELY_FILTRU);
       for (var j = 0; j < p.length; j++) if (p[j].open) return p[j];
       return null;
     }
@@ -7262,7 +7274,7 @@
     document.addEventListener('click', function (e) {
       var cil = e.target;
       if (!cil || !cil.closest) return;
-      if (cil.closest('details.mf') || cil.closest(NEZAVIRA_PANEL)) return;
+      if (cil.closest(PANELY_FILTRU) || cil.closest(NEZAVIRA_PANEL)) return;
       zavriPanely(null);
     }, true);
   })();

@@ -420,11 +420,13 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
     const pole = ['map-cena-od', 'map-cena', 'map-area', 'map-area-do']
       .map((id) => document.getElementById(id));
     if (pole.some((e) => !e)) return null;
-    /* PANEL SE BERE OD POLÍČKA, NE PODLE JMÉNA TŘÍDY. Do 10. 11. byly
-       filtry v jednom obalu `.map-controls`; dnes je tahle třída už jen
-       na panelu „Další filtry", kde políčka ceny nejsou — dotaz podle
-       jména by proto hlásil, že políčka v panelu nejsou. */
-    const panel = pole[0].closest('.mf-panel');
+    /* PANEL SE BERE OD POLÍČKA, NE PODLE JMÉNA TŘÍDY. Ta se za dva
+       měsíce vystřídala dvakrát: do 10. 11. byly filtry v jednom obalu
+       `.map-controls`, pak měla každá skupina svůj `.mf-panel`
+       a od 17. 12. je zase jeden panel (`.map-controls` v #ms-filters).
+       Dotaz psaný na jedno jméno by proto hlásil, že políčka v panelu
+       nejsou — hledá se tedy nejbližší obal kterékoli podoby. */
+    const panel = pole[0].closest('.mf-panel, #ms-filters .map-controls');
     return {
       vsechnaVPanelu: pole.every((e) => panel && panel.contains(e)),
       videt: pole.every((e) => e.getClientRects().length > 0),
@@ -464,8 +466,9 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
   const poKlepnuti = await p2.evaluate(() => ({
     zaostreno: document.activeElement && document.activeElement.id,
     obrazovka: !!document.querySelector('.rz-ov:not([hidden])'),
-    /* Panel, ve kterém políčko bydlí — od 10. 11. „Cena a výměra". */
-    panelOtevreny: !!(document.getElementById('mf-cena') || {}).open,
+    /* Panel, ve kterém políčko bydlí — od 17. 12. zase jediný. */
+    panelOtevreny: !!(document.getElementById('mf-cena')
+      || document.getElementById('ms-filters') || {}).open,
   }));
   pravda('klepnutí do políčka ho jen zaostří', poKlepnuti.zaostreno === 'map-cena-od',
     `zaostřeno „${poKlepnuti.zaostreno}"`);
@@ -567,13 +570,34 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
      hlášky ve VÝPISU. Otevřený panel přes výpis leží (viz
      zavriSkupiny v rozbal-hledani.mjs), takže ať jsou zavřené. */
   await zavriSkupiny(p4);
+  /* DOTAZ SE DOTÁHNE, DOKUD VÝPIS OPRAVDU NEZBUDE PRÁZDNÝ. Celý tenhle
+     blok měří HLÁŠKU PRÁZDNÉHO VÝPISU, takže potřebuje dotaz, na který
+     nic nesedí — jenže co na web nesedí, rozhodují data, ne web.
+     Naměřeno 18. 12.: „stavební Vysočina do 50 tis" vrátilo JEDNU
+     nabídku (a stejně tak do 20 i do 10 tis), takže hláška se neměla
+     kde vzít, `$eval` nenašel `#opp-list .map-count` a zkouška PADLA —
+     tři kontroly přitom hlídají něco jiného než data. Je to pátý případ
+     téhož vzorce (viz poznámka o 2. 11. níž), a tak se mez nepřepisuje
+     na nové číslo, které zase zestárne: cena v dotazu se utahuje, dokud
+     výpis nezbude prázdný. Když nepomůže ani nejnižší, je to nález
+     — hlásí se, ne obchází. */
   async function prazdno(q) {
-    await p4.fill('#map-search', q);
-    await p4.waitForTimeout(900);
-    return {
-      zprava: await p4.$eval('#opp-list .map-count', (e) => e.textContent.replace(/\s+/g, ' ').trim()).catch(() => ''),
-      tlacitka: await p4.$$eval('#opp-list .reset-btn', (n) => n.map((x) => x.textContent.trim())),
-    };
+    const nizsi = /do\s+[\d\s\u00a0]+\s*tis/i.test(q) ? [20, 5, 2, 1] : [];
+    let dotaz = q;
+    for (let i = 0; ; i++) {
+      await p4.fill('#map-search', '');
+      await p4.waitForTimeout(400);
+      await p4.fill('#map-search', dotaz);
+      await p4.waitForTimeout(900);
+      const stav = {
+        dotaz,
+        polozek: await p4.$$eval('#opp-list .opp-item', (n) => n.length).catch(() => 0),
+        zprava: await p4.$eval('#opp-list .map-count', (e) => e.textContent.replace(/\s+/g, ' ').trim()).catch(() => ''),
+        tlacitka: await p4.$$eval('#opp-list .reset-btn', (n) => n.map((x) => x.textContent.trim())),
+      };
+      if (stav.polozek === 0 || i >= nizsi.length) return stav;
+      dotaz = q.replace(/do\s+[\d\s\u00a0]+\s*tis/i, 'do ' + nizsi[i] + ' tis');
+    }
   }
   /* KTERÝ filtr to zrovna je, závisí na datech, ne na webu: dnes
      „stavební Vysočina do 50 tis" nejvíc omezuje druh pozemku, včera
@@ -601,7 +625,9 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
   }
   for (const q of ['stavební Vysočina do 50 tis', 'zahrada nad 50 ha']) {
     const a = await vinik(q);
-    pravda(`„${q}": netvrdí se, že prostě nic nemáme`,
+    pravda(`„${a.dotaz}": výpis je opravdu prázdný (je co měřit)`,
+      a.polozek === 0, `zbylo ${a.polozek} nabídek — hláška prázdného výpisu se nemá kde vzít`);
+    pravda(`„${a.dotaz}": netvrdí se, že prostě nic nemáme`,
       !/Tady zrovna nic není/.test(a.zprava), `zpráva: „${a.zprava}"`);
     pravda('a řekne se, které omezení to způsobilo',
       /Nejvíc omezuje/.test(a.zprava) && pary.has(a.jmeno),
@@ -816,22 +842,20 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
   await otevriSkupinu(p, '#map-cena-od', 700);
 
   const v = await p.evaluate(() => {
-    /* Řady od–do bydlí v panelu skupiny „Cena a výměra" (#mf-cena);
-       `.map-controls` je dnes jen panel „Další filtry". */
-    const rady = [...document.querySelectorAll('#mf-cena .mc-rozsah')];
+    /* Řady od–do bydlí v oddílu „Cena a výměra", a ten je od 17. 12.
+       zase uvnitř jediného panelu filtrů (#ms-filters). */
+    const rady = [...document.querySelectorAll('#ms-filters .mc-rozsah')];
     const vidno = (e) => !!e && e.getClientRects().length > 0;
-    /* POPISEK OTVÍRAČE SKUPINY. Do 10. 11. nesla filtry jedna lišta
-       (`.msf-text` + `.msf-chev`); teď má každá skupina svůj otvírač
-       a nápis je ve dvou podobách — dlouhé jméno (.mf-jm) na monitoru,
-       krátké (.mf-jm-k) do 1040 px, aby se řádek vešel na dva řádky
-       místo čtyř. Měří se ten, který je VIDĚT.
-       Šipka u nápisu na telefonu schválně není (ušetřila na 390 px
-       dva řádky otvíračů), takže se místo ní měří ikona skupiny —
-       ta je na každé šířce. */
+    /* POPISEK OTVÍRAČE FILTRŮ. Za dva měsíce se přestěhoval dvakrát:
+       do 10. 11. ho nesla jedna lišta (`.msf-text` + `.msf-chev`), pak
+       měla každá z pěti skupin svůj (`.mf-jm` dlouze, `.mf-jm-k`
+       krátce) a od 17. 12. je zase jeden — majitel vrátil filtrování
+       do podoby z fotky. Měří se ten, který je VIDĚT, ať je to která
+       podoba chce; místo šipky se bere ikona, ta je na každé šířce. */
     const vidnoE = (e) => !!e && e.getClientRects().length > 0;
-    const t = [...document.querySelectorAll('#mf-cena .mf-jm, #mf-cena .mf-jm-k')]
-      .filter(vidnoE)[0] || null;
-    const ch = document.querySelector('#mf-cena .mf-ic');
+    const t = [...document.querySelectorAll('#ms-filters > summary .msf-text,'
+      + ' #mf-cena .mf-jm, #mf-cena .mf-jm-k')].filter(vidnoE)[0] || null;
+    const ch = document.querySelector('#ms-filters > summary .msf-ic, #mf-cena .mf-ic');
     const barva = (e) => e ? getComputedStyle(e).color : null;
     /* PRŮSVITNOU VRSTVU JE TŘEBA SLOŽIT, NE BRÁT JAKO NEPRŮHLEDNOU.
        Procházení nahoru se zastavovalo na PRVNÍM pozadí, které není
@@ -1215,7 +1239,8 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
     const prazdnoVpravo = (sel) => {
       const e = document.querySelector(sel);
       if (!e) return null;
-      const obal = e.closest('.mf-panel') || e.closest('.map-controls-panel');
+      const obal = e.closest('.mf-panel') || e.closest('#ms-filters .map-controls')
+        || e.closest('.map-controls-panel');
       if (!obal) return null;
       const ro = obal.getBoundingClientRect();
       const pravyOkraj = ro.right - parseFloat(getComputedStyle(obal).paddingRight);

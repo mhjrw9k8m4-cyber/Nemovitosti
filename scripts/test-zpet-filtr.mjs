@@ -105,7 +105,7 @@ pravda(`výpis se vykreslil a něco ukazuje (${pocetStart})`, /\d/.test(pocetSta
    klepnutí nic nemění, řada je vidět tak jako tak. */
 await p.locator('#map-search').click().catch(() => {});
 await p.waitForTimeout(350);
-await p.locator('#mf-druh summary').click();
+await p.locator('#ms-filters summary').click();
 await p.waitForTimeout(500);
 const chip = p.locator('#map-filters [data-type]').nth(1);
 const jmenoChipu = ((await chip.textContent().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
@@ -182,7 +182,7 @@ pravda('a v adrese po filtru nic nezbylo', !/[?&#]t=/.test(hashPoZpet), 'hash: '
      zase schovaná. */
   await p.locator('#map-search').click().catch(() => {});
   await p.waitForTimeout(350);
-  await p.locator('#mf-druh summary').click();
+  await p.locator('#ms-filters summary').click();
   await p.waitForTimeout(400);
   const chip2 = p.locator('#map-filters [data-type]').nth(1);
   await chip2.click();

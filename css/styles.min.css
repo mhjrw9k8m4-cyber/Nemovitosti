@@ -471,7 +471,7 @@ to{opacity:1;transform:none}
 }
 .mcf-akce{display:flex;gap:8px;align-items:stretch;margin-top:12px;padding:12px 0 2px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,0) 0,var(--plocha-karta) 12px)}
 .map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mcf-akce{position:fixed;left:0;right:0;bottom:0;z-index:46;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--plocha-karta);box-shadow:var(--e3)}
-body:has(.map-controls-panel details.mf[open]) .to-top{opacity:0;pointer-events:none}
+body:has(.map-controls-panel details.mf[open],.map-controls-panel details.ms-filters[open]) .to-top{opacity:0;pointer-events:none}
 @media (max-width:1040px){.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mf-panel{padding-bottom:calc(128px + 32px);scroll-padding-bottom:calc(128px + 32px)}
 }
 @media (min-width:1041px){.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mf-panel{padding-bottom:96px;scroll-padding-bottom:96px}

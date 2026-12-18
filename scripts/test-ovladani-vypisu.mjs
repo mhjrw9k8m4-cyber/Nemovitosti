@@ -323,12 +323,12 @@ try {
     await p.evaluate(() => {
       const i = document.getElementById('map-search');
       if (i && i.blur) i.blur();
-      document.querySelectorAll('details.mf').forEach((d) => { d.open = false; });
+      document.querySelectorAll('details.mf, details.ms-filters').forEach((d) => { d.open = false; });
       window.scrollTo(0, 0);
     });
     await p.waitForTimeout(1200);
     const poUklidu = await p.evaluate(() => ({
-      otevrenePanely: [...document.querySelectorAll('details.mf')].filter((d) => d.open).length,
+      otevrenePanely: [...document.querySelectorAll('details.mf, details.ms-filters')].filter((d) => d.open).length,
       podobne: !!document.getElementById('mc-podobne'),
       hodnota: (document.getElementById('map-search') || {}).value,
     }));
@@ -607,7 +607,7 @@ try {
       const pan = pid ? document.getElementById(pid) : null;
       const r = pan ? pan.getBoundingClientRect() : null;
       return {
-        filtrOtevren: [...document.querySelectorAll('details.mf')].some((d) => d.open),
+        filtrOtevren: [...document.querySelectorAll('details.mf, details.ms-filters')].some((d) => d.open),
         otevreno: !!pan && getComputedStyle(pan).display !== 'none',
         voleb: pan ? pan.querySelectorAll('.cdd-opt').length : 0,
         y: Math.round(window.scrollY),
@@ -629,7 +629,7 @@ try {
     /* Zavřít, ať následující měření nekoukají do rozbaleného seznamu. */
     await p.evaluate(() => {
       document.body.click();
-      document.querySelectorAll('details.mf').forEach((d) => { d.open = false; });
+      document.querySelectorAll('details.mf, details.ms-filters').forEach((d) => { d.open = false; });
       window.scrollTo(0, 0);
     });
     await p.waitForTimeout(500);

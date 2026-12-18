@@ -3051,7 +3051,7 @@ h1 em{ color:var(--znacka-svetla);
    a 1040 px tak knoflík (kolečko 46 px u pravého dolního rohu) ležel
    na pravém konci tlačítka „Zobrazit N", které tam má `width:100%`.
    Klepnutí by odrolovalo nahoru místo potvrzení filtru. */
-body:has(.map-controls-panel details.mf[open]) .to-top{opacity:0; pointer-events:none;}
+body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-filters[open]) .to-top{opacity:0; pointer-events:none;}
 /* A AŤ POD TOU LIŠTOU NEZŮSTANE POSLEDNÍ OVLADAČ. Přilepená lišta
    leží na spodním kusu panelu (naměřeno na 390 px: lišta od 697 px,
    panel do 766 px, tedy 69 px přesahu; na 1 280 px je lišta vysoká

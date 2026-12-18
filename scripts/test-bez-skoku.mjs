@@ -97,7 +97,7 @@ await domUtichlo(p, 900);
    („Další filtry"), takže by štítky druhů i kategorií tiše vypadly
    z měření — a kontrola „je co měřit" by na to spadla, což je přesně
    to, co má dělat. */
-const KDE = '.mf-panel .mcv-btn, .mf-panel .mc-prep, #map-filters .filter-chip';
+const KDE = '.mf-panel .mcv-btn, .mf-panel .mc-prep, #ms-filters .mcv-btn, #ms-filters .mc-prep, #map-filters .filter-chip';
 
 /** Najde ovladač podle popisku a vrátí jeho polohu v okně. */
 const polohaOvladace = (text) => p.evaluate(([sel, t]) => {

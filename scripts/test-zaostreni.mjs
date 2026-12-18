@@ -504,9 +504,9 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
        scripts/zkouska-pad.mjs). */
     await cistaStranka();
     const zapnuto = await p.evaluate(() => {
-      const d = document.getElementById('mf-druh');
+      const d = document.getElementById('ms-filters');
       if (d) d.open = true;
-      const pilulky = [].slice.call(document.querySelectorAll('#mf-druh .filter-chip'));
+      const pilulky = [].slice.call(document.querySelectorAll('#ms-filters .filter-chip'));
       /* „Vše" filtr nezapíná — je to výchozí stav, po kterém se
          „Zrušit filtry" neukáže (naměřeno). */
       const cil = pilulky.filter((c) => !/^Vše/.test((c.textContent || '').trim()))[0];
@@ -521,7 +521,7 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
     pravda('filtry: po zapnutí filtru se ukáže „Zrušit filtry"', prisloZrusit,
       zapnuto ? `filtr „${zapnuto}" se zapnul, ale tlačítko zůstalo schované` : 'v panelu druhu není žádná pilulka kromě „Vše"');
     if (prisloZrusit) {
-      await p.evaluate(() => { const d = document.getElementById('mf-druh'); if (d) d.open = false; });
+      await p.evaluate(() => { const d = document.getElementById('ms-filters'); if (d) d.open = false; });
       const zamerilo = await p.evaluate(() => {
         const z = document.getElementById('mcf-zrusit');
         z.focus();
@@ -553,6 +553,10 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
       }
     }
     /* 4e) DLAŽDICE FILTRU, KTERÁ SE PŘEKRESLÍ, SI ZAMĚŘENÍ UDRŽÍ.
+       (Od 17. 12. jsou dlaždice druhu pozemku v jediném panelu
+       #ms-filters, ne ve vlastní pilulce #mf-pozemek — majitel vrátil
+       filtrování do podoby z fotky. Hledají se proto ve skupině
+       #mc-druhy, která je pořád táž.)
        Panely „Druh pozemku" a „Typ nemovitosti" se při každém
        překreslení výpisu staví znovu (innerHTML), takže zaškrtnutá
        dlaždice přestane existovat. Naměřeno 11. 11. na 390×844: po
@@ -566,9 +570,9 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
        kdyby klepnutí nic nezapnulo. */
     await cistaStranka();
     const dlazdice = await p.evaluate(() => {
-      const d = document.getElementById('mf-pozemek');
+      const d = document.getElementById('ms-filters');
       if (d) d.open = true;
-      const t = document.querySelector('#mf-pozemek .mcv-btn');
+      const t = document.querySelector('#mc-druhy .mcv-btn');
       if (!t) return null;
       t.focus();
       if (document.activeElement !== t) return { nezamerilo: true };
@@ -578,7 +582,7 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
       !!dlazdice && !dlazdice.nezamerilo && !!dlazdice.klic,
       dlazdice ? JSON.stringify(dlazdice) : 'v panelu „Druh pozemku" není ani jedna dlaždice');
     if (dlazdice && !dlazdice.nezamerilo && dlazdice.klic) {
-      await p.evaluate(() => { document.querySelector('#mf-pozemek .mcv-btn').click(); });
+      await p.evaluate(() => { document.querySelector('#mc-druhy .mcv-btn').click(); });
       await p.waitForFunction((k) => {
         const t = document.querySelector('[data-druh="' + CSS.escape(k) + '"]');
         return !!t && t.getAttribute('aria-pressed') === 'true';
@@ -764,15 +768,15 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
         return a ? (a.tagName.toLowerCase() + (a.id ? '#' + a.id : '')) : 'nic'; };
       const out = {};
       /* 1. „Zobrazit N" z otevřeného panelu. */
-      document.querySelector('#mf-druh summary').click(); await spi(250);
+      document.querySelector('#ms-filters summary').click(); await spi(250);
       const h = document.getElementById('mcf-hotovo');
       out.hotovoVidno = !!h.offsetParent;
       h.focus(); h.click(); await spi(450);
       out.poHotovo = kdo();
       /* 2. „Zrušit filtry" se zavřeným panelem. */
-      document.querySelector('#mf-druh summary').click(); await spi(250);
+      document.querySelector('#ms-filters summary').click(); await spi(250);
       document.querySelector('#map-filters .filter-chip[data-type="drazba"]').click(); await spi(350);
-      document.querySelector('#mf-druh summary').click(); await spi(300);
+      document.querySelector('#ms-filters summary').click(); await spi(300);
       const z = document.getElementById('mcf-zrusit');
       out.zrusitVidno = !!z.offsetParent;
       z.focus(); z.click(); await spi(450);
@@ -782,7 +786,7 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
             vidět, že mez výš měří živou vlastnost, a ne že by na body
             nespadlo samo. */
       document.getElementById('map-count').removeAttribute('tabindex');
-      document.querySelector('#mf-druh summary').click(); await spi(250);
+      document.querySelector('#ms-filters summary').click(); await spi(250);
       const h2 = document.getElementById('mcf-hotovo');
       h2.focus(); h2.click(); await spi(450);
       out.sabotKdo = kdo();

@@ -59,7 +59,8 @@ const ctx = await prohlizec.newContext({ bypassCSP: true,
 });
 const p = await ctx.newPage();
 const otevrene = () => p.evaluate(() =>
-  [...document.querySelectorAll('details.mf')].filter((d) => d.open).map((d) => d.id));
+  [...document.querySelectorAll('details.mf, details.ms-filters')]
+    .filter((d) => d.open).map((d) => d.id));
 async function klepni(sel) {
   const el = await p.$(sel);
   if (!el) return false;
@@ -80,22 +81,29 @@ try {
   await p.waitForSelector('#opp-list .opp-item', { timeout: 30000 });
   await p.waitForTimeout(1200);
 
-  /* KLEPE SE PODLE OBDÉLNÍKU Z boundingBox, A JE TO BEZPEČNÉ JEN
-     POTUD, POKUD JSOU SKUPINY VIDĚT ROVNOU. 13. 11. jsem pilulky
-     zkusil schovat na telefonu za jeden otvírač a tenhle hlídač tím
-     spadl na třech kontrolách: prvek v ZAVŘENÉM <details> hlásí
-     v Chromu pořád poslední známý obdélník, takže dotyk dopadal na
-     souřadnice, kde nic není. Majitel řekl „vrať to tam, kde jsem to
-     nastavil sám" — skupiny jsou zase vidět hned a klepat se dá
-     přímo. Kdyby se někdy znovu schovaly, musí se sem vrátit krok,
-     který je napřed odhalí. */
+  /* NAPŘED SE ROZKLIKNE HLEDÁNÍ, JINAK DOTYK DOPADNE DO PRÁZDNA.
+     Klepe se podle obdélníku z boundingBox a prvek v ZAVŘENÉM
+     <details> hlásí v Chromu pořád poslední známý obdélník — dotyk by
+     tedy mířil na souřadnice, kde nic není. Přesně tím tenhle hlídač
+     13. 11. spadl na třech kontrolách, když jsem pilulky na telefonu
+     zkusil schovat. Od 13. 11. večer je řada na telefonu v klidu
+     schovaná doopravdy (majitel: „to v modrém tam nemá být … a když
+     rozklikne vyhledávání, bude tam to původní řazení"), takže se
+     napřed odhalí a teprve pak se klepe. */
+  await klepni('#map-search');
+  await p.waitForTimeout(250);
+  /* OD 17. 12. JE OTVÍRAČ JEDEN. Majitel vrátil filtrování do podoby
+     z fotky: místo pěti pilulek (details.mf) je jeden řádek
+     „Druh, cena, výměra a další" (#ms-filters) a oddíly jsou v něm pod
+     sebou. Zavírání se proto měří na něm; starší tvar zůstává ve výběru,
+     ať zkouška platí i tam, kde pilulky ještě jsou. */
   pravda('je co měřit: řádek filtrů je ve stránce',
-    (await p.$$('details.mf')).length >= 4, 'otvírače skupin nejsou');
+    (await p.$$('details.mf, details.ms-filters')).length >= 1, 'otvírač filtrů není');
   pravda('po načtení není otevřený žádný panel', (await otevrene()).length === 0,
     'otevřeno: ' + (await otevrene()).join(', '));
 
   pravda('klepnutí na otvírač panel otevře',
-    (await klepni('#mf-cena summary')) && (await otevrene()).join() === 'mf-cena',
+    (await klepni('#ms-filters summary')) && (await otevrene()).join() === 'ms-filters',
     'otevřeno: ' + (await otevrene()).join(', '));
 
   await p.keyboard.press('Escape');
@@ -105,16 +113,19 @@ try {
 
   /* KLEPNUTÍ DOVNITŘ NEZAVÍRÁ. Kdyby ano, nešlo by zadat cenu ani
      zapnout druh — klepnutí by panel zavřelo dřív, než by dopadlo. */
-  await klepni('#mf-cena summary');
-  await klepni('#mf-cena .mf-panel .mc-cap');
-  pravda('klepnutí uvnitř panelu ho nezavře', (await otevrene()).join() === 'mf-cena',
+  await klepni('#ms-filters summary');
+  await klepni('#ms-filters .map-controls .mc-cap');
+  pravda('klepnutí uvnitř panelu ho nezavře', (await otevrene()).join() === 'ms-filters',
     'otevřeno: ' + (await otevrene()).join(', '));
 
-  /* JINÝ OTVÍRAČ ZAVŘE TEN PRVNÍ. Dva absolutně umístěné panely přes
-     sebe by znamenaly, že nepoznáte, který ovladač ke které skupině je. */
-  await klepni('#mf-druh summary');
-  pravda('klepnutí na jiný otvírač zavře ten první',
-    (await otevrene()).join() === 'mf-druh', 'otevřeno: ' + (await otevrene()).join(', '));
+  /* A KLEPNUTÍ NA OTVÍRAČ ZNOVU PANEL ZAVŘE. Dokud byly skupiny dvě
+     a víc, měřilo se tu, že druhý otvírač zavře ten první (dva panely
+     přes sebe by znamenaly, že nepoznáte, který ovladač kam patří).
+     Otvírač je od 17. 12. jeden, takže tatáž vlastnost zní takhle. */
+  await klepni('#ms-filters summary');
+  pravda('druhé klepnutí na otvírač panel zavře', (await otevrene()).length === 0,
+    'otevřeno: ' + (await otevrene()).join(', '));
+  await klepni('#ms-filters summary');
 
   /* KLEPNUTÍ MIMO ZAVÍRÁ. Klepe se do hlavičky stránky — je to místo,
      které nic nefiltruje a vždycky existuje. */
