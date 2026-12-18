@@ -204,6 +204,11 @@
    "prokazanych": 33,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2026-12-18": {
+   "prokazanych": 33,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1794,7 +1799,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-bezrealitky.mjs": {
-   "kdy": "2026-11-12",
+   "kdy": "2026-12-18",
    "hlidá": 2,
    "chytila": 0,
    "nechytila": 6,
@@ -1811,7 +1816,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "04711c415b19",
+   "otisk": "e5551ecfd9ff",
    "poznamka": ""
   },
   "test-mapa-tazeni.mjs": {
@@ -2405,25 +2410,18 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-odhad-regiony.mjs": {
-   "kdy": "2026-11-23",
+   "kdy": "2026-12-18",
    "hlidá": 4,
    "chytila": 0,
-   "nechytila": 6,
+   "nechytila": 0,
    "rovnocenne": [],
    "slepa": [],
-   "mlcela": [
-    "obrácené porovnání (>= na >) v scripts/generate-parcel-pages.mjs",
-    "obrácené porovnání (<= na <) v scripts/generate-parcel-pages.mjs",
-    "obrácená rovnost (=== na !==) v scripts/generate-parcel-pages.mjs",
-    "zahozená pojistka (if … continue) v scripts/generate-parcel-pages.mjs",
-    "a místo nebo (&& na ||) v scripts/generate-parcel-pages.mjs",
-    "posunutá konstanta (+1) v scripts/generate-parcel-pages.mjs"
-   ],
+   "mlcela": [],
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "b922cc213718",
-   "poznamka": ""
+   "otisk": "4027091cf6e0",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: stránkách: 3 kontrol neprošlo. Co padlo: a u státní půdy stojí „úřední cena (§ 12)\" (0 řádků) 0 řádků — pod sto by to neplatilo o ničem | nabídek se správní cenou je dost na měření (0) jen 0 | bez té výjimky by varovala nebo slevila většina (0 z 0) 0 — pak výjimka nic neřeší a tohle měření je mylné "
   },
   "test-odhlaseni.mjs": {
    "kdy": "2026-11-23",
@@ -3599,7 +3597,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
