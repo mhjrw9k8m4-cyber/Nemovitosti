@@ -3635,6 +3635,13 @@
      a ne dvě čísla opsaná vedle sebe: mez „přes sebe" se musí hýbat
      s tím, co je nakreslené, jinak se jedno z nich tiše rozejde. */
   function velikostOdznaku(n) { return n >= 20 ? 38 : (n >= 8 ? 33 : 28); }
+  /* Barva okruhu kolem vybraného místa. Jedno místo pro tři kruhy
+     (výběr okolí, uložené místo, okruh na hlavní mapě) — dokud to byly
+     tři zápisy, dva z nich byly hnědé a třetí zelený. */
+  function barvaOkruhu() {
+    return (window.PKKarta && window.PKKarta.tokenBarva)
+      ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
+  }
   var ODZNAK_NEJVIC = 38;    // největší kolečko, jaké velikostOdznaku vrátí
   var ODZNAK_MEZERA = 2;     // a ještě vlásek mezi nimi, ať se ani nedotknou
   /* ODZNAKY SI NESMÍ LEŽET PŘES SEBE.
@@ -3713,6 +3720,275 @@
   }
   var shlukLayer = null;
   azBudeMapa(function () { shlukLayer = L.layerGroup(); });
+
+  /* ---------- CENOVKY NA PŘIBLÍŽENÉ MAPĚ ---------------------------
+   *
+   * Majitel 18. 12. 2026 s fotkou cizí mapy: „když člověk přiblíží, mapa
+   * by měla nějak vypadat jako na fotce — čistě a přehledně." Na té
+   * fotce nejsou tečky, ale CENY: u každé nabídky štítek „7,4 mil. Kč“
+   * obarvený podle toho, jestli je cena dobrá, průměrná, nebo vyšší.
+   *
+   * PROČ TO DÁVÁ SMYSL PRÁVĚ PŘI PŘIBLÍŽENÍ. Tečka odpovídá na „kde to
+   * je“. Jakmile je vidět ulice, tahle otázka je zodpovězená a nastupuje
+   * druhá: „za kolik“. Dosud se na ni dalo odpovědět jedině tak, že
+   * člověk na tečku klepl, přečetl cenu, vrátil se a klepl na další.
+   *
+   * AŽ OD PŘIBLÍŽENÍ 14 a nejvýš STROP_CENOVEK kusů. Štítek je
+   * dvacetkrát větší než tečka: při pohledu na okres by se jich přes
+   * sebe naskládaly stovky a z mapy by nebylo vidět nic. Když se do
+   * výřezu nevejdou, zůstanou tečky — mapa se nesmí zhoršit tím, že se
+   * ji snažím zlepšit.
+   *
+   * BARVA JE Z TÉHOŽ MODELU jako odznak u ceny na stránce nabídky
+   * (PK_CENY.percentil). Dva výpočty téhož na webu nejsou: kdyby si
+   * mapa počítala vlastní, dřív nebo později by u jednoho pozemku
+   * svítila zelená na mapě a „Vyšší cena“ na stránce. */
+  var cenovkyLayer = null;
+  azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
+  var PRAH_CENOVEK = 14;        // od jakého přiblížení se místo teček ukazují ceny
+  var STROP_CENOVEK = 70;       // víc štítků už je kaše, ne mapa
+  /* Svítí teď cenovky? Drží se to tady, protože o tom musí vědět
+     legenda pod mapou: dokud se barvy štítků nevysvětlí, je to jen
+     barevná veselice. Překresluje se jen při ZMĚNĚ stavu — legenda se
+     staví z dat a přestavovat ji při každém posunu mapy by bylo
+     plýtvání. */
+  var cenovkyZap = false;
+  function oznamCenovky(zap) {
+    if (cenovkyZap === zap) return;
+    cenovkyZap = zap;
+    if (typeof prekresliLegendu === 'function') prekresliLegendu();
+  }
+
+  /* Cena na štítek: krátce, ať se vejde. „7,4 mil. Kč“, „480 tis. Kč“.
+     Pod milion se zaokrouhluje na tisíce, nad milion na desetiny
+     milionu — přesnost na koruny tu nikdo nečte a štítek by byl dvakrát
+     delší. Celé číslo je o klepnutí dál. */
+  function cenaNaStitek(c) {
+    var n = Number(c);
+    if (!isFinite(n) || n <= 0) return null;
+    if (n >= 1e6) {
+      var mil = n / 1e6;
+      var cis = mil >= 100 ? Math.round(mil) : Math.round(mil * 10) / 10;
+      return String(cis).replace('.', ',') + ' mil. Kč';
+    }
+    if (n >= 1e4) return Math.round(n / 1e3) + ' tis. Kč';
+    return fmt(Math.round(n)) + ' Kč';
+  }
+
+  /* Stupeň ceny pro barvu štítku. Vrací klíč, ne barvu: barvy patří do
+     stylopisu, aby se daly přebarvit na jednom místě (a aby na ně
+     platil tmavý režim). */
+  function stupenCenovky(d) {
+    if (!d || !(d.price > 0)) return 'nic';
+    if (d.type === 'drazba' || d.type === 'exekuce') return 'drazba';
+    if (d.podil) return 'nic';          // cena za podíl se s ostatními nesrovnává
+    var pc = dealInfo(d);
+    if (!pc) return 'nic';
+    if (pc.pct <= 35) return 'ok';
+    if (pc.pct >= 65) return 'vys';
+    return 'stred';
+  }
+
+  /* POSUN DO STRANY. Štítek smí uhnout o 24 px vlevo nebo vpravo, když
+     mu přímo nad bodem (ani pod ním) místo nezbylo. Ocásek přitom
+     ZŮSTANE NAD BODEM — proto se posun předává do CSS jako `--ocas`
+     a špička se o tutéž vzdálenost vrací zpátky; jinak by štítek
+     ukazoval vedle a čtyři ceny u sebe by se nedaly přiřadit.
+     Naměřeno na přiblížené Praze (41 nabídek ve výřezu, zoom 16, okno
+     420 px): se dvěma polohami jich šlo postavit 8, se šesti 10.
+     Málo? Je, ale zbytek nebrání nedostatek poloh — brání mu shluky
+     a ovládání mapy, které tam opravdu jsou. Lepší deset čitelných
+     cen než dvacet přes sebe. */
+  function vyrobCenovku(d, nahore, posun) {
+    var text = cenaNaStitek(d.price);
+    if (!text) return null;
+    var stupen = stupenCenovky(d);
+    var popis = text + ' — ' + (d.place || 'nabídka')
+      + (d.druh ? ', ' + d.druh : '');
+    var styl = posun ? ' style="--ocas:' + (posun > 0 ? '' : '-') + '24px"' : '';
+    var ikona = L.divIcon({
+      className: 'pk-cenovka-obal',
+      html: '<span class="pk-cenovka pk-cen-' + stupen
+        + (nahore === false ? ' pk-cen-dole' : '') + '"' + styl + '>' + esc(text) + '</span>',
+      /* NULOVÁ VELIKOST A POSUN AŽ V CSS. Leaflet staví značku
+         `transform: translate3d(…)` na obalu — kdyby se na témž prvku
+         posouvalo ještě ze stylopisu, přepsalo by to polohu a štítky by
+         se slily do rohu mapy. Obal je proto bod bez rozměru a vlastní
+         štítek se nad něj zvedne uvnitř (.pk-cenovka). Text má různou
+         délku, takže šířku stejně nelze spočítat dopředu. */
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    var mk = L.marker([d.lat, d.lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
+      riseOnHover: true, zIndexOffset: 300 });
+    mk.on('click', function (e) {
+      /* Zastavit se to musí, jinak klepnutí propadne do mapy a ta si
+         vybere NEJBLIŽŠÍ tečku — což u překrytých štítků bývá jiná
+         nabídka, než na kterou člověk klepl. */
+      if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
+      if (probudMapu()) return;
+      gotoInzerat(d);
+    });
+    mk.on('keypress', function (e) {
+      if (e.originalEvent && (e.originalEvent.key === 'Enter' || e.originalEvent.key === ' ')) gotoInzerat(d);
+    });
+    return mk;
+  }
+
+  /* Které nabídky dostanou štítek. Vrací pole těch, které ho dostaly —
+     volající jim pak nekreslí tečku, ať pod štítkem nesvítí puntík. */
+  function renderCenovky(singles, shluky) {
+    if (!cenovkyLayer) return [];
+    cenovkyLayer.clearLayers();
+    var zap = false;
+    try { zap = map.getZoom() >= PRAH_CENOVEK; } catch (e) { zap = false; }
+    if (!zap || !singles || !singles.length) {
+      if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
+      oznamCenovky(false);
+      try { window.PK_CENOVKY = { zap: false, kusu: 0 }; } catch (e) {}
+      return [];
+    }
+    /* JEN CO JE OPRAVDU VE VÝŘEZU. `singles` je celý filtr, tedy klidně
+       dva tisíce nabídek po celé republice; štítek má smysl jen pro to,
+       na co se člověk dívá. */
+    var vidno = [];
+    var ram;
+    try { ram = map.getBounds().pad(0.08); } catch (e) { ram = null; }
+    for (var i = 0; i < singles.length; i++) {
+      var d = singles[i];
+      if (selectedKraj && d._gkraj !== selectedKraj) continue;
+      if (!(d.price > 0)) continue;
+      if (ram && !ram.contains([d.lat, d.lng])) continue;
+      vidno.push(d);
+    }
+    if (!vidno.length || vidno.length > STROP_CENOVEK) {
+      if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
+      oznamCenovky(false);
+      try { window.PK_CENOVKY = { zap: false, kusu: 0, veVyrezu: vidno.length,
+        duvod: vidno.length ? 'nad stropem' : 'nic ve výřezu' }; } catch (e) {}
+      return [];
+    }
+    /* ŠTÍTKY SE NESMÍ PŘEKRÝVAT. Dvě ceny přes sebe nepřečte nikdo —
+       a na mapě vypadají jako chyba. Rozmisťuje se proto hladově: jde se
+       po pořadí důležitosti a štítek se postaví jen tam, kde se vejde
+       vedle už postavených. Komu místo nezbude, zůstane tečka; při
+       dalším přiblížení se vejde i on.
+       POŘADÍ JE PODLE TOHO, CO ČLOVĚK HLEDÁ: nejdřív výhodné ceny, pak
+       ostatní, a v rámci skupiny levnější napřed. Kdyby se šlo prostě
+       po datech, zakrývaly by nejdražší nabídky ty levné — tedy přesně
+       naopak, než proč se na mapu někdo dívá.
+       Šířka se odhaduje z délky textu (6,4 px na znak + 18 px rámeček):
+       změřit ji doopravdy by znamenalo prvek nejdřív vykreslit a pak
+       zase odebrat, a to při každém posunu mapy. */
+    var PORADI = { ok: 0, stred: 1, vys: 2, drazba: 1, nic: 3 };
+    var kandidati = vidno.map(function (d) {
+      var t = cenaNaStitek(d.price);
+      return { d: d, text: t, stupen: stupenCenovky(d) };
+    }).filter(function (k) { return !!k.text; });
+    kandidati.sort(function (x, y) {
+      var a1 = PORADI[x.stupen], b1 = PORADI[y.stupen];
+      if (a1 !== b1) return a1 - b1;
+      return (x.d.price || 0) - (y.d.price || 0);
+    });
+    /* MÍSTO POD ODZNAKY JE ZABRANÉ. Odznak shluku („11") se kreslí na
+       tytéž souřadnice a štítek přes něj by schoval počet — vidět na
+       snímku z Prahy, kde „10,5 mil. Kč" leželo přes jedenáctku.
+       Obdélníky odznaků se proto do rozvrhu vloží PŘEDEM; štítky se pak
+       rozmisťují kolem nich. */
+    var obsazeno = [];
+    if (shluky && shluky.length) {
+      for (var sh = 0; sh < shluky.length; sh++) {
+        var bodS;
+        try { bodS = map.latLngToContainerPoint([shluky[sh].lat, shluky[sh].lng]); } catch (e) { continue; }
+        var vel = velikostOdznaku(shluky[sh].cleny.length) / 2;
+        obsazeno.push({ x1: bodS.x - vel, x2: bodS.x + vel, y1: bodS.y - vel, y2: bodS.y + vel });
+      }
+    }
+    /* A STEJNĚ TAK MÍSTO POD OVLÁDÁNÍM MAPY — a okraj mapy vůbec.
+       Na snímku z přiblížené Prahy visely dvě ceny přes tlačítka
+       „Celá ČR / Okolí / Vrstvy" a tři další byly u kraje uříznuté
+       („8,3 mi…"). Štítek u kraje je k ničemu dvakrát: nepřečte se
+       a ještě vypadá jako vada vykreslení. Obě věci řeší jedno
+       pravidlo — štítek musí být CELÝ uvnitř mapy a nesmí ležet na
+       ničem, co nad mapou plave. */
+    var rozmer = null;
+    try { rozmer = map.getSize(); } catch (e) { rozmer = null; }
+    try {
+      var obal = map.getContainer();
+      var plocha = obal && obal.parentNode;
+      if (plocha && plocha.querySelectorAll) {
+        var rObal = obal.getBoundingClientRect();
+        var plove = plocha.querySelectorAll('.kraj-hint, .kraj-head, .map-nastroj, .leaflet-control');
+        for (var pi = 0; pi < plove.length; pi++) {
+          var rp = plove[pi].getBoundingClientRect();
+          if (!rp.width || !rp.height) continue;
+          obsazeno.push({ x1: rp.left - rObal.left - 4, x2: rp.right - rObal.left + 4,
+            y1: rp.top - rObal.top - 4, y2: rp.bottom - rObal.top + 4 });
+        }
+      }
+    } catch (e) { /* bez obalu se jen nic nerezervuje */ }
+    function uvnitrMapy(bx) {
+      if (!rozmer) return true;
+      return bx.x1 >= 4 && bx.y1 >= 4 && bx.x2 <= rozmer.x - 4 && bx.y2 <= rozmer.y - 4;
+    }
+    var ozna = [];
+    for (var j = 0; j < kandidati.length; j++) {
+      var k = kandidati[j];
+      var bod;
+      try { bod = map.latLngToContainerPoint([k.d.lat, k.d.lng]); } catch (e) { continue; }
+      var sir = k.text.length * 6.4 + 18, vys = 22;
+      /* DVĚ MÍSTA, KAM SE ŠTÍTEK VEJDE: nad bod (výchozí) a pod něj.
+         S jedinou možností zbylo z 42 nabídek na obrazovce jen 6
+         štítků — odznaky shluků místo nad body prostě zabraly. Druhá
+         poloha je levná a vrací většinu zpátky; dál už se nehledá,
+         protože štítek musí u svého bodu zůstat poznatelně. */
+      function boxVe(nahore, posun) {
+        var x = bod.x + (posun || 0);
+        return nahore
+          ? { x1: x - sir / 2 - 2, x2: x + sir / 2 + 2,
+              y1: bod.y - vys * 1.28 - 2, y2: bod.y - vys * 0.28 + 2 }
+          : { x1: x - sir / 2 - 2, x2: x + sir / 2 + 2,
+              y1: bod.y + vys * 0.3 - 2, y2: bod.y + vys * 1.3 + 2 };
+      }
+      function volno(bx) {
+        for (var o = 0; o < obsazeno.length; o++) {
+          var q = obsazeno[o];
+          if (bx.x1 < q.x2 && bx.x2 > q.x1 && bx.y1 < q.y2 && bx.y2 > q.y1) return false;
+        }
+        return true;
+      }
+      function sedi(bx) { return uvnitrMapy(bx) && volno(bx); }
+      /* Pořadí poloh: nejdřív rovnou nad bodem, pak pod ním, teprve
+         potom se uhýbá do stran — štítek má u svého bodu zůstat co
+         nejblíž, posun je nouzovka, ne výchozí stav. */
+      var POLOHY = [[true, 0], [false, 0], [true, -24], [true, 24], [false, -24], [false, 24]];
+      var nahore = true, posun = 0, box = null;
+      for (var pq = 0; pq < POLOHY.length; pq++) {
+        var zk = boxVe(POLOHY[pq][0], POLOHY[pq][1]);
+        if (!sedi(zk)) continue;
+        nahore = POLOHY[pq][0]; posun = POLOHY[pq][1]; box = zk; break;
+      }
+      if (!box) continue;
+      var mk = vyrobCenovku(k.d, nahore, posun);
+      if (!mk) continue;
+      obsazeno.push(box);
+      cenovkyLayer.addLayer(mk);
+      ozna.push(k.d);
+    }
+    if (!map.hasLayer(cenovkyLayer)) cenovkyLayer.addTo(map);
+    oznamCenovky(ozna.length > 0);
+    /* Průhled pro zkoušky — stejně jako PK_SHLUKY. Z DOM se nedá
+       spolehlivě poznat, KTERÁ nabídka ke štítku patří. */
+    try {
+      window.PK_CENOVKY = { zap: true, kusu: ozna.length, veVyrezu: vidno.length,
+        /* Kolik jich muselo zůstat tečkou, protože by leželo přes sebe.
+           Z DOM se to nepozná a bez toho čísla by se nedalo poznat, že
+           se rozmisťování zaseklo. */
+        skryto: vidno.length - ozna.length,
+        prah: PRAH_CENOVEK, strop: STROP_CENOVEK,
+        stupne: ozna.map(function (x) { return stupenCenovky(x); }) };
+    } catch (e) {}
+    return ozna;
+  }
   var lastSingles = [];      // tečky, které NEJSOU ve shluku — jen ty se dají trefit
   var lastShluky = [];       // a hromádky, do kterých se vchází klepnutím
   /* Tečka → hromádka, do které patří. Hledá se pak nejbližší TEČKA (ne
@@ -4109,6 +4385,7 @@
        nese počet a trefí se do ní prst.
        Tečky zůstávají všechny: hustota a zeměpis jsou to, proč mapa je. */
     if (dotsLocked) {
+      renderCenovky(null);        // přehled republiky: ceny nemají co říct
       lastSingles = vis; lastShluky = []; lastCleny = [];
       var podleKraje = {};
       for (var ki = 0; ki < vis.length; ki++) {
@@ -4168,10 +4445,33 @@
       ? v.samotne.concat(vis.filter(function (d) { return d._gkraj !== selectedKraj; }))
       : v.samotne;
     lastShluky = v.shluky;
+    /* CENOVKY MÍSTO TEČEK, KDYŽ JE PŘIBLÍŽENO. Tečka pod štítkem by
+       koukala zpod jeho rohu jako smítko, takže komu štítek vznikl,
+       tomu se tečka z vrstvy vyjme. Zbytek (nad stropem, mimo výřez,
+       bez ceny) zůstává tečkou — mapa nemá nikdy zmizet. */
+    var sCenovkou = renderCenovky(lastSingles, v.shluky);
+    for (var qi = 0; qi < sCenovkou.length; qi++) {
+      var mq = markers[sCenovkou[qi]._id];
+      if (mq && dotLayer.hasLayer(mq)) dotLayer.removeLayer(mq);
+    }
     lastCleny = [];
     for (var ci = 0; ci < v.shluky.length; ci++) {
       var cs = v.shluky[ci];
       for (var cj = 0; cj < cs.cleny.length; cj++) lastCleny.push({ d: cs.cleny[cj], s: cs });
+    }
+    /* KDYŽ SVÍTÍ CENOVKY, TEČKY POD ODZNAKY UŽ NIC NEŘÍKAJÍ. Tečka je na
+       mapě proto, aby bylo vidět, KDE a KOLIK toho je — jenže od chvíle,
+       kdy nad hromádkou stojí odznak s počtem a kolem něj ceny, je to
+       přesně ta informace, kterou nese odznak. Zůstaly by stovky puntíků
+       mezi štítky a z „čistě a přehledně" by nebylo nic (vidět na snímku
+       z Prahy, zoom 16: 23 štítků a asi 150 teček mezi nimi).
+       Tečku si nechává jen to, co odznak ani štítek nemá — tedy nabídky,
+       na které se štítek nevešel. Pod prahem cenovek se nemění nic. */
+    if (cenovkyZap) {
+      for (var cq = 0; cq < lastCleny.length; cq++) {
+        var mc = markers[lastCleny[cq].d._id];
+        if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
+      }
     }
     v.shluky.forEach(function (s) { shlukLayer.addLayer(vyrobShluk(s)); });
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
@@ -4959,9 +5259,14 @@
     /* Kruh okruhu kreslíme do SVG, ne do plátna: tečky pozemků jsou v plátně
        kvůli rychlosti (je jich přes tisíc), ale čárkovaná čára v něm byla
        sotva znát. Tohle je JEDEN tvar, SVG ho utáhne a čárky jsou vidět. */
+    /* BARVA OKRUHU JE JEDNA, A JE TO NAŠE ZELENÁ. Stály tu dva zapsané
+       hexy `#8A5512` (tady a u uloženého místa), zatímco okruh na hlavní
+       mapě bral `--brand-live`. Týž kruh tedy svítil hnědě v jednom okně
+       a zeleně v druhém — a hnědá je na webu barva VAROVÁNÍ, takže
+       „vyberte si okolí" vypadalo jako upozornění na problém. */
     var kruh = L.circle([start.lat, start.lng], {
-      radius: km * 1000, renderer: L.svg(), color: '#8A5512', weight: 3, opacity: 1,
-      dashArray: '9 6', fillColor: '#8A5512', fillOpacity: 0.12, interactive: false
+      radius: km * 1000, renderer: L.svg(), color: barvaOkruhu(), weight: 3, opacity: 1,
+      dashArray: '9 6', fillColor: barvaOkruhu(), fillOpacity: 0.1, interactive: false
     }).addTo(m);
 
     /* VYBRANÉ MÍSTO JE ZNAČKA NA MAPĚ, NE STŘED OKNA.
@@ -4987,7 +5292,11 @@
        ten špendlík nějaký divný". Kapka je táž, jen v měděné barvě
        okruhu, aby bylo vidět, že patří k sobě. */
     var VM_PIN = '<svg viewBox="-14 -36 28 38" width="28" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M0 0C-7 -12 -12 -18 -12 -25 A12 12 0 1 1 12 -25 C12 -18 7 -12 0 0Z" fill="#8A5512"' +
+      /* TŘETÍ A POSLEDNÍ ZAPSANÁ HNĚDÁ. Okruh kolem značky i měřítko
+         pod ní jsou od 18. 12. ve značkové zelené; hnědá špendlík
+         uprostřed zeleného kruhu vypadala jako cizí prvek, který se
+         tam připletl. Barva se bere z téhož místa jako kruh. */
+      '<path d="M0 0C-7 -12 -12 -18 -12 -25 A12 12 0 1 1 12 -25 C12 -18 7 -12 0 0Z" fill="' + barvaOkruhu() + '"' +
       ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="-25" r="4.6" fill="#fff"/></svg>';
     var znacka = L.marker([start.lat, start.lng], {
       /* BEZ AUTOMATICKÉHO POSUNU MAPY. Na telefonu leží značka pod
@@ -5838,6 +6147,19 @@
       if (present2[tp]) lh += '<span class="lg-item"><span class="lg-dot tv-' + (TVAR[tp] || 'kruh') + '" style="background:' + TYPE[tp].color + '"></span>' + TYPE[tp].label + '</span>';
     });
     if (urgentN) lh += '<span class="lg-item lg-urgent"><span class="lg-dot lg-ring"></span>končí do ' + DNI_KONCI + ' dní</span>';
+    /* A KDYŽ SVÍTÍ CENOVKY, MUSÍ SE VYSVĚTLIT I JEJICH BARVY. Zelený
+       a červený štítek vedle sebe jinak vypadají jako ozdoba; přitom
+       nesou soud o ceně, a ten se má umět přečíst. Řádek se ukáže jen
+       při přiblížení, kde štítky opravdu jsou — jinde by popisoval
+       něco, co na mapě není. Slova jsou TÁŽ jako odznak u ceny na
+       stránce nabídky, aby se web neoznačoval dvěma jazyky. */
+    if (cenovkyZap) {
+      lh += '<span class="lg-sek">Cenovky</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>Výhodná cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>Průměrná cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>Vyšší cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-nic"></span>bez srovnání</span>';
+    }
     /* Nadpis se přidává AŽ TADY, ne na začátku: `lh` zůstává prázdné,
        když v datech není ani jeden druh, a prázdnou legendu schovává
        `.map-legend:empty`. Se samotným nadpisem by se ten pruh ukázal
@@ -5922,6 +6244,15 @@
   // Čím víc přiblíženo, tím větší tečka → snadné klepnutí i lepší viditelnost.
   function dotRadiusForZoom() {
     var z = map.getZoom();
+    /* OD PŘIBLÍŽENÍ, KDE JSOU CENOVKY, SE TEČKA ZASE ZMENŠÍ.
+       Tečka rostla proto, aby se do ní dalo trefit prstem — při zoomu 17
+       měla 32 px. Jenže od PRAH_CENOVEK nese cenu štítek (a nahloučené
+       odznak), takže prst míří na ně, ne na tečku; třicetipixelové
+       puntíky by jen přerůstaly text, který má člověk číst. Naměřeno na
+       snímku z Prahy (zoom 17): modré kruhy přes polovinu štítků.
+       Trefit se dá dál: tolerance klepnutí má vlastní podlahu 30 px
+       (viz obsluha map.on('click')), takže se zmenšením tečky nezmenší. */
+    if (z >= PRAH_CENOVEK) return 6;
     // Čím víc přiblíženo, tím výrazně větší tečka → snadné klepnutí prstem.
     return Math.max(3.6, Math.min(16, 3.6 + (z - 8) * 1.5));
   }
@@ -10818,8 +11149,7 @@
     okruhPodpis = podpis;
     if (okruhKruh) { map.removeLayer(okruhKruh); okruhKruh = null; }
     if (!podpis) return;
-    var barva = (window.PKKarta && window.PKKarta.tokenBarva)
-      ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
+    var barva = barvaOkruhu();
     okruhKruh = L.circle([okruhStred.lat, okruhStred.lng], {
       radius: dotazFiltr.okruh * 1000, pane: 'overlayPane', interactive: false,
       color: barva, weight: 1.6, opacity: 0.8,
@@ -10838,8 +11168,8 @@
     var km = mojeMisto.km || 10;
     mistoKruh = L.circle([mojeMisto.lat, mojeMisto.lng], {
       radius: km * 1000, pane: 'overlayPane', interactive: false,
-      color: '#8A5512', weight: 1.6, opacity: 0.7, dashArray: '6 5',
-      fillColor: '#8A5512', fillOpacity: 0.07
+      color: barvaOkruhu(), weight: 1.6, opacity: 0.7, dashArray: '6 5',
+      fillColor: barvaOkruhu(), fillOpacity: 0.07
     }).addTo(map);
     mistoZnacka = L.marker([mojeMisto.lat, mojeMisto.lng], {
       icon: L.divIcon({ className: 'pk-misto-wrap', html: '<span class="pk-misto"></span>',

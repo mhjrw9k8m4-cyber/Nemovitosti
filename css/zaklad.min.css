@@ -316,6 +316,7 @@ to{opacity:1;transform:none}
 }
 
 
+.pk-cen-drazba{--cen:var(--c-drazba)}
 @keyframes rvSrdce{0%{transform:scale(1)}
 35%{transform:scale(1.45)}
 70%{transform:scale(0.92)}
@@ -412,7 +413,7 @@ to{opacity:1;transform:none}
 .opp-media{width:auto;aspect-ratio:16/10;min-height:0}
 .opp-badge{top:auto;bottom:9px;left:9px;font-size:13px;padding:4px 8px 4px 8px;gap:4px}
 .opp-badge::before{width:7px;height:7px}
-.opp-count{display:inline-flex}
+.opp-count{display:inline-flex;left:auto;right:9px;bottom:9px}
 .opp-body{padding:8px 0 0}
 .opp-figures{gap:4px 8px}
 .opp-price{font-size:24px;margin-top:4px}

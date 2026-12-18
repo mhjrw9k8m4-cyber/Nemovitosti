@@ -1430,12 +1430,16 @@ body.vm-otevreno{overflow:hidden;}
    byl 354 px v panelu širokém 320, panel se dal posunout do strany
    a stisk „Moje poloha" ho o těch 34 px opravdu posunul. Celé okno se
    tím odsunulo doleva i s křížkem. */
+/* BÍLÉ POLE S LINKOU, JAKO HLEDÁNÍ NA ÚVODU. Bylo zapuštěné a šedé —
+   na bílém panelu z něj byl velký prázdný obdélník, do kterého se
+   nechce psát, a od hlavního hledání na webu se lišil, přestože dělá
+   totéž. Zaoblení je taky jako u ostatních ovladačů (--r-ovladani). */
 .vm-pole{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px;
   /* 46 px, ne 44: rámeček 1 px z každé strany ukousne vnitřku dva
      pixely a samotný vstup by měřil 42 px — pod hranicí dotyku. */
   min-height:46px; padding:0 12px;
-  background:var(--plocha-zapustena); border:1px solid var(--line-ui);
-  border-radius:var(--r-sm);
+  background:var(--plocha-karta); border:1px solid var(--line-ui);
+  border-radius:var(--r-ovladani); box-shadow:var(--e1);
   transition:var(--prechod);}
 .vm-pole:focus-within{border-color:var(--znacka-svetla);}
 .vm-pole svg{width:var(--ik-s); height:var(--ik-s); flex:none; fill:none; stroke:currentColor;
@@ -1458,9 +1462,9 @@ body.vm-otevreno{overflow:hidden;}
 .vm-gps{flex:none; display:inline-flex; align-items:center; gap:4px;
   /* Stejná výška jako pole vedle, ať řádek nedrží dva různě vysoké prvky. */
   min-height:46px; padding:0 12px;
-  background:var(--plocha-zapustena); border:1px solid var(--line-ui);
-  border-radius:var(--r-sm); font:inherit; font-size:14px; font-weight:600;
-  color:var(--text); cursor:pointer;
+  background:var(--plocha-karta); border:1px solid var(--line-ui);
+  border-radius:var(--r-ovladani); box-shadow:var(--e1); font:inherit; font-size:14px;
+  font-weight:600; color:var(--text); cursor:pointer;
   transition:var(--prechod);}
 .vm-gps:hover{border-color:var(--znacka-svetla);}
 .vm-gps svg{width:var(--ik-s); height:var(--ik-s); flex:none; fill:none; stroke:currentColor;
@@ -1584,7 +1588,7 @@ body.vm-otevreno{overflow:hidden;}
    tlumená barva, nad popiskem „10 km". U vybrané dlaždice ztmavne,
    protože tam se čte. Prázdné <b> (dokud není místo vybrané) nesmí
    dlaždicí hnout — proto `min-height` místo `display:none`. */
-.vm-km b{display:block; min-height:13px; font-size:11px; font-weight:600;
+.vm-km b{display:block; min-height:14px; font-size:12px; font-weight:700;
   line-height:1.2; text-align:center; color:var(--muted);
   font-variant-numeric:tabular-nums; transition:var(--prechod);}
 .vm-km b:empty{visibility:hidden;}
@@ -1613,7 +1617,10 @@ body.vm-otevreno{overflow:hidden;}
    píše číslo na měřítku papírové mapy. */
 .vm-meritko span{position:absolute; left:0; top:0; transform:translate(9px,-50%);
   display:inline-block; white-space:nowrap;
-  padding:2px 8px; border-radius:var(--r-pill); background:var(--c-warn); color:#fff;
+  /* ZNAČKOVÁ ZELENÁ, NE VÝSTRAŽNÁ HNĚDÁ. Chip sedí na konci měřicí čáry
+     okruhu a ta je od 18. 12. zelená jako všude jinde; hnědá navíc na
+     webu znamená „pozor", což měřítko okruhu není. */
+  padding:2px 8px; border-radius:var(--r-pill); background:var(--plocha-znacka); color:#fff;
   font-family:var(--font-popisek); font-size:12px; font-weight:700; letter-spacing:0.02em;
   box-shadow:var(--e2);}
 /* ZARAŽENÝ U OKRAJE ROSTE NA DRUHOU STRANU. Stejná specifičnost jako
@@ -4306,6 +4313,75 @@ body:has(.map-controls-panel details.mf[open]) .to-top{opacity:0; pointer-events
 .rv-pozn-ulozit.je-ulozeno svg{display:block;}
 @media (hover:none){ .rv-pozn-ulozit{min-height:44px;} }
 
+/* Vzorek v legendě je TÁŽ TEČKA jako na cenovce — vzorek má vypadat
+   jako to, co popisuje, a na štítku nese barvu právě tečka. */
+.lg-cen{display:inline-block; width:9px; height:9px; border-radius:50%;
+  background:var(--cen, var(--muted)); vertical-align:0; margin-right:4px;}
+/* Oddělovač mezi vysvětlivkami značek a cenovek — bez něj je to jedna
+   dlouhá řada a není poznat, že druhá půlka mluví o něčem jiném. */
+.lg-sek{flex-basis:100%; margin-top:4px; font-size:11px; font-weight:700;
+  letter-spacing:0.07em; text-transform:uppercase; color:var(--muted);}
+
+/* CENOVKY NA PŘIBLÍŽENÉ MAPĚ (js/main.js, renderCenovky).
+   Obal je BOD BEZ ROZMĚRU: polohu mu dává Leaflet svým `transform`
+   a cokoli dalšího na témž prvku by ji přepsalo. Štítek se proto zvedá
+   nad bod až uvnitř.
+
+   PROČ BÍLÁ CENOVKA S TEČKOU, A NE PLNÁ BAREVNÁ PLACKA. První verze
+   byla celá barevná — zelená, modrá, vínová — a majitel na to řekl:
+   „nemůže to vypadat úplně stejně, musí to být trochu jinačí." Měl
+   pravdu dvakrát. Za prvé: předloha, podle které to vzniklo, je cizí
+   web a okopírovaný vzhled není nic, co by nám patřilo. Za druhé: na
+   plné výplni je cena bílá na sytém podkladu a mapa pod ní zmizí; tady
+   se čte CENA, barva je k ní poznámka, ne hlavní sdělení.
+   Náš tvar je proto ten, kterým mluví zbytek webu: bílá karta, tenká
+   linka, náš stín — a barva jen jako tečka vlevo, stejně jako ji nesou
+   odznaky ve výpisu. Navíc má špičku k místu, kterého se týká; placky
+   na předloze visí nad mapou bez ukotvení a u hustých nabídek není
+   poznat, která patří kam. */
+.pk-cenovka-obal{width:0; height:0;}
+.pk-cenovka{position:absolute; left:var(--ocas, 0px); top:0; transform:translate(-50%,-128%);
+  display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  padding:4px 8px; border-radius:var(--r-pill);
+  background:var(--plocha-karta); color:var(--text);
+  font-size:12px; font-weight:700; line-height:1.2; letter-spacing:-0.01em;
+  border:1px solid var(--line-ui); box-shadow:var(--e1); cursor:pointer;}
+/* Tečka nese soud o ceně — týmž modelem, jakým se rozhoduje odznak
+   u ceny na stránce nabídky (PK_CENY.percentil). Barvu drží proměnná,
+   ať ji nastavuje jedno pravidlo na třídu a ne tři na každý kus. */
+.pk-cenovka::before{content:""; width:8px; height:8px; border-radius:50%;
+  background:var(--cen, var(--muted)); flex:0 0 auto;}
+/* Špička dolů, k místu. Kreslí se obrysovým trikem (dva průhledné
+   okraje + jeden barevný), protože skutečný trojúhelník by znamenal
+   druhý prvek navíc u každé z desítek cenovek. */
+/* OCÁSEK JE OTOČENÝ ČTVEREČEK, NE TROJÚHELNÍK Z RÁMEČKŮ. Trojúhelník
+   se v CSS dělá pětipixelovými a šestipixelovými rámečky a soustava
+   webu zná čtyři šířky rámečku (1, 1.5, 2, 3 px) — test-soustava to
+   správně shodil. Otočený čtvereček vypadá stejně a drží i linku
+   kolem pilulky: dvě spodní hrany mají týž 1px rámeček jako ona. */
+.pk-cenovka::after{content:""; position:absolute; top:100%; left:calc(50% - var(--ocas, 0px));
+  width:8px; height:8px; margin:-4px 0 0 -4px; background:var(--plocha-karta);
+  border-right:1px solid var(--line-ui); border-bottom:1px solid var(--line-ui);
+  transform:rotate(45deg);}
+/* Druhá poloha: pod bodem (rozmisťování ji použije, když nahoře nezbylo
+   místo). Špička se musí obrátit vzhůru, jinak ukazuje pryč od bodu. */
+.pk-cenovka.pk-cen-dole{transform:translate(-50%,30%);}
+.pk-cenovka.pk-cen-dole::after{top:auto; bottom:100%; margin:0 0 -4px -4px;
+  border-right:0; border-bottom:0;
+  border-left:1px solid var(--line-ui); border-top:1px solid var(--line-ui);}
+.pk-cen-ok{--cen:var(--c-ok-ink);}
+.pk-cen-stred{--cen:var(--c-sale);}
+.pk-cen-vys{--cen:var(--c-exekuce);}
+.pk-cen-drazba{--cen:var(--c-drazba);}
+/* Bez dat se NEHÁDÁ: prázdná tečka s obrysem neslibuje nic. */
+.pk-cen-nic{--cen:transparent;}
+.pk-cen-nic.pk-cenovka::before, .lg-cen.pk-cen-nic{border:1.5px solid var(--line-strong);}
+/* Výhodná cena smí být vidět o chlup víc: je to to, proč se člověk na
+   mapu dívá. Ne barvou přes celý štítek — jen pevnější linkou. */
+.pk-cenovka.pk-cen-ok{border-color:var(--c-ok-ink);}
+.pk-cenovka-obal:hover .pk-cenovka,
+.pk-cenovka-obal:focus-visible .pk-cenovka{box-shadow:var(--e2); border-color:var(--znacka-svetla); z-index:2;}
+
 /* Co se právě stalo. Bez téhle hlášky člověk neví, jestli palec zabral. */
 .rv-stalo{min-height:22px; text-align:center; font-size:14px; font-weight:700; margin:4px 0 0;}
 .rv-stalo.uloz{color:var(--c-ok-ink);}
@@ -6065,7 +6141,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      se nebije s ničím a je to i to, co na snímku z telefonu stojí. */
   .opp-badge{top:auto; bottom:9px; left:9px; font-size:13px; padding:4px 8px 4px 8px; gap:4px;}
   .opp-badge::before{width:7px; height:7px;}
-  .opp-count{display:inline-flex;}     /* počet fotek se do velkého náhledu vejde */
+  /* POČET FOTEK JDE DOPRAVA, ODZNAK KATEGORIE MÁ LEVÝ DOLNÍ ROH.
+     Oba seděly dole vlevo a lezly přes sebe — bylo to vidět na snímku
+     od majitele: „5" překrylo slovo „Na prodej". Nevšimli jsme si
+     dřív, protože do 18. 12. nemělo ani jedno inzerát víc než jednu
+     fotku, takže se počítadlo nikdy nevykreslilo. Pravý dolní roh je
+     jediný volný: vlevo nahoře je „skrýt", vpravo nahoře „uložit". */
+  .opp-count{display:inline-flex; left:auto; right:9px; bottom:9px;}
   /* 38 px: dotykové minimum je 36, a na velké fotce smí být terč větší. */
   /* Tlačítko má od chvíle, kdy u ikony stojí slovo, šířku podle obsahu.
      Stálo tu width:38px — pilulka se do toho nevešla, text se ořízl

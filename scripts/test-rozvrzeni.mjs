@@ -1846,6 +1846,13 @@ for (const [w, h] of [[1440, 900], [1280, 900], [390, 844]]) {
     const DATA_O = { updated: '2026-01-01', opportunities: DRUHY.map((d, i) => ({
       place: 'Kolín', okres: 'Kolín', type: d.k, parcel: (i + 1) + '/1', druh: 'orná půda',
       area: 1200 + i, price: 400000 + i * 1000, lat: 50.02 + i * 0.01, lng: 15.20 + i * 0.01,
+      /* S FOTKOU A S GALERIÍ, JINAK SE POČÍTADLO NEVYKRESLÍ. Kontrola
+         kolizí níž se ptá i na `.opp-count`, jenže data tu fotku do
+         18. 12. neměla, takže se odznak počtu nikdy neobjevil a jeho
+         překryv s odznakem kategorie (oba seděly dole vlevo) tahle
+         zkouška slepě přešla. `fi` + `f` + `fn` je přesně to, co nese
+         úvodní řez dat (data/mapa.json). */
+      f: 'foto-1.jpg', fi: '1076264', fn: 5 + i,
       extra: 'inzerát', site: [] })) };
     for (const sirka of [1400, 1040, 320]) {
       const ctx = await prohlizec.newContext({ bypassCSP: true,  serviceWorkers: 'block', viewport: { width: sirka, height: 900 },
@@ -1895,6 +1902,7 @@ for (const [w, h] of [[1440, 900], [1280, 900], [390, 844]]) {
             vyska: Math.round(rb.height),
             nahled: Math.round(rm.width),
             ovladani: ovladani.length,
+            ovladaniJmena: ovladani.map((o) => o.jm),
             koliduje: ovladani.filter((o) => prekryv(rb, o.r)).map((o) => o.jm),
           });
         });
@@ -1914,6 +1922,12 @@ for (const [w, h] of [[1440, 900], [1280, 900], [390, 844]]) {
          by prošla naprázdno — a přesně to je vada, kterou má chytat. */
       pravda(`${sirka} px: v náhledu je ovládání, které může odznak překrýt`,
         v.every((o) => o.ovladani > 0), 'žádné srdíčko ani křížek — není s čím kolidovat');
+      /* A jmenovitě počítadlo fotek: pojistka nad tím by se spokojila
+         se samotným srdíčkem a přesně tak nám překryv „5" přes
+         „Na prodej" proklouzl až na majitelův telefon. */
+      pravda(`${sirka} px: a mezi nimi je i počet fotek`,
+        v.every((o) => o.ovladaniJmena.indexOf('opp-count') >= 0),
+        'odznak s počtem fotek se nevykreslil, kolize s ním se nedá změřit');
       const kolize = v.filter((o) => o.koliduje.length);
       pravda(`${sirka} px: a žádný odznak pod ně nezajíždí`, kolize.length === 0,
         kolize.map((o) => `${o.druh} „${o.videt}" leží pod ${o.koliduje.join(' a ')}`).join('; '));

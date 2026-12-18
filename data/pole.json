@@ -167,6 +167,12 @@
       "vzdy": false,
       "popis": "Název souboru hlavní fotky nabídky, bez cesty — třeba „1076264-1792345838-foto-1.jpg“. Celá adresa v datech není schválně: měří 130 znaků a u 3 161 nabídek by tenhle soubor, který si stahuje úvodní stránka, narostl o 410 kB. Adresu z toho názvu složí js/fotka.js (jedno místo pro web, sestavení i robota). Fotka leží na serveru toho zdroje a jen se předává prohlížeči návštěvníka — nikam se nekopíruje."
     },
+    "fs": {
+      "typ": "pole",
+      "vzdy": false,
+      "popis": "Názvy OSTATNÍCH fotek téhož inzerátu, bez cesty a bez té hlavní (ta je v poli `f`) — třeba [„1076264-1792345838-foto-2.jpg“, …]. Leží ve stejné složce jako hlavní fotka, takže se adresa skládá ze stejného čísla; složí ji js/fotka.js (funkce urls). Přibylo 18. 12. 2026, protože majitel chtěl „co nejvíc fotek, aby to člověk mohl i projíždět“ — stránka nabídky je ukazuje jako galerii, kterou lze projíždět prstem, a karta ve výpisu z nich vykreslí první a napíše, kolik jich je. Nejvíc dvanáct na nabídku: z detailu inzerátu, který robot stahuje tak jako tak kvůli ceně a popisu, takže fotky navíc nestojí ani jeden dotaz. Naměřeno 18. 12.: galerii má 2 111 z 3 343 nabídek, průměrně 7,1 fotky. Úvodní řez dat (data/mapa.json) tohle pole NENESE — jen počet v `fn`, protože karta stejně vykreslí jen první fotku a jména ostatních by řez zvětšila o 19–43 %.",
+      "jenKdyzMaInzeratVicFotek": true
+    },
     "ul": {
       "typ": "string",
       "vzdy": false,

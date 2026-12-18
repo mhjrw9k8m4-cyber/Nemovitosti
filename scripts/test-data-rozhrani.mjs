@@ -199,7 +199,22 @@ const nabidky = D.opportunities || [];
    s obsahem a pozná vadu, které se tu opravdu bát: někdo přidá do
    každého záznamu tučné pole (dnes je největší „url“ s 84 B) a soubor
    skokem ztěžkne všem, kdo ho berou. Naměřeno 392 B na nabídku;
-   mez 460 B je +17 % rezerva na delší adresy z nového zdroje.
+   mez 460 B byla +17 % rezerva na delší adresy z nového zdroje.
+
+   18. 12. 2026 SE MEZ ZVEDLA NA 620 B, A JE TO PŘESNĚ TA VADA, NA
+   KTEROU TAHLE KONTROLA MÍŘÍ — jen chtěná. Do záznamů přibylo pole
+   `fs`, jména ostatních fotek inzerátu (majitel: „co nejvíc fotek,
+   aby to člověk mohl i projíždět“). Naměřeno: 392 → 591 B na nabídku,
+   soubor 1,31 → 1,88 MB. Rozvahu, proč se to platí, nese popis pole
+   `fs` v data/pole.json; krátce: galerii má 2 111 z 3 343 nabídek,
+   průměrně 7,1 fotky à ~30 B, a NESE TO JEN TENHLE SOUBOR, tedy
+   hromadné stažení a sestavení stránek. To, co si stahuje návštěvník
+   úvodní stránky (data/mapa.json), jména ostatních fotek nenese —
+   jen jejich počet — a zůstalo na 134 kB po brotli.
+
+   Mez 620 B je tedy nových 591 B plus pět procent, ne kulaté číslo
+   s rezervou do zásoby: další tučné pole má spadnout stejně, jako
+   spadlo tohle.
    A k tomu volný absolutní strop 8 MB: ten neříká „optimalizuj“, ten
    říká „při čtyřnásobku dnešního počtu se na to někdo má přijít
    podívat“. */
@@ -210,7 +225,7 @@ const nabidky = D.opportunities || [];
   pravda('je co měřit: v souboru jsou nabídky', pocet > 100, `nabídek ${pocet}`);
   if (pocet > 100) {
     const naNabidku = b / pocet;
-    pravda('na jednu nabídku nepřipadá víc než 460 B', naNabidku <= 460,
+    pravda('na jednu nabídku nepřipadá víc než 620 B', naNabidku <= 620,
       `${naNabidku.toFixed(0)} B na nabídku (${pocet} nabídek, ${(b / 1024 / 1024).toFixed(2)} MB)`
       + ' — přibylo do každého záznamu tučné pole?');
   }

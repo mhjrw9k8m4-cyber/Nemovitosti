@@ -62,6 +62,12 @@ const SKLADANE = {
      zůstalo skládání jediným místem, kde ta dvě jména vznikají. */
   '.tv-ctverec': "js/main.js: '<span class=\"lg-dot tv-' + TVAR[tp] + '\">' — vysvětlivka mapy, obec",
   '.tv-kriz': "js/main.js: totéž, přímo od majitele",
+  /* CENOVKA NA PŘIBLÍŽENÉ MAPĚ. Stupeň se skládá jako 'pk-cen-' +
+     stupen, takže celé jméno v repozitáři nestojí. Ostatní čtyři
+     (ok, stred, vys, nic) jsou navíc napsané ve vysvětlivce pod
+     mapou a tím si život udrží samy; dražba ve vysvětlivce není,
+     protože dražby mají v legendě vlastní řádek. */
+  '.pk-cen-drazba': "js/main.js: '<span class=\"pk-cenovka pk-cen-' + stupen + '\">' — cenovka u dražby",
 };
 
 /* ---- tokeny z celého repozitáře ------------------------------------ */

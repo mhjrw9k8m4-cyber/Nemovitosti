@@ -2018,6 +2018,11 @@
   var SHLUK_TESNY_MIN = 2;
 
   function velikostOdznaku(n) { return n >= 20 ? 38 : (n >= 8 ? 33 : 28); }
+
+  function barvaOkruhu() {
+    return (window.PKKarta && window.PKKarta.tokenBarva)
+      ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
+  }
   var ODZNAK_NEJVIC = 38;
   var ODZNAK_MEZERA = 2;
 
@@ -2073,6 +2078,191 @@
   }
   var shlukLayer = null;
   azBudeMapa(function () { shlukLayer = L.layerGroup(); });
+
+  var cenovkyLayer = null;
+  azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
+  var PRAH_CENOVEK = 14;
+  var STROP_CENOVEK = 70;
+
+  var cenovkyZap = false;
+  function oznamCenovky(zap) {
+    if (cenovkyZap === zap) return;
+    cenovkyZap = zap;
+    if (typeof prekresliLegendu === 'function') prekresliLegendu();
+  }
+
+  function cenaNaStitek(c) {
+    var n = Number(c);
+    if (!isFinite(n) || n <= 0) return null;
+    if (n >= 1e6) {
+      var mil = n / 1e6;
+      var cis = mil >= 100 ? Math.round(mil) : Math.round(mil * 10) / 10;
+      return String(cis).replace('.', ',') + ' mil. Kč';
+    }
+    if (n >= 1e4) return Math.round(n / 1e3) + ' tis. Kč';
+    return fmt(Math.round(n)) + ' Kč';
+  }
+
+  function stupenCenovky(d) {
+    if (!d || !(d.price > 0)) return 'nic';
+    if (d.type === 'drazba' || d.type === 'exekuce') return 'drazba';
+    if (d.podil) return 'nic';
+    var pc = dealInfo(d);
+    if (!pc) return 'nic';
+    if (pc.pct <= 35) return 'ok';
+    if (pc.pct >= 65) return 'vys';
+    return 'stred';
+  }
+
+  function vyrobCenovku(d, nahore, posun) {
+    var text = cenaNaStitek(d.price);
+    if (!text) return null;
+    var stupen = stupenCenovky(d);
+    var popis = text + ' — ' + (d.place || 'nabídka')
+      + (d.druh ? ', ' + d.druh : '');
+    var styl = posun ? ' style="--ocas:' + (posun > 0 ? '' : '-') + '24px"' : '';
+    var ikona = L.divIcon({
+      className: 'pk-cenovka-obal',
+      html: '<span class="pk-cenovka pk-cen-' + stupen
+        + (nahore === false ? ' pk-cen-dole' : '') + '"' + styl + '>' + esc(text) + '</span>',
+
+      iconSize: [0, 0], iconAnchor: [0, 0]
+    });
+    var mk = L.marker([d.lat, d.lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
+      riseOnHover: true, zIndexOffset: 300 });
+    mk.on('click', function (e) {
+
+      if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
+      if (probudMapu()) return;
+      gotoInzerat(d);
+    });
+    mk.on('keypress', function (e) {
+      if (e.originalEvent && (e.originalEvent.key === 'Enter' || e.originalEvent.key === ' ')) gotoInzerat(d);
+    });
+    return mk;
+  }
+
+  function renderCenovky(singles, shluky) {
+    if (!cenovkyLayer) return [];
+    cenovkyLayer.clearLayers();
+    var zap = false;
+    try { zap = map.getZoom() >= PRAH_CENOVEK; } catch (e) { zap = false; }
+    if (!zap || !singles || !singles.length) {
+      if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
+      oznamCenovky(false);
+      try { window.PK_CENOVKY = { zap: false, kusu: 0 }; } catch (e) {}
+      return [];
+    }
+
+    var vidno = [];
+    var ram;
+    try { ram = map.getBounds().pad(0.08); } catch (e) { ram = null; }
+    for (var i = 0; i < singles.length; i++) {
+      var d = singles[i];
+      if (selectedKraj && d._gkraj !== selectedKraj) continue;
+      if (!(d.price > 0)) continue;
+      if (ram && !ram.contains([d.lat, d.lng])) continue;
+      vidno.push(d);
+    }
+    if (!vidno.length || vidno.length > STROP_CENOVEK) {
+      if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
+      oznamCenovky(false);
+      try { window.PK_CENOVKY = { zap: false, kusu: 0, veVyrezu: vidno.length,
+        duvod: vidno.length ? 'nad stropem' : 'nic ve výřezu' }; } catch (e) {}
+      return [];
+    }
+
+    var PORADI = { ok: 0, stred: 1, vys: 2, drazba: 1, nic: 3 };
+    var kandidati = vidno.map(function (d) {
+      var t = cenaNaStitek(d.price);
+      return { d: d, text: t, stupen: stupenCenovky(d) };
+    }).filter(function (k) { return !!k.text; });
+    kandidati.sort(function (x, y) {
+      var a1 = PORADI[x.stupen], b1 = PORADI[y.stupen];
+      if (a1 !== b1) return a1 - b1;
+      return (x.d.price || 0) - (y.d.price || 0);
+    });
+
+    var obsazeno = [];
+    if (shluky && shluky.length) {
+      for (var sh = 0; sh < shluky.length; sh++) {
+        var bodS;
+        try { bodS = map.latLngToContainerPoint([shluky[sh].lat, shluky[sh].lng]); } catch (e) { continue; }
+        var vel = velikostOdznaku(shluky[sh].cleny.length) / 2;
+        obsazeno.push({ x1: bodS.x - vel, x2: bodS.x + vel, y1: bodS.y - vel, y2: bodS.y + vel });
+      }
+    }
+
+    var rozmer = null;
+    try { rozmer = map.getSize(); } catch (e) { rozmer = null; }
+    try {
+      var obal = map.getContainer();
+      var plocha = obal && obal.parentNode;
+      if (plocha && plocha.querySelectorAll) {
+        var rObal = obal.getBoundingClientRect();
+        var plove = plocha.querySelectorAll('.kraj-hint, .kraj-head, .map-nastroj, .leaflet-control');
+        for (var pi = 0; pi < plove.length; pi++) {
+          var rp = plove[pi].getBoundingClientRect();
+          if (!rp.width || !rp.height) continue;
+          obsazeno.push({ x1: rp.left - rObal.left - 4, x2: rp.right - rObal.left + 4,
+            y1: rp.top - rObal.top - 4, y2: rp.bottom - rObal.top + 4 });
+        }
+      }
+    } catch (e) {   }
+    function uvnitrMapy(bx) {
+      if (!rozmer) return true;
+      return bx.x1 >= 4 && bx.y1 >= 4 && bx.x2 <= rozmer.x - 4 && bx.y2 <= rozmer.y - 4;
+    }
+    var ozna = [];
+    for (var j = 0; j < kandidati.length; j++) {
+      var k = kandidati[j];
+      var bod;
+      try { bod = map.latLngToContainerPoint([k.d.lat, k.d.lng]); } catch (e) { continue; }
+      var sir = k.text.length * 6.4 + 18, vys = 22;
+
+      function boxVe(nahore, posun) {
+        var x = bod.x + (posun || 0);
+        return nahore
+          ? { x1: x - sir / 2 - 2, x2: x + sir / 2 + 2,
+              y1: bod.y - vys * 1.28 - 2, y2: bod.y - vys * 0.28 + 2 }
+          : { x1: x - sir / 2 - 2, x2: x + sir / 2 + 2,
+              y1: bod.y + vys * 0.3 - 2, y2: bod.y + vys * 1.3 + 2 };
+      }
+      function volno(bx) {
+        for (var o = 0; o < obsazeno.length; o++) {
+          var q = obsazeno[o];
+          if (bx.x1 < q.x2 && bx.x2 > q.x1 && bx.y1 < q.y2 && bx.y2 > q.y1) return false;
+        }
+        return true;
+      }
+      function sedi(bx) { return uvnitrMapy(bx) && volno(bx); }
+
+      var POLOHY = [[true, 0], [false, 0], [true, -24], [true, 24], [false, -24], [false, 24]];
+      var nahore = true, posun = 0, box = null;
+      for (var pq = 0; pq < POLOHY.length; pq++) {
+        var zk = boxVe(POLOHY[pq][0], POLOHY[pq][1]);
+        if (!sedi(zk)) continue;
+        nahore = POLOHY[pq][0]; posun = POLOHY[pq][1]; box = zk; break;
+      }
+      if (!box) continue;
+      var mk = vyrobCenovku(k.d, nahore, posun);
+      if (!mk) continue;
+      obsazeno.push(box);
+      cenovkyLayer.addLayer(mk);
+      ozna.push(k.d);
+    }
+    if (!map.hasLayer(cenovkyLayer)) cenovkyLayer.addTo(map);
+    oznamCenovky(ozna.length > 0);
+
+    try {
+      window.PK_CENOVKY = { zap: true, kusu: ozna.length, veVyrezu: vidno.length,
+
+        skryto: vidno.length - ozna.length,
+        prah: PRAH_CENOVEK, strop: STROP_CENOVEK,
+        stupne: ozna.map(function (x) { return stupenCenovky(x); }) };
+    } catch (e) {}
+    return ozna;
+  }
   var lastSingles = [];
   var lastShluky = [];
 
@@ -2302,6 +2492,7 @@
     vis.forEach(function (d) { dotLayer.addLayer(markers[d._id]); });
 
     if (dotsLocked) {
+      renderCenovky(null);
       lastSingles = vis; lastShluky = []; lastCleny = [];
       var podleKraje = {};
       for (var ki = 0; ki < vis.length; ki++) {
@@ -2344,10 +2535,23 @@
       ? v.samotne.concat(vis.filter(function (d) { return d._gkraj !== selectedKraj; }))
       : v.samotne;
     lastShluky = v.shluky;
+
+    var sCenovkou = renderCenovky(lastSingles, v.shluky);
+    for (var qi = 0; qi < sCenovkou.length; qi++) {
+      var mq = markers[sCenovkou[qi]._id];
+      if (mq && dotLayer.hasLayer(mq)) dotLayer.removeLayer(mq);
+    }
     lastCleny = [];
     for (var ci = 0; ci < v.shluky.length; ci++) {
       var cs = v.shluky[ci];
       for (var cj = 0; cj < cs.cleny.length; cj++) lastCleny.push({ d: cs.cleny[cj], s: cs });
+    }
+
+    if (cenovkyZap) {
+      for (var cq = 0; cq < lastCleny.length; cq++) {
+        var mc = markers[lastCleny[cq].d._id];
+        if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
+      }
     }
     v.shluky.forEach(function (s) { shlukLayer.addLayer(vyrobShluk(s)); });
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
@@ -2832,14 +3036,15 @@
     });
 
     var kruh = L.circle([start.lat, start.lng], {
-      radius: km * 1000, renderer: L.svg(), color: '#8A5512', weight: 3, opacity: 1,
-      dashArray: '9 6', fillColor: '#8A5512', fillOpacity: 0.12, interactive: false
+      radius: km * 1000, renderer: L.svg(), color: barvaOkruhu(), weight: 3, opacity: 1,
+      dashArray: '9 6', fillColor: barvaOkruhu(), fillOpacity: 0.1, interactive: false
     }).addTo(m);
 
     var vybraneMisto = { lat: start.lat, lng: start.lng };
 
     var VM_PIN = '<svg viewBox="-14 -36 28 38" width="28" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
-      '<path d="M0 0C-7 -12 -12 -18 -12 -25 A12 12 0 1 1 12 -25 C12 -18 7 -12 0 0Z" fill="#8A5512"' +
+
+      '<path d="M0 0C-7 -12 -12 -18 -12 -25 A12 12 0 1 1 12 -25 C12 -18 7 -12 0 0Z" fill="' + barvaOkruhu() + '"' +
       ' stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="-25" r="4.6" fill="#fff"/></svg>';
     var znacka = L.marker([start.lat, start.lng], {
 
@@ -3451,6 +3656,14 @@
     });
     if (urgentN) lh += '<span class="lg-item lg-urgent"><span class="lg-dot lg-ring"></span>končí do ' + DNI_KONCI + ' dní</span>';
 
+    if (cenovkyZap) {
+      lh += '<span class="lg-sek">Cenovky</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>Výhodná cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>Průměrná cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>Vyšší cena</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-nic"></span>bez srovnání</span>';
+    }
+
     legendEl.innerHTML = lh ? (nadpisLegendy(false) + lh) : '';
   }
   prekresliLegendu();
@@ -3509,6 +3722,8 @@
 
   function dotRadiusForZoom() {
     var z = map.getZoom();
+
+    if (z >= PRAH_CENOVEK) return 6;
 
     return Math.max(3.6, Math.min(16, 3.6 + (z - 8) * 1.5));
   }
@@ -6483,8 +6698,7 @@
     okruhPodpis = podpis;
     if (okruhKruh) { map.removeLayer(okruhKruh); okruhKruh = null; }
     if (!podpis) return;
-    var barva = (window.PKKarta && window.PKKarta.tokenBarva)
-      ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
+    var barva = barvaOkruhu();
     okruhKruh = L.circle([okruhStred.lat, okruhStred.lng], {
       radius: dotazFiltr.okruh * 1000, pane: 'overlayPane', interactive: false,
       color: barva, weight: 1.6, opacity: 0.8,
@@ -6503,8 +6717,8 @@
     var km = mojeMisto.km || 10;
     mistoKruh = L.circle([mojeMisto.lat, mojeMisto.lng], {
       radius: km * 1000, pane: 'overlayPane', interactive: false,
-      color: '#8A5512', weight: 1.6, opacity: 0.7, dashArray: '6 5',
-      fillColor: '#8A5512', fillOpacity: 0.07
+      color: barvaOkruhu(), weight: 1.6, opacity: 0.7, dashArray: '6 5',
+      fillColor: barvaOkruhu(), fillOpacity: 0.07
     }).addTo(map);
     mistoZnacka = L.marker([mojeMisto.lat, mojeMisto.lng], {
       icon: L.divIcon({ className: 'pk-misto-wrap', html: '<span class="pk-misto"></span>',
