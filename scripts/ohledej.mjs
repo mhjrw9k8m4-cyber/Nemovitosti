@@ -434,6 +434,10 @@ async function main() {
     }
     for (const r of vypisNalezy(v.text, NAJDI)) console.log(r);
     for (const r of vypisDatove(v.datove)) console.log(r);
+    if (v.tvaryObrazku && v.tvaryObrazku.length) {
+      console.log('TVARY ADRES OBRÁZKŮ (čísla zaměněna za <číslo>):');
+      for (const t of v.tvaryObrazku) console.log(`  ${t.kolik}×  ${t.vzor}`);
+    }
     if (v.tvaryOdkazu && v.tvaryOdkazu.length) {
       console.log('TVARY ADRES NA TOMTO WEBU (čísla zaměněna za <číslo>):');
       for (const t of v.tvaryOdkazu) console.log(`  ${t.kolik}×  ${t.vzor}`);

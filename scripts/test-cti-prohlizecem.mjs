@@ -38,7 +38,8 @@ const SKRIPT = `document.getElementById('t').textContent = ${JSON.stringify(VETA
    stránky se čtečka napsat nedá — zjistit se ale dá, ODKUD si ta
    stránka data bere, a to je právě adresa, kterou čtečka potřebuje. */
 const APLIKACE = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Aplikace</title></head>
-<body><div id="v">Načítám…</div><img src="/logo.svg" alt=""><script>
+<body><div id="v">Načítám…</div><img src="/logo.svg" alt="">
+<img src="/media/snippet/180241.jpg" alt=""><img src="/media/snippet/180242.jpg" alt=""><script>
 fetch('/api/nabidky').then((r) => r.json()).then((d) => {
   document.getElementById('v').textContent = 'nabídek: ' + d.pocet;
 });
@@ -66,6 +67,9 @@ const server = http.createServer((req, res) => {
   if (req.url === '/api/nabidky') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"pocet":3}'); }
   if (req.url === '/api/hledej') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"polozky":[]}'); }
   if (req.url === '/logo.svg') { res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end('<svg xmlns="http://www.w3.org/2000/svg"/>'); }
+  /* Dvě fotky, jejichž adresa se liší jen číslem — na nich se měří,
+     že se obrázky zapisují jako TVAR, ne jako seznam kusů. */
+  if (/^\/media\/snippet\/\d+\.jpg$/.test(req.url)) { res.writeHead(200, { 'content-type': 'image/jpeg' }); return res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9])); }
   res.writeHead(404); res.end('nic');
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -187,6 +191,18 @@ pravda('prázdný seznam se do nálezu nezapíše',
       JSON.stringify(post));
     pravda('u GET se tělo nepředstírá',
       (d.find((o) => /\/api\/nabidky$/.test(o.url)) || {}).telo === null, JSON.stringify(d));
+    /* OBRÁZKY ZVLÁŠŤ. Zdroj, který fotky má, je musí mít na nějaké
+       adrese — a ta se jinak než posloucháním nezjistí (OK dražby
+       vrátí v API jen čísla snippetů). Měří se, že se obrázky
+       vypisují, že se slévají do TVARU a že se nepletou mezi data. */
+    const ob = v.tvaryObrazku || [];
+    pravda('obrázky se zapíšou zvlášť, jako tvar adresy',
+      ob.some((o) => /\/media\/snippet\/<číslo>\.jpg$/.test(o.vzor)), JSON.stringify(ob));
+    pravda('a dvě fotky téhož tvaru se slijí do jednoho řádku s počtem',
+      (ob.find((o) => /\/media\/snippet\/<číslo>\.jpg$/.test(o.vzor)) || {}).kolik === 2,
+      JSON.stringify(ob));
+    pravda('a mezi datové odpovědi se nepřidaly',
+      !d.some((o) => /media\/snippet/.test(o.url)), JSON.stringify(d));
     const radky = vypisDatove(d).join('\n');
     pravda('a výpis tu adresu ukáže člověku', /\/api\/nabidky/.test(radky), radky);
     pravda('a u POST ukáže i tělo dotazu', /tělo dotazu: .*"druh":"pozemek"/.test(radky), radky);

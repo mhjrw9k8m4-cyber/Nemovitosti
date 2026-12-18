@@ -125,17 +125,35 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
   const DATOVY_TYP = /json|csv|xml|text\/plain/i;
   const NENI_DATO = /^image\//i;
   const STROP_DATOVYCH = 12;
+  /* OBRÁZKY SE ZAPISUJÍ ZVLÁŠŤ — PROTOŽE JE TAKY POTŘEBUJEME NAJÍT.
+     Přidáno 18. 12. 2026. Z 226 nabídek bez fotky jich 225 je ze
+     zdrojů, kde fotky na webu JSOU, jen nevíme, na jaké adrese: třeba
+     OK dražby mají v odpovědi API `imageSnippets` jen s čísly, a to,
+     jak z čísla vznikne adresa obrázku, se dá zjistit jedině tím, že
+     se člověk podívá, co si stránka stahuje. Dřív to sonda zahazovala
+     (a správně — mezi „datové" to nepatří), takže zbývalo hádat.
+     Zapisují se TVARY adres, ne tři sta konkrétních obrázků. */
+  const STROP_OBRAZKU = 10;
   return {
     async vykresli(url) {
       ctx.__host = new URL(url).hostname;
       zablokovano = 0; cizich = 0; cizinci.clear(); zakazane.clear();
       const datove = [];
+      const obrazky = new Map();
       const page = await ctx.newPage();
       page.on('response', (odp) => {
         try {
           const typ = odp.headers()['content-type'] || '';
           const u = odp.url();
-          if (!DATOVY_TYP.test(typ) || NENI_DATO.test(typ)) return;
+          if (NENI_DATO.test(typ)) {
+            /* Týž tvar jako u odkazů: čísla pryč, ať je vidět vzor. */
+            const vzor = u.replace(/\?.*$/, '').replace(/\d{2,}/g, '<číslo>');
+            if (obrazky.size < STROP_OBRAZKU || obrazky.has(vzor)) {
+              obrazky.set(vzor, (obrazky.get(vzor) || 0) + 1);
+            }
+            return;
+          }
+          if (!DATOVY_TYP.test(typ)) return;
           if (datove.length >= STROP_DATOVYCH) return;
           /* A ZPŮSOB I TĚLO DOTAZU. Naměřeno 4. 11. u ÚZSVM: na nalezené
              adrese `/api/Property/List` vrátí GET rovnou HTTP 405 —
@@ -175,6 +193,8 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
           .sort((a, b) => b[1] - a[1]).slice(0, 15).map(([vzor, kolik]) => ({ vzor, kolik }));
         return {
           html, text, zablokovano, cizich, datove, tvaryOdkazu,
+          tvaryObrazku: [...obrazky.entries()].sort((x, y) => y[1] - x[1])
+            .map(([vzor, kolik]) => ({ vzor, kolik })),
           cizinci: nejcastejsi(cizinci), zakazane: nejcastejsi(zakazane),
         };
       } finally { await page.close().catch(() => {}); }
