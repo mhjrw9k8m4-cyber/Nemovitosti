@@ -207,6 +207,16 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
               let chyba = null;
               try { await e.click({ timeout: 5000 }); }
               catch (x) { chyba = (x && x.message ? x.message : String(x)).split('\n')[0].slice(0, 120); }
+              /* A POČKAT, I KDYŽ SÍŤ UŽ MLČÍ. Naměřeno 18. 12. na SPÚ:
+                 po klepnutí stálo ve vykresleném textu „Načítání
+                 nabídek…" a mezi datovými odpověďmi nic — dotaz se
+                 vypravil AŽ POTOM, co networkidle dohlásilo klid.
+                 Prohlížeč totiž hlásí klid od posledního požadavku, ne
+                 od chvíle, kdy aplikace dopočítá, že nějaký udělá.
+                 Dvě vteřiny navíc a pak znovu na klid: levnější než
+                 ohledání, které skončí u „načítá se". */
+              await page.waitForLoadState('networkidle', { timeout: casLimit }).catch(() => {});
+              await page.waitForTimeout(2000);
               await page.waitForLoadState('networkidle', { timeout: casLimit }).catch(() => {});
               klepnuto.push(chyba ? { popis, chyba } : { popis });
             }
