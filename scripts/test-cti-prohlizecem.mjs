@@ -39,7 +39,8 @@ const SKRIPT = `document.getElementById('t').textContent = ${JSON.stringify(VETA
    stránka data bere, a to je právě adresa, kterou čtečka potřebuje. */
 const APLIKACE = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Aplikace</title></head>
 <body><div id="v">Načítám…</div><img src="/logo.svg" alt="">
-<img src="/media/snippet/180241.jpg" alt=""><img src="/media/snippet/180242.jpg" alt=""><script>
+<img src="/media/snippet/180241.jpg" alt=""><img src="/media/snippet/180242.jpg" alt="">
+<img src="/opt/image?url=/fotky/77.jpg&amp;w=640" alt=""><script>
 fetch('/api/nabidky').then((r) => r.json()).then((d) => {
   document.getElementById('v').textContent = 'nabídek: ' + d.pocet;
 });
@@ -70,6 +71,8 @@ const server = http.createServer((req, res) => {
   /* Dvě fotky, jejichž adresa se liší jen číslem — na nich se měří,
      že se obrázky zapisují jako TVAR, ne jako seznam kusů. */
   if (/^\/media\/snippet\/\d+\.jpg$/.test(req.url)) { res.writeHead(200, { 'content-type': 'image/jpeg' }); return res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9])); }
+  /* Obrázek přes optimalizátor: skutečná adresa je až v dotazu. */
+  if (/^\/opt\/image\?/.test(req.url)) { res.writeHead(200, { 'content-type': 'image/jpeg' }); return res.end(Buffer.from([0xff, 0xd8, 0xff, 0xd9])); }
   res.writeHead(404); res.end('nic');
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -201,6 +204,11 @@ pravda('prázdný seznam se do nálezu nezapíše',
     pravda('a dvě fotky téhož tvaru se slijí do jednoho řádku s počtem',
       (ob.find((o) => /\/media\/snippet\/<číslo>\.jpg$/.test(o.vzor)) || {}).kolik === 2,
       JSON.stringify(ob));
+    /* A DOTAZ ZŮSTANE. Bez něj je z „/_next/image?url=…" jen
+       „/_next/image" a adresa fotky se z ohledání nedozvíme — přesně
+       na tom ztroskotalo první ostré ohledání OK dražeb. */
+    pravda('a u obrázku přes optimalizátor zůstane i dotaz s adresou',
+      ob.some((o) => /\/opt\/image\?url=\/fotky\/<číslo>\.jpg/.test(o.vzor)), JSON.stringify(ob));
     pravda('a mezi datové odpovědi se nepřidaly',
       !d.some((o) => /media\/snippet/.test(o.url)), JSON.stringify(d));
     const radky = vypisDatove(d).join('\n');

@@ -146,8 +146,13 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
           const typ = odp.headers()['content-type'] || '';
           const u = odp.url();
           if (NENI_DATO.test(typ)) {
-            /* Týž tvar jako u odkazů: čísla pryč, ať je vidět vzor. */
-            const vzor = u.replace(/\?.*$/, '').replace(/\d{2,}/g, '<číslo>');
+            /* Týž tvar jako u odkazů: čísla pryč, ať je vidět vzor.
+               DOTAZ ZŮSTÁVÁ. Zahazoval se — a hned na prvním ostrém
+               ohledání (OK dražby) z toho zbylo „/_next/image", což
+               je jen optimalizátor obrázků a skutečná adresa fotky
+               stojí právě v tom dotazu (?url=…). Čísla se maskují
+               i v něm, takže je to pořád tvar, ne výpis souborů. */
+            const vzor = u.replace(/\d{2,}/g, '<číslo>').slice(0, 200);
             if (obrazky.size < STROP_OBRAZKU || obrazky.has(vzor)) {
               obrazky.set(vzor, (obrazky.get(vzor) || 0) + 1);
             }
