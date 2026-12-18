@@ -683,14 +683,41 @@
 
     /* Vysvětlivka u přepočtené ceny za metr — kurzívou, menší, pod číslem:
        je to poznámka k údaji, ne další údaj. */
-    /* SOUKROMÁ POZNÁMKA (js/poznamky.js). Vypadá jako papír na stole,
-       ne jako formulář: nic se neodesílá a není co potvrzovat. */
+    /* SOUKROMÁ POZNÁMKA (js/poznamky.js).
+       MĚLA VYPADAT JAKO PAPÍR NA STOLE, NE JAKO FORMULÁŘ — stálo tu, že
+       „nic se neodesílá a není co potvrzovat". Obojí přestalo platit:
+       přihlášenému se poznámka ukládá na účet, a hlavně majitel
+       18. 12. 2026 napsal, že u psaní poznámky „není žádné tlačítko ani
+       potvrzení, abych doopravdy věděl, že se to uložilo". Papír na
+       stole tedy zůstává, ale s tlačítkem a se stavem POD políčkem,
+       kde se píše — ne nad ním, kam na telefonu při psaní není vidět. */
     .pz-pozn-box{margin-top:20px; padding:16px; border:1px solid var(--line);
       border-radius:var(--r-plocha); background:var(--plocha-karta); box-shadow:var(--e1);}
     .pz-pozn-hlava{display:flex; align-items:baseline; gap:8px; margin-bottom:8px;}
     .pz-pozn-hlava h2{font-size:16px; margin:0;}
-    .pz-pozn-stav{margin-left:auto; font-size:12px; color:var(--muted);}
+    .pz-pozn-stav{font-size:13px; color:var(--muted);}
     .pz-pozn-stav.chyba{color:var(--c-exekuce);}
+    /* Chvilková zelená po uložení. Trvalá by zevšedněla a byl by z ní
+       zase jen text, který nikdo nečte. */
+    .pz-pozn-stav.hotovo{color:var(--c-ok-ink); font-weight:600;}
+    .pz-pozn-akce{display:flex; align-items:center; gap:12px; margin-top:12px;}
+    .pz-pozn-ulozit{display:inline-flex; align-items:center; gap:8px; height:44px;
+      padding:0 20px; border:0; border-radius:var(--r-ovladani);
+      background:var(--plocha-znacka); color:#fff; font:inherit; font-size:14px;
+      font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent;
+      box-shadow:var(--e1); transition:var(--prechod);}
+    .pz-pozn-ulozit:hover:not(:disabled){box-shadow:var(--e2); filter:brightness(1.06);}
+    .pz-pozn-ulozit:active:not(:disabled){transform:translateY(1px);}
+    /* VYPNUTÉ TLAČÍTKO JE TU ODPOVĚĎ, NE ZÁVADA: čte se na něm „Uloženo"
+       a znamená to, že není co ukládat. Proto nevypadá jako rozbité
+       (0,4 průhlednosti), ale jako klidné: obrys a fajfka ve značkové
+       barvě. Kurzor `default` říká totéž bez písmena. */
+    .pz-pozn-ulozit:disabled{background:var(--plocha-karta); color:var(--text);
+      border:1.5px solid var(--line-ui); box-shadow:none; cursor:default;}
+    .pz-pozn-ulozit:disabled svg{color:var(--c-ok-ink);}
+    /* Fajfka svítí jen u stavu „Uloženo“ — viz srovnejTlacitko(). */
+.pz-pozn-ulozit svg{display:none; width:var(--ik-xs); height:var(--ik-xs); color:#fff;}
+.pz-pozn-ulozit.je-ulozeno svg{display:block;}
     /* Políčko na poznámku je pole — tedy --r-ovladani, ne --r-sm. */
     .pz-pozn-pole{display:block; width:100%; min-height:88px; padding:8px 12px;
       border:1px solid var(--line-ui); border-radius:var(--r-ovladani);

@@ -113,6 +113,8 @@ const TEXT = 'Rozbitý plot u severní hranice ' + ZNACKA + ', majitel volal zp�
   await sitUtichla(p);
   const po = await p.evaluate(() => ({
     stav: document.querySelector('#pz-pozn-stav').textContent.trim(),
+    tlacitko: (document.querySelector('#pz-pozn-ulozit') || {}).textContent || '',
+    vypnuto: !!(document.querySelector('#pz-pozn-ulozit') || {}).disabled,
     ulozeno: (() => { try {
       const z = JSON.parse(localStorage.getItem('pk_poznamky_v1') || '{}');
       const k = Object.keys(z)[0];
@@ -120,7 +122,22 @@ const TEXT = 'Rozbitý plot u severní hranice ' + ZNACKA + ', majitel volal zp�
     } catch (e) { return 'chyba'; } })(),
   }));
   pravda('napsaná poznámka se uloží', po.ulozeno === TEXT, `uloženo: „${po.ulozeno}"`);
-  pravda('a člověk se dozví, že je uloženo', /uložen/i.test(po.stav), `stav: „${po.stav}"`);
+  /* MUSÍ TO BÝT VIDĚT TAM, KDE SE PÍŠE (18. 12. 2026).
+     Majitel: „u přidat poznámku není žádné tlačítko ani potvrzení nebo
+     uložení, abych doopravdy věděl, že se to uložilo." Do té doby to
+     hlásila jen šedá dvanáctka NAD políčkem — na telefonu při psaní
+     mimo obraz. Hlídá se proto obojí: že tlačítko pod políčkem je
+     a po uložení na něm stojí „Uloženo" (a je vypnuté, protože není co
+     ukládat), a že stav vedle něj řekne KDY — ne podruhé totéž slovo. */
+  pravda('a tlačítko pod políčkem hlásí „Uloženo"',
+    /Uloženo/.test(po.tlacitko) && po.vypnuto,
+    `na tlačítku: „${po.tlacitko.trim()}", vypnuté: ${po.vypnuto}`);
+  pravda('a vedle něj stojí, kdy se uložilo', /\d{1,2}:\d{2}/.test(po.stav), `stav: „${po.stav}"`);
+  /* „pozemek přidán k uloženým" se tu nepočítá: to je o SEZNAMU
+     uložených pozemků, ne druhé hlášení o uložení poznámky. Zakázané
+     je samotné „uloženo/uložena" vedle tlačítka, na kterém to stojí. */
+  pravda('a neopakuje se u toho dvakrát totéž slovo',
+    !/\buložen[oa]\b/i.test(po.stav), `stav: „${po.stav}" vedle tlačítka „${po.tlacitko.trim()}"`);
   // a hlavně: neodešla ven
   pravda('a NEODEŠLA ven ze zařízení (nepřihlášený)', odeslano.length === 0,
     'poznámka se objevila v požadavku na: ' + odeslano.slice(0, 2).join(', '));
@@ -142,6 +159,26 @@ const TEXT = 'Rozbitý plot u severní hranice ' + ZNACKA + ', majitel volal zp�
   }));
   pravda('vymazaná poznámka se smaže', prazdno.klicu === 0, `klíčů: ${prazdno.klicu}`);
   pravda('a neříká se u toho „uloženo"', /smaz/i.test(prazdno.stav), `stav: „${prazdno.stav}"`);
+  /* A TLAČÍTKO MUSÍ OPRAVDU UKLÁDAT, ne jen svítit. Napíše se text,
+     NEodejde se z pole (to by uložilo samo) a klepne se na tlačítko —
+     uložit to musí ono. Hlídá se i závod, kvůli kterému by to jinak
+     udělal `blur` a na klepnutí by nezbylo nic k potvrzení. */
+  const RUCNE = 'Tohle ukládám tlačítkem.';
+  await p.fill('#pz-pozn-text', RUCNE);
+  await p.click('#pz-pozn-ulozit');
+  await poznamkaUlozena(p, /Uloženo/);
+  const rucne = await p.evaluate(() => ({
+    tlacitko: (document.querySelector('#pz-pozn-ulozit') || {}).textContent || '',
+    ulozeno: (() => { try {
+      const z = JSON.parse(localStorage.getItem('pk_poznamky_v1') || '{}');
+      const k = Object.keys(z)[0];
+      return k ? z[k].text : null;
+    } catch (e) { return 'chyba'; } })(),
+  }));
+  pravda('tlačítko poznámku opravdu uloží', rucne.ulozeno === RUCNE, `uloženo: „${rucne.ulozeno}"`);
+  pravda('a po uložení na něm stojí „Uloženo"', /Uloženo/.test(rucne.tlacitko),
+    `na tlačítku: „${rucne.tlacitko.trim()}"`);
+
   pravda('nic se u toho nerozbilo', chybyJs.length === 0, chybyJs.join(' | '));
   await ctx.close();
 }

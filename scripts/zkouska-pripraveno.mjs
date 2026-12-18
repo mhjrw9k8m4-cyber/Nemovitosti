@@ -52,13 +52,19 @@ export function pripravenoVypis(p, strop = STROP) {
   return pripravenoKdyz(p, () => !!document.querySelector('.opp-item'), null, strop);
 }
 
-/* ULOŽENÍ POZNÁMKY. Viditelná značka je `#pz-pozn-stav`: „uloženo",
-   „smazáno", nebo věta o chybě. Čeká se na ni místo na prodlevu
-   ukládání (600 ms po psaní, hned při odchodu z pole). */
+/* ULOŽENÍ POZNÁMKY. Čeká se na viditelnou značku místo na prodlevu
+   ukládání (600 ms po psaní, hned při odchodu z pole).
+   ZNAČKY JSOU OD 18. 12. DVĚ a dívá se na obě dohromady: stav
+   (`#pz-pozn-stav`) nese čas posledního uložení nebo větu o chybě,
+   a hotovo hlásí TLAČÍTKO (`#pz-pozn-ulozit`), na kterém se po uložení
+   čte „Uloženo". Rozdělilo se to proto, že obě místa říkala totéž slovo
+   a jedno z nich pak nikdo nečetl; hlídat se musí pořád obojí. */
 export function poznamkaUlozena(p, vzor = /uložen|smazán/i, strop = 10000) {
   return pripravenoKdyz(p, (v) => {
     const el = document.getElementById('pz-pozn-stav');
-    return !!el && new RegExp(v.zdroj, v.priznaky).test(el.textContent || '');
+    const tl = document.getElementById('pz-pozn-ulozit');
+    const text = ((el && el.textContent) || '') + ' ' + ((tl && tl.textContent) || '');
+    return (!!el || !!tl) && new RegExp(v.zdroj, v.priznaky).test(text);
   }, { zdroj: vzor.source, priznaky: vzor.flags }, strop);
 }
 

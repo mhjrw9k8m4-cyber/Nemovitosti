@@ -288,6 +288,11 @@
      stránky pozemku", našel tabulku diakritiky. */
   // Ikona záložky (uložení pozemku) — výplň řídí CSS podle stavu .on
   var BM_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
+  /* Fajfka u „Uloženo" na poznámce. Kreslí se tady, ne z listu ikon:
+     list (#i-…) ji nemá a kvůli jedné cestě není proč do něj sahat. */
+  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M20 6 9 17l-5-5"/></svg>';
   /* ZNAČKY OVLADAČŮ NAD VÝPISEM.
      Majitel webu: „udělej speciální ikonky u všeho" — každé políčko
      v té řadě má svou značku, aby se od sousedů poznalo dřív, než se
@@ -9128,7 +9133,17 @@
               + (poznTed ? '' : ' hidden')
               + ' placeholder="Proč si ho nechávám…"'
               + ' aria-label="Moje poznámka k pozemku">' + esc(poznTed) + '</textarea>'
-            + '<span class="rv-pozn-stav" id="rv-pozn-stav" role="status"></span>'
+            /* TLAČÍTKO I TADY (18. 12. 2026). Majitel: „u přidat poznámku
+               není žádné tlačítko ani potvrzení nebo uložení, abych
+               doopravdy věděl, že se to uložilo." Ukládá se dál samo,
+               ale je vidět, kdy je hotovo: vypnuté tlačítko s fajfkou
+               čte „Uloženo". Na kartě je menší než na stránce nabídky,
+               protože celá karta má být pořád čitelná. */
+            + '<div class="rv-pozn-akce"' + (poznTed ? '' : ' hidden') + ' id="rv-pozn-akce">'
+              + '<button type="button" class="rv-pozn-ulozit" id="rv-pozn-ulozit" disabled>'
+                + RV_FAJFKA + '<span class="rv-pozn-ulozit-t">Uložit</span></button>'
+              + '<span class="rv-pozn-stav" id="rv-pozn-stav" role="status" aria-live="polite"></span>'
+            + '</div>'
           + '</div>') : '')
       + '</div></article></div>';
     rvChytejPrst();
@@ -9142,13 +9157,17 @@
     var pole = rvPrvek('rv-pozn');
     var vyzva = rvPrvek('rv-pozn-vyzva');
     var stav = rvPrvek('rv-pozn-stav');
+    var akce = rvPrvek('rv-pozn-akce');
+    var ulozit = rvPrvek('rv-pozn-ulozit');
+    var ulozitT = ulozit ? ulozit.querySelector('.rv-pozn-ulozit-t') : null;
     if (!pole || !window.PKPoznamky) return;
     if (vyzva) vyzva.addEventListener('click', function () {
       vyzva.hidden = true;
       pole.hidden = false;
+      if (akce) akce.hidden = false;
       try { pole.focus(); } catch (e) {}
     });
-    var puvodni = pole.value, cas = null;
+    var puvodni = pole.value, cas = null, zhasni = null, prstNaTlacitku = false;
     /* Nová karta, nový list: co přidala poznámka u předchozího pozemku,
        se k tomuhle nevztahuje. */
     rvFavZPoznamky = false;
@@ -9158,9 +9177,21 @@
        (js/pozemek.js), jen tam není co odvolávat; tady ano, viz
        rvFavZPoznamky u rvRozhodni(). JEN JEDNÍM SMĚREM: smazání
        poznámky pozemek z uložených neodebírá. */
+    /* Jediné místo, které rozhoduje o nápisu na tlačítku — ať se nápis
+       a stav nerozejdou. Vypnuté znamená „není co ukládat". */
+    function srovnejTlacitko() {
+      if (!ulozit) return;
+      var zmeneno = pole.value !== puvodni;
+      var jeText = !!pole.value.trim();
+      ulozit.disabled = !zmeneno;
+      ulozit.classList.toggle('je-ulozeno', !zmeneno && jeText);
+      if (ulozitT) ulozitT.textContent = zmeneno
+        ? (jeText ? 'Uložit' : 'Smazat') : (jeText ? 'Uloženo' : 'Uložit');
+    }
+    srovnejTlacitko();
     function uloz() {
       var t = pole.value;
-      if (t === puvodni) return;
+      if (t === puvodni) { srovnejTlacitko(); return; }
       var ok = window.PKPoznamky.uloz(d, t);
       var pridano = false;
       if (ok && t.trim() && !isFav(d)) {
@@ -9170,17 +9201,44 @@
       }
       puvodni = t;
       if (stav) {
+        /* Co tlačítko neřekne. „Uloženo" na něm stojí; vedle má smysl
+           jen to navíc — že pozemek přibyl mezi uložené, že se smazalo,
+           nebo že se to nepovedlo. */
         stav.textContent = ok
-          ? (t.trim() ? (pridano ? 'uloženo · i mezi vaše pozemky' : 'uloženo') : 'smazáno')
+          ? (t.trim() ? (pridano ? 'i mezi vaše pozemky' : '') : 'smazáno')
           : 'nepovedlo se uložit';
+        stav.classList.toggle('hotovo', !!ok);
+        clearTimeout(zhasni);
+        if (ok) zhasni = setTimeout(function () { stav.classList.remove('hotovo'); }, 2600);
       }
+      srovnejTlacitko();
     }
     pole.addEventListener('input', function () {
-      if (stav) stav.textContent = '…';
+      if (stav) { stav.textContent = '…'; stav.classList.remove('hotovo'); }
+      srovnejTlacitko();
       clearTimeout(cas);
       cas = setTimeout(uloz, 600);
     });
-    pole.addEventListener('blur', function () { clearTimeout(cas); uloz(); });
+    /* Dokud je prst na tlačítku, odchod z pole mlčí: pořadí je
+       pointerdown → blur → click, takže by `blur` uložil dřív a na
+       klepnutí by nezbylo nic, co potvrdit. */
+    pole.addEventListener('blur', function () {
+      if (prstNaTlacitku) return;
+      clearTimeout(cas); uloz();
+    });
+    if (ulozit) {
+      ulozit.addEventListener('pointerdown', function (e) {
+        prstNaTlacitku = true; e.stopPropagation();
+      });
+      ulozit.addEventListener('click', function (e) {
+        e.stopPropagation();
+        prstNaTlacitku = false;
+        clearTimeout(cas); uloz();
+      });
+      window.addEventListener('pointerup', function () {
+        setTimeout(function () { prstNaTlacitku = false; }, 0);
+      });
+    }
     /* PSANÍ NENÍ POSOUVÁNÍ KARTY. Bez tohohle by se kartou při psaní
        táhlo a pozemek by odletěl doprostřed věty. */
     ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function (u) {

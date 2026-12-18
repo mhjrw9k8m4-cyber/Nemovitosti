@@ -754,7 +754,16 @@ to{opacity:1;transform:none}
 }
 .rv-pozn{display:block;width:100%;min-height:56px;padding:8px 8px;resize:vertical;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--plocha-jemna);color:var(--text);font:inherit;font-size:14px;line-height:1.5}
 .rv-pozn:focus{border-color:var(--znacka-svetla)}
-.rv-pozn-stav{display:block;min-height:16px;margin-top:4px;font-size:12px;color:var(--muted)}
+.rv-pozn-stav{font-size:12px;color:var(--muted)}
+.rv-pozn-stav.hotovo{color:var(--c-ok-ink);font-weight:700}
+.rv-pozn-akce{display:flex;align-items:center;gap:8px;margin-top:8px}
+.rv-pozn-ulozit{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--plocha-znacka);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rv-pozn-ulozit:disabled{background:none;color:var(--text);border:1px solid var(--line-strong);cursor:default}
+.rv-pozn-ulozit:disabled svg{color:var(--c-ok-ink)}
+.rv-pozn-ulozit svg{display:none;width:var(--ik-xs);height:var(--ik-xs);color:#fff}
+.rv-pozn-ulozit.je-ulozeno svg{display:block}
+@media (hover:none){.rv-pozn-ulozit{min-height:44px}
+}
 .rv-stalo{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:4px 0 0}
 .rv-stalo.uloz{color:var(--c-ok-ink)}
 .rv-stalo.skryj{color:var(--muted)}

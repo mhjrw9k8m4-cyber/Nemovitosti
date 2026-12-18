@@ -43,7 +43,7 @@
   
   <meta name="pk-odlozeny" data-klic="vrstvy" data-src="js/min/mapove-vrstvy.js?v=3aa2d8b2">
   <meta name="pk-odlozeny" data-klic="bpej" data-src="js/min/bpej.js?v=6050e644">
-  <link rel="stylesheet" href="css/pozemek.min.css?v=31d3e647">
+  <link rel="stylesheet" href="css/pozemek.min.css?v=7dfb495c">
   
   <link rel="preload" as="fetch" href="data/model.json" crossorigin>
   <style>#obsah{background:var(--bg)}
@@ -257,8 +257,17 @@ body.pzm-cela-telo{overflow:hidden}
 .pz-pozn-box{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:var(--r-plocha);background:var(--plocha-karta);box-shadow:var(--e1)}
 .pz-pozn-hlava{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
 .pz-pozn-hlava h2{font-size:16px;margin:0}
-.pz-pozn-stav{margin-left:auto;font-size:12px;color:var(--muted)}
+.pz-pozn-stav{font-size:13px;color:var(--muted)}
 .pz-pozn-stav.chyba{color:var(--c-exekuce)}
+.pz-pozn-stav.hotovo{color:var(--c-ok-ink);font-weight:600}
+.pz-pozn-akce{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pz-pozn-ulozit{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:var(--r-ovladani);background:var(--plocha-znacka);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:var(--e1);transition:var(--prechod)}
+.pz-pozn-ulozit:hover:not(:disabled){box-shadow:var(--e2);filter:brightness(1.06)}
+.pz-pozn-ulozit:active:not(:disabled){transform:translateY(1px)}
+.pz-pozn-ulozit:disabled{background:var(--plocha-karta);color:var(--text);border:1.5px solid var(--line-ui);box-shadow:none;cursor:default}
+.pz-pozn-ulozit:disabled svg{color:var(--c-ok-ink)}
+.pz-pozn-ulozit svg{display:none;width:var(--ik-xs);height:var(--ik-xs);color:#fff}
+.pz-pozn-ulozit.je-ulozeno svg{display:block}
 .pz-pozn-pole{display:block;width:100%;min-height:88px;padding:8px 12px;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:var(--plocha-zapustena);color:var(--text);font:inherit;font-size:16px;line-height:1.6;resize:vertical;transition:var(--prechod)}
 .pz-pozn-pole:focus{border-color:var(--znacka-svetla)}
 .pz-pozn-kde{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
@@ -338,7 +347,7 @@ body.pzm-cela-telo{overflow:hidden}
 <script src="js/min/hlidani-logika.js?v=1f0ae1c8"></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Place","name":"Prodej bytu 55 m² — Mjr. Nováka, okres Ostrava-město","description":"Na prodej · 3 990 000 Kč · 55 m² · Mjr. Nováka, okres Ostrava-město. Poloha na mapě, srovnání s obvyklou cenou a odkaz do katastru.","url":"https://www.parcelaka.cz/pozemek-ostrava-mesto-mjr-novaka-1xo4nbh.html","address":{"@type":"PostalAddress","addressLocality":"Mjr. Nováka","addressRegion":"Ostrava-město","addressCountry":"CZ"},"geo":{"@type":"GeoCoordinates","latitude":49.78165,"longitude":18.26935},"additionalProperty":{"@type":"QuantitativeValue","name":"Výměra","value":55,"unitCode":"MTK"},"makesOffer":{"@type":"Offer","price":3990000,"priceCurrency":"CZK","url":"https://www.parcelaka.cz/pozemek-ostrava-mesto-mjr-novaka-1xo4nbh.html","itemOffered":{"@type":"Place","name":"Prodej bytu 55 m² — Mjr. Nováka, okres Ostrava-město"},"availability":"https://schema.org/InStock"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pozemky","item":"https://www.parcelaka.cz/"},{"@type":"ListItem","position":2,"name":"Pozemky podle okresů","item":"https://www.parcelaka.cz/pozemky-podle-okresu.html"},{"@type":"ListItem","position":3,"name":"Moravskoslezský kraj","item":"https://www.parcelaka.cz/pozemky-moravskoslezsky-kraj.html"},{"@type":"ListItem","position":4,"name":"Okres Ostrava-město","item":"https://www.parcelaka.cz/pozemky-okres-ostrava-mesto.html"},{"@type":"ListItem","position":5,"name":"Prodej bytu 55 m² — Mjr. Nováka, okres Ostrava-město","item":"https://www.parcelaka.cz/pozemek-ostrava-mesto-mjr-novaka-1xo4nbh.html"}]}]</script>
 <script>window.PK_POZEMEK={"k":"Mjr. Nováka|—|Ostrava-město|49.782|18.269","ll":[49.78165,18.26935],"v":55,"c":3990000,"r":"data/okres/ostrava-mesto.json","u":"1o0o6m3","ch":{"Stavební / zastavěná":{"ch":35,"z":181,"n":216},"Lesní pozemek":{"ch":17,"z":24,"n":66},"Ostatní plocha":{"ch":65,"z":76,"n":113},"Jiný pozemek":{"ch":19,"z":1058,"n":1476},"Orná půda":{"ch":16,"z":446,"n":472},"Louka / travní porost":{"ch":20,"z":252,"n":276},"Vinice / sad":{"ch":38,"z":28,"n":38},"Zahrada":{"ch":72,"z":3,"n":42}}};</script>
-<script src="js/min/pozemek.js?v=e3531ec5"></script>
+<script src="js/min/pozemek.js?v=79ed2ece"></script>
 
 <script>/* Vercel Web Analytics: skript dodává až Vercel, jinde neexistuje a končí
    chybou 404 v konzoli. Dřív se vkládal všude kromě github.io — jenže veřejný

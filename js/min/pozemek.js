@@ -263,6 +263,10 @@
   var CLOCK_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hodiny"/></svg>';
   var HEART_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
   var POZN_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-poznamka"/></svg>';
+
+  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M20 6 9 17l-5-5"/></svg>';
   var SHARE_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sdilet"/></svg>';
 
   function pzPopisInzerentaHtml(d) {
@@ -1394,12 +1398,17 @@
       '<section class="pz-pozn-box" aria-labelledby="pz-pozn-nadpis">' +
         '<div class="pz-pozn-hlava">' +
           '<h2 id="pz-pozn-nadpis">Moje poznámka</h2>' +
-          '<span class="pz-pozn-stav" id="pz-pozn-stav" role="status" aria-live="polite"></span>' +
         '</div>' +
 
         '<textarea id="pz-pozn-text" class="pz-pozn-pole" rows="3" maxlength="2000" ' +
           'placeholder="Co jste tu viděli — příjezd, sousedi, co říkal majitel…" ' +
           'aria-labelledby="pz-pozn-nadpis" aria-describedby="pz-pozn-kde"></textarea>' +
+
+        '<div class="pz-pozn-akce">' +
+          '<button type="button" class="pz-pozn-ulozit" id="pz-pozn-ulozit" disabled>' +
+            FAJFKA_SVG + '<span class="pz-pozn-ulozit-t">Uložit poznámku</span></button>' +
+          '<span class="pz-pozn-stav" id="pz-pozn-stav" role="status" aria-live="polite"></span>' +
+        '</div>' +
 
         '<p class="pz-pozn-kde" id="pz-pozn-kde"></p>' +
       '</section>' +
@@ -1502,16 +1511,54 @@
       poznEl.value = global.PKPoznamky.text(d);
       var puvodni = poznEl.value;
       var cas = null;
-      function rekni(t, chyba) {
-        if (!stavEl) return;
-        stavEl.textContent = t;
-        stavEl.classList.toggle('chyba', !!chyba);
-      }
-      if (puvodni) rekni('uloženo');
+      var prstNaTlacitku = false;
+      var ulozitEl = document.getElementById('pz-pozn-ulozit');
+      var ulozitT = ulozitEl ? ulozitEl.querySelector('.pz-pozn-ulozit-t') : null;
+      var zhasni = null;
+      function rekni(t, chyba, hotovo) {
+        if (stavEl) {
+          stavEl.textContent = t;
+          stavEl.classList.toggle('chyba', !!chyba);
 
-      function ulozTed() {
+          stavEl.classList.toggle('hotovo', !!hotovo);
+          if (hotovo) {
+            clearTimeout(zhasni);
+            zhasni = setTimeout(function () { stavEl.classList.remove('hotovo'); }, 2600);
+          }
+        }
+        srovnejTlacitko();
+      }
+
+      function srovnejTlacitko() {
+        if (!ulozitEl) return;
+        var zmeneno = poznEl.value !== puvodni;
+        var jeText = !!poznEl.value.trim();
+        ulozitEl.disabled = !zmeneno;
+
+        ulozitEl.classList.toggle('je-ulozeno', !zmeneno && jeText);
+        if (ulozitT) ulozitT.textContent = zmeneno
+          ? (jeText ? 'Uložit poznámku' : 'Smazat poznámku')
+          : (jeText ? 'Uloženo' : 'Uložit poznámku');
+      }
+
+      function kdy() {
+        var h = new Date();
+        return 'naposledy v ' + h.getHours() + ':' + String(h.getMinutes()).padStart(2, '0');
+      }
+
+      if (puvodni) rekni('');
+      srovnejTlacitko();
+
+      function ulozTed(rucne) {
         var t = poznEl.value;
-        if (t === puvodni) return;
+        if (t === puvodni) {
+
+          if (rucne === true) {
+            rekni(t.trim() ? kdy() : 'nic tu není', false, !!t.trim());
+            toast(t.trim() ? 'Poznámka je uložená' : 'Poznámka je prázdná');
+          }
+          return;
+        }
         var ok = global.PKPoznamky.uloz(d, t);
         var pridano = false;
         if (ok && t.trim() && !isFav(d)) {
@@ -1528,8 +1575,14 @@
         }
         puvodni = t;
 
-        rekni(ok ? (t.trim() ? (pridano ? 'uloženo · pozemek přidán k uloženým' : 'uloženo') : 'smazáno')
-          : 'nepovedlo se uložit — plná paměť prohlížeče', !ok);
+        rekni(ok ? (t.trim() ? (kdy() + (pridano ? ' · pozemek přidán k uloženým' : '')) : 'smazáno')
+          : 'nepovedlo se uložit — plná paměť prohlížeče', !ok, ok);
+
+        if (rucne === true) {
+          toast(!ok ? 'Poznámku se nepodařilo uložit — plná paměť prohlížeče'
+            : (t.trim() ? (pridano ? 'Poznámka uložena · pozemek přidán k uloženým' : 'Poznámka uložena')
+              : 'Poznámka smazána'));
+        }
       }
 
       poznEl.addEventListener('input', function () {
@@ -1537,7 +1590,22 @@
         clearTimeout(cas);
         cas = setTimeout(ulozTed, 600);
       });
-      poznEl.addEventListener('blur', function () { clearTimeout(cas); ulozTed(); });
+      poznEl.addEventListener('blur', function () {
+        if (prstNaTlacitku) return;
+        clearTimeout(cas); ulozTed();
+      });
+
+      if (ulozitEl) {
+        ulozitEl.addEventListener('pointerdown', function () { prstNaTlacitku = true; });
+        ulozitEl.addEventListener('click', function () {
+          prstNaTlacitku = false;
+          clearTimeout(cas);
+          ulozTed(true);
+        });
+        window.addEventListener('pointerup', function () {
+          setTimeout(function () { prstNaTlacitku = false; }, 0);
+        });
+      }
       window.addEventListener('pagehide', function () { clearTimeout(cas); ulozTed(); });
 
       var skokEl = document.getElementById('pz-pozn-skok');

@@ -457,6 +457,12 @@
   var CLOCK_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hodiny"/></svg>';
   var HEART_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
   var POZN_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-poznamka"/></svg>';
+  /* Fajfka se kreslí tady, ne z listu ikon: list (#i-…) ji nemá a kvůli
+     jedné cestě není proč do něj sahat — vykresluje se na dvou místech
+     v tomhle souboru. Tah bere barvu po tlačítku (currentColor). */
+  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M20 6 9 17l-5-5"/></svg>';
   var SHARE_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sdilet"/></svg>';
 
   // Cenový verdikt (světlá verze). Počítá ho společný model js/ceny.js —
@@ -2645,7 +2651,6 @@
       '<section class="pz-pozn-box" aria-labelledby="pz-pozn-nadpis">' +
         '<div class="pz-pozn-hlava">' +
           '<h2 id="pz-pozn-nadpis">Moje poznámka</h2>' +
-          '<span class="pz-pozn-stav" id="pz-pozn-stav" role="status" aria-live="polite"></span>' +
         '</div>' +
         /* JMÉNO POLE, NE JEN PLACEHOLDER. Naměřeno (oddíl 95): ze 946
            ovladačů na dvanácti typech stránek bylo tohle jediné, které
@@ -2657,6 +2662,23 @@
         '<textarea id="pz-pozn-text" class="pz-pozn-pole" rows="3" maxlength="2000" ' +
           'placeholder="Co jste tu viděli — příjezd, sousedi, co říkal majitel…" ' +
           'aria-labelledby="pz-pozn-nadpis" aria-describedby="pz-pozn-kde"></textarea>' +
+        /* TLAČÍTKO, I KDYŽ SE UKLÁDÁ SAMO (18. 12. 2026).
+           Majitel: „u přidat poznámku není žádné tlačítko ani potvrzení
+           nebo uložení, abych doopravdy věděl, že se to uložilo."
+           Mělo to pravdu: uložení oznamovala jen šedá dvanáctka
+           „uloženo" NAD políčkem, v hlavičce oddílu — tedy na telefonu
+           většinou mimo obraz, protože při psaní zabere spodek displeje
+           klávesnice. Člověk psal do pole, které se tvářilo, že s tím
+           nic nedělá.
+           Samo se ukládá dál (nic se nesmí ztratit, když člověk odejde),
+           ale od teď je tu i tlačítko a stav stojí VEDLE NĚJ, pod
+           políčkem — tam, kam se člověk dívá. Vypnuté tlačítko znamená
+           „není co ukládat", a hned za ním stojí, co se naposledy stalo. */
+        '<div class="pz-pozn-akce">' +
+          '<button type="button" class="pz-pozn-ulozit" id="pz-pozn-ulozit" disabled>' +
+            FAJFKA_SVG + '<span class="pz-pozn-ulozit-t">Uložit poznámku</span></button>' +
+          '<span class="pz-pozn-stav" id="pz-pozn-stav" role="status" aria-live="polite"></span>' +
+        '</div>' +
         /* VĚTA SE MUSELA ZMĚNIT SPOLU S CHOVÁNÍM. Stálo tu „zůstává jen
            v tomhle prohlížeči, nikam se neodesílá, nevidíme ji ani my".
            Od chvíle, kdy se poznámky vážou na účet, by to byla lež —
@@ -2816,12 +2838,49 @@
       poznEl.value = global.PKPoznamky.text(d);
       var puvodni = poznEl.value;
       var cas = null;
-      function rekni(t, chyba) {
-        if (!stavEl) return;
-        stavEl.textContent = t;
-        stavEl.classList.toggle('chyba', !!chyba);
+      var prstNaTlacitku = false;
+      var ulozitEl = document.getElementById('pz-pozn-ulozit');
+      var ulozitT = ulozitEl ? ulozitEl.querySelector('.pz-pozn-ulozit-t') : null;
+      var zhasni = null;
+      function rekni(t, chyba, hotovo) {
+        if (stavEl) {
+          stavEl.textContent = t;
+          stavEl.classList.toggle('chyba', !!chyba);
+          /* Zelená jen na okamžik po uložení. Kdyby svítila pořád,
+             přestane se číst — a pak je to zase jen šedý text. */
+          stavEl.classList.toggle('hotovo', !!hotovo);
+          if (hotovo) {
+            clearTimeout(zhasni);
+            zhasni = setTimeout(function () { stavEl.classList.remove('hotovo'); }, 2600);
+          }
+        }
+        srovnejTlacitko();
       }
-      if (puvodni) rekni('uloženo');
+      /* Vypnuté tlačítko = není co ukládat. Je to jediné místo, které
+         o tom rozhoduje, ať se nápis a stav nerozejdou. */
+      function srovnejTlacitko() {
+        if (!ulozitEl) return;
+        var zmeneno = poznEl.value !== puvodni;
+        var jeText = !!poznEl.value.trim();
+        ulozitEl.disabled = !zmeneno;
+        /* Fajfka patří jen ke stavu „Uloženo". U prázdného políčka, kde
+           není co uložit, by slibovala něco, co se nestalo. */
+        ulozitEl.classList.toggle('je-ulozeno', !zmeneno && jeText);
+        if (ulozitT) ulozitT.textContent = zmeneno
+          ? (jeText ? 'Uložit poznámku' : 'Smazat poznámku')
+          : (jeText ? 'Uloženo' : 'Uložit poznámku');
+      }
+      /* ČAS MÍSTO DRUHÉHO „ULOŽENO". Na tlačítku stav je; kdyby ho text
+         vedle jen zopakoval, přestane se číst obojí. Čas říká něco
+         navíc — kdy naposledy. */
+      function kdy() {
+        var h = new Date();
+        return 'naposledy v ' + h.getHours() + ':' + String(h.getMinutes()).padStart(2, '0');
+      }
+      /* Po otevření stránky se neříká čas: uložilo se to kdysi jindy
+         a vymyšlený čas by lhal. Stav nese tlačítko („Uloženo"). */
+      if (puvodni) rekni('');
+      srovnejTlacitko();
       /* POZNÁMKA ZNAMENÁ ZÁJEM — A ZÁJEM PATŘÍ K ULOŽENÝM (2. 11.).
          Majitel: „pokud si někdo napíše poznámku, automaticky by se měl
          pozemek uložit do oblíbených." Kdo si k pozemku píše, proč si ho
@@ -2830,9 +2889,17 @@
          JEN JEDNÍM SMĚREM. Smazání poznámky pozemek z uložených
          NEODEBÍRÁ (podmínka `t.trim()`) a odebrání z uložených nemaže
          poznámku: obojí by bylo rušení něčeho, o co člověk nežádal. */
-      function ulozTed() {
+      function ulozTed(rucne) {
         var t = poznEl.value;
-        if (t === puvodni) return;
+        if (t === puvodni) {
+          /* Klepnutí na tlačítko musí vždycky něco říct. Když se mezitím
+             poznámka uložila sama, je odpovědí právě to — ne ticho. */
+          if (rucne === true) {
+            rekni(t.trim() ? kdy() : 'nic tu není', false, !!t.trim());
+            toast(t.trim() ? 'Poznámka je uložená' : 'Poznámka je prázdná');
+          }
+          return;
+        }
         var ok = global.PKPoznamky.uloz(d, t);
         var pridano = false;
         if (ok && t.trim() && !isFav(d)) {
@@ -2853,8 +2920,15 @@
            pole by znamenalo, že se někam uložilo prázdno. A když poznámka
            pozemek zároveň uložila, musí to být vidět: tiché uložení by
            byla změna za zády. */
-        rekni(ok ? (t.trim() ? (pridano ? 'uloženo · pozemek přidán k uloženým' : 'uloženo') : 'smazáno')
-          : 'nepovedlo se uložit — plná paměť prohlížeče', !ok);
+        rekni(ok ? (t.trim() ? (kdy() + (pridano ? ' · pozemek přidán k uloženým' : '')) : 'smazáno')
+          : 'nepovedlo se uložit — plná paměť prohlížeče', !ok, ok);
+        /* Hláška jen po klepnutí na tlačítko. Při psaní by vyskakovala
+           každých šest set milisekund a překryla by půlku stránky. */
+        if (rucne === true) {
+          toast(!ok ? 'Poznámku se nepodařilo uložit — plná paměť prohlížeče'
+            : (t.trim() ? (pridano ? 'Poznámka uložena · pozemek přidán k uloženým' : 'Poznámka uložena')
+              : 'Poznámka smazána'));
+        }
       }
       /* Ukládá se po chvíli klidu, ne po každém písmenu: zápis do
          schránky je synchronní a při psaní by se do něj šlo třicetkrát
@@ -2865,7 +2939,28 @@
         clearTimeout(cas);
         cas = setTimeout(ulozTed, 600);
       });
-      poznEl.addEventListener('blur', function () { clearTimeout(cas); ulozTed(); });
+      poznEl.addEventListener('blur', function () {
+        if (prstNaTlacitku) return;
+        clearTimeout(cas); ulozTed();
+      });
+      /* ODCHOD Z POLÍČKA NESMÍ TLAČÍTKU SEBRAT PRÁCI. Pořadí událostí je
+         pointerdown → blur → click: kdyby uložil `blur`, klepnutí by už
+         nemělo co ukládat, tlačítko by se mezitím vyplo a člověk by
+         neviděl potvrzení, kvůli kterému na ně sahal. Zatímco je prst na
+         tlačítku, `blur` tedy mlčí a ukládá až `click` — a říká to
+         nahlas. Když prst odjede pryč bez klepnutí, uloží to za 600 ms
+         ten běžný odklad, který se tu schválně neruší. */
+      if (ulozitEl) {
+        ulozitEl.addEventListener('pointerdown', function () { prstNaTlacitku = true; });
+        ulozitEl.addEventListener('click', function () {
+          prstNaTlacitku = false;
+          clearTimeout(cas);
+          ulozTed(true);
+        });
+        window.addEventListener('pointerup', function () {
+          setTimeout(function () { prstNaTlacitku = false; }, 0);
+        });
+      }
       window.addEventListener('pagehide', function () { clearTimeout(cas); ulozTed(); });
 
       /* ZKRATKA K POZNÁMCE U NADPISU. Políčko zůstává dole mezi „mými

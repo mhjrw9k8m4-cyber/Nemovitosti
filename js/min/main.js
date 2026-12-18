@@ -157,6 +157,10 @@
 
   var BM_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
 
+  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
+    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + '<path d="M20 6 9 17l-5-5"/></svg>';
+
   var IKONY_NASTROJU = {
 
     rychly: '#i-karty',
@@ -5322,7 +5326,12 @@
               + (poznTed ? '' : ' hidden')
               + ' placeholder="Proč si ho nechávám…"'
               + ' aria-label="Moje poznámka k pozemku">' + esc(poznTed) + '</textarea>'
-            + '<span class="rv-pozn-stav" id="rv-pozn-stav" role="status"></span>'
+
+            + '<div class="rv-pozn-akce"' + (poznTed ? '' : ' hidden') + ' id="rv-pozn-akce">'
+              + '<button type="button" class="rv-pozn-ulozit" id="rv-pozn-ulozit" disabled>'
+                + RV_FAJFKA + '<span class="rv-pozn-ulozit-t">Uložit</span></button>'
+              + '<span class="rv-pozn-stav" id="rv-pozn-stav" role="status" aria-live="polite"></span>'
+            + '</div>'
           + '</div>') : '')
       + '</div></article></div>';
     rvChytejPrst();
@@ -5333,19 +5342,33 @@
     var pole = rvPrvek('rv-pozn');
     var vyzva = rvPrvek('rv-pozn-vyzva');
     var stav = rvPrvek('rv-pozn-stav');
+    var akce = rvPrvek('rv-pozn-akce');
+    var ulozit = rvPrvek('rv-pozn-ulozit');
+    var ulozitT = ulozit ? ulozit.querySelector('.rv-pozn-ulozit-t') : null;
     if (!pole || !window.PKPoznamky) return;
     if (vyzva) vyzva.addEventListener('click', function () {
       vyzva.hidden = true;
       pole.hidden = false;
+      if (akce) akce.hidden = false;
       try { pole.focus(); } catch (e) {}
     });
-    var puvodni = pole.value, cas = null;
+    var puvodni = pole.value, cas = null, zhasni = null, prstNaTlacitku = false;
 
     rvFavZPoznamky = false;
 
+    function srovnejTlacitko() {
+      if (!ulozit) return;
+      var zmeneno = pole.value !== puvodni;
+      var jeText = !!pole.value.trim();
+      ulozit.disabled = !zmeneno;
+      ulozit.classList.toggle('je-ulozeno', !zmeneno && jeText);
+      if (ulozitT) ulozitT.textContent = zmeneno
+        ? (jeText ? 'Uložit' : 'Smazat') : (jeText ? 'Uloženo' : 'Uložit');
+    }
+    srovnejTlacitko();
     function uloz() {
       var t = pole.value;
-      if (t === puvodni) return;
+      if (t === puvodni) { srovnejTlacitko(); return; }
       var ok = window.PKPoznamky.uloz(d, t);
       var pridano = false;
       if (ok && t.trim() && !isFav(d)) {
@@ -5355,17 +5378,40 @@
       }
       puvodni = t;
       if (stav) {
+
         stav.textContent = ok
-          ? (t.trim() ? (pridano ? 'uloženo · i mezi vaše pozemky' : 'uloženo') : 'smazáno')
+          ? (t.trim() ? (pridano ? 'i mezi vaše pozemky' : '') : 'smazáno')
           : 'nepovedlo se uložit';
+        stav.classList.toggle('hotovo', !!ok);
+        clearTimeout(zhasni);
+        if (ok) zhasni = setTimeout(function () { stav.classList.remove('hotovo'); }, 2600);
       }
+      srovnejTlacitko();
     }
     pole.addEventListener('input', function () {
-      if (stav) stav.textContent = '…';
+      if (stav) { stav.textContent = '…'; stav.classList.remove('hotovo'); }
+      srovnejTlacitko();
       clearTimeout(cas);
       cas = setTimeout(uloz, 600);
     });
-    pole.addEventListener('blur', function () { clearTimeout(cas); uloz(); });
+
+    pole.addEventListener('blur', function () {
+      if (prstNaTlacitku) return;
+      clearTimeout(cas); uloz();
+    });
+    if (ulozit) {
+      ulozit.addEventListener('pointerdown', function (e) {
+        prstNaTlacitku = true; e.stopPropagation();
+      });
+      ulozit.addEventListener('click', function (e) {
+        e.stopPropagation();
+        prstNaTlacitku = false;
+        clearTimeout(cas); uloz();
+      });
+      window.addEventListener('pointerup', function () {
+        setTimeout(function () { prstNaTlacitku = false; }, 0);
+      });
+    }
 
     ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function (u) {
       pole.addEventListener(u, function (e) { e.stopPropagation(); }, { passive: true });
