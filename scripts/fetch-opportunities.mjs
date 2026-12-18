@@ -3787,6 +3787,40 @@ const BR_KONEC_POPISU = [
   'Nastavte si hlídacího psa',
 ];
 
+/* VŠECHNY FOTKY INZERÁTU Z HTML, KTERÉ UŽ MÁME V RUCE.
+   ====================================================================
+   Majitel 18. 12.: „bylo by super, kdyby tam bylo co nejvíc fotek, aby
+   to člověk mohl i projíždět."
+   ZE SITEMAPY VÍC NEDOSTANEME — a je to změřené: v zapsaném vzorku
+   (běh 42486521406, scripts/test-bezrealitky.mjs) má každý `<url>`
+   právě jeden `<image:image>`, tedy hlavní fotku. Nic se nezahazuje.
+   Detail inzerátu se ale stahuje tak jako tak, kvůli ceně, popisu
+   a nadpisu. Když v tom HTML fotky jsou, nestojí další ANI JEDEN
+   dotaz navíc — proto se čtou odsud.
+   PŘÍSNĚ JEN SVOJE. Bere se cesta `…/advert/<tisíce>k/<id>/<jméno>`
+   a `<id>` se musí rovnat číslu TOHOTO inzerátu. Stránka nese i fotky
+   sousedních nabídek (oddíl „Podobné nabídky"), takže bez té podmínky
+   by se do galerie pozemku dostaly cizí domy. Profil zmenšeniny
+   (`record_main`, `record_thumb`…) se nehlídá: adresu skládá
+   js/fotka.js sám a vždy na `record_main`.
+   STROP DVANÁCT. Víc jich do karty ani na stránku nepůjde ukázat a
+   každá další jen zvětšuje data; kdyby jich inzerát měl sto, vezme se
+   prvních dvanáct v pořadí, v jakém je stránka uvádí. */
+export function brFotkyZDetailu(html, id) {
+  const cislo = String(id == null ? '' : id);
+  if (!/^\d{3,}$/.test(cislo)) return [];
+  const slozka = Math.floor(Number(cislo) / 1000) + 'k/' + cislo + '/';
+  const vzor = new RegExp('/data/images/advert/'
+    + slozka.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    + '([A-Za-z0-9._-]+\\.(?:jpe?g|png|webp|avif))', 'gi');
+  const ven = [];
+  for (const m of String(html || '').matchAll(vzor)) {
+    if (ven.indexOf(m[1]) < 0) ven.push(m[1]);
+    if (ven.length >= 12) break;
+  }
+  return ven;
+}
+
 export function brPopisZDetailu(html) {
   const t = bezZnacek(html);
   let nej = '';
@@ -4101,7 +4135,7 @@ async function fetchBezrealitky() {
     const m = mezipamet[a.id];
     if (m && m.m === a.lastmod && m.c > 0) {
       nova[a.id] = m;
-      a.cena = m.c; a.popis = m.p || null;
+      a.cena = m.c; a.popis = m.p || null; a.fotky = m.g || null;
       zMezipameti++;
     } else kStazeni.push(a);
   }
@@ -4123,7 +4157,7 @@ async function fetchBezrealitky() {
     const m = mezipamet[a.id];
     if (m && m.c > 0) {
       nova[a.id] = m;
-      a.cena = m.c; a.popis = m.p || null;
+      a.cena = m.c; a.popis = m.p || null; a.fotky = m.g || null;
       zeStare++;
     }
   }
@@ -4136,13 +4170,20 @@ async function fetchBezrealitky() {
       a.cena = brCenaZDetailu(html);
       a.popis = brPopisZDetailu(html);
       a.nadpis = brNadpisZDetailu(html);
-      if (a.cena > 0) nova[a.id] = { m: a.lastmod, c: a.cena, p: a.popis || undefined };
+      /* FOTKY NAVÍC ZADARMO. Tohle HTML se stahuje kvůli ceně, popisu
+         a nadpisu; galerie je v něm taky, takže nestojí ani jeden dotaz
+         navíc. Do mezipaměti jdou pod `g` vedle ceny — jinak by nabídka,
+         která se do příštího běhu nezmění, fotky zase ztratila. */
+      a.fotky = brFotkyZDetailu(html, a.id);
+      if (a.cena > 0) nova[a.id] = { m: a.lastmod, c: a.cena, p: a.popis || undefined,
+        g: (a.fotky && a.fotky.length) ? a.fotky : undefined };
     } catch (e) { preskoc('Bezrealitky', e); }
   });
   try { writeFileSync(BR_CENY, JSON.stringify(nova) + '\n', 'utf8'); } catch (e) {}
 
   /* ---- 3) NABÍDKY ------------------------------------------------ */
   let typZAdresy = 0, typZTextu = 0, sFotkou = 0, sPopisem = 0, bezVymery = 0;
+  let sGalerii = 0, fotekCelkem = 0, nejvicFotek = 0;
   const neznameSlovo = new Map();
   for (const a of kObjednani) {
     try {
@@ -4181,6 +4222,14 @@ async function fetchBezrealitky() {
         ? { lat: a.obecLat, lng: a.obecLng } : null;
       const fotka = PK_FOTKA.zkratka(a.foto, a.id);
       if (fotka) sFotkou++;
+      /* OSTATNÍ FOTKY TÉHOŽ INZERÁTU. Hlavní (`f`) je ze sitemapy a
+         zůstává, kde byla — tohle je jen to, co navíc našla galerie
+         v detailu. Kdyby sitemapa dala fotku, kterou detail neuvádí,
+         `f` ji drží dál. */
+      const dalsiFotky = (fotka && Array.isArray(a.fotky))
+        ? a.fotky.filter((x) => x !== fotka) : [];
+      if (dalsiFotky.length) { sGalerii++; fotekCelkem += dalsiFotky.length + 1;
+        if (dalsiFotky.length + 1 > nejvicFotek) nejvicFotek = dalsiFotky.length + 1; }
       if (a.popis) sPopisem++;
       out.push({
         place: a.place, okres: a.okres, type: 'sale',
@@ -4203,6 +4252,7 @@ async function fetchBezrealitky() {
            opportunities.json přidala 410 kB a ten soubor stahuje
            úvodní stránka. */
         f: fotka || undefined,
+        fs: dalsiFotky.length ? dalsiFotky : undefined,
       });
       pridejVybaveni(out[out.length - 1], textInzeratu);
     } catch (e) { preskoc('Bezrealitky', e); }
@@ -4224,6 +4274,15 @@ async function fetchBezrealitky() {
       + ` z toho ${zeStare} se starší cenou z mezipaměti` : '')
     + `, bez ceny ${bezCeny}.`
     + ` Nabídek ${out.length}: fotka u ${sFotkou}, popis u ${sPopisem}, bez výměry ${bezVymery}.`
+    /* KOLIK FOTEK INZERÁT OPRAVDU MÁ, SE DOZVÍME AŽ TADY. Hostitel má
+       v robots.txt „Disallow: /", takže se to nedá zkusit nanečisto —
+       při psaní (18. 12. 2026) bylo ověřené jen to, že vytahovač na
+       podstrčeném HTML bere jen fotky toho správného inzerátu. Proto
+       se ta čísla hlásí: když tu stojí „galerie u 0", detail fotky
+       neuvádí a karta ukáže jednu jako dřív. */
+    + ` Galerie (víc než jedna fotka) u ${sGalerii} nabídek`
+    + (sGalerii ? `, průměrně ${(fotekCelkem / sGalerii).toFixed(1)} fotek, nejvíc ${nejvicFotek}` : '')
+    + `.`
     + ` Typ z adresy u ${typZAdresy}, hádaný z textu u ${typZTextu}`
     + (zbytek ? ` (${zbytek})` : '') + '.');
   /* Viz neznameUkazky výš: pět ukázek, aby bylo z čeho poznat

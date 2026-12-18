@@ -235,7 +235,7 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
        Dělá se to proto už v překladu, touž funkcí. */
     pravda(`a má tytéž nabídky jako celek bez duplicit, v témže pořadí (${mapa.length})`,
       mapa.length === bezDuplicit.length, `řez ${mapa.length}, bez duplicit ${bezDuplicit.length}`);
-    const bezUrl = (o) => { const c = Object.assign({}, o); delete c.url; return JSON.stringify(c); };
+    const bezUrl = (o) => { const c = Object.assign({}, o); delete c.url; delete c.fs; return JSON.stringify(c); };
     /* `dm` se před srovnáním odebere, ale NEJDŘÍV se spočítá, kolika
        nabídkám chybí — jinak by se dalo projít tím, že se pole přestane
        psát vůbec. */
@@ -247,7 +247,11 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
        nabídky od Bezrealitek. Že se `fi` opravdu doplňuje a odpovídá
        adrese, hlídá kontrola o kus níž — tady jde o to, že se jinak
        záznam nesmí lišit ANI ZNAKEM. */
-    const bezDm = (o) => { const c = Object.assign({}, o); delete c.dm; delete c.fi; return JSON.stringify(c); };
+    /* `fs` TAKY — ŘEZ HO ZKRACUJE. Stránka nabídky unese dvanáct fotek,
+       úvod jen čtyři (změřeno 18. 12.: každé tři fotky navíc stojí
+       28 kB po brotli na souboru, který si stahuje úvodní stránka).
+       Pole se tedy liší záměrně a porovnává se zvlášť o kus níž. */
+    const bezDm = (o) => { const c = Object.assign({}, o); delete c.dm; delete c.fi; delete c.fs; delete c.fn; return JSON.stringify(c); };
     const bezSkore = mapa.filter((o) => typeof o.dm !== 'number').length;
     pravda(`a skóre pro pořadí výpisu nese každá nabídka (${mapa.length})`,
       bezSkore === 0, bezSkore + ' nabídek je bez pole `dm` — spusťte node scripts/oprav.mjs');
@@ -273,6 +277,24 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
     pravda('a u každé fotky sedí číslo inzerátu, ze kterého se skládá její adresa',
       spatne === 0 && bezCisla === 0,
       `špatné číslo u ${spatne}, bez čísla ${bezCisla} nabídek s fotkou`);
+    /* POČET FOTEK V ODZNAKU MUSÍ SEDĚT NA SKUTEČNOST.
+       Úvodní řez nenese jména ostatních fotek (karta vykresluje jen
+       první), ale jejich POČET — a ten se nesmí rozejít s tím, kolik
+       jich nabídka doopravdy má, jinak odznak slíbí osm fotek a stránka
+       nabídky ukáže dvě. Jména v řezu nemají co dělat: byly by to bajty
+       navíc u souboru, který si stahuje úvodní stránka. */
+    let spatnyPocet = 0, jmenaVRezu = 0, sGalerii = 0;
+    for (let i = 0; i < Math.min(mapa.length, bezDuplicit.length); i++) {
+      const r = mapa[i] || {}, celek = bezDuplicit[i] || {};
+      const maBy = (celek.f && Array.isArray(celek.fs) && celek.fs.length)
+        ? celek.fs.length + 1 : 0;
+      if (maBy) sGalerii++;
+      if (r.fs !== undefined) jmenaVRezu++;
+      if ((Number(r.fn) || 0) !== maBy) spatnyPocet++;
+    }
+    pravda(`a počet fotek do odznaku sedí, jména v řezu nejsou (galerie u ${sGalerii})`,
+      spatnyPocet === 0 && jmenaVRezu === 0,
+      `špatný počet u ${spatnyPocet}, jména zbyla u ${jmenaVRezu} nabídek`);
     /* A ŽE SE TÍM NIC NESLOUČÍ NAVÍC: pustit `bezDuplicit` na řez (tedy
        to, co udělá stránka) už nesmí najít co slučovat. Jinak by se
        počet na úvodu rozešel s počtem v řezech a na stránkách. */

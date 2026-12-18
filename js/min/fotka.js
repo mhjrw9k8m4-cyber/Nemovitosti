@@ -22,7 +22,11 @@
     if (zbytek.indexOf(cesta) !== 0) return null;
     var jmeno = zbytek.slice(cesta.length);
 
-    return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp|avif)$/i.test(jmeno) ? jmeno : null;
+    return jmenoSedi(jmeno) ? jmeno : null;
+  }
+
+  function jmenoSedi(jmeno) {
+    return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp|avif)$/i.test(String(jmeno == null ? '' : jmeno));
   }
 
   function url(d) {
@@ -34,11 +38,27 @@
     return PREDPONA + Math.floor(Number(cislo) / 1000) + 'k/' + cislo + '/' + d.f;
   }
 
+  function urls(d) {
+    var hlavni = url(d);
+    if (!hlavni) return [];
+    var ven = [hlavni];
+    var dalsi = (d && d.fs) || [];
+    if (!(dalsi instanceof Array)) return ven;
+    var zaklad = hlavni.slice(0, hlavni.length - String(d.f).length);
+    for (var i = 0; i < dalsi.length; i++) {
+      if (!jmenoSedi(dalsi[i])) continue;
+      var a = zaklad + dalsi[i];
+      if (ven.indexOf(a) < 0) ven.push(a);
+    }
+    return ven;
+  }
+
   return {
     PREDPONA: PREDPONA,
     HOSTITEL: HOSTITEL,
     cisloInzeratu: cisloInzeratu,
     zkratka: zkratka,
     url: url,
+    urls: urls,
   };
 });

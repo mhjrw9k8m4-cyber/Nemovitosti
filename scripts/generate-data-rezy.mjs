@@ -537,7 +537,8 @@ export async function spust() {
     popis: 'Co stahuje úvodní stránka: tytéž nabídky jako data/opportunities.json '
       + 'bez duplicit a bez pole url (celou adresu inzerátu úvod nepoužívá; u nabídek '
       + 's fotkou zůstává v `fi` samotné číslo inzerátu, ze kterého se skládá adresa '
-      + 'fotky). Adresy jsou '
+      + 'fotky, a v `fn` počet fotek inzerátu do odznaku — jména ostatních fotek '
+      + 'jsou v řezu okresu, protože karta vykresluje jen první). Adresy jsou '
       + 'v řezech okresů. Navíc je u každé nabídky `dm` — skóre, podle kterého se '
       + 'řadí výchozí pořadí výpisu; počítá ho js/ceny.js (poptavka) z týchž dat, '
       + 'takže si ho lze přepočítat.',
@@ -567,6 +568,24 @@ export async function spust() {
         if (cisloInz) c.fi = cisloInz[1];
       }
       delete c.url;
+      /* DO ÚVODU JDE POČET FOTEK, NE JEJICH JMÉNA — ZMĚŘENO 18. 12. 2026.
+         Majitel chtěl „co nejvíc fotek, aby to člověk mohl i projíždět".
+         Na stránce nabídky jich jde až dvanáct, tady ne: tenhle soubor
+         si stahuje úvodní stránka a je to ten jediný, kvůli kterému
+         se v datech drží jen jména souborů místo adres.
+         Naměřeno na dnešním řezu (3 277 nabídek s fotkou, brotli 11):
+           dnes          151 kB
+           +3 jména/kus  179 kB  (+28 kB, +19 %)
+           +11 jmen/kus  215 kB  (+64 kB, +43 %)
+         A hlavně: karta ve výpisu vykresluje JEN PRVNÍ fotku (jeden
+         `<image>` v js/karta-nabidky.js) — projíždí se až na stránce
+         nabídky, která si bere řez svého okresu, a tam jsou jména
+         všechna. Úvodu proto stačí počet do odznaku: jedno číslo místo
+         tří jmen. Kdyby měla projíždět i karta, musí se sem jména
+         vrátit — i s líným načítáním, jinak si úvod vyžádá 24 × 4
+         obrázky místo 24. */
+      if (Array.isArray(c.fs) && c.fs.length) c.fn = c.fs.length + 1;
+      delete c.fs;
       /* `dm` = skóre pro pořadí výpisu, viz výš. Je JEN v tomhle řezu:
          jinde ho nikdo nečte a v řezech okresů by to byla data, která
          nikomu nic neříkají. */

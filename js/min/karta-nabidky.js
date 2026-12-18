@@ -44,11 +44,15 @@
   function nahled(d) {
     var t = TYPY[d.type] || {};
     var F = root.PK_FOTKA;
-    var zInzeratu = (F && F.url) ? F.url(d) : null;
-    var fotky = (d.photos && d.photos.length) ? d.photos : (zInzeratu ? [zInzeratu] : []);
+
+    var zInzeratu = (F && F.urls) ? F.urls(d) : ((F && F.url && F.url(d)) ? [F.url(d)] : []);
+    var fotky = (d.photos && d.photos.length) ? d.photos : zInzeratu;
     if (fotky.length) {
-      var cnt = fotky.length > 1
-        ? '<span class="opp-count">' + IKONA_FOTEK + fotky.length + '</span>' : '';
+
+      var kolik = fotky.length > 1 ? fotky.length
+        : (Number(d.fn) > 1 ? Number(d.fn) : 0);
+      var cnt = kolik > 1
+        ? '<span class="opp-count">' + IKONA_FOTEK + kolik + '</span>' : '';
 
       return '<svg class="opp-map" data-sn="ceka" viewBox="0 0 384 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">' +
         '<rect class="opp-map-pod" width="384" height="240"/>' +

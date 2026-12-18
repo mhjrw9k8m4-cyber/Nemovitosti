@@ -19,6 +19,7 @@
 import {
   brSitemapyDetailu, brInzeratyZeSitemapy, brVymeraZPopisku,
   brCenaZDetailu, brPopisZDetailu, brMistaZDrivejsich, brXmlText,
+  brFotkyZDetailu,
   geoVMezipameti,
 } from './fetch-opportunities.mjs';
 import { readFileSync } from 'node:fs';
@@ -272,6 +273,12 @@ je('CDATA se odloupne', brXmlText('<![CDATA[Prodej pozemku]]>'), 'Prodej pozemku
 
 console.log('\nBezrealitky povolenou cestou (sitemapa + detail)');
 console.log(zpravy.join('\n'));
+/* ODSUD DÁL SE VÝPIS MUSÍ DOTISKNOUT. Tenhle řádek je uprostřed
+   souboru, takže kontroly pod ním se do 18. 12. 2026 jen počítaly do
+   součtu a jejich řádky nikdo neviděl — ani ✕ u spadlé. Je to táž
+   vada, kvůli které 18 dní nikdo nevěděl, proč padá sestavení.
+   `tisknuto` si drží, kolik řádků už je venku; zbytek jde ven na konci. */
+let tisknuto = zpravy.length;
 /* ---- STROP GEOKODÉRU SE TÝKÁ DOTAZŮ VEN, NE JMEN ---------------------
    Tohle stálo web 5 513 inzerátů z 8 700, a nikdo to nemohl vidět:
    počítadlo dotazů se zvedalo před KAŽDÝM voláním geocodeObec — i když
@@ -301,6 +308,32 @@ console.log(zpravy.join('\n'));
   pravda('klíč se skládá stejně jako v geocodeObec (malá písmena, přípona |*)',
     geoVMezipameti('BENEŠOV', cache) === true, 'velikost písmen rozhoduje — nemá');
 
+  /* ---- GALERIE Z DETAILU (18. 12. 2026) ----------------------------
+     Hostitel má v robots.txt „Disallow: /", takže se vytahovač nedá
+     zkusit na skutečné stránce — ověřuje se tedy na podstrčeném HTML.
+     Hlídá se to, co se pokazit MŮŽE: že se do galerie pozemku nedostane
+     fotka souseda („Podobné nabídky" na téže stránce) a že se nesloží
+     adresa z něčeho, co jako jméno souboru nevypadá. */
+  const P = 'https://api.bezrealitky.cz/media/cache/';
+  const htmlGalerie = [
+    `<img src="${P}record_main/data/images/advert/1076k/1076264/1076264-a-1.jpg">`,
+    `<img src="${P}record_thumb/data/images/advert/1076k/1076264/1782407004-b-2.png">`,
+    `<img src="${P}record_main/data/images/advert/1076k/1076264/1076264-a-1.jpg">`,
+    `<img src="${P}record_main/data/images/advert/992k/992722/soused.jpg">`,
+    `<img src="${P}record_main/data/images/advert/1076k/1076264/../../tajne.jpg">`,
+  ].join('');
+  je('galerie: fotky toho inzerátu, bez opakování',
+    brFotkyZDetailu(htmlGalerie, '1076264'), ['1076264-a-1.jpg', '1782407004-b-2.png']);
+  je('galerie: fotka sousední nabídky se nepřimíchá',
+    brFotkyZDetailu(htmlGalerie, '992722'), ['soused.jpg']);
+  je('galerie: bez čísla inzerátu se nehádá', brFotkyZDetailu(htmlGalerie, 'x'), []);
+  pravda('galerie: cesta ven ze složky neprojde',
+    brFotkyZDetailu(htmlGalerie, '1076264').every((x) => x.indexOf('/') < 0),
+    'jméno s lomítkem by složilo adresu mimo složku inzerátu');
+  const mnoho = Array.from({ length: 30 },
+    (_, i) => `<img src="${P}record_main/data/images/advert/1k/1076/f-${i}.jpg">`).join('');
+  je('galerie: strop dvanácti fotek', brFotkyZDetailu(mnoho, '1076').length, 12);
+
   const zdrojB = readFileSync(new URL('./fetch-opportunities.mjs', import.meta.url), 'utf8');
   const telo = zdrojB.slice(zdrojB.indexOf('async function fetchBezrealitky'));
   const radekPocitadla = (telo.match(/^.*geoDotazu\+\+.*$/m) || [''])[0];
@@ -310,6 +343,7 @@ console.log(zpravy.join('\n'));
     + ' počítají i odpovědi z mezipaměti a inzeráty se zahazují zbytečně');
 }
 
+if (zpravy.length > tisknuto) console.log(zpravy.slice(tisknuto).join('\n'));
 console.log(`\n${ok} v pořádku, ${chyb} chyb\n`);
 if (chyb) {
   for (const z of zpravy.filter((x) => x.indexOf('✕') >= 0).slice(0, 8)) {

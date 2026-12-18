@@ -79,11 +79,20 @@
   function nahled(d) {
     var t = TYPY[d.type] || {};
     var F = root.PK_FOTKA;
-    var zInzeratu = (F && F.url) ? F.url(d) : null;
-    var fotky = (d.photos && d.photos.length) ? d.photos : (zInzeratu ? [zInzeratu] : []);
+    /* `urls` místo `url` (18. 12.): inzerát má fotek víc a karta umí
+       galerii už dávno — do 18. 12. jí ale nikdo nedal než jednu, takže
+       počítadlo dole nikdy nesvítilo. */
+    var zInzeratu = (F && F.urls) ? F.urls(d) : ((F && F.url && F.url(d)) ? [F.url(d)] : []);
+    var fotky = (d.photos && d.photos.length) ? d.photos : zInzeratu;
     if (fotky.length) {
-      var cnt = fotky.length > 1
-        ? '<span class="opp-count">' + IKONA_FOTEK + fotky.length + '</span>' : '';
+      /* POČET DO ODZNAKU. Karta vykresluje jen první fotku, projíždí se
+         až na stránce nabídky — odznak tedy říká, KOLIK jich tam je.
+         Úvodní řez (data/mapa.json) nenese jména ostatních fotek, jen
+         jejich počet v `fn`; jinde je spočítá z adres. */
+      var kolik = fotky.length > 1 ? fotky.length
+        : (Number(d.fn) > 1 ? Number(d.fn) : 0);
+      var cnt = kolik > 1
+        ? '<span class="opp-count">' + IKONA_FOTEK + kolik + '</span>' : '';
       /* Fotka čeká v data-href: je to obrázek pro kartu, na kterou
          člověk většinou ani nedojede. Probudí ji týž hlídač, který si
          všímá `data-sn="ceka"` u leteckého snímku. */

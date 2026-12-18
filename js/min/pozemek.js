@@ -140,8 +140,9 @@
   function heroLayers(d) {
     var col = TYPE[d.type].color;
 
-    var zInzeratu = (global.PK_FOTKA && global.PK_FOTKA.url) ? global.PK_FOTKA.url(d) : null;
-    var fotky = (d.photos && d.photos.length) ? d.photos : (zInzeratu ? [zInzeratu] : []);
+    var PF = global.PK_FOTKA;
+    var zInzeratu = (PF && PF.urls) ? PF.urls(d) : ((PF && PF.url && PF.url(d)) ? [PF.url(d)] : []);
+    var fotky = (d.photos && d.photos.length) ? d.photos : zInzeratu;
     if (fotky.length) {
       var shots = fotky.map(function (p, i) {
 

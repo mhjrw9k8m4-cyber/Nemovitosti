@@ -66,7 +66,15 @@
     var jmeno = zbytek.slice(cesta.length);
     /* Jen název souboru, žádná další složka a žádný dotaz — kdyby se
        tvar adresy změnil, je lepší fotku neukázat než složit nesmysl. */
-    return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp|avif)$/i.test(jmeno) ? jmeno : null;
+    return jmenoSedi(jmeno) ? jmeno : null;
+  }
+
+  /* JEDINÁ BRANKA NA JMÉNO SOUBORU. Jméno jde rovnou do `src`, takže
+     tudy nesmí projít lomítko, dotazník ani `javascript:`. Platí stejně
+     pro hlavní fotku (`f`) i pro ty ostatní (`fs`) — proto je to jedna
+     funkce a ne dvě opsané podmínky (§436-třída). */
+  function jmenoSedi(jmeno) {
+    return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp|avif)$/i.test(String(jmeno == null ? '' : jmeno));
   }
 
   /**
@@ -90,11 +98,37 @@
     return PREDPONA + Math.floor(Number(cislo) / 1000) + 'k/' + cislo + '/' + d.f;
   }
 
+  /**
+   * VŠECHNY fotky nabídky, v pořadí od hlavní. Pole adres, klidně prázdné.
+   *   d.f  — hlavní fotka (název souboru)
+   *   d.fs — ostatní fotky téhož inzerátu (názvy souborů)
+   * Přidáno 18. 12. 2026: majitel chtěl „co nejvíc fotek, aby to člověk
+   * mohl i projíždět". Karta i stránka nabídky umějí galerii už dávno
+   * (počítadlo `.opp-count`), jen jí nikdy nikdo nedal víc než jeden
+   * snímek. Všechny leží ve stejné složce jako hlavní, takže se skládají
+   * ze stejného čísla — žádná druhá předpona a žádná adresa v datech.
+   */
+  function urls(d) {
+    var hlavni = url(d);
+    if (!hlavni) return [];
+    var ven = [hlavni];
+    var dalsi = (d && d.fs) || [];
+    if (!(dalsi instanceof Array)) return ven;
+    var zaklad = hlavni.slice(0, hlavni.length - String(d.f).length);
+    for (var i = 0; i < dalsi.length; i++) {
+      if (!jmenoSedi(dalsi[i])) continue;           // cizí tvar se nezobrazí
+      var a = zaklad + dalsi[i];
+      if (ven.indexOf(a) < 0) ven.push(a);          // dvakrát táž fotka ne
+    }
+    return ven;
+  }
+
   return {
     PREDPONA: PREDPONA,
     HOSTITEL: HOSTITEL,
     cisloInzeratu: cisloInzeratu,
     zkratka: zkratka,
     url: url,
+    urls: urls,
   };
 });
