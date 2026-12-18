@@ -75,43 +75,33 @@ pravda('na telefonu je tlačítko rychlého výběru vidět', await p.isVisible(
 await p.click('#mc-rychly');
 await p.waitForTimeout(800);
 
-/* --- NAPRVÉ SE FUNKCE PŘEDSTAVÍ ------------------------------------
-   Před otevřením o ní neexistovalo jediné slovo kromě názvu „Rychlý
-   výběr" — a ten může znamenat uložený filtr nebo přednastavené
-   hledání. Jediná věta, která ji vysvětlovala, byla nejmenší text
-   (12 px) v nejspodnějším koutě okna, na y 750–786 z 800: pod kartou
-   i pod tlačítky. A neříkala to podstatné, totiž KTERÝM SMĚREM se co
-   děje, takže se první kartu nikdo nemohl odvážit chytit. */
+/* --- VYSVĚTLOVÁNÍ JE NA TLAČÍTKÁCH, NE V OKÉNKU PŘED FUNKCÍ -------
+   Do 18. 12. 2026 se napoprvé ukázalo okénko „Pozemky po jednom" se
+   třemi řádky o tom, co dělá doprava a doleva — a kartu i tlačítka
+   na tu dobu schovalo. Majitel: „odstraň přebytečné rádce a texty,
+   co jen otravují." Odešlo celé, protože totéž stojí na třech
+   tlačítkách pod kartou („Uložit", „Tenhle ne", „Zpět") a jedna věta
+   pod nimi dodává to jediné, co z tlačítek vidět není: že totéž jde
+   prstem. Tahle kontrola hlídá, že se okénko nevrátí zadními vrátky
+   a že to, co říkalo, je pořád někde napsané. */
 {
-  const u = await p.evaluate(() => {
-    const e = document.getElementById('rv-uvod');
-    return { videt: !!e && !e.hidden, text: e ? e.innerText.replace(/\s+/g, ' ') : '',
-      kartaVidet: !!document.querySelector('.rv-karta') && !document.getElementById('rv-deck').hidden };
-  });
-  pravda('napoprvé se funkce nejdřív představí', u.videt, 'úvod se neukázal');
-  pravda('a řekne, co dělá doprava i doleva',
-    /[Dd]oprava/.test(u.text) && /[Dd]oleva/.test(u.text), u.text.slice(0, 120));
-  pravda('a jmenuje obě tlačítka, ne jen tahy',
-    /Uložit/.test(u.text) && /Tenhle ne/.test(u.text), u.text.slice(0, 120));
-  /* Karta pod úvodem nesmí prosvítat: dvě vrstvy přes sebe by ho
-     přebily a nebylo by poznat, co si má člověk přečíst. */
-  pravda('a karta se zatím neplete do cesty', !u.kartaVidet, 'karta je vidět i přes úvod');
-  /* Klepnout jen tehdy, když je na co. Jinak by se zkouška zasekla na
-     skrytém tlačítku a místo „úvod se neukázal" by vypsala timeout —
-     a ten o příčině neřekne nic. */
-  if (u.videt) {
-    await p.click('#rv-uvod-ok');
-    await p.waitForTimeout(500);
-  } else {
-    await p.evaluate(() => { try { localStorage.setItem('pk_rv_uvod_v1', '1'); } catch (e) {} });
-    await p.click('#rv-zavrit').catch(() => {});
-    await p.waitForTimeout(300);
-    await p.click('#mc-rychly').catch(() => {});
-    await p.waitForTimeout(700);
-  }
-  pravda('po „Začít" úvod zmizí a karta je tu',
-    await p.evaluate(() => document.getElementById('rv-uvod').hidden
-      && !!document.querySelector('.rv-karta')), 'úvod nezmizel nebo karta nepřišla');
+  const u = await p.evaluate(() => ({
+    uvod: !!document.getElementById('rv-uvod'),
+    otaznik: !!document.getElementById('rv-jak'),
+    karta: !!document.querySelector('.rv-karta'),
+    tlacitka: Array.from(document.querySelectorAll('.rv-akce .rv-btn'))
+      .map((b) => (b.innerText || '').replace(/\s+/g, ' ').trim()).join(' | '),
+    napoveda: (document.querySelector('.rv-napoveda') || { innerText: '' })
+      .innerText.replace(/\s+/g, ' ').trim(),
+  }));
+  pravda('před funkcí nestojí žádné okénko s vysvětlením', !u.uvod && !u.otaznik,
+    `rv-uvod ${u.uvod}, rv-jak ${u.otaznik}`);
+  pravda('karta je rovnou tady', u.karta, 'karta nepřišla');
+  pravda('a co se stane, stojí na tlačítkách',
+    /Uložit/.test(u.tlacitka) && /Tenhle ne/.test(u.tlacitka) && /Zpět/.test(u.tlacitka),
+    u.tlacitka);
+  pravda('a směr tahu je napsaný pod nimi',
+    /[Dd]oprava/.test(u.napoveda) && /[Dd]oleva/.test(u.napoveda), u.napoveda);
 }
 
 const s0 = await stav();
@@ -355,10 +345,20 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
     const ulozeno = await p.evaluate((k) => {
       let m = {};
       try { m = JSON.parse(localStorage.getItem('pk_poznamky_v1') || '{}'); } catch (e) {}
+      const t = document.getElementById('rv-pozn-ulozit');
       return { stav: (document.getElementById('rv-pozn-stav') || {}).textContent,
+        tlacitko: t ? (t.textContent || '').trim() : null, zhasle: t ? t.disabled : null,
         podKlicem: !!(m[k] && /U lesa/.test(m[k].text || '')), klice: Object.keys(m) };
     }, klic);
-    pravda('poznámka se uloží a řekne to', /ulož/i.test(ulozeno.stav || ''), `stav „${ulozeno.stav}"`);
+    /* HLÁSÍ TO TLAČÍTKO, NE ŘÁDEK VEDLE. Do 18. 12. stálo „uloženo"
+       ve stavovém řádku a tlačítko neexistovalo; teď je tlačítko
+       a říká „Uloženo" samo, takže řádek vedle opakuje jen to, co
+       tlačítko neřekne (že pozemek přibyl mezi uložené). Kdyby se
+       měřil dál jen ten řádek, prošlo by i rozhraní, kde o uložení
+       nikde nestojí ani slovo. */
+    pravda('poznámka se uloží a řekne to tlačítkem',
+      /Uloženo/i.test(ulozeno.tlacitko || '') && ulozeno.zhasle === true,
+      `tlačítko „${ulozeno.tlacitko}", zhaslé ${ulozeno.zhasle}`);
     pravda('a uloží se pod klíč TÉ karty', ulozeno.podKlicem === true,
       `karta ${klic}, uloženo pod ${JSON.stringify(ulozeno.klice)}`);
     /* Šipky jinak kartu rozhodují — uprostřed psaní by pozemek odletěl.
@@ -394,27 +394,17 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
   }
 }
 
-/* --- A PODRUHÉ UŽ NE -----------------------------------------------
-   Vysvětlení, které se ukazuje pokaždé, je po třetím spuštění otrava
-   a lidi se ho naučí odklikávat bez čtení. Kdo si ho chce přečíst
-   znovu, má v hlavičce otazník — bez něj by se dalo vyvolat jedině
-   vymazáním paměti prohlížeče. */
+/* Druhé otevření: dřív se tu měřilo, že se úvodní okénko neukáže
+   podruhé. Okénko není, tak se měří to, co zůstalo — že se vrstva
+   otevře znovu a karta v ní je. */
 {
   await p.click('#rv-zavrit');
   await p.waitForTimeout(400);
   await p.click('#mc-rychly');
   await p.waitForTimeout(700);
-  pravda('podruhé se už úvod neukáže',
-    await p.evaluate(() => document.getElementById('rv-uvod').hidden), 'ukázal se znovu');
-  /* Úvod mohl zůstat otevřený (když se ukazuje pokaždé), a pak by se
-     na otazník klepalo přes něj. Zavře se tedy napřed, ať se měří
-     opravdu otazník. */
-  await p.evaluate(() => { const o = document.getElementById('rv-uvod-ok'); if (o && !o.closest('.rv-uvod').hidden) o.click(); });
-  await p.waitForTimeout(300);
-  await p.click('#rv-jak');
-  await p.waitForTimeout(400);
-  pravda('ale otazník v hlavičce ho vrátí',
-    await p.evaluate(() => !document.getElementById('rv-uvod').hidden), 'otazník nic neudělal');
+  pravda('podruhé se vrstva otevře rovnou u karty',
+    await p.evaluate(() => !document.getElementById('rv-vrstva').hidden
+      && !!document.querySelector('.rv-karta')), 'karta nepřišla');
 }
 
 await ctx.close(); await prohlizec.close();

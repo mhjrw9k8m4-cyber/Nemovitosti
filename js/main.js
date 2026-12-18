@@ -3769,10 +3769,13 @@
     if (n >= 1e6) {
       var mil = n / 1e6;
       var cis = mil >= 100 ? Math.round(mil) : Math.round(mil * 10) / 10;
-      return String(cis).replace('.', ',') + ' mil. Kč';
+      /* NEZLOMITELNÁ MEZERA PŘED JEDNOTKOU, jako všude na webu: číslo
+         a „mil. Kč" patří k sobě a na úzké pilulce by se jinak mohly
+         rozejít na dva řádky. Hlídá scripts/test-sazba.mjs. */
+      return String(cis).replace('.', ',') + '\u00a0mil.\u00a0Kč';
     }
-    if (n >= 1e4) return Math.round(n / 1e3) + ' tis. Kč';
-    return fmt(Math.round(n)) + ' Kč';
+    if (n >= 1e4) return Math.round(n / 1e3) + '\u00a0tis.\u00a0Kč';
+    return fmt(Math.round(n)) + '\u00a0Kč';
   }
 
   /* Stupeň ceny pro barvu štítku. Vrací klíč, ne barvu: barvy patří do
@@ -5729,7 +5732,11 @@
          40 px?" a kolečko se podle toho schovávalo a zase objevovalo —
          při každém oddálení zmizelo a vypadalo to jako porucha. */
       if (!vybranoMisto) {
-        pocetEl.innerHTML = '<span class="vm-napred">Klepnutím na mapu — nebo přetažením značky — ukažte, kde to má být.</span>';
+        /* KRÁTCE. Stála tu věta na dva řádky („Klepnutím na mapu —
+           nebo přetažením značky — ukažte, kde to má být."), která
+           popisovala i to, co je ze značky vidět. Zůstalo jen to, co
+           musí být řečeno: proč je tlačítko pod tím zhasnuté. */
+        pocetEl.innerHTML = '<span class="vm-napred">Ukažte místo na mapě.</span>';
         if (okEl) { okEl.disabled = true; okEl.setAttribute('aria-disabled', 'true'); }
         return;
       }
@@ -8707,9 +8714,8 @@
        jen nabídky — nic mezi nimi.
        Tlačítko tedy jde nahoru k „Uloženým" a řazení a má tvar jako
        ony. Vysvětlování se tím neztratilo: jméno „Procházet po jednom"
-       říká, co se stane, a co znamená doprava a doleva, ukáže úvodní
-       okénko hned po otevření (#rv-uvod v index.html) — tedy dřív, než
-       člověk první nabídku odsvihne. */
+       říká, co se stane, a co znamená doprava a doleva, stojí
+       na tlačítkách pod kartou. */
     if (matched >= 5) tlacitka = '<button type="button" class="mc-nastroj mc-rychly" id="mc-rychly"'
       + ' aria-label="Procházet po jednom">'
       + ikonaNastroje('rychly') + '<span class="mc-popis">Procházet<span class="mc-dl"> po jednom</span></span></button>' + tlacitka;
@@ -9258,26 +9264,13 @@
     catch (e) { return false; }
   }
 
-  /* ÚVOD SE UKÁŽE JEDNOU. Kdo funkci nezná, dostane napřed tři řádky
-     o tom, co se bude dít a kterým směrem — jinak se první kartu bojí
-     chytit, protože neví, co tah udělá. Kdo ji zná, ho nikdy neuvidí.
-     Odpověď je v prohlížeči jako všechno ostatní, takže na jiném
-     zařízení se ukáže znovu; to je lepší než nic, a účet na to není. */
-  var RV_UVOD_KLIC = 'pk_rv_uvod_v1';
-  function rvUvodVidel() {
-    try { return localStorage.getItem(RV_UVOD_KLIC) === '1'; } catch (e) { return false; }
-  }
-  function rvUkazUvod(ukaz) {
-    var u = rvPrvek('rv-uvod'), d = rvPrvek('rv-deck'), a = rvVrstva && rvVrstva.querySelector('.rv-akce');
-    var n = rvVrstva && rvVrstva.querySelector('.rv-napoveda');
-    if (u) u.hidden = !ukaz;
-    /* Karta a tlačítka se na tu chvíli schovají — s úvodem přes ně by
-       okno jen přetékalo a nebylo by poznat, co si má člověk přečíst. */
-    if (d) d.hidden = ukaz;
-    if (a) a.hidden = ukaz;
-    if (n) n.hidden = ukaz;
-    if (ukaz) { var ok = rvPrvek('rv-uvod-ok'); if (ok) { try { ok.focus(); } catch (e) {} } }
-  }
+  /* ÚVODNÍ OKÉNKO RYCHLÉHO VÝBĚRU ODEŠLO (18. 12. 2026, na pokyn
+     majitele „odstraň přebytečné rádce a texty, co jen otravují").
+     Říkalo třemi řádky — a před prvním použitím, s kartou i tlačítky
+     schovanými za sebou — přesně to, co stojí na třech tlačítkách
+     pod kartou: „Uložit", „Tenhle ne", „Zpět". K tomu zůstává jedna
+     věta pod tlačítky (.rv-napoveda), která dodává to jediné, co
+     z tlačítek vidět není: že totéž jde posunutím prstem. */
   /* POZNÁMKY SE DOTAHUJÍ SPOLU S RYCHLÝM VÝBĚREM. Karta rychlého výběru
      nabízí „Přidat poznámku" — a ta nabídka se kreslí jen tehdy, když
      je PKPoznamky na stránce (viz rvKarta níž). Od chvíle, kdy se
@@ -9314,24 +9307,10 @@
     if (!rvZamcen) { zamkniTab(rvVrstva); rvZamcen = true; }
     rvVrstva.hidden = false;
     document.body.style.overflow = 'hidden';
-    var prvne = !rvUvodVidel();
-    rvUkazUvod(prvne);
-    var z = rvPrvek(prvne ? 'rv-uvod-ok' : 'rv-zavrit');
+    var z = rvPrvek('rv-zavrit');
     if (z) { try { z.focus(); } catch (e) {} }
     vrstvaOtevrena('rychly', function () { zavriRychly(true); });
   }
-  (function rvUvodOvladani() {
-    var ok = document.getElementById('rv-uvod-ok');
-    if (ok) ok.addEventListener('click', function () {
-      try { localStorage.setItem(RV_UVOD_KLIC, '1'); } catch (e) {}
-      rvUkazUvod(false);
-      var z = rvPrvek('rv-zavrit'); if (z) { try { z.focus(); } catch (e) {} }
-    });
-    /* A kdo si to chce přečíst znovu, má otazník v hlavičce. Bez něj by
-       se vysvětlení dalo vyvolat jen vymazáním paměti prohlížeče. */
-    var jak = document.getElementById('rv-jak');
-    if (jak) jak.addEventListener('click', function () { rvUkazUvod(true); });
-  }());
   /* Jedna dávka, ne celý výpis. Napoprvé se sypaly všechny nabídky
      a v hlavičce stálo „Zbývá 1 955" — to není síto, to je běžící pás.
      Po dvaceti kartách se člověk rozhodne, jestli chce další. */

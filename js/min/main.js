@@ -2097,10 +2097,11 @@
     if (n >= 1e6) {
       var mil = n / 1e6;
       var cis = mil >= 100 ? Math.round(mil) : Math.round(mil * 10) / 10;
-      return String(cis).replace('.', ',') + ' mil. Kč';
+
+      return String(cis).replace('.', ',') + '\u00a0mil.\u00a0Kč';
     }
-    if (n >= 1e4) return Math.round(n / 1e3) + ' tis. Kč';
-    return fmt(Math.round(n)) + ' Kč';
+    if (n >= 1e4) return Math.round(n / 1e3) + '\u00a0tis.\u00a0Kč';
+    return fmt(Math.round(n)) + '\u00a0Kč';
   }
 
   function stupenCenovky(d) {
@@ -3356,7 +3357,8 @@
       var okEl = ov.querySelector('#vm-ok');
 
       if (!vybranoMisto) {
-        pocetEl.innerHTML = '<span class="vm-napred">Klepnutím na mapu — nebo přetažením značky — ukažte, kde to má být.</span>';
+
+        pocetEl.innerHTML = '<span class="vm-napred">Ukažte místo na mapě.</span>';
         if (okEl) { okEl.disabled = true; okEl.setAttribute('aria-disabled', 'true'); }
         return;
       }
@@ -5375,21 +5377,6 @@
     catch (e) { return false; }
   }
 
-  var RV_UVOD_KLIC = 'pk_rv_uvod_v1';
-  function rvUvodVidel() {
-    try { return localStorage.getItem(RV_UVOD_KLIC) === '1'; } catch (e) { return false; }
-  }
-  function rvUkazUvod(ukaz) {
-    var u = rvPrvek('rv-uvod'), d = rvPrvek('rv-deck'), a = rvVrstva && rvVrstva.querySelector('.rv-akce');
-    var n = rvVrstva && rvVrstva.querySelector('.rv-napoveda');
-    if (u) u.hidden = !ukaz;
-
-    if (d) d.hidden = ukaz;
-    if (a) a.hidden = ukaz;
-    if (n) n.hidden = ukaz;
-    if (ukaz) { var ok = rvPrvek('rv-uvod-ok'); if (ok) { try { ok.focus(); } catch (e) {} } }
-  }
-
   var rvPoznamkyZkusit = true;
   var rvOtvirac = null, rvZamcen = false;
 
@@ -5414,23 +5401,10 @@
     if (!rvZamcen) { zamkniTab(rvVrstva); rvZamcen = true; }
     rvVrstva.hidden = false;
     document.body.style.overflow = 'hidden';
-    var prvne = !rvUvodVidel();
-    rvUkazUvod(prvne);
-    var z = rvPrvek(prvne ? 'rv-uvod-ok' : 'rv-zavrit');
+    var z = rvPrvek('rv-zavrit');
     if (z) { try { z.focus(); } catch (e) {} }
     vrstvaOtevrena('rychly', function () { zavriRychly(true); });
   }
-  (function rvUvodOvladani() {
-    var ok = document.getElementById('rv-uvod-ok');
-    if (ok) ok.addEventListener('click', function () {
-      try { localStorage.setItem(RV_UVOD_KLIC, '1'); } catch (e) {}
-      rvUkazUvod(false);
-      var z = rvPrvek('rv-zavrit'); if (z) { try { z.focus(); } catch (e) {} }
-    });
-
-    var jak = document.getElementById('rv-jak');
-    if (jak) jak.addEventListener('click', function () { rvUkazUvod(true); });
-  }());
 
   function rvNalozDavku() {
     var pomer = { jeSkryty: jeSkryty, jeUlozeny: isFav };

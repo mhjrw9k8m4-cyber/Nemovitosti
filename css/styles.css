@@ -2492,8 +2492,6 @@ h1 em{ color:var(--znacka-svetla);
   font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
 .zdr-soucet{margin:20px 0 0; font-size:16px; color:var(--muted);}
 .zdr-soucet b{color:var(--text); font-weight:700; font-variant-numeric:tabular-nums;}
-.zdr-pozn{margin:28px 0 0; max-width:var(--m-text); font-size:14px;
-  line-height:1.6; color:var(--muted);}
 /* Na telefonu se popisek zdroje schová: dva řádky krát osm je sloupec
    textu, ve kterém se čísla ztratí. Jméno a číslo stačí. */
 @media (max-width:560px){
@@ -2581,9 +2579,6 @@ h1 em{ color:var(--znacka-svetla);
   color:var(--text-ondeep);}
 .pas-proc .pp-text{display:block; margin-top:8px; font-size:16px; line-height:1.6;
   color:var(--text-ondeep-mute);}
-.pas-proc .pp-pata{margin:32px 0 0; font-size:14px; color:var(--text-ondeep-mute);}
-.pas-proc .pp-odkaz{color:var(--text-ondeep); text-decoration:underline;
-  text-underline-offset:4px;}
 /* Na telefonu pod sebe; menší pás, ať nepřeroste obrazovku. */
 @media (max-width:860px){
   .pas-proc .pp-mriz{grid-template-columns:1fr; gap:24px;}
@@ -4234,35 +4229,6 @@ body:has(.map-controls-panel details.mf[open]) .to-top{opacity:0; pointer-events
 .rv-obraz{position:relative; flex:1 1 auto; min-height:120px;
   background:var(--plocha-tlumena); overflow:hidden;}
 .rv-obraz img, .rv-obraz svg{width:100%; height:100%; object-fit:cover; display:block;}
-/* RAZÍTKO. Objeví se při tahu prstem i při klepnutí na tlačítko, takže
-   je vidět rozhodnutí, ne jen jeho následek. */
-/* ÚVOD RYCHLÉHO VÝBĚRU. Ukáže se jednou, místo první karty. */
-.rv-uvod{display:flex; flex-direction:column; justify-content:center; gap:12px;
-  flex:1 1 auto; min-height:0; overflow:auto; padding:20px; text-align:left;}
-.rv-uvod[hidden]{display:none;}
-.rv-uvod h3{margin:0; font-size:24px; color:var(--text);}
-.rv-uvod > p{margin:0; font-size:16px; line-height:1.6; color:var(--muted);}
-.rv-uvod-smery{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
-.rv-uvod-smery li{display:flex; align-items:flex-start; gap:12px;
-  font-size:16px; line-height:1.5; color:var(--text);}
-/* Značka má tutéž barvu jako tlačítko, které dělá totéž — podle ní se
-   pak v okně pozná, co je co, bez čtení. */
-.rv-uvod-znak{flex:none; display:flex; align-items:center; justify-content:center;
-  width:34px; height:34px; border-radius:50%; font-size:16px; font-weight:700;
-  border:1px solid var(--line-strong); background:var(--plocha-jemna);}
-.rv-uvod-znak.ano{color:var(--c-ok-ink);}
-.rv-uvod-znak.ne{color:var(--c-exekuce-ink);}
-.rv-uvod-znak.zpet{color:var(--muted);}
-.rv-uvod-ok{align-self:stretch; min-height:48px; margin-top:4px; padding:0 20px;
-  border:0; border-radius:var(--r-ovladani); cursor:pointer;
-  font-family:inherit; font-size:16px; font-weight:700;
-  color:#fff; background:var(--plocha-znacka);}
-/* Otazník v hlavičce vrstvy: dostat se k vysvětlení i podruhé. */
-.rv-napoveda-btn{flex:none; width:36px; height:36px; margin-left:auto; padding:0;
-  border:1px solid var(--line-strong); border-radius:50%; cursor:pointer;
-  font-family:inherit; font-size:14px; font-weight:700;
-  color:var(--muted); background:var(--plocha-jemna);}
-.rv-napoveda-btn:hover{color:var(--znacka); border-color:var(--znacka-svetla);}
 
 .rv-razitko{position:absolute; top:16px; z-index:4; padding:4px 12px; border-radius:var(--r-sm);
   border:3px solid currentColor; font-size:18px; font-weight:700; letter-spacing:0.04em;
@@ -8558,7 +8524,6 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
       textury. Zrno bylo ozdoba proti tomu, co má návrh dělat.
    ===================================================================== */
 
-
 /* =====================================================================
    JAK TO FUNGUJE — redakční číslovaná osa, ne tři dlaždice.
    Krok měl číslo jako drobný text a vedle něj ještě ikonku v rámečku:
@@ -9285,7 +9250,6 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
    v proužku živých faktů — byla to jediná drobnost na webu, která ji
    měla, a pátá tloušťka písma kvůli osmi prvkům. */
 .hh-l b{font-weight:700;}
-
 
 @media (max-width:880px){
   .hero-map{padding:0 0 24px;}
@@ -10104,7 +10068,7 @@ body > footer{flex:none;}
    neříkalo nic. Stál ale mezi kartami uprostřed výpisu a vypadal tam
    jako reklama. Jméno „Procházet po jednom" nese totéž sdělení v jedné
    pilulce a vejde se do řádku ovládání nad výpisem — a co znamená
-   doprava a doleva, řekne úvodní okénko po otevření (#rv-uvod).
+   doprava a doleva, stojí na tlačítkách pod kartou.
    Ikona zůstává: je to jediná pilulka v řadě, která přepíná způsob
    procházení, ne obsah výpisu. */
 /* ZNAČKA U KAŽDÉHO OVLADAČE, NE JEN U JEDNOHO.
@@ -10346,7 +10310,6 @@ body > footer{flex:none;}
      Týká se výběru okolí i mapy na stránce pozemku (obojí zoom má). */
   .leaflet-touch .leaflet-bar a { width:44px; height:44px; line-height:44px; }
 }
-
 
 /* Křížek „tenhle mě nezajímá" sedí pod záložkou pro uložení. Objeví se až
    při najetí nebo zaměření klávesnicí — na dotyku je vidět vždy, protože
@@ -10687,7 +10650,6 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    jako předtím. Ta lišta je přitom flex s mezerou 10 px: položky od sebe
    oddělené už jsou a oddělovač v ní nemá co dělat. */
 
-
 /* =====================================================================
    PÍSMO V POLÍCH NA DOTYKOVÝCH ZAŘÍZENÍCH
    Safari na iPhonu sám přiblíží stránku, jakmile člověk klepne do pole
@@ -10707,13 +10669,6 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
   input:not([type="checkbox"]):not([type="radio"]),
   select, textarea{font-size:16px !important;}
 }
-
-
-
-
-
-
-
 
 /* =====================================================================
    ÚVOD NA TELEFONU: ŽIVĚ, ALE KRÁTCE
@@ -11693,7 +11648,6 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 @media (max-width:560px){
 }
 
-
 /* =====================================================================
    STRÁNKA POZEMKU NA ŠIROKÉM DISPLEJI — DVA SLOUPCE
    Stránka inzerátu byla jeden vystředěný sloupec 720 px: na 1 440px
@@ -12127,7 +12081,7 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
    z dvaadvaceti ploch přeliv nedostalo — na .filter-chip.active bylo
    změřeno background-image:none. Shoda specificity rozhoduje pořadím,
    takže tohle pravidlo musí být poslední. */
-.btn-primary, .nav-add, .lp-btn, .pf-add, .auth-submit, .auth-tab.active, .hl-btn, .mcf-hotovo, .filter-chip.active, .mvt-btn.active, .mcv-btn.on, .mc-prep.on, .map-nastroj[aria-pressed="true"], .map-nastroj[aria-expanded="true"], .loc-btn.primary, .opp-feat, .boost-price, .kt-mail .kt-ico, :root.pk-prihlasen .hdr-ucet, .skip-link, .vm-vetsi, .vm-ok, .reset-btn, .copy-btn, .rv-uvod-ok, .vyv-ok, .st-btn-1, .zp-btn, .mc-toggles .mc-prep.on, .mcv-btn.mcv-nula.on, .mc-info[aria-expanded="true"] span, .map-podklad button.on, .mv-v.on, .ms-vysledky .msv-ulozene.on, .vm-km input:checked + span, .as-num, .uc-tab-pocet, .msch, .pp-titulka, .msf-badge{background-image:var(--preliv-znacka);}
+.btn-primary, .nav-add, .lp-btn, .pf-add, .auth-submit, .auth-tab.active, .hl-btn, .mcf-hotovo, .filter-chip.active, .mvt-btn.active, .mcv-btn.on, .mc-prep.on, .map-nastroj[aria-pressed="true"], .map-nastroj[aria-expanded="true"], .loc-btn.primary, .opp-feat, .boost-price, .kt-mail .kt-ico, :root.pk-prihlasen .hdr-ucet, .skip-link, .vm-vetsi, .vm-ok, .reset-btn, .copy-btn, .vyv-ok, .st-btn-1, .zp-btn, .mc-toggles .mc-prep.on, .mcv-btn.mcv-nula.on, .mc-info[aria-expanded="true"] span, .map-podklad button.on, .mv-v.on, .ms-vysledky .msv-ulozene.on, .vm-km input:checked + span, .as-num, .uc-tab-pocet, .msch, .pp-titulka, .msf-badge{background-image:var(--preliv-znacka);}
 /* ===== HLAVIČKA VÝPISU NA TELEFONU: O 57 PX BLÍŽ, NE O 142 ========
    CO SE TU DĚJE. Nad prvním inzerátem leží na telefonu 572 px
    objednaného ovládání: panel s hledáním, přepínačem, okolím a filtry
@@ -12169,7 +12123,6 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
      Schovává se proto přípisek; číslo zůstává. */
   .map-count .mc-pozn{display:none;}
 }
-
 
 /* PLOCHÁ KARTA NA TELEFONU: ZAVEDENO 11. 11. A TÝŽ DEN VRÁCENO.
    ------------------------------------------------------------------

@@ -160,7 +160,8 @@
     "prezn": {
       "typ": "string|number",
       "vzdy": false,
-      "popis": "Den, kdy zdroj PŘES NOC ZMĚNIL TVAR DAT a nabídky se proto nespárovaly se včerejškem (YYYY-MM-DD; po přenesení do dalších dní zůstává jako 1). Takové nabídky nejsou nové — jen je nejde poznat jako tytéž, co tu byly včera. Web je proto nepočítá mezi „nově přidané“ a neposílá na ně upozornění: jinak by jedna změna u zdroje poslala stovky falešných hlášení a opakovala je tolik dní, kolik má okno novinek."
+      "popis": "Den, kdy zdroj PŘES NOC ZMĚNIL TVAR DAT a nabídky se proto nespárovaly se včerejškem (YYYY-MM-DD; po přenesení do dalších dní zůstává jako 1). Takové nabídky nejsou nové — jen je nejde poznat jako tytéž, co tu byly včera. Web je proto nepočítá mezi „nově přidané“ a neposílá na ně upozornění: jinak by jedna změna u zdroje poslala stovky falešných hlášení a opakovala je tolik dní, kolik má okno novinek.",
+      "jenKdyzZdrojZmenilTvar": true
     },
     "f": {
       "typ": "string",

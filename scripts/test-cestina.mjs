@@ -81,7 +81,12 @@ const SLOVA = new Map();
 for (const t of TVARY) for (const tvar of t) SLOVA.set(tvar, t);
 /* Druhý pád po předložce: „z 2 nabídek" je správně, „2 nabídek" ne. */
 const DRUHY_PAD = /\b(z|ze|do|od|u|bez|kolem|podle|během|vedle|místo|víc než|více než|méně než)\s*$/i;
-const CISLO_A_SLOVO = new RegExp('(\\d[\\d \u00a0]*?)[ \u00a0](' + [...SLOVA.keys()].join('|') + ')(?![a-záčďéěíňóřšťúůýž])', 'gi');
+/* DESETINNÉ ČÍSLO SE PŘESKOČÍ. „Průměrně 7,1 fotky" je česky správně
+   (po desetinném čísle stojí druhý pád jednotného čísla), jenže výraz
+   si z něj ukousl poslední číslici a hlásil „1 fotky → má být 1 fotka".
+   Pohled dozadu `(?<![\d,.])` tomu zabrání: číslo se bere jen celé,
+   od svého začátku. */
+const CISLO_A_SLOVO = new RegExp('(?<![\\d,.])(\\d[\\d \u00a0]*?)[ \u00a0](' + [...SLOVA.keys()].join('|') + ')(?![a-záčďéěíňóřšťúůýž])', 'gi');
 
 /* Text se pro tuhle kontrolu NESMÍ slepit dohromady. Když se značky
    nahradí mezerou, sousedí spolu čísla a slova, která na stránce

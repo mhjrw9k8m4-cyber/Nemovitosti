@@ -351,7 +351,6 @@ h1 em{color:var(--znacka-svetla);background:none;-webkit-text-fill-color:current
 .zdr-n{flex:none;font-weight:700;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 .zdr-soucet{margin:20px 0 0;font-size:16px;color:var(--muted)}
 .zdr-soucet b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
-.zdr-pozn{margin:28px 0 0;max-width:var(--m-text);font-size:14px;line-height:1.6;color:var(--muted)}
 @media (max-width:560px){.zdr-nadpis{font-size:28px}
 .zdr-co{display:none}
 .zdr-jm{flex:1;min-width:0}
@@ -372,8 +371,6 @@ h1 em{color:var(--znacka-svetla);background:none;-webkit-text-fill-color:current
 .pas-proc .pp-cislo{display:block;font-family:var(--font-nadpis);font-weight:700;font-size:32px;line-height:1.1;letter-spacing:-0.03em;color:var(--text-ondeep)}
 .pas-proc .pp-titul{display:block;margin-top:4px;font-weight:600;font-size:16px;color:var(--text-ondeep)}
 .pas-proc .pp-text{display:block;margin-top:8px;font-size:16px;line-height:1.6;color:var(--text-ondeep-mute)}
-.pas-proc .pp-pata{margin:32px 0 0;font-size:14px;color:var(--text-ondeep-mute)}
-.pas-proc .pp-odkaz{color:var(--text-ondeep);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:860px){.pas-proc .pp-mriz{grid-template-columns:1fr;gap:24px}
 }
 @media (max-width:560px){.pas-proc{padding:calc(var(--oddil-y) * 0.5) 0}
@@ -723,19 +720,6 @@ to{opacity:1;transform:none}
 }
 .rv-obraz{position:relative;flex:1 1 auto;min-height:120px;background:var(--plocha-tlumena);overflow:hidden}
 .rv-obraz img,.rv-obraz svg{width:100%;height:100%;object-fit:cover;display:block}
-.rv-uvod{display:flex;flex-direction:column;justify-content:center;gap:12px;flex:1 1 auto;min-height:0;overflow:auto;padding:20px;text-align:left}
-.rv-uvod[hidden]{display:none}
-.rv-uvod h3{margin:0;font-size:24px;color:var(--text)}
-.rv-uvod>p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
-.rv-uvod-smery{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.rv-uvod-smery li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.5;color:var(--text)}
-.rv-uvod-znak{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:700;border:1px solid var(--line-strong);background:var(--plocha-jemna)}
-.rv-uvod-znak.ano{color:var(--c-ok-ink)}
-.rv-uvod-znak.ne{color:var(--c-exekuce-ink)}
-.rv-uvod-znak.zpet{color:var(--muted)}
-.rv-uvod-ok{align-self:stretch;min-height:48px;margin-top:4px;padding:0 20px;border:0;border-radius:var(--r-ovladani);cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--plocha-znacka)}
-.rv-napoveda-btn{flex:none;width:36px;height:36px;margin-left:auto;padding:0;border:1px solid var(--line-strong);border-radius:50%;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--plocha-jemna)}
-.rv-napoveda-btn:hover{color:var(--znacka);border-color:var(--znacka-svetla)}
 .rv-razitko{position:absolute;top:16px;z-index:4;padding:4px 12px;border-radius:var(--r-sm);border:3px solid currentColor;font-size:18px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;background:var(--plocha-plovouci);opacity:0;transition:var(--prechod)}
 .rv-razitko.ano{left:16px;color:var(--c-ok-ink);transform:rotate(-11deg)}
 .rv-razitko.ne{right:16px;color:var(--c-exekuce-ink);transform:rotate(11deg)}
@@ -2677,6 +2661,6 @@ header{transition:padding var(--cas-zakladni) var(--ease),transform var(--cas-za
 .pz-stupen-t{font-size:16px;font-weight:700;color:var(--text)}
 .pz-stupen-vic{font-size:13px;font-weight:600;color:var(--znacka-hluboka);text-decoration:underline;text-underline-offset:3px}
 .pz-stupen:hover .pz-stupen-vic{text-decoration:none}
-.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.rv-uvod-ok,.vyv-ok,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
+.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.vyv-ok,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
 @media (max-width:560px){.map-count .mc-pozn{display:none}
 }

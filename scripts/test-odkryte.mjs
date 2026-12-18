@@ -51,7 +51,7 @@ const KOLA = new Set([
   /* Počet nabídek ve shluku na mapě, znak u pobídky rychlého výběru
      a číslo kroku na stránce inzerce. Všechno jedno číslo nebo znak
      v kolečku — to je kolo z podstaty, ne zaoblená deska. */
-  'pk-shluk', 'rv-uvod-znak', 'as-num',
+  'pk-shluk', 'as-num',
 ]);
 /* NÁHLED V ŘÁDCE JE DROBNOST, i když je vyšší než 44 px. Stupnice to má
    napsané u tokenu: `--r-drobnost` nese „odznaky, štítky, NÁHLEDY",

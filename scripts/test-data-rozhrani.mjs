@@ -79,9 +79,18 @@ const nabidky = D.opportunities || [];
      běhu. Že ji robot opravdu ukládá, hlídá scripts/test-misto-prahy.mjs
      na zdrojovém kódu — tady by to hlídat nešlo, protože tahle zkouška
      čte jen data. Označuje se `jenKdyzZdrojZnaUlici`. */
+  /* A POLE, KTERÉ SE OBJEVÍ, JEN KDYŽ ZDROJ PŘES NOC ZMĚNÍ TVAR DAT.
+     `prezn` označuje nabídky, co se kvůli tomu nespárovaly se včerejškem
+     — většinu dní v datech není ani jednou (18. 12. zrovna nebylo a tahle
+     kontrola na tom spadla), a popsané být musí, protože v den výpadku
+     poteče ven ke každému, kdo si soubor vezme. Označuje se
+     `jenKdyzZdrojZmenilTvar`.
+     A `fs` (ostatní fotky) je jen u nabídek, jejichž inzerát má víc než
+     jednu fotku; příznak `jenKdyzMaInzeratVicFotek`. */
   const navic = Object.keys(P.pole)
     .filter((k) => !vDatech.has(k) && !P.pole[k].jenPriVypadku
-      && !P.pole[k].jenKdyzNeniPozemek && !P.pole[k].jenKdyzZdrojZnaUlici);
+      && !P.pole[k].jenKdyzNeniPozemek && !P.pole[k].jenKdyzZdrojZnaUlici
+      && !P.pole[k].jenKdyzZdrojZmenilTvar && !P.pole[k].jenKdyzMaInzeratVicFotek);
   pravda('a popis nemluví o poli, které v datech není', navic.length === 0,
     navic.join(', '));
   /* VÝJIMKA SE MUSÍ DÁT DOLOŽIT, JINAK JE TO JEN TICHO.
