@@ -3282,30 +3282,114 @@ export function normOkres(name) {
 function splitCsvLine(line) {
   return line.split(';').map((s) => s.replace(/^="?|"?$/g, '').trim());
 }
+/* KDE SPÚ BERE SVÁ DATA — a proč se to muselo přepsat.
+ *
+ * Do prosince 2026 visel na přehledové stránce obyčejný odkaz na CSV
+ * (`…/pozemky1234.csv`) a čtečka ho z HTML vylovila regulárkou. Mezi
+ * 30. 11. a 18. 12. SPÚ přepsal web na aplikaci: stránka se vykresluje
+ * serverem, seznam kampaní v ní je, ale soubory visí za tlačítkem
+ * „Soubory ke stažení" a odkaz na CSV v HTML není VŮBEC. Čtečka tedy
+ * nespadla — tiše vracela prázdno. Projevilo se to jako 0 nabídek
+ * proti mediánu 549 a na webu chybělo 549 pozemků státní půdy.
+ *
+ * Nová cesta jde rozhraním té aplikace a je o třídu pevnější, protože
+ * nestojí na tvaru jména souboru:
+ *   1. /api/v1/property-offers/terms      → 527 kampaní, u každé
+ *      typeId, termín a příznak `isCurrent` (tedy která zrovna běží),
+ *   2. /api/v1/property-offers/attachments?typeId=&termId=  → přílohy
+ *      té kampaně, u každé `extension` a `downloadUrl`,
+ *   3. ten soubor s příponou csv.
+ * Ohledáno 18. 12. 2026 (robots.txt: Allow: /). CSV samo má pořád týž
+ * tvar — 12 sloupců, středník, Windows-1250, 1 076 řádků — takže
+ * rozebírání níž zůstalo beze změny.
+ *
+ * KAŽDÝ NEÚSPĚCH SE VYPÍŠE. Stará podoba měla tři místa, kde vracela
+ * prázdno beze slova (stránka nešla stáhnout, regulárka nesedla, CSV
+ * nešlo stáhnout) — a právě to způsobilo, že se měsíc nevědělo, co se
+ * děje. Teď každé z nich řekne nahlas, na čem skončilo. */
+const SPU_API = 'https://spu.gov.cz/api/v1/property-offers';
+
+async function spuJson(cesta) {
+  const r = await stahni(SPU_API + cesta, { headers: UA });
+  if (!r.ok) throw new Error('odpověď ' + r.status);
+  return r.json();
+}
+
+/* Adresy ke stažení chodí relativní („/api/v1/…/download"). */
+function spuPlna(u) {
+  const t = String(u || '');
+  if (/^https?:\/\//i.test(t)) return t;
+  return 'https://spu.gov.cz' + (t.startsWith('/') ? t : '/' + t);
+}
+
+export async function spuCsvAdresy({ json }) {
+  const terms = await json('/terms');
+  if (!Array.isArray(terms)) {
+    return { chyba: 'číselník kampaní nemá tvar pole (čeká se pole s typeId a isCurrent)', adresy: [] };
+  }
+  /* Zrušené kampaně se vynechávají: soubor u nich zůstává, ale nabídka
+     neplatí, a web by ukazoval pozemky, které se neprodávají. */
+  const bezici = terms.filter((t) => t && t.isCurrent && !t.isCancelled);
+  if (!bezici.length) {
+    return { chyba: `z ${terms.length} kampaní zrovna neběží ani jedna`, adresy: [] };
+  }
+  const adresy = [];
+  const bezCsv = [];
+  for (const t of bezici) {
+    let prilohy;
+    try { prilohy = await json(`/attachments?typeId=${encodeURIComponent(t.typeId)}&termId=${encodeURIComponent(t.id)}`); }
+    catch (e) { bezCsv.push(`${t.typeName || t.typeId}: přílohy nešlo přečíst (${e.message})`); continue; }
+    const csv = (Array.isArray(prilohy) ? prilohy : [])
+      .filter((a) => a && /^csv$/i.test(String(a.extension || '')) && a.downloadUrl);
+    if (!csv.length) { bezCsv.push(`${t.typeName || t.typeId}: žádná příloha csv`); continue; }
+    for (const a of csv) adresy.push({ url: spuPlna(a.downloadUrl), kampan: t.typeName || String(t.typeId) });
+  }
+  return { adresy, bezCsv, bezicich: bezici.length, kampani: terms.length };
+}
+
 async function fetchProdejSPU() {
-  // 1) na přehledové stránce najdeme odkaz na aktuální CSV pozemků
-  let page;
-  try { page = await (await stahni('https://spu.gov.cz/nabidky/prehled-cela-cr', { headers: UA })).text(); }
-  catch { return []; }
-  const m = page.match(/href="([^"]*pozemky\d[^"]*\.csv)"/i);
-  if (!m) return [];
-  let url = m[1];
-  if (!url.startsWith('http')) url = 'https://spu.gov.cz' + (url.startsWith('/') ? url : '/' + url);
-  // 2) stáhneme a dekódujeme (Windows-1250)
-  let buf;
-  try { const r = await stahni(url, { headers: UA }); if (!r.ok) return []; buf = Buffer.from(await r.arrayBuffer()); }
-  catch { return []; }
-  let txt;
-  try { txt = new TextDecoder('windows-1250').decode(buf); } catch { txt = buf.toString('latin1'); }
-  const lines = txt.split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) return [];
+  let nalez;
+  try { nalez = await spuCsvAdresy({ json: spuJson }); }
+  catch (e) {
+    console.log('SPÚ: číselník kampaní nešlo přečíst — ' + (e && e.message ? e.message : e)
+      + '. Dokud se nepřečte, nelze zjistit, která nabídka běží, a čtečka nemá co stáhnout.');
+    return [];
+  }
+  if (nalez.chyba) { console.log('SPÚ: ' + nalez.chyba + ' — stahovat není co.'); return []; }
+  for (const z of nalez.bezCsv || []) console.log('SPÚ — ' + z + '.');
+  if (!nalez.adresy.length) {
+    console.log(`SPÚ: z ${nalez.bezicich} běžících kampaní nenese csv ani jedna`
+      + ' — buď je úřad přestal přikládat, nebo se změnilo jméno přípony.');
+    return [];
+  }
   const out = [];
+  const lines = [];
+  for (const a of nalez.adresy) {
+    let buf;
+    try {
+      const r = await stahni(a.url, { headers: UA });
+      if (!r.ok) { console.log(`SPÚ: soubor kampaně „${a.kampan}" vrátil ${r.status}.`); continue; }
+      buf = Buffer.from(await r.arrayBuffer());
+    } catch (e) {
+      console.log(`SPÚ: soubor kampaně „${a.kampan}" nešlo stáhnout — ${e && e.message ? e.message : e}.`);
+      continue;
+    }
+    let txt;
+    try { txt = new TextDecoder('windows-1250').decode(buf); } catch { txt = buf.toString('latin1'); }
+    const r = txt.split(/\r?\n/).filter((l) => l.trim());
+    if (r.length < 2) { console.log(`SPÚ: soubor kampaně „${a.kampan}" má ${r.length} řádků, tedy nic k přečtení.`); continue; }
+    /* Hlavička každého dalšího souboru pryč — rozebírá se jen obsah. */
+    for (let i = 1; i < r.length; i++) lines.push(r[i]);
+  }
+  if (!lines.length) { console.log('SPÚ: ze souborů nezbyl ani jeden řádek.'); return []; }
+  lines.unshift('hlavička');
   /* Stejný důvod jako u Farmy: v logu stálo jen kolik zůstalo. CSV Státního
      pozemkového úřadu má přes tisíc řádků a zůstává z nich zhruba dvě stě —
      to může být v pořádku (většina je nájem, ne prodej), ale poznat to
      z jednoho čísla nejde. Když zdroj změní pořadí sloupců, projeví se to
      tady jako „málo řádků" a jinak nijak. */
-  const ztraty = { radku: lines.length - 1, kratky: 0, stazeno: 0, bezCeny: 0, podil: 0, najem: 0 };
+  const ztraty = { radku: lines.length - 1, kratky: 0, stazeno: 0, bezCeny: 0, podil: 0, najem: 0, dvakrat: 0 };
+  const videne = new Set();
   for (let i = 1; i < lines.length; i++) {
    try {
     const c = splitCsvLine(lines[i]);
@@ -3326,6 +3410,11 @@ async function fetchProdejSPU() {
     const druh = (c[4] || '').trim() || parseDruh(c[5] || '', [place, okres]);
     // Cena za m² pod 5 Kč = spíš roční nájem/pacht než prodej → vynecháme.
     if (area && price / area < 5) { ztraty.najem++; continue; }
+    /* TÁŽ PARCELA VE DVOU KAMPANÍCH SE NEPOČÍTÁ DVAKRÁT. Dokud byl
+       soubor jeden, nemohlo se to stát; běžících kampaní bývá víc. */
+    const klic = okres + '|' + place + '|' + String(c[2] || '').trim();
+    if (videne.has(klic)) { ztraty.dvakrat++; continue; }
+    videne.add(klic);
     out.push({
       place, okres: normOkres(okres), type: 'sale',
       parcel: String(c[2] || '—').trim().slice(0, 40) || '—',
@@ -3336,9 +3425,11 @@ async function fetchProdejSPU() {
     });
    } catch (e) { preskoc('SPÚ', e); }
   }
-  console.log(`SPÚ: z ${ztraty.radku} řádků zůstalo ${out.length}`
+  console.log(`SPÚ: z ${ztraty.radku} řádků (${nalez.adresy.length} souborů`
+    + ` z ${nalez.bezicich} běžících kampaní) zůstalo ${out.length}`
     + ` (krátký řádek ${ztraty.kratky}, staženo ${ztraty.stazeno}, bez prodejní ceny ${ztraty.bezCeny},`
-    + ` spoluvlastnický podíl ${ztraty.podil}, vypadá na nájem ${ztraty.najem}).`);
+    + ` spoluvlastnický podíl ${ztraty.podil}, vypadá na nájem ${ztraty.najem},`
+    + ` podruhé v jiné kampani ${ztraty.dvakrat}).`);
   return out;
 }
 

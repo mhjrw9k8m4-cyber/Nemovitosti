@@ -513,6 +513,62 @@ sedi(C.prectiJakkoli(sMikrodaty, ZAKLAD).nabidky, 'stránka s mikrodaty', 'mikro
   je2('a nic nespadne ani na prázdnu', O.normOkres(null), '');
 }
 
+/* ---- SPÚ: NAJÍT SOUBOR, KDYŽ ÚŘAD PŘESTAVĚL WEB -----------------
+   Přesně ten případ, kvůli kterému tahle zkouška vznikla, se 18. 12.
+   2026 stal doopravdy: Státní pozemkový úřad přepsal web na aplikaci,
+   odkaz na CSV z HTML zmizel a čtečka tiše vracela prázdno — 0 nabídek
+   proti mediánu 549. Nová cesta jde rozhraním (kampaně → přílohy →
+   soubor csv) a měří se tady, bez sítě: `spuCsvAdresy` dostane funkci,
+   která odpovídá místo serveru.
+   Hlídají se čtyři věci, a každá je jiná třída vady:
+     1. z běžící kampaně se vybere soubor csv (a jen csv),
+     2. kampaň, která neběží nebo je zrušená, se vynechá — jinak by web
+        ukazoval pozemky, které se už neprodávají,
+     3. když neběží nic, řekne se to SLOVY, ne prázdnem (právě mlčení
+        způsobilo, že se měsíc nevědělo, že čtečka nečte),
+     4. a totéž, když rozhraní vrátí něco jiného než pole. */
+{
+  const O = await import('./fetch-opportunities.mjs');
+  const TERMS = [
+    { id: 456, typeId: 4, typeName: 'Nabídky pozemků pro oprávněné osoby', isCurrent: true, isCancelled: false },
+    { id: 455, typeId: 4, typeName: 'Loňská nabídka', isCurrent: false, isCancelled: false },
+    { id: 457, typeId: 6, typeName: 'Zrušená nabídka', isCurrent: true, isCancelled: true },
+    { id: 151, typeId: 3, typeName: 'Nabídka pachtu', isCurrent: true, isCancelled: false },
+  ];
+  const PRILOHY = {
+    '4|456': [
+      { id: 459, name: 'Text k nabídce', downloadUrl: '/api/v1/property-offers/attachments/459/download', extension: 'pdf' },
+      { id: 460, name: 'soubor csv', downloadUrl: '/api/v1/property-offers/attachments/460/download', extension: 'csv' },
+    ],
+    '3|151': [{ id: 999, name: 'jen pdf', downloadUrl: '/x/999/download', extension: 'pdf' }],
+    '6|457': [{ id: 998, name: 'csv zrušené', downloadUrl: '/x/998/download', extension: 'csv' }],
+  };
+  const dotazy = [];
+  const json = async (cesta) => {
+    dotazy.push(cesta);
+    if (cesta === '/terms') return TERMS;
+    const m = cesta.match(/typeId=(\d+)&termId=(\d+)/);
+    return m ? (PRILOHY[`${m[1]}|${m[2]}`] || []) : [];
+  };
+  const v = await O.spuCsvAdresy({ json });
+  pravda('SPÚ: z běžící kampaně se najde soubor csv',
+    v.adresy.length === 1
+      && v.adresy[0].url === 'https://spu.gov.cz/api/v1/property-offers/attachments/460/download',
+    JSON.stringify(v));
+  pravda('SPÚ: a zrušená ani skončená kampaň se nestahuje',
+    !dotazy.some((d) => /termId=455/.test(d)) && !v.adresy.some((a) => /998/.test(a.url)),
+    'dotazy: ' + dotazy.join(' ') + ' · ' + JSON.stringify(v.adresy));
+  pravda('SPÚ: a kampaň bez csv se řekne jménem',
+    (v.bezCsv || []).some((z) => /Nabídka pachtu/.test(z)), JSON.stringify(v.bezCsv));
+  const nic = await O.spuCsvAdresy({ json: async (c) => (c === '/terms'
+    ? [{ id: 1, typeId: 4, isCurrent: false, isCancelled: false }] : []) });
+  pravda('SPÚ: když neběží žádná kampaň, řekne se to slovy',
+    /neběží/.test(nic.chyba || '') && nic.adresy.length === 0, JSON.stringify(nic));
+  const spatne = await O.spuCsvAdresy({ json: async () => ({ items: [] }) });
+  pravda('SPÚ: a když rozhraní vrátí jiný tvar, taky',
+    /tvar pole/.test(spatne.chyba || '') && spatne.adresy.length === 0, JSON.stringify(spatne));
+}
+
 console.log('Čtení zdroje, který se změnil:');
 console.log(zpravy.join('\n'));
 console.log(`\n${ok} v pořádku, ${chyb} chyb.`);
