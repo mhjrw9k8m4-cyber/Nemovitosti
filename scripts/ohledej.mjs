@@ -75,6 +75,11 @@ const VZOR = (process.argv.find((a) => a.startsWith('--vzor=')) || '').slice(7)
    se vypíše okolí každého nálezu, ne začátek souboru. */
 const NAJDI = (process.argv.find((a) => a.startsWith('--najdi=')) || '').slice(8)
   || process.env.NAJDI || '';
+/* NA CO KLEPNOUT, NEŽ SE ZAČNE POSLOUCHAT. Platí jen s --prohlizecem.
+   Důvod stojí u STROP_KLEPNUTI v cti-prohlizecem.mjs: u aplikace visí
+   to podstatné za tlačítkem a bez klepnutí ten dotaz nikdy nepadne. */
+const KLEPNI = (process.argv.find((a) => a.startsWith('--klepni=')) || '').slice(9)
+  || process.env.KLEPNI || '';
 export const STROP_NALEZU = 12;
 export const SIRKA_OKOLI = 120;
 
@@ -426,11 +431,17 @@ async function main() {
     smiCist: async (u) => (await smimeCist(u, { stahni, ua: BOT_UA, mezipamet })).dovoleno,
   });
   try {
-    const v = await p.vykresli(url);
+    const v = await p.vykresli(url, { klepni: KLEPNI });
     console.log(`vykreslený text: ${(v.text || '').length} znaků`
       + `, cizích požadavků ${v.cizich}, zakázaných ${v.zablokovano}`);
     if (v.cizinci && v.cizinci.length) {
       console.log('CIZÍ HOSTITELÉ: ' + v.cizinci.map((c) => c.co + ' ×' + c.kolik).join(', '));
+    }
+    if (v.klepnuto && v.klepnuto.length) {
+      console.log('KLEPNUTO NA:');
+      for (const k of v.klepnuto) {
+        console.log(`  „${k.popis}"` + (k.chyba ? ' — NEPOVEDLO SE: ' + k.chyba : ''));
+      }
     }
     for (const r of vypisNalezy(v.text, NAJDI)) console.log(r);
     for (const r of vypisDatove(v.datove)) console.log(r);

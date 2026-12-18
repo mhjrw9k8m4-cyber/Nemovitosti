@@ -48,6 +48,22 @@ fetch('/api/hledej', { method: 'POST', headers: { 'content-type': 'application/j
   body: JSON.stringify({ druh: 'pozemek', strana: 1 }) });
 </script></body></html>`;
 
+/* STRÁNKA, KTERÁ SI DATA DOTÁHNE AŽ PO KLEPNUTÍ. Na ní se měří to, co
+   18. 12. rozhodlo u Státního pozemkového úřadu: ten přepsal web na
+   aplikaci a seznam kampaní na stránce je, ale soubory visí za
+   tlačítkem „Soubory ke stažení" — dokud na ně nikdo neklepne, dotaz
+   na ně prohlížeč neudělá a sonda nemá co vypsat. */
+const ZA_TLACITKEM = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Za tlačítkem</title></head>
+<body><div id="v">Nabídka pozemků</div>
+<button id="b" type="button">Soubory ke stažení</button>
+<button type="button">Něco jiného</button><script>
+document.getElementById('b').addEventListener('click', function () {
+  fetch('/api/soubory').then(function (r) { return r.json(); }).then(function (d) {
+    document.getElementById('v').textContent = 'soubor: ' + d.soubor;
+  });
+});
+</script></body></html>`;
+
 /* Stránka s PŘEBYTKEM cizích hostů: na ní se měří, že strop jmen drží
    a že se přitom nelže o počtu zahozených požadavků. */
 const MNOHO = 10;
@@ -65,6 +81,8 @@ const server = http.createServer((req, res) => {
   if (req.url === '/mnoho') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(STRANKA_MNOHO); }
   if (req.url === '/obrazek.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end(Buffer.alloc(8)); }
   if (req.url === '/aplikace') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(APLIKACE); }
+  if (req.url === '/za-tlacitkem') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(ZA_TLACITKEM); }
+  if (req.url === '/api/soubory') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"soubor":"pozemky2026.csv"}'); }
   if (req.url === '/api/nabidky') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"pocet":3}'); }
   if (req.url === '/api/hledej') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end('{"polozky":[]}'); }
   if (req.url === '/logo.svg') { res.writeHead(200, { 'content-type': 'image/svg+xml' }); return res.end('<svg xmlns="http://www.w3.org/2000/svg"/>'); }
@@ -224,7 +242,40 @@ pravda('prázdný seznam se do nálezu nezapíše',
   let padlo = '';
   try { await tvorProhlizec({ smiCist: async () => true }); }
   catch (e) { padlo = String(e.message || e); }
-  pravda('bez předaného prohlížeče to řekne nahlas', /bez prohlížeče/.test(padlo), padlo);
+  /* 7) KLEPNUTÍ ZA OPONU — a tři věci naráz: že se klepne jen na to, co
+      sedí na vzor; že se tím dotaz OPRAVDU vyvolá a sonda ho vypíše;
+      a že se nahlas řekne, když na stránce není nač klepnout. Bez té
+      třetí by mlčení vypadalo jako „nic se nedotahuje", což je u téhle
+      sondy ta nejdražší možná lež — přesně kvůli ní se u SPÚ měsíc
+      nevědělo, že čtečka nečte. */
+{
+  dotazy.length = 0;
+  const p = await tvorProhlizec({ chromium, smiCist: async () => true, ua: 'zkouska' });
+  try {
+    const bez = await p.vykresli(`${BASE}/za-tlacitkem`);
+    pravda('bez klepnutí se soubory nestáhnou (jinak by se nic neměřilo)',
+      !dotazy.includes('/api/soubory') && !(bez.datove || []).some((o) => /soubory/.test(o.url)),
+      'dotazy: ' + dotazy.join(' '));
+    dotazy.length = 0;
+    const v = await p.vykresli(`${BASE}/za-tlacitkem`, { klepni: 'Soubory ke stažení' });
+    pravda('po klepnutí se dotaz na soubory objeví mezi datovými',
+      (v.datove || []).some((o) => /\/api\/soubory$/.test(o.url)),
+      JSON.stringify(v.datove));
+    pravda('a je vidět, na co se kleplo',
+      (v.klepnuto || []).some((k) => /Soubory ke stažení/.test(k.popis) && !k.chyba),
+      JSON.stringify(v.klepnuto));
+    pravda('a klepne se jen na to, co sedí na vzor (ne na vedlejší tlačítko)',
+      (v.klepnuto || []).length === 1, JSON.stringify(v.klepnuto));
+    pravda('a vykreslený text po klepnutí nese, co se dotáhlo',
+      /pozemky2026\.csv/.test(v.text || ''), (v.text || '').slice(0, 120));
+    const nic = await p.vykresli(`${BASE}/za-tlacitkem`, { klepni: 'Tohle tam není' });
+    pravda('a když na stránce není nač klepnout, řekne se to',
+      (nic.klepnuto || []).some((k) => /není nic/.test(k.chyba || '')),
+      JSON.stringify(nic.klepnuto));
+  } finally { await p.zavri(); }
+}
+
+pravda('bez předaného prohlížeče to řekne nahlas', /bez prohlížeče/.test(padlo), padlo);
 }
 
 server.close();

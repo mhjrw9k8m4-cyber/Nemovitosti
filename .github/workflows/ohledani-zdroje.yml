@@ -46,6 +46,11 @@ on:
         required: false
         default: ''
         type: string
+      klepni:
+        description: 'Klepnout na tlačítko s tímto textem (regulární výraz) a teprve pak poslouchat — jen s „prohlížečem"'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read         # jen čte vlastní kód; do repozitáře nepíše nic
@@ -85,4 +90,5 @@ jobs:
           TELO: ${{ inputs.telo }}
           VZOR: ${{ inputs.vzor }}
           NAJDI: ${{ inputs.najdi }}
+          KLEPNI: ${{ inputs.klepni }}
         run: node scripts/ohledej.mjs "$ADRESA"

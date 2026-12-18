@@ -134,8 +134,19 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
      (a správně — mezi „datové" to nepatří), takže zbývalo hádat.
      Zapisují se TVARY adres, ne tři sta konkrétních obrázků. */
   const STROP_OBRAZKU = 10;
+  /* KLEPNUTÍ ZA OPONU. Přidáno 18. 12. 2026, a je to nález z ostrého
+     ohledání: Státní pozemkový úřad přepsal web na aplikaci, takže
+     čtečka, která v HTML hledala odkaz na CSV, přestala najednou
+     přinášet cokoli (0 nabídek proti mediánu 549). Vykreslení samo
+     nestačilo — seznam kampaní na stránce JE, ale soubory visí za
+     tlačítkem „Soubory ke stažení" a dokud na ně nikdo neklepne,
+     neudělá prohlížeč ten dotaz, kvůli kterému se celé ohledání dělá.
+     Je to pořád jen dívání: klepne se na to, nač by klepl člověk, na
+     téže stránce, a robots.txt platí u každého požadavku dál. Strop je
+     nízký schválně — sonda má ukázat TVAR, ne proklikat web. */
+  const STROP_KLEPNUTI = 3;
   return {
-    async vykresli(url) {
+    async vykresli(url, { klepni = '' } = {}) {
       ctx.__host = new URL(url).hostname;
       zablokovano = 0; cizich = 0; cizinci.clear(); zakazane.clear();
       const datove = [];
@@ -176,6 +187,31 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
            s nekonečným měřením nedojde nikdy. */
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: casLimit });
         await page.waitForLoadState('networkidle', { timeout: casLimit }).catch(() => {});
+        /* A teprve teď se klepne — až po doběhu, ať je vidět, co přibylo
+           klepnutím, a ne co se stahovalo při načtení. */
+        const klepnuto = [];
+        if (klepni) {
+          let vzor = null;
+          try { vzor = new RegExp(klepni, 'i'); }
+          catch (e) { klepnuto.push({ popis: klepni, chyba: 'vzor nejde přečíst: ' + e.message }); }
+          if (vzor) {
+            const kandidati = page.locator('button, a, summary, [role="button"], [role="tab"]')
+              .filter({ hasText: vzor });
+            const nalezeno = await kandidati.count().catch(() => 0);
+            if (!nalezeno) klepnuto.push({ popis: klepni, chyba: 'na stránce není nic, na co by to sedělo' });
+            for (let i = 0; i < Math.min(nalezeno, STROP_KLEPNUTI); i++) {
+              const e = kandidati.nth(i);
+              let popis = '';
+              try { popis = ((await e.innerText()) || '').replace(/\s+/g, ' ').trim().slice(0, 80); }
+              catch { popis = '(bez textu)'; }
+              let chyba = null;
+              try { await e.click({ timeout: 5000 }); }
+              catch (x) { chyba = (x && x.message ? x.message : String(x)).split('\n')[0].slice(0, 120); }
+              await page.waitForLoadState('networkidle', { timeout: casLimit }).catch(() => {});
+              klepnuto.push(chyba ? { popis, chyba } : { popis });
+            }
+          }
+        }
         const html = await page.content();
         const text = await page.evaluate(() => (document.body && document.body.innerText) || '');
         /* ODKAZY NA VLASTNÍM WEBU. U aplikace, která si obsah dotahuje
@@ -197,7 +233,7 @@ export async function tvorProhlizec({ chromium, smiCist, ua, casLimit = 20000 } 
         const tvaryOdkazu = [...vzory.entries()]
           .sort((a, b) => b[1] - a[1]).slice(0, 15).map(([vzor, kolik]) => ({ vzor, kolik }));
         return {
-          html, text, zablokovano, cizich, datove, tvaryOdkazu,
+          html, text, zablokovano, cizich, datove, tvaryOdkazu, klepnuto,
           tvaryObrazku: [...obrazky.entries()].sort((x, y) => y[1] - x[1])
             .map(([vzor, kolik]) => ({ vzor, kolik })),
           cizinci: nejcastejsi(cizinci), zakazane: nejcastejsi(zakazane),
