@@ -77,7 +77,15 @@
    */
   function url(d) {
     if (!d || !d.f) return null;
-    var cislo = cisloInzeratu(d.url);
+    /* ČÍSLO BERE NEJDŘÍV Z `fi`, PAK Z ADRESY (18. 12.).
+       Úvodní stránka stahuje řez bez `url` (data/mapa.json), takže
+       `cisloInzeratu(d.url)` tam vrátí null a fotka se nevykreslila
+       ani jednou — na všech kartách byl letecký výřez. Řez proto nese
+       u nabídek s fotkou `fi` se samotným číslem; stránky, které mají
+       celou adresu (okresní řezy, stránka pozemku), fungují dál beze
+       změny. */
+    var cislo = (d.fi != null && /^\d{3,}$/.test(String(d.fi)))
+      ? String(d.fi) : cisloInzeratu(d.url);
     if (!cislo) return null;
     return PREDPONA + Math.floor(Number(cislo) / 1000) + 'k/' + cislo + '/' + d.f;
   }

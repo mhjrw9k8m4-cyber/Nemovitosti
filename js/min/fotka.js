@@ -27,7 +27,9 @@
 
   function url(d) {
     if (!d || !d.f) return null;
-    var cislo = cisloInzeratu(d.url);
+
+    var cislo = (d.fi != null && /^\d{3,}$/.test(String(d.fi)))
+      ? String(d.fi) : cisloInzeratu(d.url);
     if (!cislo) return null;
     return PREDPONA + Math.floor(Number(cislo) / 1000) + 'k/' + cislo + '/' + d.f;
   }

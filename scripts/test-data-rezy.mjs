@@ -239,7 +239,15 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
     /* `dm` se před srovnáním odebere, ale NEJDŘÍV se spočítá, kolika
        nabídkám chybí — jinak by se dalo projít tím, že se pole přestane
        psát vůbec. */
-    const bezDm = (o) => { const c = Object.assign({}, o); delete c.dm; return JSON.stringify(c); };
+    /* `fi` SE ODEČÍTÁ TAKY — PŘIBYLO 18. 12. Řez nese u nabídek
+       s fotkou číslo inzerátu, protože adresu fotky z ničeho jiného
+       složit nejde: `url` se v řezu maže a z názvu souboru číslo
+       přečíst nelze (změřeno: začíná jím jen 1 531 z 3 277 jmen).
+       Bez tohohle odečtení by kontrola hlásila rozdíl u každé
+       nabídky od Bezrealitek. Že se `fi` opravdu doplňuje a odpovídá
+       adrese, hlídá kontrola o kus níž — tady jde o to, že se jinak
+       záznam nesmí lišit ANI ZNAKEM. */
+    const bezDm = (o) => { const c = Object.assign({}, o); delete c.dm; delete c.fi; return JSON.stringify(c); };
     const bezSkore = mapa.filter((o) => typeof o.dm !== 'number').length;
     pravda(`a skóre pro pořadí výpisu nese každá nabídka (${mapa.length})`,
       bezSkore === 0, bezSkore + ' nabídek je bez pole `dm` — spusťte node scripts/oprav.mjs');
@@ -247,9 +255,24 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
     for (let i = 0; i < Math.min(mapa.length, bezDuplicit.length); i++) {
       if (bezDm(mapa[i]) !== bezUrl(bezDuplicit[i])) { rozdilny = i; break; }
     }
-    pravda('a každá nabídka je znak za znakem tatáž, jen bez pole url a se skóre',
+    pravda('a každá nabídka je znak za znakem tatáž, jen bez pole url, se skóre a číslem fotky',
       rozdilny === null, rozdilny === null ? '' : `první rozdíl u nabídky ${rozdilny}: `
         + `řez ${JSON.stringify(mapa[rozdilny]).slice(0, 90)}`);
+    /* A TO ČÍSLO MUSÍ SEDĚT NA ADRESU INZERÁTU. Kdyby se `fi` doplnilo
+       špatně, složila by se adresa cizí fotky — a nikdo by si toho
+       nevšiml, protože obrázek by se prostě nenačetl. Proto se
+       porovnává s číslem vyčteným z `url` v celku bez duplicit. */
+    const cisloZUrl = (u) => { const m = /\/(\d{3,})-nabidka-/.exec(String(u || '')); return m ? m[1] : null; };
+    let spatne = 0, bezCisla = 0;
+    for (let i = 0; i < Math.min(mapa.length, bezDuplicit.length); i++) {
+      if (!mapa[i] || !mapa[i].f) continue;
+      const ocekavane = cisloZUrl(bezDuplicit[i] && bezDuplicit[i].url);
+      if (!mapa[i].fi) { bezCisla++; continue; }
+      if (ocekavane && String(mapa[i].fi) !== ocekavane) spatne++;
+    }
+    pravda('a u každé fotky sedí číslo inzerátu, ze kterého se skládá její adresa',
+      spatne === 0 && bezCisla === 0,
+      `špatné číslo u ${spatne}, bez čísla ${bezCisla} nabídek s fotkou`);
     /* A ŽE SE TÍM NIC NESLOUČÍ NAVÍC: pustit `bezDuplicit` na řez (tedy
        to, co udělá stránka) už nesmí najít co slučovat. Jinak by se
        počet na úvodu rozešel s počtem v řezech a na stránkách. */

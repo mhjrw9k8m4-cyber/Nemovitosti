@@ -535,12 +535,37 @@ export async function spust() {
        jinou, tvrdily by o témž pozemku jinou nejistotu. */
     chyba: chybaModelu,
     popis: 'Co stahuje úvodní stránka: tytéž nabídky jako data/opportunities.json '
-      + 'bez duplicit a bez pole url (adresu inzerátu úvod nepoužívá). Adresy jsou '
+      + 'bez duplicit a bez pole url (celou adresu inzerátu úvod nepoužívá; u nabídek '
+      + 's fotkou zůstává v `fi` samotné číslo inzerátu, ze kterého se skládá adresa '
+      + 'fotky). Adresy jsou '
       + 'v řezech okresů. Navíc je u každé nabídky `dm` — skóre, podle kterého se '
       + 'řadí výchozí pořadí výpisu; počítá ho js/ceny.js (poptavka) z týchž dat, '
       + 'takže si ho lze přepočítat.',
     opportunities: proMapu.map((o) => {
       const c = Object.assign({}, o);
+      /* ČÍSLO INZERÁTU ZŮSTÁVÁ, KDYŽ JE U NABÍDKY FOTKA (18. 12.).
+         Majitel: „na úvodní fotce nevidím reálnou fotku, ale jen fotku
+         ze shora — proč tam nejsou ty byty, zahrady, domy, areály,
+         pozemky, když reálně mají fotky?"
+         Měly. Naměřeno: 3 277 z 3 998 nabídek (všechny Bezrealitky,
+         tedy 100 % z nich) nese v `f` jméno souboru s fotkou a karta
+         ji umí vykreslit přednostně před leteckým výřezem. Jenže
+         adresu té fotky skládá js/fotka.js z ČÍSLA INZERÁTU, a to se
+         bere z `url` — které se o řádek níž mazalo. Na úvodní stránce
+         proto fotka nevyšla ANI JEDNOU a všech 24 karet ukazovalo
+         letecký snímek.
+         Z názvu fotky se číslo vzít nedá: změřeno, že jím začíná jen
+         1 531 z 3 277 jmen, zbylých 1 746 má na začátku časové
+         razítko (1782407004-…). Složilo by se tedy 1 746 špatných
+         adres.
+         Zůstává proto jen to číslo, ne celá adresa: `fi` má sedm
+         znaků místo osmdesáti. Řez je pořád bez `url` — co se maže,
+         se nemaže kvůli bajtům, ale proto, že to úvod nepotřebuje;
+         tohle potřebuje. */
+      if (c.f) {
+        const cisloInz = /\/(\d{3,})-nabidka-/.exec(String(c.url || ''));
+        if (cisloInz) c.fi = cisloInz[1];
+      }
       delete c.url;
       /* `dm` = skóre pro pořadí výpisu, viz výš. Je JEN v tomhle řezu:
          jinde ho nikdo nečte a v řezech okresů by to byla data, která
