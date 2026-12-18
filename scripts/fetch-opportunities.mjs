@@ -3148,6 +3148,11 @@ export function nabidkyZDrazby(rec, zahozeno) {
 // Seznamový endpoint není, ale ID jdou po sobě → projdeme okno posledních ID
 // a přes detailní API vybereme jen aktivní POZEMKY.
 const OKD_API = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal';
+/* KOLIK FOTEK Z JEDNÉ DRAŽBY. Dvanáct je dost na projíždění a málo na
+   to, aby se `opportunities.json` (stahuje ho úvodní stránka) nafoukl:
+   číslo snímku má šest znaků, dvanáct jich je osmdesát bajtů na
+   nabídku. Změřeno 18. 12. na dražbě 31571 — má tři snímky. */
+const OKD_STROP_FOTEK = 12;
 const OKD_DRUH = {
   'Meadows': 'trvalý travní porost', 'Arable land': 'orná půda', 'Fields': 'orná půda',
   'Forests': 'lesní pozemek', 'Forest land': 'lesní pozemek', 'Gardens': 'zahrada',
@@ -3262,6 +3267,21 @@ async function fetchOkdrazby() {
         const druhCat = cats[cats.length - 1];
         const druh = OKD_DRUH[druhCat] || parseDruh(txt, [place, okres]);
         const datum = j.start ? String(j.start).slice(0, 10) : (j.finish ? String(j.finish).slice(0, 10) : null);
+        /* FOTKY DRAŽBY. Do 18. 12. 2026 neměla fotku ani jedna z 63
+           dražeb na webu, přestože na okdrazby.cz fotky mají — majitel
+           si toho všiml. `imageSnippets` z tohohle API nese jen `id`
+           a `created`, takže to vypadalo na slepou cestu; adresa se
+           našla ve zdroji stránky dražby (viz js/fotka.js, kde se
+           skládá). Do dat jde jen číslo snímku, číslo dražby je v `url`.
+
+           SEŘAZENO PODLE `created`, ne podle pořadí v poli: první fotka
+           je ta, co je na dražbě jako hlavní, a ta se na kartě ukazuje
+           sama za všechny. */
+        const snimky = (Array.isArray(j.imageSnippets) ? j.imageSnippets : [])
+          .filter((x) => x && /^\d{1,12}$/.test(String(x.id)))
+          .sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')))
+          .map((x) => String(x.id))
+          .slice(0, OKD_STROP_FOTEK);
         out.push({
           place, okres, type: nucena ? 'exekuce' : 'drazba',
           parcel: (pm ? pm[1] : '—').slice(0, 40), _key: 'okd-' + id,
@@ -3272,6 +3292,11 @@ async function fetchOkdrazby() {
           lng: typeof j.lon === 'number' ? j.lon : undefined,
           _gps: typeof j.lat === 'number' && typeof j.lon === 'number',
           url: 'https://www.okdrazby.cz/drazba/' + id,
+          /* `fz` říká modulu fotek, ze kterého zdroje adresa je;
+             bez něj by se číslo snímku složilo jako název souboru
+             z Bezrealitek a odkaz by nevedl nikam. */
+          ...(snimky.length ? { fz: 'okd', f: snimky[0] } : {}),
+          ...(snimky.length > 1 ? { fs: snimky.slice(1) } : {}),
         });
         pridejVybaveni(out[out.length - 1], txt);
       } catch (e) {

@@ -102,8 +102,14 @@ const SATELIT = 'https://server.arcgisonline.com';
    z Bezrealitek zahodil a karta by zůstala prázdná — a v konzoli by
    stálo jen „Refused to load the image", což se na webu nepozná.
    Jméno hostitele se neopisuje, bere se z js/fotka.js. */
-const FOTKY_INZERATU = 'https://'
-  + createRequire(import.meta.url)(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'js', 'fotka.js')).HOSTITEL;
+const MODUL_FOTEK = createRequire(import.meta.url)(
+  path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'js', 'fotka.js'));
+const FOTKY_INZERATU = 'https://' + MODUL_FOTEK.HOSTITEL;
+/* A TOTÉŽ PRO DRUHÝ ZDROJ FOTEK (18. 12. 2026). Fotky dražeb z OK
+   dražeb visí na jiném hostiteli než inzeráty Bezrealitek; bez něj by
+   63 dražeb zůstalo u leteckého výřezu a v konzoli by stálo jen
+   „Refused to load the image". Jméno se zase neopisuje. */
+const FOTKY_DRAZEB = 'https://' + MODUL_FOTEK.OKD_HOSTITEL;
 const GEOKODER = 'https://nominatim.openstreetmap.org';
 
 /* VRSTVY MAPY ZE ZDROJE, NE Z PAMĚTI. Přepínatelné vrstvy (hranice
@@ -136,7 +142,8 @@ export function politika(hashe, eval_) {
     /* Hashe, ne 'unsafe-inline': podstrčený <script> se nespustí. */
     ['script-src', ["'self'", ...(eval_ ? ["'unsafe-eval'"] : []), ...hashe.map((h) => `'${h}'`)]],
     ['style-src', ["'self'", "'unsafe-inline'"]],
-    ['img-src', ["'self'", 'data:', 'blob:', SATELIT, ...DLAZDICE, ...vrstvyHosty(), sb, FOTKY_INZERATU]],
+    ['img-src', ["'self'", 'data:', 'blob:', SATELIT, ...DLAZDICE, ...vrstvyHosty(), sb,
+      FOTKY_INZERATU, FOTKY_DRAZEB]],
     ['font-src', ["'self'"]],
     ['connect-src', ["'self'", sb, GEOKODER]],
     ['worker-src', ["'self'"]],

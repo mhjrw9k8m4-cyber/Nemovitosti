@@ -313,6 +313,10 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-bezrealitky.mjs
 
+      - name: Fotky dražeb (OK dražby) se skládají na jednom místě
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-fotky-drazeb.mjs
+
       - name: Cena za metr nad stropem uvěřitelnosti se netvrdí
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-strop-ceny.mjs

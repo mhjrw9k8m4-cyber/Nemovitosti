@@ -147,6 +147,10 @@ export async function spust() {
   const require_ = createRequire(import.meta.url);
   /* Duplicity odstraňuje TATÁŽ funkce jako na webu — viz hlavička. */
   const PKH = require_(path.join(ROOT, 'js', 'hlidani-logika.js'));
+  /* Číslo, ze kterého se skládá adresa fotky, zná jedině js/fotka.js —
+     vlastní kopie regulárky by se s ním rozešla a polovina webu by
+     ukazovala fotky a druhá prázdná místa (§436-třída). */
+  const PKF = require_(path.join(ROOT, 'js', 'fotka.js'));
   if (!PKH || typeof PKH.bezDuplicit !== 'function') {
     console.error('::error::js/hlidani-logika.js nedalo bezDuplicit — řezy by nesouhlasily se stránkami');
     process.exit(1);
@@ -564,8 +568,14 @@ export async function spust() {
          se nemaže kvůli bajtům, ale proto, že to úvod nepotřebuje;
          tohle potřebuje. */
       if (c.f) {
-        const cisloInz = /\/(\d{3,})-nabidka-/.exec(String(c.url || ''));
-        if (cisloInz) c.fi = cisloInz[1];
+        /* DVA ZDROJE FOTEK, DVĚ ČÍSLA (18. 12. 2026). U Bezrealitek je
+           to číslo inzerátu, u OK dražeb číslo dražby — obojí se bere
+           z `url`, které se o řádek níž maže, takže bez tohohle by
+           dražby na úvodní stránce zase ukazovaly letecký výřez. */
+        const cislo = c.fz === 'okd'
+          ? PKF.cisloDrazby(c.url)
+          : (/\/(\d{3,})-nabidka-/.exec(String(c.url || '')) || [])[1];
+        if (cislo) c.fi = String(cislo);
       }
       delete c.url;
       /* DO ÚVODU JDE POČET FOTEK, NE JEJICH JMÉNA — ZMĚŘENO 18. 12. 2026.

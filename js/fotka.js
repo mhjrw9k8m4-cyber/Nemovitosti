@@ -44,6 +44,39 @@
   var PREDPONA = 'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/';
   var HOSTITEL = 'api.bezrealitky.cz';
 
+  /* DRUHÝ ZDROJ FOTEK: OK DRAŽBY (18. 12. 2026)
+     -------------------------------------------------------------------
+     Majitel: „u některých inzerátů chybí fotky, i když inzeráty, ze
+     kterých je bereme, je mají." Změřeno: fotku nemělo ANI JEDNO z 239
+     nabídek mimo Bezrealitky — z toho 63 dražeb OK dražby.
+
+     Proč to nebylo vidět dřív: `imageSnippets` z API dražby nese jen
+     `id` a `created`, žádnou adresu, takže to vypadalo na slepou cestu.
+     Adresa se našla ve ZDROJI stránky dražby (18. 12., sonda
+     ohledani-zdroje nad okdrazby.cz/drazba/31571) — stránka je Next.js
+     a tyhle řádky visí uvnitř `<script>`:
+
+       "mainImageUrl":"…/api/v1/portal/auctions/31571/images/main"
+       "src":"…/auctions/31571/images/180241?created=2026-12-08T13:10:08"
+       "thumbnail":"…/auctions/31571/images/180241/preview?created=…"
+       "cdnUrl":"https://d1ws838f4e5d65.cloudfront.net/api/v1/portal"
+
+     `?created=` je jen proti mezipaměti: adresa bez něj odpoví 200 a
+     `image/jpeg` o 94 485 B (změřeno toutéž sondou). Do dat se proto
+     ukládá JEN ČÍSLO SNÍMKU — číslo dražby je už v `url` nabídky.
+
+     ROBOTS.TXT: cestu neřeší, tedy nezakazuje (změřeno 18. 12.). Fotka
+     se stejně jako u Bezrealitek nikam nekopíruje, jen se prohlížeči
+     předá odkaz na originál a vedle něj odkaz na dražbu. */
+  var OKD_PREDPONA = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/';
+  var OKD_HOSTITEL = 'd1ws838f4e5d65.cloudfront.net';
+
+  /** Číslo dražby z její adresy na OK dražbách, nebo null. */
+  function cisloDrazby(url) {
+    var m = /okdrazby\.cz\/drazba\/(\d+)/.exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
   /** Číslo inzerátu z jeho adresy na Bezrealitkách, nebo null. */
   function cisloInzeratu(url) {
     var m = /\/(\d{3,})-nabidka-/.exec(String(url == null ? '' : url));
@@ -77,6 +110,19 @@
     return /^[A-Za-z0-9._-]+\.(jpe?g|png|webp|avif)$/i.test(String(jmeno == null ? '' : jmeno));
   }
 
+  /* TÁŽ BRANKA PRO DRUHÝ ZDROJ. U OK dražeb není v datech název
+     souboru, ale číslo snímku, takže kontrola na příponu by tu
+     zahodila všechno. Zůstává ale kontrola jedna a na jednom místě:
+     `platneJmeno` se ptá podle zdroje a volá se ze všech míst, kde se
+     adresa skládá (§436-třída). */
+  function cisloFotky(c) {
+    return /^\d{1,12}$/.test(String(c == null ? '' : c));
+  }
+
+  function platneJmeno(zdroj, jmeno) {
+    return zdroj === 'okd' ? cisloFotky(jmeno) : jmenoSedi(jmeno);
+  }
+
   /**
    * Plná adresa fotky nabídky, nebo null.
    *   d.f   — název souboru z dat
@@ -85,6 +131,16 @@
    */
   function url(d) {
     if (!d || !d.f) return null;
+    /* ZDROJ FOTEK ŘÍKÁ POLE `fz`. Chybí = Bezrealitky (3 143 nabídek
+       z 3 383, tedy výchozí stav), 'okd' = OK dražby. Nehádá se to
+       z adresy nabídky: kdyby zdroj přibyl třetí, hádání by se tiše
+       rozešlo s daty. */
+    if (d.fz === 'okd') {
+      var drazba = (d.fi != null && /^\d{3,}$/.test(String(d.fi)))
+        ? String(d.fi) : cisloDrazby(d.url);
+      if (!drazba || !cisloFotky(d.f)) return null;
+      return OKD_PREDPONA + drazba + '/images/' + d.f;
+    }
     /* ČÍSLO BERE NEJDŘÍV Z `fi`, PAK Z ADRESY (18. 12.).
        Úvodní stránka stahuje řez bez `url` (data/mapa.json), takže
        `cisloInzeratu(d.url)` tam vrátí null a fotka se nevykreslila
@@ -116,7 +172,7 @@
     if (!(dalsi instanceof Array)) return ven;
     var zaklad = hlavni.slice(0, hlavni.length - String(d.f).length);
     for (var i = 0; i < dalsi.length; i++) {
-      if (!jmenoSedi(dalsi[i])) continue;           // cizí tvar se nezobrazí
+      if (!platneJmeno(d.fz, dalsi[i])) continue;   // cizí tvar se nezobrazí
       var a = zaklad + dalsi[i];
       if (ven.indexOf(a) < 0) ven.push(a);          // dvakrát táž fotka ne
     }
@@ -126,7 +182,12 @@
   return {
     PREDPONA: PREDPONA,
     HOSTITEL: HOSTITEL,
+    OKD_PREDPONA: OKD_PREDPONA,
+    OKD_HOSTITEL: OKD_HOSTITEL,
     cisloInzeratu: cisloInzeratu,
+    cisloDrazby: cisloDrazby,
+    cisloFotky: cisloFotky,
+    platneJmeno: platneJmeno,
     zkratka: zkratka,
     url: url,
     urls: urls,
