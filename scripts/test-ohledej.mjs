@@ -56,6 +56,49 @@ function pravda(popis, vyslo, proc) {
     /obec Břežany/.test(h[1] || ''), JSON.stringify(h));
 }
 
+/* ---- 2b) CO NENÍ V TEXTU, JEŠTĚ NEMUSÍ BÝT „NIKDE" ----
+ *
+ * Vada z 18. 12. 2026. Stránka dražby okdrazby.cz má 279 484 znaků
+ * HTML a sonda o hledaném „imageSnippet" i o každé příponě obrázku
+ * hlásila „nenašlo se ani jednou". Nebyla to pravda: je to aplikace
+ * Next.js, celá data visí uvnitř `<script>self.__next_f.push(…)` a
+ * adresy obrázků v atributech — tedy v tom, co odřezání značek zahodí
+ * jako první. Sonda tedy neřekla „nic tam není", ale měla říct
+ * „nedívala jsem se tam", a kvůli tomu se celá cesta jevila slepá. */
+{
+  const stranka = '<html><body><p>Vinné</p>'
+    + '<script>self.__next_f.push([1,"{\\"imageSnippets\\":[{\\"id\\":180257}]}"])</script>'
+    + '<img src="/foto/a.jpg"></body></html>';
+
+  const ve_skriptu = O.vypisNalezy(stranka, 'imageSnippet');
+  pravda('co je jen ve skriptu, se najde a řekne se KDE',
+    /VE ZDROJI STRÁNKY ANO/.test(ve_skriptu[0] || ''), JSON.stringify(ve_skriptu));
+  pravda('a nese to okolí, ze kterého se pozná tvar dat',
+    /180257/.test(ve_skriptu[1] || ''), JSON.stringify(ve_skriptu));
+
+  const v_atributu = O.vypisNalezy(stranka, '\\.jpg');
+  pravda('adresa obrázku v atributu se najde taky',
+    /VE ZDROJI STRÁNKY ANO/.test(v_atributu[0] || '') && /foto\/a\.jpg/.test(v_atributu[1] || ''),
+    JSON.stringify(v_atributu));
+
+  /* A OPAČNÝ SMĚR: čitelný text se tím nesmí utopit ve skriptu. */
+  const v_textu = O.vypisNalezy(stranka, 'Vinné');
+  pravda('co je v textu, se pořád hlásí jako nález v textu',
+    /^NALEZENO /.test(v_textu[0] || '') && !/VE ZDROJI/.test(v_textu.join(' ')),
+    JSON.stringify(v_textu));
+
+  const nikde = O.vypisNalezy(stranka, 'tohle-tam-opravdu-neni');
+  pravda('a „nikde" se pozná od „jen ve zdroji" — řekne obojí',
+    nikde.length === 1 && /ani v textu, ani ve zdroji/.test(nikde[0]), JSON.stringify(nikde));
+
+  /* Přepínač samotný, ať se nedá rozbít zvlášť. */
+  const syrove = O.okoliNalezu(stranka, /imageSnippet/i, 5, 30, true);
+  const cistene = O.okoliNalezu(stranka, /imageSnippet/i, 5, 30, false);
+  pravda('okoliNalezu syrově vidí skript, cistěně ne',
+    syrove.length === 1 && cistene.length === 0,
+    JSON.stringify([syrove.length, cistene.length]));
+}
+
 /* ---- 3) STROP NA POČET NÁLEZŮ A JEHO PŘIZNÁNÍ ---- */
 {
   const text = Array.from({ length: O.STROP_NALEZU + 5 }, (_, i) => 'obec ' + i).join(' ');

@@ -85,14 +85,23 @@ export const SIRKA_OKOLI = 120;
 
 /* Okolí nálezů jako prostý text. Vrací pole řetězců, ať se to dá
    změřit bez sítě a bez výpisu na obrazovku. */
-export function okoliNalezu(text, vzor, strop = STROP_NALEZU, sirka = SIRKA_OKOLI) {
+export function okoliNalezu(text, vzor, strop = STROP_NALEZU, sirka = SIRKA_OKOLI, syrove = false) {
   const t = String(text || '');
   if (!t || !vzor) return [];
   /* Značky pryč: na HTML stránce je hledaná hodnota skoro vždycky
      v textu buňky, ne v atributu, a mezi ní a popiskem stojí
      `</td><td>`. Bez odstranění značek by okolí nálezu bylo plné
      tříd a ten popisek by se do něj nevešel. */
-  const cisty = t.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+  /* SYROVĚ ZNAMENÁ „VČETNĚ SKRIPTŮ A ATRIBUTŮ". Je to oprava slepé
+     skvrny, na kterou se přišlo 18. 12. 2026 na stránce dražby
+     okdrazby.cz: 279 484 znaků HTML, a hledané „imageSnippet" ani
+     jedna přípona obrázku se „nenašly ani jednou". Nebyla to pravda.
+     Stránka je Next.js: celá data visí uvnitř
+     `<script>self.__next_f.push(…)` a adresy obrázků v atributech —
+     tedy přesně v tom, co odstranění značek zahodí jako první.
+     Sonda tak o moderní aplikaci hlásila „nic tam není", kdežto
+     správná odpověď byla „nedívala jsem se tam". */
+  const cisty = syrove ? t : t.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -119,9 +128,26 @@ export function vypisNalezy(text, VZOR_TEXT) {
   try { vzor = new RegExp(VZOR_TEXT, 'i'); }
   catch (e) { return ['Vzor v obsahu se nepodařilo přečíst jako regulární výraz: ' + e.message]; }
   const nalezy = okoliNalezu(text, vzor);
-  if (!nalezy.length) return [`V OBSAHU SE „${VZOR_TEXT}" NENAŠLO ANI JEDNOU.`];
-  const radky = [`NALEZENO „${VZOR_TEXT}" (${nalezy.length}${nalezy.length >= STROP_NALEZU ? '+' : ''}):`];
-  for (const n of nalezy) radky.push('  ' + n);
+  const radky = [];
+  if (nalezy.length) {
+    radky.push(`NALEZENO „${VZOR_TEXT}" (${nalezy.length}${nalezy.length >= STROP_NALEZU ? '+' : ''}):`);
+    for (const n of nalezy) radky.push('  ' + n);
+  }
+  /* A TEPRVE KDYŽ V TEXTU NENÍ NIC, PODÍVÁ SE DO ZDROJE. Dvě hlášení
+     místo jednoho: „v textu to není, ale ve zdroji ano" je jiná
+     odpověď než „není to nikde", a vede jinam — do skriptu stránky.
+     Pořadí je schválně tohle: kdo hledá popisek, dostane napřed
+     čitelný text, ne kus minifikovaného skriptu. */
+  if (!nalezy.length) {
+    const zdroj = okoliNalezu(text, vzor, STROP_NALEZU, SIRKA_OKOLI, true);
+    if (zdroj.length) {
+      radky.push(`V TEXTU SE „${VZOR_TEXT}" NENAŠLO, ALE VE ZDROJI STRÁNKY ANO`
+        + ` (${zdroj.length}${zdroj.length >= STROP_NALEZU ? '+' : ''}× ve skriptech a atributech):`);
+      for (const n of zdroj) radky.push('  ' + n);
+    } else {
+      radky.push(`V OBSAHU SE „${VZOR_TEXT}" NENAŠLO ANI JEDNOU (ani v textu, ani ve zdroji stránky).`);
+    }
+  }
   return radky;
 }
 
