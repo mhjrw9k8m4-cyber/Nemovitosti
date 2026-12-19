@@ -290,15 +290,43 @@ function titulekSDodatkem(zaklad, dodatek){
    všech nabídek včetně podílů — obě čísla na stránce zůstanou a každé
    je napsané tím, čím je. Nejdelší popis vyjde na 157 znaků, tedy pod
    mez úryvku (~160). */
-function vetaOCenach(list, uvod){
+function vetyOCenach(list, uvod){
   const sCenou = (list || []).filter((o) => o && o.price > 0);
-  if (!sCenou.length) return '';
+  if (!sCenou.length) return [''];
   const nejniz = Math.min(...sCenou.map((o) => o.price));
   const cele = sCenou.filter((o) => !o.podil).map((o) => o.price);
-  if (!cele.length) return ` ${uvod} od ${fmt(nejniz)} Kč za spoluvlastnický podíl.`;
+  if (!cele.length) return [` ${uvod} od ${fmt(nejniz)} Kč za spoluvlastnický podíl.`, ''];
   const nejnizCele = Math.min(...cele);
-  if (nejnizCele === nejniz) return ` ${uvod} od ${fmt(nejniz)} Kč.`;
-  return ` ${uvod} od ${fmt(nejnizCele)} Kč, spoluvlastnické podíly od ${fmt(nejniz)} Kč.`;
+  if (nejnizCele === nejniz) return [` ${uvod} od ${fmt(nejniz)} Kč.`, ''];
+  return [` ${uvod} od ${fmt(nejnizCele)} Kč, spoluvlastnické podíly od ${fmt(nejniz)} Kč.`,
+    ` ${uvod} od ${fmt(nejnizCele)} Kč.`, ''];
+}
+function vetaOCenach(list, uvod){ return vetyOCenach(list, uvod)[0]; }
+
+/* A CO SE NEVEJDE, SE NEUŘÍZNE UPROSTŘED SLOVA.
+   ==================================================================
+   Nad tímhle stálo „nejdelší popis vyjde na 157 znaků, tedy pod mez
+   úryvku" — a přestalo to platit, jak se měnila data. Naměřeno
+   19. 12. 2026: pozemky-kralovehradecky-kraj.html a
+   pozemky-moravskoslezsky-kraj.html mají 167 znaků, protože se sejde
+   dlouhé jméno kraje („v Moravskoslezském kraji") se dvěma čísly.
+   Hlídač scripts/test-rozvrzeni.mjs to hlásí; ve výsledku vyhledávače
+   by z věty zbyl cár.
+
+   Místo hádání délky dopředu se věta o cenách zkracuje podle toho, co
+   zbývá: nejdřív se zkusí celá, pak sama cena za celou nemovitost
+   a teprve nakonec nic. Dropuje se tedy dovětek o podílech, ne vedoucí
+   číslo — úryvek pak pořád slibuje cenu, kterou lze koupit celou, což
+   byl celý smysl té věty. Varianta „jen podíly" se nezkracuje: tam by
+   zkrácení lhalo. */
+const MEZ_POPISU = 165;
+function popisSCenami(zaklad, list, uvod, ocas){
+  const konec = ocas || '';
+  for (const veta of vetyOCenach(list, uvod)) {
+    const cely = zaklad + veta + konec;
+    if (cely.length <= MEZ_POPISU) return cely;
+  }
+  return zaklad + konec;
 }
 /** První pád množného čísla malým: „nejlevnější POZEMKY" / „NEMOVITOSTI". */
 function mnozneCislo(nabidky){
@@ -1240,7 +1268,9 @@ for(const okres of eligibleOkres){
   // Volbu slova i mez 60 znaků drží titulekMnoziny() a titulekSDodatkem().
   const slovoT = titulekMnoziny(list);
   const title = titulekSDodatkem(`${slovoT} okres ${okres}`, 'prodej a dražby');
-  const desc = `${count} ${pluralNabidky(count, list)} v okrese ${okres} na jedné mapě — prodeje, dražby i exekuce z veřejných zdrojů.${vetaOCenach(list, 'Ceny')}`;
+  const desc = popisSCenami(
+    `${count} ${pluralNabidky(count, list)} v okrese ${okres} na jedné mapě — prodeje, dražby i exekuce z veřejných zdrojů.`,
+    list, 'Ceny');
   const jsonld = {"@context":"https://schema.org","@type":"CollectionPage","name":`${slovoT} v okrese ${okres}`,"inLanguage":"cs","description":`Nabídky ${druhyPadMnoziny(list)} v okrese ${okres} — prodeje, dražby a exekuce z veřejných zdrojů.`,"mainEntityOfPage":`https://www.parcelaka.cz/${file}`,"publisher":{"@type":"Organization","name":"Parcelka"},"mainEntity":seznamNabidek(list, count)};
   /* KOLIK Z TOHO JSOU SPOLUVLASTNICKÉ PODÍLY. Je to čtvrtina celé
      nabídky webu (531 z 2 019) a u podílu je v inzerátu výměra CELÉ
@@ -1470,7 +1500,9 @@ for(const kraj of eligibleKraj){
 
   const slovoT = titulekMnoziny(list);
   const title = titulekSDodatkem(`${slovoT} ${meta.disp}`, 'prodej a dražby');
-  const desc = `${slovoT} ${meta.loc} na jedné mapě — ${count} ${pluralNabidky(count, list)} z veřejných zdrojů: prodeje, dražby i exekuce.${vetaOCenach(list, 'Ceny')}`;
+  const desc = popisSCenami(
+    `${slovoT} ${meta.loc} na jedné mapě — ${count} ${pluralNabidky(count, list)} z veřejných zdrojů: prodeje, dražby i exekuce.`,
+    list, 'Ceny');
   const jsonld = {"@context":"https://schema.org","@type":"CollectionPage","name":`${slovoT} ${meta.disp}`,"inLanguage":"cs","description":`Nabídky ${druhyPadMnoziny(list)} ${meta.loc} — prodeje, dražby a exekuce z veřejných zdrojů.`,"mainEntityOfPage":`https://www.parcelaka.cz/${file}`,"publisher":{"@type":"Organization","name":"Parcelka"},"mainEntity":seznamNabidek(list, list.length)};
   const crumbs = [
     {name:'Pozemky', href:'index.html', abs:SITE},
@@ -1616,7 +1648,9 @@ const drazby = aktualni.filter(o=>o.type==='drazba').sort((a,b)=>{
   const tS = typStrankyVypisu(drazby);
   const rows = drazby.map((o) => itemRow(o, false, null, tS.skryt)).join('\n');
   const title = `Dražby pozemků — aktuální nabídky v ČR | Parcelka`;
-  const desc = `${count} ${sklon(count,'dražba','dražby','dražeb')} ${druhyPadMnoziny(drazby)} z celé ČR na jedné mapě, z veřejné evidence dražeb.${vetaOCenach(drazby, 'Vyvolávací ceny')}`;
+  const desc = popisSCenami(
+    `${count} ${sklon(count,'dražba','dražby','dražeb')} ${druhyPadMnoziny(drazby)} z celé ČR na jedné mapě, z veřejné evidence dražeb.`,
+    drazby, 'Vyvolávací ceny');
   const jsonld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Dražby pozemků v ČR","inLanguage":"cs","description":`Aktuální nabídky pozemků v dražbě z veřejné evidence dražeb.`,"mainEntityOfPage":`https://www.parcelaka.cz/${file}`,"publisher":{"@type":"Organization","name":"Parcelka"},"mainEntity":seznamNabidek(drazby, count)};
   const crumbs = [
     {name:'Pozemky', href:'index.html', abs:SITE},
@@ -1755,8 +1789,9 @@ for (const d of DRUH_STRANKY) {
   const okresLinks = okresyNej.map((ok) =>
     `<a href="${okresFile(ok)}">${esc(ok)} <span>${poOkresu[ok]}</span></a>`).join('');
   const title = `${d.h1} — nabídky z celé ČR | Parcelka`;
-  const desc = `${count} ${sklon(count, d.jm[0], d.jm[1], d.jm[2])} z celé ČR na jedné mapě — z veřejných zdrojů.`
-    + vetaOCenach(list, 'Ceny');
+  const desc = popisSCenami(
+    `${count} ${sklon(count, d.jm[0], d.jm[1], d.jm[2])} z celé ČR na jedné mapě — z veřejných zdrojů.`,
+    list, 'Ceny');
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: d.h1,
     inLanguage: "cs", description: desc, mainEntityOfPage: SITE + d.soubor,
     publisher: { "@type": "Organization", name: "Parcelka" },
@@ -1946,8 +1981,9 @@ for (const r of rozpocetVznikne) {
       (stavebnich / count < 0.1 ? ` — tedy ${(stavebnich / count * 100).toFixed(1).replace('.', ',')} %.` : '.');
   const slovoT = titulekMnoziny(list);
   const title = `${slovoT} do ${r.popis} — nabídky z celé ČR | Parcelka`;
-  const desc = `${fmt(count)} ${pluralNabidky(count, list)} do ${r.popis} z celé ČR — z veřejných zdrojů.`
-    + vetaOCenach(list, 'Ceny') + ` Mediánová výměra ${fmt(medVymera)} m².`;
+  const desc = popisSCenami(
+    `${fmt(count)} ${pluralNabidky(count, list)} do ${r.popis} z celé ČR — z veřejných zdrojů.`,
+    list, 'Ceny', ` Mediánová výměra ${fmt(medVymera)} m².`);
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage",
     name: `${slovoT} do ${r.popis}`, inLanguage: "cs", description: desc,
     mainEntityOfPage: SITE + r.soubor,

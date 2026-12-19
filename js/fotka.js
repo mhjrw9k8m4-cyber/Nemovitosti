@@ -71,6 +71,44 @@
   var OKD_PREDPONA = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/';
   var OKD_HOSTITEL = 'd1ws838f4e5d65.cloudfront.net';
 
+  /* TŘETÍ ZDROJ: FARMY.CZ. Detail nabídky nese hlavní fotku jako
+     podklad (`background:url("/pictures/catalog/nabidka_original_184_01.jpg?s=110984")`)
+     a pod ním náhledy `nabidka_nahled_184_01.jpg` … `_06.jpg`.
+     Vyčteno 19. 12. 2026 sondou, ne dohadem; adresa BEZ `?s=` odpoví
+     200 a `image/jpeg` o 76 154 B (změřeno toutéž sondou).
+     Z adresy je odvoditelné všechno kromě POŘADÍ, protože číslo
+     nabídky už v `url` je — do dat jde tedy jen dvojčíslí „01".
+     robots.txt tuhle cestu neřeší, tedy nezakazuje. */
+  var FARMY_PREDPONA = 'https://www.farmy.cz/pictures/catalog/nabidka_original_';
+  var FARMY_HOSTITEL = 'www.farmy.cz';
+
+  /* ČTVRTÝ ZDROJ: VEŘEJNÉ DRAŽBY. Výpis aukcí nese u každé položky
+     náhled `/media/cache/vypis_aukci/A8151/f_6af0d1215b09d4.76067406.jpg`
+     — v cestě je evidenční číslo aukce, takže se fotka páruje
+     JISTOTOU, ne pořadím na stránce. Čte se z výpisu, který čtečka
+     stahuje tak jako tak; detail aukce se kvůli fotce neotvírá.
+     Je to jeden náhled na aukci, ne galerie. */
+  var VD_PREDPONA = 'https://www.verejnedrazby.cz/media/cache/vypis_aukci/A';
+  var VD_HOSTITEL = 'www.verejnedrazby.cz';
+
+  /** Číslo nabídky z její adresy na Farmy.cz, nebo null. */
+  function cisloFarmy(url) {
+    var m = /farmy\.cz\/nabidka_detail\?nab=(\d+)/.exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  /** Evidenční číslo aukce z adresy na Veřejných dražbách, nebo null. */
+  function cisloAukce(url) {
+    var m = /verejnedrazby\.cz\/(?:aukce\/[^?#]*?-)?A?(\d+)\/?(?:[?#]|$)/
+      .exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  /** Pořadí fotky u Farmy.cz („01"), jak stojí v názvu souboru. */
+  function poradiFotky(c) {
+    return /^\d{2,3}$/.test(String(c == null ? '' : c));
+  }
+
   /** Číslo dražby z její adresy na OK dražbách, nebo null. */
   function cisloDrazby(url) {
     var m = /okdrazby\.cz\/drazba\/(\d+)/.exec(String(url == null ? '' : url));
@@ -120,7 +158,9 @@
   }
 
   function platneJmeno(zdroj, jmeno) {
-    return zdroj === 'okd' ? cisloFotky(jmeno) : jmenoSedi(jmeno);
+    if (zdroj === 'okd') return cisloFotky(jmeno);
+    if (zdroj === 'fa') return poradiFotky(jmeno);
+    return jmenoSedi(jmeno);
   }
 
   /**
@@ -140,6 +180,18 @@
         ? String(d.fi) : cisloDrazby(d.url);
       if (!drazba || !cisloFotky(d.f)) return null;
       return OKD_PREDPONA + drazba + '/images/' + d.f;
+    }
+    if (d.fz === 'fa') {
+      var nabidka = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
+        ? String(d.fi) : cisloFarmy(d.url);
+      if (!nabidka || !poradiFotky(d.f)) return null;
+      return FARMY_PREDPONA + nabidka + '_' + d.f + '.jpg';
+    }
+    if (d.fz === 'vd') {
+      var aukce = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
+        ? String(d.fi) : cisloAukce(d.url);
+      if (!aukce || !jmenoSedi(d.f)) return null;
+      return VD_PREDPONA + aukce + '/' + d.f;
     }
     /* ČÍSLO BERE NEJDŘÍV Z `fi`, PAK Z ADRESY (18. 12.).
        Úvodní stránka stahuje řez bez `url` (data/mapa.json), takže
@@ -170,11 +222,16 @@
     var ven = [hlavni];
     var dalsi = (d && d.fs) || [];
     if (!(dalsi instanceof Array)) return ven;
-    var zaklad = hlavni.slice(0, hlavni.length - String(d.f).length);
+    /* KAŽDÁ ADRESA SE SKLÁDÁ ZNOVU, NEOŘEZÁVÁ SE TA HLAVNÍ.
+       Dřív se z hlavní adresy uťalo tolik znaků, kolik má `d.f`,
+       a na konec se přilepil další název. To platilo, dokud byl
+       název souboru koncem adresy — u Farmy.cz ale za pořadím stojí
+       ještě „.jpg", takže by se ořezem rozbila. Skládat každou adresu
+       touž funkcí je o jedno volání dráž a nemá co se rozejít. */
     for (var i = 0; i < dalsi.length; i++) {
       if (!platneJmeno(d.fz, dalsi[i])) continue;   // cizí tvar se nezobrazí
-      var a = zaklad + dalsi[i];
-      if (ven.indexOf(a) < 0) ven.push(a);          // dvakrát táž fotka ne
+      var a = url({ fz: d.fz, fi: d.fi, url: d.url, f: dalsi[i] });
+      if (a && ven.indexOf(a) < 0) ven.push(a);     // dvakrát táž fotka ne
     }
     return ven;
   }
@@ -184,9 +241,16 @@
     HOSTITEL: HOSTITEL,
     OKD_PREDPONA: OKD_PREDPONA,
     OKD_HOSTITEL: OKD_HOSTITEL,
+    FARMY_PREDPONA: FARMY_PREDPONA,
+    FARMY_HOSTITEL: FARMY_HOSTITEL,
+    VD_PREDPONA: VD_PREDPONA,
+    VD_HOSTITEL: VD_HOSTITEL,
     cisloInzeratu: cisloInzeratu,
     cisloDrazby: cisloDrazby,
+    cisloFarmy: cisloFarmy,
+    cisloAukce: cisloAukce,
     cisloFotky: cisloFotky,
+    poradiFotky: poradiFotky,
     platneJmeno: platneJmeno,
     zkratka: zkratka,
     url: url,

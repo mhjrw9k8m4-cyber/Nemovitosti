@@ -121,6 +121,13 @@ const CDN = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/31571/
     const img = csp ? (/img-src ([^;]*)/.exec(csp[1]) || [])[1] || '' : '';
     pravda(`${stranka}: img-src pouští hostitele fotek dražeb`,
       img.indexOf(FOTKA.OKD_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
+    /* A TOTÉŽ PRO ZBYLÉ DVA. Hostitel, který v img-src chybí, se na
+       webu nepozná: obrázek se prostě nevykreslí a v konzoli stojí
+       „Refused to load the image". */
+    pravda(`${stranka}: img-src pouští hostitele fotek z Farmy.cz`,
+      img.indexOf(FOTKA.FARMY_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
+    pravda(`${stranka}: img-src pouští hostitele náhledů aukcí`,
+      img.indexOf(FOTKA.VD_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
   }
 }
 
@@ -139,6 +146,75 @@ const CDN = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/31571/
   const rezy = readFileSync(path.join(KOREN, 'scripts', 'generate-data-rezy.mjs'), 'utf8');
   pravda('řez pro úvodní stránku drží u dražeb číslo dražby',
     /cisloDrazby/.test(rezy), 'generate-data-rezy.mjs');
+}
+
+/* --- TŘETÍ A ČTVRTÝ ZDROJ: FARMY.CZ A VEŘEJNÉ DRAŽBY ------------------
+   Po dražbách zbyly bez fotky čtyři zdroje. U dvou se fotky našly
+   sondou 19. 12. 2026 a obě adresy jsou ověřené odpovědí serveru, ne
+   dohadem:
+     Farmy.cz  /pictures/catalog/nabidka_original_184_01.jpg  (200, 76 154 B)
+     Veř. dr.  /media/cache/vypis_aukci/A8151/f_6af0….jpg     (200, 34 022 B)
+   Hlídá se totéž co u dražeb: tvar adresy, že se číslo bere i z `fi`
+   (úvodní stránka `url` nemá), že se přes název souboru nedá podstrčit
+   cizí odkaz, a že oba hostitele pouští CSP. */
+{
+  const FARMY = 'https://www.farmy.cz/nabidka_detail?nab=184';
+  const F_CDN = 'https://www.farmy.cz/pictures/catalog/nabidka_original_184_';
+  je('hlavní fotka z Farmy.cz má změřený tvar adresy',
+    FOTKA.url({ fz: 'fa', f: '01', url: FARMY }), F_CDN + '01.jpg');
+  je('a galerie se skládá ze stejného čísla',
+    FOTKA.urls({ fz: 'fa', f: '01', fs: ['02', '06'], url: FARMY }),
+    [F_CDN + '01.jpg', F_CDN + '02.jpg', F_CDN + '06.jpg']);
+  je('číslo nabídky se přečte z adresy', FOTKA.cisloFarmy(FARMY), '184');
+  je('cizí adresa číslo nedá', FOTKA.cisloFarmy('https://zlo.example/nabidka_detail?nab=184'), null);
+  je('řez bez adresy si vystačí s `fi`',
+    FOTKA.url({ fz: 'fa', f: '01', fi: '184' }), F_CDN + '01.jpg');
+  je('bez čísla se adresa neskládá', FOTKA.url({ fz: 'fa', f: '01' }), null);
+  je('a název souboru se nedá podstrčit',
+    FOTKA.url({ fz: 'fa', f: '../zlo', url: FARMY }), null);
+
+  const AUKCE = 'https://www.verejnedrazby.cz/aukce/prodej-neceho-8151/';
+  const V_CDN = 'https://www.verejnedrazby.cz/media/cache/vypis_aukci/A8151/';
+  je('náhled aukce má změřený tvar adresy',
+    FOTKA.url({ fz: 'vd', f: 'f_6af0d1215b09d4.76067406.jpg', url: AUKCE }),
+    V_CDN + 'f_6af0d1215b09d4.76067406.jpg');
+  je('evidenční číslo se přečte i z krátké adresy',
+    FOTKA.cisloAukce('https://www.verejnedrazby.cz/A8151'), '8151');
+  je('cizí adresa číslo nedá', FOTKA.cisloAukce('https://zlo.example/A8151'), null);
+  je('a cesta se nedá podstrčit',
+    FOTKA.url({ fz: 'vd', f: '../../zlo.jpg', url: AUKCE }), null);
+
+  /* STARÉ ZDROJE SE TÍM NESMĚLY ROZEJÍT — galerie se po téhle změně
+     skládá jinak (každá adresa znovu, místo ořezu té hlavní). */
+  const BR = 'https://www.bezrealitky.cz/x/1015464-nabidka-prodej-bytu-y';
+  je('Bezrealitky mají galerii pořád',
+    FOTKA.urls({ f: 'a.jpg', fs: ['b.jpg'], url: BR }).length, 2);
+  je('a OK dražby taky',
+    FOTKA.urls({ fz: 'okd', f: '1', fs: ['2'], url: 'https://www.okdrazby.cz/drazba/9' }).length, 2);
+}
+
+/* --- A ROBOT TY DVĚ POLE OPRAVDU UKLÁDÁ ------------------------------ */
+{
+  const zdroj = readFileSync(path.join(KOREN, 'scripts', 'fetch-opportunities.mjs'), 'utf8');
+  pravda('stahovač Farmy.cz čte náhledy z detailu, který už má v ruce',
+    /nabidka_\(\?:nahled\|original\)_/.test(zdroj));
+  pravda('a ukládá `fz` pro Farmy.cz', /fz: 'fa'/.test(zdroj));
+  pravda('obecná čtečka nese fotku ze záznamu', /n\.fotka/.test(zdroj));
+  pravda('a čí ta fotka je, říká předpis, ne robot',
+    /predpis\.fotkaZdroj/.test(zdroj), 'jinak by druhý zdroj dostal cizí předponu');
+
+  const cteni = readFileSync(path.join(KOREN, 'scripts', 'cteni-zdroje.mjs'), 'utf8');
+  pravda('fotka se páruje číslem záznamu, ne pořadím na stránce',
+    /fotkaPodleCisla/.test(cteni));
+
+  const predpisy = readFileSync(path.join(KOREN, 'scripts', 'predpisy-zdroju.mjs'), 'utf8');
+  pravda('předpis Veřejných dražeb ten náhled umí najít',
+    /vypis_aukci/.test(predpisy));
+  pravda('a říká, ze kterého zdroje je', /fotkaZdroj: 'vd'/.test(predpisy));
+
+  const rezy = readFileSync(path.join(KOREN, 'scripts', 'generate-data-rezy.mjs'), 'utf8');
+  pravda('řez pro úvodní stránku drží číslo i u těchhle dvou',
+    /cisloFarmy/.test(rezy) && /cisloAukce/.test(rezy), 'generate-data-rezy.mjs');
 }
 
 console.log('\nFotky dražeb (OK dražby)');

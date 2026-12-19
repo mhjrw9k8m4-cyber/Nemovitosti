@@ -322,6 +322,22 @@ export function zZaznamu(html, zaklad, predpis) {
     if (c && !podleCisla.has(c[1])) podleCisla.set(c[1], absolutni(m[1], zaklad));
   }
 
+  /* FOTKA SE PÁRUJE TÝMŽ ČÍSLEM JAKO ODKAZ, NE POŘADÍM NA STRÁNCE.
+     Výpis aukcí nese u každé položky náhled, jehož cesta obsahuje
+     evidenční číslo aukce
+     (`/media/cache/vypis_aukci/A8151/f_6af0….jpg`). Pořadí by stačilo
+     jen do první reklamy mezi nabídkami — číslo drží vždycky, a je to
+     táž úvaha, proč se podle čísla páruje i odkaz.
+     Předpis vzor mít nemusí: zdroj bez fotek prostě žádnou nedá. */
+  const fotkaPodleCisla = new Map();
+  if (predpis.fotkaVzor) {
+    const ref = new RegExp(predpis.fotkaVzor.source, 'gi');
+    let mf;
+    while ((mf = ref.exec(s)) !== null) {
+      if (mf[1] && mf[2] && !fotkaPodleCisla.has(mf[1])) fotkaPodleCisla.set(mf[1], mf[2]);
+    }
+  }
+
   const re = new RegExp(predpis.konecZaznamu.source, 'g');
   const ven = [];
   let od = 0, m;
@@ -402,6 +418,7 @@ export function zZaznamu(html, zaklad, predpis) {
       stav,
       termin,
       odkaz: cislo && podleCisla.get(cislo) ? podleCisla.get(cislo) : null,
+      fotka: cislo && fotkaPodleCisla.get(cislo) ? fotkaPodleCisla.get(cislo) : null,
       typ: predpis.typ || null,
       odkud: 'záznamy',
     });

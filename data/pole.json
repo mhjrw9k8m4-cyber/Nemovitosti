@@ -171,7 +171,7 @@
     "fz": {
       "typ": "string",
       "vzdy": false,
-      "popis": "ZDROJ FOTEK — ze kterého webu jsou adresy v `f` a `fs`. Chybí = Bezrealitky (výchozí stav, 3 143 nabídek z 3 383); „okd“ = OK dražby. Přibylo 18. 12. 2026, když dražby dostaly fotky: u Bezrealitek je v `f` název souboru, u OK dražeb číslo snímku, a z téhož řetězce by se bez tohoto pole složily dvě různé adresy. Nehádá se to z adresy nabídky schválně — kdyby přibyl třetí zdroj, hádání by se tiše rozešlo s daty. Adresu z toho skládá js/fotka.js, jedno místo pro web, sestavení i robota.",
+      "popis": "ZDROJ FOTEK — ze kterého webu jsou adresy v `f` a `fs`. Chybí = Bezrealitky (výchozí stav, 3 143 nabídek z 3 383); „okd“ = OK dražby, „fa“ = Farmy.cz, „vd“ = Veřejné dražby. Přibylo 18. 12. 2026, když dražby dostaly fotky, a 19. 12. se rozrostlo o zbylé dva zdroje. V `f` stojí u každého něco jiného: u Bezrealitek název souboru, u OK dražeb číslo snímku, u Farmy.cz pořadí („01“) a u Veřejných dražeb název náhledu — z téhož řetězce by se bez tohoto pole složily různé adresy. Nehádá se to z adresy nabídky schválně: hádání by se s přibývajícími zdroji tiše rozešlo s daty. Adresu z toho skládá js/fotka.js, jedno místo pro web, sestavení i robota.",
       "jenKdyzFotkaNeniZBezrealitek": true
     },
     "fs": {

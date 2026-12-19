@@ -572,8 +572,14 @@ export async function spust() {
            to číslo inzerátu, u OK dražeb číslo dražby — obojí se bere
            z `url`, které se o řádek níž maže, takže bez tohohle by
            dražby na úvodní stránce zase ukazovaly letecký výřez. */
-        const cislo = c.fz === 'okd'
-          ? PKF.cisloDrazby(c.url)
+        /* ČÍSLO, ZE KTERÉHO SE SKLÁDÁ ZBYTEK ADRESY, PODLE ZDROJE
+           FOTKY. Řez pro úvodní stránku nemá `url`, takže se číslo
+           z adresy nabídky dopočítat nedá a musí v datech stát samo.
+           Každý zdroj ho má jinde v adrese — proto se ptá týž modul,
+           který pak adresu skládá, a ne regulární výraz opsaný sem. */
+        const cislo = c.fz === 'okd' ? PKF.cisloDrazby(c.url)
+          : c.fz === 'fa' ? PKF.cisloFarmy(c.url)
+          : c.fz === 'vd' ? PKF.cisloAukce(c.url)
           : (/\/(\d{3,})-nabidka-/.exec(String(c.url || '')) || [])[1];
         if (cislo) c.fi = String(cislo);
       }

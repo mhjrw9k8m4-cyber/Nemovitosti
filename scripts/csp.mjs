@@ -110,6 +110,11 @@ const FOTKY_INZERATU = 'https://' + MODUL_FOTEK.HOSTITEL;
    63 dražeb zůstalo u leteckého výřezu a v konzoli by stálo jen
    „Refused to load the image". Jméno se zase neopisuje. */
 const FOTKY_DRAZEB = 'https://' + MODUL_FOTEK.OKD_HOSTITEL;
+/* A TŘETÍ A ČTVRTÝ (19. 12. 2026): Farmy.cz a Veřejné dražby. Týž
+   důvod, týž způsob — jméno hostitele se bere z js/fotka.js, ne
+   z paměti. */
+const FOTKY_FAREM = 'https://' + MODUL_FOTEK.FARMY_HOSTITEL;
+const FOTKY_AUKCI = 'https://' + MODUL_FOTEK.VD_HOSTITEL;
 const GEOKODER = 'https://nominatim.openstreetmap.org';
 
 /* VRSTVY MAPY ZE ZDROJE, NE Z PAMĚTI. Přepínatelné vrstvy (hranice
@@ -143,7 +148,7 @@ export function politika(hashe, eval_) {
     ['script-src', ["'self'", ...(eval_ ? ["'unsafe-eval'"] : []), ...hashe.map((h) => `'${h}'`)]],
     ['style-src', ["'self'", "'unsafe-inline'"]],
     ['img-src', ["'self'", 'data:', 'blob:', SATELIT, ...DLAZDICE, ...vrstvyHosty(), sb,
-      FOTKY_INZERATU, FOTKY_DRAZEB]],
+      FOTKY_INZERATU, FOTKY_DRAZEB, FOTKY_FAREM, FOTKY_AUKCI]],
     ['font-src', ["'self'"]],
     ['connect-src', ["'self'", sb, GEOKODER]],
     ['worker-src', ["'self'"]],

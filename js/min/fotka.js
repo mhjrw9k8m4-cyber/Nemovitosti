@@ -10,6 +10,27 @@
   var OKD_PREDPONA = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/';
   var OKD_HOSTITEL = 'd1ws838f4e5d65.cloudfront.net';
 
+  var FARMY_PREDPONA = 'https://www.farmy.cz/pictures/catalog/nabidka_original_';
+  var FARMY_HOSTITEL = 'www.farmy.cz';
+
+  var VD_PREDPONA = 'https://www.verejnedrazby.cz/media/cache/vypis_aukci/A';
+  var VD_HOSTITEL = 'www.verejnedrazby.cz';
+
+  function cisloFarmy(url) {
+    var m = /farmy\.cz\/nabidka_detail\?nab=(\d+)/.exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  function cisloAukce(url) {
+    var m = /verejnedrazby\.cz\/(?:aukce\/[^?#]*?-)?A?(\d+)\/?(?:[?#]|$)/
+      .exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  function poradiFotky(c) {
+    return /^\d{2,3}$/.test(String(c == null ? '' : c));
+  }
+
   function cisloDrazby(url) {
     var m = /okdrazby\.cz\/drazba\/(\d+)/.exec(String(url == null ? '' : url));
     return m ? m[1] : null;
@@ -42,7 +63,9 @@
   }
 
   function platneJmeno(zdroj, jmeno) {
-    return zdroj === 'okd' ? cisloFotky(jmeno) : jmenoSedi(jmeno);
+    if (zdroj === 'okd') return cisloFotky(jmeno);
+    if (zdroj === 'fa') return poradiFotky(jmeno);
+    return jmenoSedi(jmeno);
   }
 
   function url(d) {
@@ -53,6 +76,18 @@
         ? String(d.fi) : cisloDrazby(d.url);
       if (!drazba || !cisloFotky(d.f)) return null;
       return OKD_PREDPONA + drazba + '/images/' + d.f;
+    }
+    if (d.fz === 'fa') {
+      var nabidka = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
+        ? String(d.fi) : cisloFarmy(d.url);
+      if (!nabidka || !poradiFotky(d.f)) return null;
+      return FARMY_PREDPONA + nabidka + '_' + d.f + '.jpg';
+    }
+    if (d.fz === 'vd') {
+      var aukce = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
+        ? String(d.fi) : cisloAukce(d.url);
+      if (!aukce || !jmenoSedi(d.f)) return null;
+      return VD_PREDPONA + aukce + '/' + d.f;
     }
 
     var cislo = (d.fi != null && /^\d{3,}$/.test(String(d.fi)))
@@ -67,11 +102,11 @@
     var ven = [hlavni];
     var dalsi = (d && d.fs) || [];
     if (!(dalsi instanceof Array)) return ven;
-    var zaklad = hlavni.slice(0, hlavni.length - String(d.f).length);
+
     for (var i = 0; i < dalsi.length; i++) {
       if (!platneJmeno(d.fz, dalsi[i])) continue;
-      var a = zaklad + dalsi[i];
-      if (ven.indexOf(a) < 0) ven.push(a);
+      var a = url({ fz: d.fz, fi: d.fi, url: d.url, f: dalsi[i] });
+      if (a && ven.indexOf(a) < 0) ven.push(a);
     }
     return ven;
   }
@@ -81,9 +116,16 @@
     HOSTITEL: HOSTITEL,
     OKD_PREDPONA: OKD_PREDPONA,
     OKD_HOSTITEL: OKD_HOSTITEL,
+    FARMY_PREDPONA: FARMY_PREDPONA,
+    FARMY_HOSTITEL: FARMY_HOSTITEL,
+    VD_PREDPONA: VD_PREDPONA,
+    VD_HOSTITEL: VD_HOSTITEL,
     cisloInzeratu: cisloInzeratu,
     cisloDrazby: cisloDrazby,
+    cisloFarmy: cisloFarmy,
+    cisloAukce: cisloAukce,
     cisloFotky: cisloFotky,
+    poradiFotky: poradiFotky,
     platneJmeno: platneJmeno,
     zkratka: zkratka,
     url: url,

@@ -2032,6 +2032,11 @@ export async function zdrojePodlePredpisu(hosty, nastroje) {
           + ` · ev. č. ${n.cislo} · ${nazev}`,
         zdroj: nazev,
         url: n.odkaz,
+        /* NÁHLED Z VÝPISU, KDYŽ HO PŘEDPIS UMÍ PŘEČÍST. Do dat jde jen
+           název souboru; evidenční číslo, ze kterého se skládá zbytek
+           adresy, je už v `url`. Skládá to js/fotka.js, ať je pravidlo
+           na jednom místě. */
+        ...(n.fotka && predpis.fotkaZdroj ? { fz: predpis.fotkaZdroj, f: n.fotka } : {}),
       };
       /* Souřadnice z geokodéru jsou lepší než střed okresu s rozptylem:
          obec sedí na metry, ne na kilometry. Když je nemáme, doplní je
@@ -4669,6 +4674,12 @@ async function fetchBezrealitky() {
 
 // Farmy.cz — inzeráty zemědělské půdy a pozemků. Server-rendered HTML,
 // robots.txt povoluje. Detail nabídky má výměru, okres, cenu i GPS.
+/* KOLIK FOTEK Z JEDNÉ NABÍDKY. Táž mez jako u OK dražeb a ze stejného
+   důvodu: galerie je na projíždění, ne na stahování celého archivu,
+   a každá fotka navíc je řádek v datech, která si stahuje úvodní
+   stránka. */
+const FARMY_STROP_FOTEK = 12;
+
 async function fetchFarmy() {
   const BASE = 'https://farmy.cz';
   let listHtml;
@@ -4725,12 +4736,28 @@ async function fetchFarmy() {
     const ku = (text.match(/Katastrální území\s+([^\d]+?)\s+(?:Výměra|Poloha|Cena|Číslo)/i) || [])[1];
     const place = (obec || ku || 'Pozemek').trim().slice(0, 60);
     const druh = parseDruh(text.slice(0, 900), [place, okres]);
+    /* FOTKY Z DETAILU, KTERÝ UŽ MÁME V RUCE (19. 12. 2026).
+       Devět nabídek Farmy.cz nemělo na webu fotku ani jednu, přestože
+       na detailu jsou — hlavní jako podklad
+       (`nabidka_original_184_01.jpg`) a pod ním náhledy
+       `nabidka_nahled_184_01.jpg` … `_06.jpg`. Detail se kvůli ceně
+       a výměře stahuje tak jako tak, takže to nestojí jediný dotaz
+       navíc.
+       Do dat jde jen POŘADÍ („01"), číslo nabídky je už v `url`;
+       adresu skládá js/fotka.js. Bere se z obou tvarů názvu, protože
+       náhled a originál se liší jen tím slovem uprostřed a jsou pro
+       tutéž fotku — proto přes množinu. */
+    const snimky = [...new Set([...html.matchAll(
+      new RegExp('nabidka_(?:nahled|original)_' + id + '_(\\d{2,3})\\.jpg', 'g'))]
+      .map((m) => m[1]))].sort().slice(0, FARMY_STROP_FOTEK);
     out.push({
       place, okres: okres.trim().slice(0, 40), type: 'sale',
       parcel: '—', _key: 'fa-' + id,
       druh: normDruh(druh || 'pozemek'), area, price,
       extra: 'inzerát – Farmy.cz',
       zdroj: 'Farmy',
+      ...(snimky.length ? { fz: 'fa', f: snimky[0] } : {}),
+      ...(snimky.length > 1 ? { fs: snimky.slice(1) } : {}),
       lat, lng, _gps: typeof lat === 'number' && typeof lng === 'number',
       url: 'https://www.farmy.cz/nabidka_detail?nab=' + id,
     });

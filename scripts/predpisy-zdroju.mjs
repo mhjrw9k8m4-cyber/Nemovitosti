@@ -171,6 +171,22 @@ export const PREDPISY = {
     terminZaznamu: /Čas do konce:[^(]{0,60}\((\d{1,2})\.(\d{1,2})\.(\d{4})/i,
     cena: /(?:Min\.\s*cena|Cena)\s*:\s*([\d\s .,]+)\s*Kč/i,
     odkazVzor: /\/aukce\/[^"'\s]*?-(\d+)\/?$/i,
+    /* NÁHLED AUKCE Z VÝPISU (19. 12. 2026). Šest nabídek odtud nemělo
+       na webu fotku ani jednu, přestože výpis u každé položky jednu
+       nese:
+         <img src="https://www.verejnedrazby.cz/media/cache/vypis_aukci/
+                   A8151/f_6af0d1215b09d4.76067406.jpg">
+       Vyčteno sondou z živého výpisu, ne dohadem; adresa odpoví 200
+       a `image/jpeg` o 34 022 B. V cestě stojí evidenční číslo, takže
+       se fotka páruje jistotou — a protože se výpis stahuje tak jako
+       tak, nestojí to jediný dotaz navíc. Detail aukce se kvůli fotce
+       neotvírá. Závorky jsou dvě a na pořadí záleží: první je číslo,
+       druhá název souboru. */
+    fotkaVzor: /\/media\/cache\/vypis_aukci\/A(\d+)\/([A-Za-z0-9._-]+\.(?:jpe?g|png|webp|avif))/,
+    /* A ČÍ TA FOTKA JE, ŘÍKÁ PŘEDPIS, NE ČTEČKA. Zbytek adresy skládá
+       js/fotka.js podle tohohle klíče; kdyby ho robot psal natvrdo,
+       dostal by druhý zdroj s fotkami cizí předponu a odkaz nikam. */
+    fotkaZdroj: 'vd',
   },
 };
 
