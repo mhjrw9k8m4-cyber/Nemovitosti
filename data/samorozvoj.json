@@ -209,6 +209,11 @@
    "prokazanych": 33,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2026-12-19": {
+   "prokazanych": 33,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1869,7 +1874,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-filtry-radek.mjs": {
-   "kdy": "2026-11-13",
+   "kdy": "2026-12-19",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -1879,7 +1884,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "7091c371d352",
+   "otisk": "eab5feb7eea8",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-geokoder-pamet.mjs": {
@@ -2034,18 +2039,25 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-misto-inzeratu.mjs": {
-   "kdy": "2026-11-16",
+   "kdy": "2026-12-19",
    "hlidá": 1,
    "chytila": 0,
-   "nechytila": 0,
+   "nechytila": 6,
    "rovnocenne": [],
    "slepa": [],
-   "mlcela": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/fetch-opportunities.mjs",
+    "obrácené porovnání (<= na <) v scripts/fetch-opportunities.mjs",
+    "obrácená rovnost (=== na !==) v scripts/fetch-opportunities.mjs",
+    "zahozená pojistka (if … continue) v scripts/fetch-opportunities.mjs",
+    "zahozený filter(Boolean) v scripts/fetch-opportunities.mjs",
+    "a místo nebo (&& na ||) v scripts/fetch-opportunities.mjs"
+   ],
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "43fa03b2afe8",
-   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: ::error::Místo nabídky: na ostrých datech už není co opravit čekáno 0, vyšlo 1 ::error::Místo nabídky: 1 kontrol neprošlo. Co padlo: na ostrých datech už není co opravit čekáno 0, vyšlo 1 "
+   "otisk": "925a8381b7fc",
+   "poznamka": ""
   },
   "test-misto-prahy.mjs": {
    "kdy": "2026-11-17",
@@ -2131,7 +2143,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-mrtve-styly.mjs": {
-   "kdy": "2026-11-19",
+   "kdy": "2026-12-19",
    "hlidá": 1,
    "chytila": 1,
    "nechytila": 4,
@@ -2146,7 +2158,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "4238df79769d",
+   "otisk": "d55ecc5e03fc",
    "poznamka": ""
   },
   "test-nabidka-pro-stroje.mjs": {
@@ -2474,7 +2486,7 @@
    "poznamka": ""
   },
   "test-odkryte.mjs": {
-   "kdy": "2026-11-23",
+   "kdy": "2026-12-19",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2486,7 +2498,7 @@
    "pomucky": [
     "scripts/adresa-pozemku.mjs"
    ],
-   "otisk": "d5912b42b635",
+   "otisk": "58121368b403",
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/adresa-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-odlozene-skripty.mjs": {
@@ -2629,7 +2641,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-ohledej.mjs": {
-   "kdy": "2026-11-27",
+   "kdy": "2026-12-19",
    "hlidá": 1,
    "chytila": 6,
    "nechytila": 0,
@@ -2639,7 +2651,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "ccfec61297d0",
+   "otisk": "657b68fffcc3",
    "poznamka": ""
   },
   "test-okoli-dlazdice.mjs": {
@@ -3597,13 +3609,13 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
    "tiha": 1,
-   "dukaz": "290 z 338 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
+   "dukaz": "292 z 340 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs, test-barva-listy.mjs",
    "co": "Zkouška, která nikdy nic nechytila, je slib, ne důkaz (§369)."
   }
  ],
@@ -3769,9 +3781,10 @@
      "test-geokoder-pamet.mjs",
      "test-okres-poloha.mjs",
      "test-pisma.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    },
    "obrácené porovnání (<= na <)": {
     "chytily": [],
@@ -3785,9 +3798,10 @@
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
      "test-okres-poloha.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    },
    "obrácená rovnost (=== na !==)": {
     "chytily": [],
@@ -3800,9 +3814,10 @@
      "test-kategorie.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    },
    "zahozená pojistka (if … continue)": {
     "chytily": [],
@@ -3813,9 +3828,10 @@
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    },
    "zahozený filter(Boolean)": {
     "chytily": [],
@@ -3826,9 +3842,10 @@
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    },
    "a místo nebo (&& na ||)": {
     "chytily": [],
@@ -3839,9 +3856,10 @@
      "test-hlidac-zdroju.mjs",
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
-     "test-popisy.mjs"
+     "test-popisy.mjs",
+     "test-misto-inzeratu.mjs"
     ],
-    "hlidacu": 31
+    "hlidacu": 33
    }
   },
   "scripts/sazba.mjs": {
