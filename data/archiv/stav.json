@@ -20042,16 +20042,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Havířská I|—|Trutnov|50.667|15.918#9pwjp": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 3450000,
-   "v": 59,
-   "m": "Havířská I",
-   "o": "Trutnov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ostrava|—|Ostrava-město|49.839|18.294#hzu5m8": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -21912,16 +21902,6 @@
    "dr": "chata",
    "t": "sale"
   },
-  "Sídliště II|—|Benešov|49.820|14.523#9jahx": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 78,
-   "m": "Sídliště II",
-   "o": "Benešov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Hradec Králové|—|Hradec Králové|50.203|15.832#926p4": {
    "od": "2026-11-21",
    "videno": "2026-12-19",
@@ -22229,16 +22209,6 @@
    "v": 69,
    "m": "Tišnov",
    "o": "Brno-venkov",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Sídliště I|—|Benešov|49.815|14.516#93001": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 6900000,
-   "v": 72,
-   "m": "Sídliště I",
-   "o": "Benešov",
    "dr": "byt",
    "t": "sale"
   },
@@ -28122,16 +28092,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Do Zahrádek I|—|Praha|50.056|14.291#3bwbq": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 10875000,
-   "v": 51,
-   "m": "Do Zahrádek I",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.106|14.649#8yfl4": {
    "od": "2026-11-28",
    "videno": "2026-12-19",
@@ -33468,6 +33428,46 @@
    "c": 18990000,
    "v": 60,
    "m": "Úvoz",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Žacléř|—|Trutnov|50.663|15.912#9pwjp": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 3450000,
+   "v": 59,
+   "m": "Havířská I",
+   "o": "Trutnov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Sídliště II|—|Benešov|49.815|14.529#9jahx": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 78,
+   "m": "Sídliště II",
+   "o": "Benešov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kamenice|—|Praha-východ|49.901|14.579#93001": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 6900000,
+   "v": 72,
+   "m": "Sídliště I",
+   "o": "Benešov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.646#3bwbq": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 10875000,
+   "v": 51,
+   "m": "Do Zahrádek I",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
