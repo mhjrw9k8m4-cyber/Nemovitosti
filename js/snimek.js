@@ -17,6 +17,9 @@
  *
  * Přiblížení se pořád řídí výměrou: hektarový pozemek se tak na snímku
  * ukáže v jiném měřítku než zahrádka, což je to samé sdělení bez čáry.
+ * Od 19. 12. 2026 má ale strop podle toho, JAK PŘESNÝ ten bod je (pole
+ * `pz` v datech) — viz priblizeni() níž. Přibližovat na deset metrů
+ * k bodu, který je středem obce, znamená ukázat cizí dům.
  */
 (function (global) {
   'use strict';
@@ -45,11 +48,34 @@
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z);
   }
   /** Přiblížení podle výměry: aby se pozemek vešel a nebyl přitom tečka. */
+  /* STROP PŘIBLÍŽENÍ PODLE PŘESNOSTI BODU (19. 12. 2026).
+     ------------------------------------------------------------------
+     Majitel: „na mapě vyznačený bod často nesedí na místo, kde je
+     nemovitost, ale je trochu vedle."
+
+     Přiblížení se do té doby počítalo JEN Z VÝMĚRY: byt o 110 m² má
+     stranu deset metrů, takže mapa šla na zoom 18 a měřítko deseti
+     metrů. Jenže souřadnice u inzerátů nejsou zaměřené — zdroj je
+     neuvádí a robot je dopočítá z adresy. Bod je tedy na ulici (pole
+     `pz:'u'`, desítky metrů), nebo přímo ve středu obce (`pz:'o'`,
+     u města klidně kilometry). Na měřítku deseti metrů je takový bod
+     vedle vždycky a vypadá to jako vada výpočtu, ačkoli je to poctivě
+     všechno, co se ví.
+
+     Strop je proto u odvozených bodů níž. Čísla jsou vybraná tak, aby
+     bylo vidět to, co bod opravdu říká:
+       zoom 16 ≈  2,4 m/bod → mapa 640 bodů ukáže zhruba 1,5 km (ulice)
+       zoom 15 ≈  4,8 m/bod → zhruba 3 km (obec i menší město)
+     Nabídky se souřadnicemi od zdroje (dražby, ÚZSVM) pole `pz` nemají
+     a přibližují se dál podle výměry — tam je bod zaměřený. */
+  var STROP_PRESNOSTI = { u: 16, o: 15 };
+
   function priblizeni(d, sirka, vyska) {
-    if (!(d.area > 0) || !isFinite(d.lat)) return 16;
+    var strop = STROP_PRESNOSTI[d && d.pz] || 18;
+    if (!(d.area > 0) || !isFinite(d.lat)) return Math.min(16, strop);
     var strana = Math.sqrt(d.area);                 // v metrech
     var cil = Math.min(sirka, vyska) * 0.52;        // ať kolem zbyde okolí
-    for (var z = 18; z >= 13; z--) {
+    for (var z = strop; z >= 13; z--) {
       if (strana / metryNaBod(d.lat, z) <= cil) return z;
     }
     return 13;

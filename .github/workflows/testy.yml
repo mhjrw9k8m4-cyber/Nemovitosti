@@ -317,6 +317,10 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-fotky-drazeb.mjs
 
+      - name: Bod na mapě neslibuje větší přesnost, než jakou má
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-presnost-polohy.mjs
+
       - name: Cena za metr nad stropem uvěřitelnosti se netvrdí
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-strop-ceny.mjs

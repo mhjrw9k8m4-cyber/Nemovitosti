@@ -61,6 +61,65 @@ je('ale obec se vezme, i když kraj stojí za ní',
 je('samotná ulice bez obce v adrese zůstane, jak byla',
   mistoZBezrealitky('Saská', '888-nabidka-prodej-pozemku-saska-so-pou-decin').place, 'Saská');
 
+/* --- DRUHÝ TVAR ADRESY INZERÁTU: `…-<ulice>-<město>` ------------------
+   Nahlášeno 19. 12. 2026 majitelem jako „na mapě vyznačený bod nesedí
+   na místo, kde je nemovitost, ale je trochu vedle".
+
+   Pravidlo výš poznávalo ulici jen podle správního obvodu
+   (`-so-pou-`), a tak vypadá adresa POZEMKU. Byt, dům, garáž ani
+   nebytový prostor správní obvod v adrese nemají — mají `-ulice-město`
+   — takže se u nich nepoznalo nic a jako místo nabídky zůstala ULICE.
+
+   Tyhle adresy jsou doslova z dat v repozitáři (data/opportunities.json,
+   19. 12.), jen jméno města je z nich dopočítané — a je na nich vidět,
+   proč to není jen ošklivý nadpis: „Nerudova" se pak posílá geokodéru
+   samotná. Nerudových jsou v republice stovky, takže nabídka z Rýmařova
+   (okres Bruntál) dostala bod u Prahy a s ním i okres Praha. */
+{
+  const byt = mistoZBezrealitky('Nerudova, Rýmařov - Rýmařov, Moravskoslezský kraj',
+    '1081902-nabidka-prodej-bytu-nerudova-rymarov');
+  je('u bytu se jako místo vezme město, ne ulice', byt.place, 'Rýmařov');
+  je('a ulice se podrží zvlášť', byt.ulice, 'Nerudova');
+
+  const kancl = mistoZBezrealitky('Tržní, Frýdek-Místek - Místek, Moravskoslezský kraj',
+    '1052654-nabidka-prodej-kancelare-trzni-frydek-mistek');
+  je('totéž u kanceláře, i když má město v názvu pomlčku', kancl.place, 'Frýdek-Místek');
+  je('a ulicí je „Tržní"', kancl.ulice, 'Tržní');
+
+  /* Město se SLOŽENÝM jménem ulice: adresa inzerátu je spojí pomlčkami
+     a shoda musí sedět na celou dvojici, ne na její kus. */
+  const slozena = mistoZBezrealitky('Do Zahrádek I, Praha - Zličín, Hlavní město Praha',
+    '1015464-nabidka-prodej-bytu-do-zahradek-i-praha');
+  je('ulice o třech slovech se pozná taky', slozena.place, 'Praha');
+
+  /* A OPAČNÝ SMĚR: co ulice NENÍ, se za ni nesmí prohlásit. Adresa
+     inzerátu bez dvojice na konci žádnou ulici nehlásí. */
+  const obec = mistoZBezrealitky('Vintířov - Vintířov, Karlovarský kraj',
+    '1097345-nabidka-prodej-bytu');
+  je('obec bez ulice v adrese zůstane obcí', obec.place, 'Vintířov');
+  je('a za ulici se neoznačí', obec.ulice, null);
+}
+
+/* --- POMLČKA BEZ MEZER JE SOUČÁST JMÉNA OBCE -------------------------
+   Dělilo se podle pomlčky s libovolným okolím, tedy i podle pomlčky
+   uvnitř jména. Naměřeno 19. 12. na datech v repozitáři: na webu z toho
+   byly „Svatobořice" místo Svatobořice-Mistřín, „Rájec" místo
+   Rájec-Jestřebí, „Míčov" místo Míčov-Sušice a „Chlum" místo
+   Chlum-Korouhvice. Obec s useknutým jménem je přitom jiná obec:
+   geokodér na ni odpoví jinde, nebo vůbec. */
+{
+  je('obec s pomlčkou v názvu se neuřízne',
+    mistoZBezrealitky('Svatobořice-Mistřín', '111-nabidka-prodej-bytu-svatoborice-mistrin').place,
+    'Svatobořice-Mistřín');
+  je('a totéž s katastrálním územím za pomlčkou s mezerami',
+    mistoZBezrealitky('Rájec-Jestřebí - Rájec, Jihomoravský kraj', '222-nabidka-prodej-pozemku-rajec-jestrebi').place,
+    'Rájec-Jestřebí');
+  /* Tvar „Obec - katastrální území" se dělit MUSÍ dál — mezery kolem
+     pomlčky jsou ten rozdíl. */
+  je('tvar s mezerami kolem pomlčky se dělí jako dřív',
+    mistoZBezrealitky('Úštěk - Kalovice', '1002714-nabidka-prodej-pozemku-ustek').place, 'Úštěk');
+}
+
 /* --- Hraniční vstupy ------------------------------------------------- */
 je('prázdná adresa nevrací nic', mistoZBezrealitky('', 'x-so-pou-y').place, null);
 je('chybějící adresa nevrací nic', mistoZBezrealitky(null, null).place, null);

@@ -180,6 +180,12 @@
       "popis": "Názvy OSTATNÍCH fotek téhož inzerátu, bez cesty a bez té hlavní (ta je v poli `f`) — třeba [„1076264-1792345838-foto-2.jpg“, …]. Leží ve stejné složce jako hlavní fotka, takže se adresa skládá ze stejného čísla; složí ji js/fotka.js (funkce urls). Přibylo 18. 12. 2026, protože majitel chtěl „co nejvíc fotek, aby to člověk mohl i projíždět“ — stránka nabídky je ukazuje jako galerii, kterou lze projíždět prstem, a karta ve výpisu z nich vykreslí první a napíše, kolik jich je. Nejvíc dvanáct na nabídku: z detailu inzerátu, který robot stahuje tak jako tak kvůli ceně a popisu, takže fotky navíc nestojí ani jeden dotaz. Naměřeno 18. 12.: galerii má 2 111 z 3 343 nabídek, průměrně 7,1 fotky. Úvodní řez dat (data/mapa.json) tohle pole NENESE — jen počet v `fn`, protože karta stejně vykreslí jen první fotku a jména ostatních by řez zvětšila o 19–43 %.",
       "jenKdyzMaInzeratVicFotek": true
     },
+    "pz": {
+      "typ": "string",
+      "vzdy": false,
+      "popis": "PŘESNOST POLOHY — jak robot k souřadnicím `lat`/`lng` přišel. „u“ = bod na ulici, kterou inzerát uvedl (desítky až stovky metrů), „o“ = střed obce (u města klidně kilometry). Když pole chybí, poslal souřadnice sám zdroj a jsou zaměřené (dražby, ÚZSVM, nabídky od majitelů). Přibylo 19. 12. 2026, protože majitel nahlásil, že „vyznačený bod nesedí na místo, kde je nemovitost, ale je trochu vedle“ — a měl pravdu: stránka nabídky přibližovala mapu podle VÝMĚRY, takže u bytu o 110 m² ukázala měřítko deseti metrů, ačkoli bod byl střed města. Web podle tohohle pole mapu nepřibližuje víc, než čemu bod odpovídá (strop zoomu 16 pro „u“, 15 pro „o“), kreslí kolem špendlíku přerušované kolo nejistoty a napíše pod mapou, odkud bod je. Kdo si data vezme, má vědět totéž: souřadnice u inzerátů NEJSOU zaměřená poloha nemovitosti.",
+      "jenKdyzPolohuDopocetlRobot": true
+    },
     "ul": {
       "typ": "string",
       "vzdy": false,

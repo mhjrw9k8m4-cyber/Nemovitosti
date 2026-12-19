@@ -86,11 +86,19 @@ const nabidky = D.opportunities || [];
      poteče ven ke každému, kdo si soubor vezme. Označuje se
      `jenKdyzZdrojZmenilTvar`.
      A `fs` (ostatní fotky) je jen u nabídek, jejichž inzerát má víc než
-     jednu fotku; příznak `jenKdyzMaInzeratVicFotek`. */
+     jednu fotku; příznak `jenKdyzMaInzeratVicFotek`.
+     A `fz` (ze kterého zdroje jsou fotky) je jen u nabídek, jejichž
+     fotky nejsou z Bezrealitek; příznak `jenKdyzFotkaNeniZBezrealitek`.
+     A `pz` (jak přesná je poloha) je u nabídek, kterým souřadnice
+     dopočítal robot z adresy — u zdrojů, které souřadnice posílají
+     samy, pole není a chybějící `pz` ZNAMENÁ „zaměřeno zdrojem“.
+     V souboru se objeví po nejbližším běhu robota; příznak
+     `jenKdyzPolohuDopocetlRobot`. */
   const navic = Object.keys(P.pole)
     .filter((k) => !vDatech.has(k) && !P.pole[k].jenPriVypadku
       && !P.pole[k].jenKdyzNeniPozemek && !P.pole[k].jenKdyzZdrojZnaUlici
-      && !P.pole[k].jenKdyzZdrojZmenilTvar && !P.pole[k].jenKdyzMaInzeratVicFotek);
+      && !P.pole[k].jenKdyzZdrojZmenilTvar && !P.pole[k].jenKdyzMaInzeratVicFotek
+      && !P.pole[k].jenKdyzFotkaNeniZBezrealitek && !P.pole[k].jenKdyzPolohuDopocetlRobot);
   pravda('a popis nemluví o poli, které v datech není', navic.length === 0,
     navic.join(', '));
   /* VÝJIMKA SE MUSÍ DÁT DOLOŽIT, JINAK JE TO JEN TICHO.

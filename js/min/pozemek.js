@@ -15,6 +15,11 @@
     majitel: { label: 'Přímo od majitele',  color: tokenBarva('--c-majitel', '#8B4FE0'), link: { label: 'Ověřit v katastru',    url: 'https://www.ikatastr.cz/' } }
   };
 
+  var PRESNOST_TEXT = {
+    u: 'Bod je na uvedené ulici, ne na konkrétním domě či parcele — přesnou polohu inzerát neuvádí.',
+    o: 'Bod je uprostřed obce, ne na nemovitosti — inzerát uvádí jen obec, přesnou polohu ne.',
+  };
+
   function fmt(n) { return (n == null ? '' : n.toString()).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   function hasArea(d) { return typeof d.area === 'number' && d.area > 0; }
   function areaTxt(d) { return hasArea(d) ? fmt(d.area) + '\u00a0m²' : 'neuvedena'; }
@@ -585,6 +590,9 @@
           '</div>' +
 
         '</div>' +
+
+        (PRESNOST_TEXT[d.pz]
+          ? '<p class="pzm-presnost">' + PRESNOST_TEXT[d.pz] + '</p>' : '') +
         '<p class="pzm-popis" id="pzm-popis" hidden></p>' +
         '<div class="pzm-leg" id="pzm-leg" hidden></div>' +
       '</div>' +
@@ -684,6 +692,16 @@
       new global.MutationObserver(srovnejMeritko)
         .observe(meritko, { childList: true, subtree: true, characterData: true });
       srovnejMeritko();
+    }
+
+    var PRESNOST_METRY = { u: 180, o: 900 };
+    var okruh = PRESNOST_METRY[d.pz];
+    if (okruh) {
+      L.circle([d.lat, d.lng], {
+        radius: okruh, interactive: false,
+        color: TYPE[d.type].color, weight: 1.5, opacity: 0.55, dashArray: '5 5',
+        fillColor: TYPE[d.type].color, fillOpacity: 0.07,
+      }).addTo(m);
     }
 
     L.marker([d.lat, d.lng], {

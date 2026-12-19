@@ -20,11 +20,14 @@
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z);
   }
 
+  var STROP_PRESNOSTI = { u: 16, o: 15 };
+
   function priblizeni(d, sirka, vyska) {
-    if (!(d.area > 0) || !isFinite(d.lat)) return 16;
+    var strop = STROP_PRESNOSTI[d && d.pz] || 18;
+    if (!(d.area > 0) || !isFinite(d.lat)) return Math.min(16, strop);
     var strana = Math.sqrt(d.area);
     var cil = Math.min(sirka, vyska) * 0.52;
-    for (var z = 18; z >= 13; z--) {
+    for (var z = strop; z >= 13; z--) {
       if (strana / metryNaBod(d.lat, z) <= cil) return z;
     }
     return 13;

@@ -19,7 +19,7 @@ Takový plán je horší než žádný: podle něj se nedá poznat, co ještě c
 | Databáze | Supabase, 17 tabulek a 51 funkcí (RPC). Sloučený balík k nahrání je `supabase/00-vse.sql`. |
 | Data příležitostí | 3 349 nabídek (3 267 prodejů, 48 dražeb, 34 exekucí), 2 375 popisů od inzerentů. Na webu je z toho vidět 3 347 — zbytek je týž pozemek na druhém portálu. Stahuje se samo každých 6 hodin (`update-data.yml`). |
 | Stránky | 15 214 vlastních stránek pozemků, 77 okresních, 14 krajských — všechny generované, v `sitemap.xml`. |
-| Zkoušky | 339 souborů, v CI čtyři úlohy: 166 bez prohlížeče, 170 s prohlížečem ve třech směnách. |
+| Zkoušky | 340 souborů, v CI čtyři úlohy: 167 bez prohlížeče, 170 s prohlížečem ve třech směnách. |
 
 <!-- PK-STAV-DO -->
 

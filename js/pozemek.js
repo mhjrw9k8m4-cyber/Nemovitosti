@@ -24,6 +24,16 @@
     majitel: { label: 'Přímo od majitele',  color: tokenBarva('--c-majitel', '#8B4FE0'), link: { label: 'Ověřit v katastru',    url: 'https://www.ikatastr.cz/' } }
   };
 
+  /* CO ZNAMENÁ POLE `pz` — JEDNOU VĚTOU POD MAPOU.
+     'u' = bod na ulici, kterou inzerát uvedl; 'o' = střed obce.
+     Chybí = souřadnice poslal sám zdroj (dražby, ÚZSVM), a tam se
+     nepíše nic. Text se drží tady, u ostatních popisků stránky, ne
+     u mapy: je to řeč webu, ne nastavení mapy. */
+  var PRESNOST_TEXT = {
+    u: 'Bod je na uvedené ulici, ne na konkrétním domě či parcele — přesnou polohu inzerát neuvádí.',
+    o: 'Bod je uprostřed obce, ne na nemovitosti — inzerát uvádí jen obec, přesnou polohu ne.',
+  };
+
   function fmt(n) { return (n == null ? '' : n.toString()).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   function hasArea(d) { return typeof d.area === 'number' && d.area > 0; }
   function areaTxt(d) { return hasArea(d) ? fmt(d.area) + '\u00a0m²' : 'neuvedena'; }
@@ -1067,6 +1077,14 @@
              nechal, jak to je. Kdo chce vidět, co je pod vrstvou,
              vypne ji jedním klepnutím na tutéž dlaždici. */
         '</div>' +
+        /* ODKUD TEN BOD JE. Dokud to stránka neřekla, četl se špendlík
+           jako zaměřené místo nemovitosti — a u inzerátů to zaměřené
+           místo nikdo nezná. Věta se vypisuje jen tam, kde je bod
+           opravdu dopočítaný; u dražeb a ÚZSVM, které souřadnice
+           posílají, se nic nepíše, protože by to lhalo opačným
+           směrem. */
+        (PRESNOST_TEXT[d.pz]
+          ? '<p class="pzm-presnost">' + PRESNOST_TEXT[d.pz] + '</p>' : '') +
         '<p class="pzm-popis" id="pzm-popis" hidden></p>' +
         '<div class="pzm-leg" id="pzm-leg" hidden></div>' +
       '</div>' +
@@ -1239,6 +1257,26 @@
       new global.MutationObserver(srovnejMeritko)
         .observe(meritko, { childList: true, subtree: true, characterData: true });
       srovnejMeritko();
+    }
+
+    /* KOLO NEJISTOTY — a je to to, co majitel nahlásil 19. 12.:
+       „vyznačený bod nesedí na místo, kde je nemovitost, ale je trochu
+       vedle." Špendlík je ostrý tvar a tvrdí „tady to je". U nabídek,
+       kde souřadnice nejsou od zdroje, ale dopočítané z adresy (pole
+       `pz`), to není pravda: bod je na ulici, nebo ve středu obce.
+       Kolo kolem něj ukáže, o jak velkém okolí se mluví — a špendlík
+       zůstává, protože je to pořád nejlepší odhad středu.
+       Poloměry: ulice 180 m (běžná délka úseku ulice v zástavbě),
+       obec 900 m (poloměr průměrné české obce). Obojí je řád, ne
+       měření — proto přerušovaná čára, ne plný kruh. */
+    var PRESNOST_METRY = { u: 180, o: 900 };
+    var okruh = PRESNOST_METRY[d.pz];
+    if (okruh) {
+      L.circle([d.lat, d.lng], {
+        radius: okruh, interactive: false,
+        color: TYPE[d.type].color, weight: 1.5, opacity: 0.55, dashArray: '5 5',
+        fillColor: TYPE[d.type].color, fillOpacity: 0.07,
+      }).addTo(m);
     }
 
     // špendlík na bodu z dat

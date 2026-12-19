@@ -786,6 +786,55 @@ async function geocodeObec(place) {
   return coord;
 }
 
+/* GEOKODÉR ULICE V OBCI — druhý stupeň přesnosti (19. 12. 2026).
+   ------------------------------------------------------------------
+   Majitel: „na mapě vyznačený bod často nesedí na místo, kde je
+   nemovitost, ale je trochu vedle."
+
+   Byla to pravda a mělo to dvě příčiny. Tu první (jako místo stála
+   ULICE, a ta se pak hledala po celé republice) řeší mistoZBezrealitky
+   výš. Druhá zbývá i po ní: bod obce je STŘED OBCE. U vesnice to je
+   pár set metrů, u města kilometry — a stránka nabídky přitom mapu
+   přibližuje podle VÝMĚRY nemovitosti, takže u bytu o 110 m² ukáže
+   měřítko deseti metrů. Na takovém přiblížení je střed města vedle
+   vždycky.
+
+   Když zdroj ulici uvedl (pole `ul`), dá se bod posunout na ni. Není
+   to číslo popisné, takže přesné to pořád není — je to bod na té
+   ulici, tedy desítky metrů místo kilometrů. Co je k dispozici, to se
+   taky řekne nahlas: pole `pz` v datech a text pod mapou.
+
+   DOTAZ VEN STOJÍ STEJNĚ JAKO OBEC, takže se ptá jen tehdy, když obec
+   už známe — selhání ulice tedy nikdy nestojí nabídku, jen přesnost. */
+async function geocodeUlice(ulice, place) {
+  if (!ulice || !place) return null;
+  if (ciziAdresa(place) || ciziAdresa(ulice)) return null;
+  const key = (ulice + '|' + place).toLowerCase();
+  if (key in GEO_CACHE) return GEO_CACHE[key];
+  if (geoZed()) return null;
+  let coord = null;
+  const q = encodeURIComponent(ulice + ', ' + place + ', Česko');
+  const odp = await geoDotaz(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=cz&q=${q}`, { headers: GEO_UA });
+  geoPoDotazu(odp.odpovedel, ulice + ', ' + place);
+  if (Array.isArray(odp.data)) {
+    for (const v of odp.data) {
+      const la = +parseFloat(v.lat).toFixed(5), ln = +parseFloat(v.lon).toFixed(5);
+      if (!isFinite(la) || !isFinite(ln)) continue;
+      if (maHranice() && !okresPodleHranice(la, ln)) continue;
+      coord = [la, ln];
+      break;
+    }
+  }
+  if (geoZapis(GEO_CACHE, key, coord, odp.odpovedel)) geoCacheDirty = true;
+  await sleep(1100); // Nominatim: max ~1 dotaz/s
+  return coord;
+}
+
+/** Je dvojice ulice+obec už v mezipaměti? Stejný klíč jako geocodeUlice. */
+export function uliceVMezipameti(ulice, place, cache = GEO_CACHE) {
+  return ((ulice == null ? '' : String(ulice)) + '|' + (place == null ? '' : String(place))).toLowerCase() in cache;
+}
+
 /** Je jméno už v mezipaměti geokodéru? Pak odpověď nestojí žádný dotaz ven. */
 /* PROČ TO MUSÍ JÍT ZJISTIT ZVENČÍ. Strop na dotazy (BR_STROP_GEO) je
    tu kvůli Nominatimu, který dovolí asi jeden dotaz za sekundu — je to
@@ -3585,14 +3634,48 @@ async function fetchProdejSPU() {
  * ověřit — dát funkci adresu přímo. Zkouší scripts/test-misto-inzeratu.mjs. */
 export function mistoZBezrealitky(adresa, uri) {
   const casti = String(adresa || '').split(',').map((x) => x.trim()).filter(Boolean);
-  const jmeno = (c) => String(c || '').split(/\s*-\s*/)[0].trim();
+  /* POMLČKA S MEZERAMI, NE JAKÁKOLI POMLČKA (19. 12. 2026).
+     Dělilo se podle pomlčky, kolem které směla být i nulová mezera
+     (hvězdička u obou stran), tedy podle znaku, ne podle oddělovače. A to
+     je jiný znak než oddělovač. Tvar „Obec - katastrální území" má
+     mezery vždycky („Úštěk - Kalovice", „Benešov - Benešov u Prahy"),
+     kdežto pomlčka BEZ mezer je součástí jména obce. Naměřeno na
+     ostrých datech: z webu se tím staly „Svatobořice" místo
+     Svatobořice-Mistřín, „Rájec" místo Rájec-Jestřebí, „Míčov" místo
+     Míčov-Sušice a „Chlum" místo Chlum-Korouhvice. Obec s useknutým
+     jménem je přitom jiná obec: geokodér na ni odpoví jinde, nebo
+     vůbec. */
+  const jmeno = (c) => String(c || '').split(/\s+-\s+/)[0].trim();
   const prvni = jmeno(casti[0]);
   if (!prvni) return { place: null, ulice: null };
   const bezDiakritiky = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const m = /^(.*)-so-pou-[a-z0-9-]+$/.exec(String(uri || ''));
-  /* Je první část adresy ulice? Jen když to tak říká i adresa inzerátu. */
-  const jeUlice = !!m && m[1].endsWith('-' + bezDiakritiky(prvni));
+  const u = String(uri || '');
+  /* PRVNÍ TVAR ADRESY INZERÁTU: `…-<ulice>-so-pou-<správní obvod>`.
+     Tak vypadají pozemky a podle toho se ulice poznávala od 12. 11. */
+  const m = /^(.*)-so-pou-[a-z0-9-]+$/.exec(u);
+  const uliceZeSoPou = !!m && m[1].endsWith('-' + bezDiakritiky(prvni));
+
+  /* DRUHÝ TVAR, A TEN TU CHYBĚL (19. 12. 2026): `…-<ulice>-<město>`.
+     Takhle vypadá adresa BYTU a DOMU — třeba
+     `1081902-nabidka-prodej-bytu-nerudova-rymarov`. Správní obvod
+     v ní není, takže pravidlo výš nechytlo vůbec nic a jako místo
+     nabídky zůstala ULICE. Naměřeno na ostrých datech: takových
+     nabídek je přes čtyři sta, a není to jen ošklivý nadpis —
+     „Nerudova" se pak posílá geokodéru samotná, bez města. Nerudových
+     je v republice na dvě stě; ta konkrétní nabídka z Rýmařova
+     (okres Bruntál) tak dostala bod u Prahy a s ním i okres Praha.
+     Proto se ulice pozná i tehdy, když adresa inzerátu končí
+     dvojicí „ulice-město" z téže adresy. */
+  let uliceZDvojice = false;
+  if (!uliceZeSoPou) {
+    for (let i = 1; i < casti.length && !uliceZDvojice; i++) {
+      const dalsi = jmeno(casti[i]);
+      if (!dalsi || /kraj$/i.test(dalsi)) continue;
+      if (u.endsWith('-' + bezDiakritiky(prvni) + '-' + bezDiakritiky(dalsi))) uliceZDvojice = true;
+    }
+  }
+  const jeUlice = uliceZeSoPou || uliceZDvojice;
   if (jeUlice) {
     for (let i = 1; i < casti.length; i++) {
       const dalsi = jmeno(casti[i]);
@@ -4330,6 +4413,29 @@ async function fetchBezrealitky() {
       okres: zn.okres, obecLat: zn.lat, obecLng: zn.lng });
   }
 
+  /* ---- 1b) BOD NA ULICI MÍSTO STŘEDU OBCE ----
+     Viz geocodeUlice výš. Běží až tady, nad hotovým seznamem: obec je
+     v tu chvíli jistá, takže se tenhle krok smí kdykoli vzdát a zůstane
+     stav, jaký byl do 19. 12. Co se podařilo, nese `pz:'u'`; zbytek
+     `pz:'o'`, aby web věděl, jak přesný ten bod je, a mapu nepřibližoval
+     víc, než čemu odpovídá. */
+  let naUlici = 0, uliceMarne = 0, uliceMimoOkres = 0;
+  for (const a of kObjednani) {
+    a.pz = 'o';
+    if (!a.ul) continue;
+    if (!uliceVMezipameti(a.ul, a.place) && geoDotazu >= BR_STROP_GEO) continue;
+    if (!uliceVMezipameti(a.ul, a.place)) geoDotazu++;
+    let coord = null;
+    try { coord = await geocodeUlice(a.ul, a.place); } catch { coord = null; }
+    if (!Array.isArray(coord)) { uliceMarne++; continue; }
+    /* Ulice musí ležet v TÉMŽ okrese jako obec — jinak geokodér našel
+       stejnojmennou ulici jinde a bod by se zhoršil, ne zpřesnil. */
+    if (maHranice() && okresPodleHranice(coord[0], coord[1]) !== a.okres) { uliceMimoOkres++; continue; }
+    a.obecLat = coord[0]; a.obecLng = coord[1]; a.pz = 'u'; naUlici++;
+  }
+  console.log(`  Bezrealitky (poloha): na ulici posunuto ${naUlici}`
+    + `, ulici geokodér neznal ${uliceMarne}, mimo okres zahozeno ${uliceMimoOkres}.`);
+
   /* ---- 2) CENA A POPIS: z detailu, s mezipamětí podle lastmod ---- */
   let mezipamet = {};
   try { mezipamet = JSON.parse(readFileSync(BR_CENY, 'utf8')) || {}; } catch { mezipamet = {}; }
@@ -4458,6 +4564,10 @@ async function fetchBezrealitky() {
            úvodní stránka. */
         f: fotka || undefined,
         fs: dalsiFotky.length ? dalsiFotky : undefined,
+        /* JAK PŘESNÝ TEN BOD JE. Viz geocodeUlice výš: 'u' = bod na
+           uvedené ulici, 'o' = střed obce. Web podle toho mapu
+           nepřibližuje víc, než čemu bod odpovídá, a napíše to. */
+        pz: a.pz === 'u' ? 'u' : 'o',
       });
       pridejVybaveni(out[out.length - 1], textInzeratu);
     } catch (e) { preskoc('Bezrealitky', e); }
