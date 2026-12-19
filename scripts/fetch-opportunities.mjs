@@ -1016,7 +1016,20 @@ export function jeCisloMistoObce(s) {
 }
 /** Vrací počet opravených. Mění `place` na místě. */
 export function opravUliceVObci(nabidky) {
-  const bezD = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  /* ŘÍMSKÁ ČÍSLICE NENÍ PÍSMENO „I" (19. 12. 2026). Adresa z Bezrealitek
+     umí nést znak Ⅰ (U+2160, ROMAN NUMERAL ONE) tam, kde odkaz na
+     inzerát má obyčejné „i": byt „Do Zahrádek Ⅰ, Praha" má odkaz
+     …-nabidka-prodej-bytu-do-zahradek-i-praha. NFD takový znak
+     nerozloží, takže ho tenhle řádek zahodil jako každý jiný cizí znak
+     a z „Do Zahrádek Ⅰ" vznikl klíč „do-zahradek" — o jeden kousek
+     kratší, než odkaz čekal, a porovnání nesedlo. Byla to poslední
+     nabídka, které v poli pro obec zůstala ulice (hlídač
+     scripts/test-misto-prahy.mjs ji hlásil od 17. 12.).
+     NFKD navíc rozkládá i tyhle slučitelné tvary (Ⅰ → I, Ⅱ → II,
+     ① → 1, ﬁ → fi), tedy přesně to, co se při porovnávání s adresou
+     v odkazu hodí. Na českou diakritiku to nemá vliv: ta se rozkládá
+     v obou tvarech stejně. */
+  const bezD = (t) => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   /* Jména obcí, jak je známe z dat — VŠECHNA, i ta, která vypadají na
      ulici. Napoprvé jsem z tohohle seznamu jména podle téhož testu
@@ -3645,10 +3658,17 @@ export function mistoZBezrealitky(adresa, uri) {
      Míčov-Sušice a „Chlum" místo Chlum-Korouhvice. Obec s useknutým
      jménem je přitom jiná obec: geokodér na ni odpoví jinde, nebo
      vůbec. */
-  const jmeno = (c) => String(c || '').split(/\s+-\s+/)[0].trim();
+  /* A CO SE ULOŽÍ, AŤ SE DÁ PŘEČÍST. Znak Ⅰ (U+2160) se porovná správně
+     už díky NFKD níž, jenže do nadpisu stránky by se zapsal tak, jak
+     přišel — „Do Zahrádek Ⅰ" se v běžném písmu vykreslí jako cizí
+     glyf, ne jako jednička. NFKC sloučené tvary srovná na obyčejná
+     písmena (Ⅰ → I, ﬁ → fi, nedělitelná mezera → mezera) a českou
+     diakritiku nechá složenou, jak je. */
+  const jmeno = (c) => String(c || '').normalize('NFKC').split(/\s+-\s+/)[0].trim();
   const prvni = jmeno(casti[0]);
   if (!prvni) return { place: null, ulice: null };
-  const bezDiakritiky = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  /* Římská číslice: viz bezD v opravUliceVObci výš — NFKD, ne NFD. */
+  const bezDiakritiky = (t) => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const u = String(uri || '');
   /* PRVNÍ TVAR ADRESY INZERÁTU: `…-<ulice>-so-pou-<správní obvod>`.

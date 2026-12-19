@@ -155,6 +155,36 @@ je('samotná ulice bez obce v adrese zůstane, jak byla',
   je('a ulice se netvrdí', cizi.ulice, null);
 }
 
+/* --- ŘÍMSKÁ ČÍSLICE V ADRESE -----------------------------------------
+   Tohle byla skutečná příčina toho posledního záznamu. V sitemapě
+   Bezrealitek stojí „Do Zahrádek \u2160, Praha" — a ten znak Ⅰ není
+   písmeno „I", nýbrž U+2160 ROMAN NUMERAL ONE. Odkaz na inzerát má
+   přitom obyčejné „i" (…-do-zahradek-i-praha). NFD takový znak
+   nerozloží, takže se zahodil jako každý jiný cizí znak a z adresy
+   vznikl klíč o jeden kousek kratší, než odkaz čekal. Porovnání proto
+   nesedlo ani v mistoZBezrealitky, ani v opravUliceVObci — obě místa
+   ten znak odstřihla stejně. Vyčteno 19. 12. sondou ze sitemapy, ne
+   dohadem.
+
+   Hlídají se obě strany: že se dvojice pozná, A že se jméno uloží
+   čitelně (do nadpisu stránky nemá jít glyf, který vypadá jako cizí
+   znak). */
+{
+  const rim = mistoZBezrealitky('Do Zahrádek \u2160, Praha',
+    '1015464-nabidka-prodej-bytu-do-zahradek-i-praha');
+  je('římská číslice v adrese nebrání poznat obec', rim.place, 'Praha');
+  je('a ulice se uloží obyčejnými písmeny', rim.ulice, 'Do Zahrádek I');
+
+  /* Obec s římskou číslicí se nesmí tím srovnáním poškodit. */
+  je('samotná obec se srovná taky, ne rozbije',
+    mistoZBezrealitky('Lhota \u2161', '4-nabidka-prodej-pozemku-lhota-ii').place, 'Lhota II');
+
+  /* A česká diakritika zůstane složená, jak byla. */
+  je('háčky a čárky srovnání nepoškodí',
+    mistoZBezrealitky('Žďár nad Sázavou', '5-nabidka-prodej-pozemku-zdar-nad-sazavou').place,
+    'Žďár nad Sázavou');
+}
+
 /* --- Hraniční vstupy ------------------------------------------------- */
 je('prázdná adresa nevrací nic', mistoZBezrealitky('', 'x-so-pou-y').place, null);
 je('chybějící adresa nevrací nic', mistoZBezrealitky(null, null).place, null);
