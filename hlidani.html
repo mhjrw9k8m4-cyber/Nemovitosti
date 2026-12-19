@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=3f68e6dd">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=fe340092">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -480,6 +480,13 @@
       stroke-width:var(--ik-s-tah); stroke-linecap:round; stroke-linejoin:round;}
     .hl-a.del{flex:0 0 44px; color:var(--c-exekuce);}
     .hl-empty{padding:28px 20px; text-align:center; color:var(--muted); font-size:14px; line-height:1.6;}
+    /* Táž destička jako na profilu a ve zprávách — účet má jeden
+       prázdný stav, ne tři (18. 12. 2026). */
+    .hl-empty svg{width:var(--ik-l); height:var(--ik-l); color:var(--znacka-svetla);
+      box-sizing:content-box; padding:16px; margin:0 auto 12px; display:block;
+      border-radius:var(--r-plocha); stroke-width:var(--ik-l-tah);
+      background:rgba(var(--znacka-hluboka-rgb),.07);
+      border:1px solid rgba(var(--znacka-hluboka-rgb),.16);}
     /* DRŽÍ MÍSTO, NEŽ OBSAH DOJDE. Změřeno: zástupný text měl 104 px
        a obsah, který ho vystřídá, 372–400 px, takže patička skočila
        o ~300 px dolů — a byla přitom vidět. Posun rozvržení 0,19

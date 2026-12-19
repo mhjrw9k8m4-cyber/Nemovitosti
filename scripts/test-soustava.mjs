@@ -83,6 +83,7 @@ export const PRELIVY = {
   '.mcf-akce': 'maska na kraji vodorovného pásu akcí — říká, že je kam rolovat',
   '.pz-btn.primary': 'hlavní akce inzerátu: týž značkový přeliv jako zelené plochy ve stylopisu webu. Vlastní zápis proto, že se tenhle soubor vkládá do stránky AŽ ZA stylopisem a zkratkou background by přeliv jinak shodil',
   '.hl-btn': 'tlačítka hlídání: totéž — vlastní zápis, protože vložený styl stránky stojí za stylopisem a přebil by ho',
+  '.pf-avatar': 'kolečko s iniciálami na profilu: týž značkový přeliv jako zelené plochy webu. Je to jediný kruh na stránce a nese jméno člověka — plochá zeleň téže sytosti jako tlačítko pod ním z něj dělala druhé tlačítko. Vlastní zápis proto, že vložený styl stránky stojí za stylopisem a zkratkou background by se přeliv shodil.',
   /* PŘELIV NA OVLADAČÍCH NAD VÝPISEM — ZRUŠEN 12. 11., PROTO TU UŽ
      NENÍ. Zdůvodnění znělo „týž směr světla o řád slabší, aby byly
      klávesy, ne ploché obrysy" a platilo, dokud měla karta pod nimi

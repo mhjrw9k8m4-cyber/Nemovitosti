@@ -168,6 +168,12 @@
       "vzdy": false,
       "popis": "Název souboru hlavní fotky nabídky, bez cesty — třeba „1076264-1792345838-foto-1.jpg“. Celá adresa v datech není schválně: měří 130 znaků a u 3 161 nabídek by tenhle soubor, který si stahuje úvodní stránka, narostl o 410 kB. Adresu z toho názvu složí js/fotka.js (jedno místo pro web, sestavení i robota). Fotka leží na serveru toho zdroje a jen se předává prohlížeči návštěvníka — nikam se nekopíruje."
     },
+    "fz": {
+      "typ": "string",
+      "vzdy": false,
+      "popis": "ZDROJ FOTEK — ze kterého webu jsou adresy v `f` a `fs`. Chybí = Bezrealitky (výchozí stav, 3 143 nabídek z 3 383); „okd“ = OK dražby. Přibylo 18. 12. 2026, když dražby dostaly fotky: u Bezrealitek je v `f` název souboru, u OK dražeb číslo snímku, a z téhož řetězce by se bez tohoto pole složily dvě různé adresy. Nehádá se to z adresy nabídky schválně — kdyby přibyl třetí zdroj, hádání by se tiše rozešlo s daty. Adresu z toho skládá js/fotka.js, jedno místo pro web, sestavení i robota.",
+      "jenKdyzFotkaNeniZBezrealitek": true
+    },
     "fs": {
       "typ": "pole",
       "vzdy": false,

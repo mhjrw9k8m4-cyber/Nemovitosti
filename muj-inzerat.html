@@ -17,7 +17,7 @@
        Stránky, kde klepnutí mění účet nebo uložená data, tuhle pojistku
        mají všechny; hlídá to scripts/test-ramovani.mjs. -->
   <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-mWtK4+pqdndbekDbJ2KzbX8HVfeCTV4u5alR7Bt01sQ=' 'sha256-tm13LkGzMYu2F+oq7EjSb3FG75wXVSSKqOkt7xmRbPo=' 'sha256-R6mVZm9N1OPWmmxBM04wAGs4vnHhhJoM04poUEiZoZM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-mWtK4+pqdndbekDbJ2KzbX8HVfeCTV4u5alR7Bt01sQ=' 'sha256-E8rqf78jae+oqc2Z5nTMDred9T433YKWJK4qeBOQpIk=' 'sha256-R6mVZm9N1OPWmmxBM04wAGs4vnHhhJoM04poUEiZoZM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
   <script data-pk="hlasic-chyb">window.PK_CHYBY=[];(function(){var q=window.PK_CHYBY;function u(z,s,r,c){try{if(q.length<20)q.push([z,s,r,c]);}catch(e){}}window.addEventListener('error',function(e){u(e&&e.message,e&&e.filename,e&&e.lineno,e&&e.colno);});window.addEventListener('unhandledrejection',function(e){var d=e&&e.reason;u((d&&d.message)||String(d||''),(d&&d.stack)||'',0,0);});}());</script>
   <script src="js/min/neosobni.js?v=313551cc" defer></script>
   <script src="js/min/chyby.js?v=8c582bb3" defer></script>
@@ -58,7 +58,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=3f68e6dd">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=fe340092">
   <style>
     /* Karta profilu */
     /* Kotvu ani ořez karta nepotřebuje: position:relative a
@@ -72,8 +72,16 @@
       animation:authFade var(--cas-pomaly) var(--ease) both;}
     .pf-head{display:flex; align-items:center; gap:12px;}
     .pf-avatar{flex:none; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-      font-weight:700; font-size:20px; color:#fff; background:var(--plocha-znacka); letter-spacing:0.02em;
+      /* PŘELIV MÍSTO PLOCHÉ ZELENÉ (18. 12. 2026). Je to jediný kruh
+         na stránce a nese iniciály člověka — ploché pole téže barvy
+         jako tlačítko pod ním z něj dělalo další tlačítko. Přeliv je
+         týž, kterým na webu svítí značková plocha (--preliv-znacka),
+         takže nepřibyla žádná barva. */
+      font-weight:700; font-size:20px; color:#fff; background:var(--preliv-znacka); letter-spacing:0.02em;
+      /* Panáček místo iniciál je o něco větší než písmena — dvě
+         velká písmena mají výšku 14 px, ikona by se v 20 px ztrácela. */
       box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.16), var(--glow);}
+    .pf-avatar .ik{width:26px; height:26px; stroke-width:1.7;}
     .pf-id{min-width:0; flex:1;}
     /* POZDRAV NAHLAS, ADRESA POTICHU — obráceně, než to bylo.
        Verzálkový štítek „PŘIHLÁŠENO JAKO" a pod ním adresa v 16/700:
@@ -101,7 +109,14 @@
     .pf-logout:hover{color:var(--text); border-color:var(--znacka-svetla);}
     .pf-logout span{display:none;}
     .pf-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:20px;}
-    .pf-stat{background:var(--plocha-zapustena); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 12px 12px; min-width:0; text-align:center; transition:border-color var(--cas-zakladni), transform var(--cas-zakladni);}
+    /* DLAŽDICE NESE ZNAČKOVÝ ODSTÍN, NE NEUTRÁLNÍ ŠEĎ (18. 12. 2026).
+       --plocha-zapustena je čistě šedá a pět šedých obdélníků uvnitř
+       bílé karty vypadalo jako místo, kam teprve něco přijde.
+       --surface-2 je táž zapuštěná plocha, jen laděná do zelené, a je
+       to plocha, kterou web už používá (čipy, najetí myší). Žádná
+       barva nepřibyla, jen se přestala míchat neutrální šeď do karty,
+       která je jinak celá značková. */
+    .pf-stat{background:var(--surface-2); border:1px solid rgba(var(--znacka-hluboka-rgb),0.12); border-radius:var(--r-md); padding:12px 12px 12px; min-width:0; text-align:center; transition:border-color var(--cas-zakladni), transform var(--cas-zakladni);}
     /* ZDVIH JEN TAM, KDE SE NĚCO STANE. Pravidlo platilo pro všechny
        tři dlaždice, ale obsluhu klepnutí měla jen „Uložené pozemky".
        Dvě dlaždice se tedy pod myší zvedly a slíbily klepnutí, které
@@ -109,7 +124,7 @@
        zároveň dává role="button" a tabindex — kdo se hýbe, musí být
        ovládání i pro klávesnici a čtečku. */
     .pf-stat--jde{cursor:pointer;}
-    .pf-stat--jde:hover{border-color:var(--line-strong); transform:translateY(-2px);}
+    .pf-stat--jde:hover{border-color:var(--znacka-svetla); transform:translateY(-2px);}
     /* PODTRŽENÍ POPISKU JE PRYČ. Mělo říct „klepni na mě" i tam, kde
        není myš — jenže popisky jsou psané verzálkami a lámaly se na
        dva řádky, takže z nich byly dva podtržené pahýly („NEPŘEČTENÉ /
@@ -117,7 +132,16 @@
        a okraj, a to dlaždice má obojí; pravidlo zkoušky
        (scripts/test-afordance.mjs) chce aspoň jedno z trojice
        plocha / okraj / podtržení. */
-    .pf-stat-ico{width:20px; height:20px; color:var(--muted); margin-bottom:4px;}
+    /* IKONA JAKO DESTIČKA, NE ŠEDÝ OBRYS (18. 12. 2026). Dvacet pixelů
+       v barvě --muted se na dlaždici ztrácelo: oko šlo rovnou na číslo
+       a ikona byla jen šum nad ním. Bílá destička ji postaví na vlastní
+       plochu a značková barva z ní udělá znak kategorie. Je to týž
+       vzor, jakým na webu vypadá ikona v prázdném stavu (.pf-empty-ico
+       o kus níž) — jen menší. */
+    .pf-stat-ico{width:32px; height:32px; padding:8px; box-sizing:border-box;
+      display:block; margin:0 auto 8px; border-radius:var(--r-sm);
+      background:var(--plocha-karta); color:var(--znacka-svetla);
+      box-shadow:0 1px 2px rgba(var(--text-rgb),0.06);}
     .pf-stat b{display:block; font-size:28px; line-height:1; color:var(--znacka-svetla); font-variant-numeric:tabular-nums;}
     /* NULA SE NEKŘIČÍ ZELENĚ. Nový účet má pět dlaždic a v nich pět
        nul — a protože číslo bylo 28px značkovou zelení, bylo pět nul
@@ -164,9 +188,14 @@
        webu, ne odchylka — a zrovna u „zatím tu nic nemáte" se hodí
        nejvíc. */
     .pf-empty{text-align:center; padding:32px 20px; border-radius:var(--r-plocha); border:1px dashed var(--line); background:var(--plocha-karta);}
+    /* ZNAČKOVÝ ODSTÍN NAHLAS, NE DEVĚT PROCENT (18. 12. 2026). Devět
+       procent zelené proti bílé je 1,03 : 1 — destička tedy nebyla
+       vidět vůbec a zbyl z ní černý obrys ikony uprostřed prázdna.
+       Plocha i ikona jsou teď značkové, takže prázdný stav vypadá jako
+       místo, které na obsah ČEKÁ, ne jako výpadek. */
     .pf-empty-ico{width:66px; height:66px; margin:0 auto 16px; border-radius:var(--r-plocha); display:flex; align-items:center; justify-content:center;
-      background:rgba(var(--plocha-znacka-svetla-rgb),.09); border:1px solid var(--line);}
-    .pf-empty-ico svg{width:var(--ik-l); height:var(--ik-l); color:var(--text);
+      background:rgba(var(--znacka-hluboka-rgb),.07); border:1px solid var(--line);}
+    .pf-empty-ico svg{width:var(--ik-l); height:var(--ik-l); color:var(--znacka-svetla);
       /* 1,125 proto, že 32 × 1,125 ÷ 24 = 1,5 px — tah jako u všech
          ostatních ikon. V HTML je u ikony atribut stroke-width="1.6",
          který kreslil tah 2,13 px; pravidlo v CSS ho přebije. */
@@ -432,7 +461,12 @@
       <div id="mi-panel" hidden>
         <div class="pf-card">
           <div class="pf-head">
-            <div class="pf-avatar" id="pf-avatar" aria-hidden="true">?</div>
+            <!-- OTAZNÍK TU BÝVAL A VYPADAL JAKO VADA (18. 12. 2026).
+                 Než skript dosadí iniciály z e-mailu, stál v kolečku
+                 „?" — a kdo má účet bez adresy, viděl ho pořád. Člověk
+                 ve vlastním profilu nemá být otazník; panáček je týž
+                 znak, kterým účet označuje lišta nahoře. -->
+            <div class="pf-avatar" id="pf-avatar" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-uzivatel"/></svg></div>
             <!-- POZDRAV, NE ŠTÍTEK. Stálo tu verzálkami „PŘIHLÁŠENO
                  JAKO" a pod tím adresa v 16/700 — tedy to nejhlasitější
                  na stránce byla informace, kterou člověk o sobě ví.
@@ -697,7 +731,14 @@
         /* Title s celou adresou: text se může oříznout třemi tečkami
            (viz .pf-mail ve stylu), ale člověk se k ní musí dostat. */
         var m = q('pf-mail'); if (m) { m.textContent = mail; m.title = mail; }
-        var av = q('pf-avatar'); if (av) av.textContent = initials(mail);
+        var av = q('pf-avatar');
+      if (av) {
+        var zkratka = initials(mail);
+        /* Bez adresy zůstává panáček, ne otazník — viz poznámka
+           u kolečka v těle stránky. */
+        if (zkratka === '?') av.innerHTML = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-uzivatel"/></svg>';
+        else av.textContent = zkratka;
+      }
         cislo('pf-fav', fmt(favCount()));
         if (!skipLoad) { load(); prehledJinych(); }   // seznam inzerátů načteme až s obnovenou session (bez chybového bliknutí)
       }

@@ -6995,7 +6995,17 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .zpet-btn:hover{border-color:var(--znacka-svetla); background:var(--surface-2);}
 .zpet-btn:active{transform:translateY(1px);}
 .zpet-btn:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
-.uc-taby{padding:8px 0 2px;}
+/* ZÁLOŽKY PATŘÍ DO HLAVIČKY, NE DO PRÁZDNA POD NÍ (18. 12. 2026).
+   Pás s nadpisem (.add-hero, plocha --pas-plocha) končil hranou a hned
+   pod ním, už na ploše stránky, visel řádek se třemi záložkami. Byly
+   to dva bloky ovládání na dvou různých podkladech, a protože se ty
+   podklady liší o jediný odstín (#EDF3EF proti #F2F4F3), nečetlo se to
+   jako „jiná část stránky", ale jako nedotažený přechod.
+   Záložky teď dosedají na tutéž plochu jako nadpis a hlavička končí
+   až pod nimi, jednou linkou. Nic se nepřesouvalo — je to pozadí,
+   ne jiné rozvržení. */
+.uc-taby{padding:8px 0 16px; background:var(--pas-plocha);
+  border-bottom:1px solid var(--pas-linka); margin-bottom:20px;}
 .uc-taby .wrap{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;}
 .uc-taby .wrap::-webkit-scrollbar{display:none;}
 /* ZÁLOŽKY ÚČTU MUSÍ VYPADAT JAKO OVLÁDÁNÍ, NE JAKO NADPIS.
@@ -7014,12 +7024,22 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
  * filtrační čipy na úvodní stránce (.filter-chip) a přepínač
  * „Seznam / Mapa" (.mvt-btn) — plocha, okraj, a zapnutý je plný
  * značkovou zelenou. Ty nikomu jako neklikatelné nepřišly. */
+/* A PROČ JE VYPNUTÁ ZÁLOŽKA BÍLÁ, NE ŠEDÁ (18. 12. 2026).
+   Zapuštěná šedá (--plocha-zapustena) je na webu plocha PRO VLOŽENÝ
+   OBSAH — dráha přepínače, dlaždice uvnitř karty, pole formuláře.
+   Na pásu účtu, kde kolem není žádná karta, z toho vyšly tři šedé
+   oválky, které vypadaly jako vypnutá tlačítka: afordance tam byla
+   (okraj), ale barva říkala „tohle nejde". Bílá plocha je naopak
+   jazyk, kterým na tomhle webu mluví karta a čip — tedy „jsem
+   předmět, dá se na mě klepnout". Okraj zůstává, protože bílá sama
+   proti pásu #EDF3EF nese kontrast 1,2 : 1 (změřeno u původního
+   zdůvodnění níž) a nést afordanci by sama neuměla. */
 .uc-taby a{flex:none; padding:8px 16px; font-size:14px; font-weight:600;
   color:var(--muted); text-decoration:none; white-space:nowrap;
-  background:var(--plocha-zapustena); border:1.5px solid var(--line-strong);
+  background:var(--plocha-karta); border:1.5px solid var(--line-strong);
   border-radius:var(--r-pill); min-height:44px;
   transition:var(--prechod);}
-.uc-taby a:hover{color:var(--text); background:var(--plocha-karta);}
+.uc-taby a:hover{color:var(--text); background:var(--surface-2); border-color:var(--znacka-svetla);}
 /* ZAPNUTÁ ZÁLOŽKA NESMÍ NÉST SYTOU ZNAČKOVOU PLOCHU.
    Napoprvé jsem jí dal plnou zelenou — a shodilo to hlídač hierarchie
    (scripts/test-hierarchie.mjs): na hlidani.html smí sytou značkovou
@@ -7031,7 +7051,14 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    (.hl-chip.on): tlumená plocha, značkový okraj a text. Rozeznatelné
    na první pohled, ale hlavní akci nepřebíjí. */
 .uc-taby a[aria-current="page"]{color:var(--znacka); background:rgba(var(--znacka-hluboka-rgb),0.12);
-  border-color:var(--znacka-svetla); font-weight:700;}
+  border-color:var(--znacka-svetla); font-weight:700;
+  /* Druhá linka uvnitř okraje. Tlumená plocha se od bílé liší málo
+     (dvanáct procent zelené), takže zapnutý stav nesl skoro jen jiná
+     barva písma — a to je přesně to, co nepozná, kdo barvy nerozezná.
+     Dvojitý prstenec je tvar, ne barva: pozná se i na černobílém
+     snímku. Sytou značkovou plochu to pořád nenese, takže hierarchie
+     stránky zůstává, jak je popsaná výš. */
+  box-shadow:inset 0 0 0 1px rgba(var(--znacka-hluboka-rgb),0.22);}
 .uc-taby a:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:-2px; border-radius:var(--r-xs);}
 @media (max-width:600px){ .uc-taby a{padding:8px 12px; font-size:14px;} }
 /* POČET NEPŘEČTENÝCH NA ZÁLOŽCE ZPRÁV (js/ucet-taby.js).
@@ -10576,7 +10603,15 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .src-stav.src-zle{background:rgba(var(--c-exekuce-rgb),0.12); color:var(--c-exekuce);}
 /* Oslabený zdroj: odpověděl, ale přinesl výrazně méně. Není to
    červená (data jsou), ale ani normál — jinak se to přehlédne. */
-.src-stav.src-slabe{background:rgba(var(--accent-warm-rgb),0.14); color:var(--accent-warm);}
+/* A JE TO 8 %, NE 14 (18. 12. 2026). Čtrnáct procent teplé přes
+   zapuštěnou plochu dá podklad rgb(218,212,202) a na něm má
+   --accent-warm 4,21 : 1 — pod mezí 4,5 : 1 pro dvanáctipixelové
+   písmo. Nebylo to vidět, dokud žádný zdroj neoslabil; dnes v tom
+   štítku stojí „138× ↓" a kontrolu to shodilo. Dopočítáno: při 8 %
+   vyjde podklad rgb(224,221,215) a poměr 4,58 : 1. Barva písma
+   zůstává, mění se jen sytost podkladu — rozlišení barvou tedy
+   platí dál. */
+.src-stav.src-slabe{background:rgba(var(--accent-warm-rgb),0.08); color:var(--accent-warm);}
 
 /* SOUŘADNICE POD MAPOU — a proto NE ve vloženém stylu pozemek.html.
    Ten styl je kritický: nese to, co se kreslí na první obrazovce, a má

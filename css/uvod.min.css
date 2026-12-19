@@ -1582,7 +1582,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair}
 .opp-podil,.opp-urad{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 .src-stav{margin-left:8px;padding:1px 4px;border-radius:var(--r-pill);font-family:var(--font-popisek);font-size:12px;font-variant-numeric:tabular-nums;background:var(--plocha-jemna-vic);color:var(--muted)}
 .src-stav.src-zle{background:rgba(var(--c-exekuce-rgb),0.12);color:var(--c-exekuce)}
-.src-stav.src-slabe{background:rgba(var(--accent-warm-rgb),0.14);color:var(--accent-warm)}
+.src-stav.src-slabe{background:rgba(var(--accent-warm-rgb),0.08);color:var(--accent-warm)}
 
 .opp-cd.opp-proběhlo{color:var(--muted);font-weight:600}
 .opp-item:has(.opp-proběhlo) .opp-price{color:var(--muted)}
