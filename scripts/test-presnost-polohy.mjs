@@ -96,6 +96,16 @@ pravda('modul snímku se načte i mimo prohlížeč', !!(SNIMEK && SNIMEK.pribli
     pravda(`a pro „${klic}" je ta věta napsaná`,
       new RegExp(klic + ":\\s*'[^']{40,}'").test(pz));
   }
+  /* KOLO, KTERÉ NENÍ VIDĚT, NEŘÍKÁ NIC. U obce je poloměr 900 m, tedy
+     1,8 km napříč — do rámu mapy se při patnáctce vejde asi 1,1 km,
+     takže kolo leželo celé za okrajem a mapa zase vypadala, že ukazuje
+     na jedno místo. Mapa se proto na kolo oddálí; přiblížit si nesmí,
+     strop podle přesnosti platí dál. */
+  pravda('mapa se na to kolo oddálí', /getBoundsZoom\(kolo\.getBounds\(\)/.test(pz));
+  pravda('a jen oddálí, nikdy nepřiblíží', /dosah < m\.getZoom\(\)/.test(pz));
+  pravda('domovský pohled jde s ní, ať tlačítko nevrací jinam',
+    /domaZoom = m\.getZoom\(\);/.test(pz));
+
   /* A NESMÍ SE PSÁT TAM, KDE JE BOD ZAMĚŘENÝ: u dražeb a ÚZSVM by to
      lhalo opačným směrem. Zařídí to prostý výběr z tabulky — klíč
      `undefined` v ní není. */

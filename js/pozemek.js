@@ -1272,11 +1272,37 @@
     var PRESNOST_METRY = { u: 180, o: 900 };
     var okruh = PRESNOST_METRY[d.pz];
     if (okruh) {
-      L.circle([d.lat, d.lng], {
+      var kolo = L.circle([d.lat, d.lng], {
         radius: okruh, interactive: false,
         color: TYPE[d.type].color, weight: 1.5, opacity: 0.55, dashArray: '5 5',
         fillColor: TYPE[d.type].color, fillOpacity: 0.07,
       }).addTo(m);
+      /* A MAPA SE NA TO KOLO MUSÍ VEJÍT, JINAK NIC NEŘÍKÁ.
+         Napoprvé tu kolo jen přibylo a přiblížení zůstalo na stropu
+         podle přesnosti (obec 15). Naměřeno na snímku: u obce je
+         poloměr 900 m, tedy 1,8 km napříč, kdežto do rámu mapy se při
+         patnáctce vejde asi 1,1 km — kolo tak leželo celé za okrajem
+         a nebylo z něj vidět vůbec nic. Mapa pak vypadala, že ukazuje
+         na jedno místo, což je přesně ta nepravda, kvůli které tu kolo
+         je.
+         Oddaluje se proto, dokud se kolo nevejde — a jen oddaluje:
+         přiblížit si mapa nesmí, strop podle přesnosti platí dál.
+         Domovský pohled („Na nemovitost") se posune s ní, ať se
+         tlačítko nevrací do výřezu, který člověk nikdy neviděl. */
+      try {
+        var dosah = m.getBoundsZoom(kolo.getBounds(), false, L.point(18, 18));
+        if (isFinite(dosah) && dosah < m.getZoom()) {
+          m.setView(domaStred, Math.max(13, dosah), { animate: false });
+          /* Domov se přepíše NATVRDO, ne přes posunDomov: ten se ptá,
+             jestli je člověk doma, a v téhle chvíli už doma není —
+             mapa se právě oddálila o dva stupně od pohledu, který si
+             domov zapamatoval při zakládání. Naměřeno na snímku:
+             tlačítko „Na pozemek" svítilo hned po otevření stránky
+             a vracelo na výřez, kde kolo nejistoty není vidět. */
+          domaZoom = m.getZoom();
+          hlidejZpet();
+        }
+      } catch (e) { /* kolo je navíc, ne podmínka — mapa smí zůstat, jak byla */ }
     }
 
     // špendlík na bodu z dat
