@@ -1852,16 +1852,6 @@
    "dr": "trvalý travní porost",
    "t": "sale"
   },
-  "Rájec|—|Šumperk|49.859|16.905#91bol": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 25750,
-   "v": 1299,
-   "m": "Rájec",
-   "o": "Šumperk",
-   "dr": "ovocný sad",
-   "t": "sale"
-  },
   "Dolní Lomná|—|Frýdek-Místek|49.543|18.702#i3y790": {
    "od": "2026-09-14",
    "videno": "2026-12-19",
@@ -2760,16 +2750,6 @@
    "m": "Suchdol nad Lužnicí",
    "o": "Jindřichův Hradec",
    "dr": "vodní plocha",
-   "t": "sale"
-  },
-  "Rájec|—|Šumperk|49.857|16.899#9pwne": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 250000,
-   "v": 9542,
-   "m": "Rájec",
-   "o": "Šumperk",
-   "dr": "ostatní plocha",
    "t": "sale"
   },
   "Luže|—|Chrudim|49.895|16.030#8w0zr": {
@@ -5052,16 +5032,6 @@
    "dr": "trvalý travní porost",
    "t": "sale"
   },
-  "Míčov|—|Chrudim|49.899|15.598#41zxr": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 140000,
-   "v": 3971,
-   "m": "Míčov",
-   "o": "Chrudim",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Staré Bříště|—|Pelhřimov|49.494|15.365#1yo3x": {
    "od": "2026-10-02",
    "videno": "2026-12-19",
@@ -5870,16 +5840,6 @@
    "m": "Přerov",
    "o": "Přerov",
    "dr": "trvalý travní porost",
-   "t": "sale"
-  },
-  "Svatobořice|—|Hodonín|48.983|17.107#3dife": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 105000,
-   "v": 2807,
-   "m": "Svatobořice",
-   "o": "Hodonín",
-   "dr": "orná půda",
    "t": "sale"
   },
   "Skrchov|—|Blansko|49.582|16.553#8y8wd": {
@@ -8042,16 +8002,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Svatobořice|—|Hodonín|48.983|17.108#1c5ev": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 184370,
-   "v": 4295,
-   "m": "Svatobořice",
-   "o": "Hodonín",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Vysoké Studnice|—|Jihlava|49.397|15.729#9oorz": {
    "od": "2026-11-04",
    "videno": "2026-12-19",
@@ -9212,16 +9162,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Svatobořice|—|Hodonín|48.977|17.106#hzv0k6": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 379000,
-   "v": 8228,
-   "m": "Svatobořice",
-   "o": "Hodonín",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Rohatec|—|Hodonín|48.883|17.179#91bok": {
    "od": "2026-11-18",
    "videno": "2026-12-19",
@@ -9792,16 +9732,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Chlum|—|Třebíč|49.315|15.764#rhls": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 249000,
-   "v": 5200,
-   "m": "Chlum",
-   "o": "Třebíč",
-   "dr": "trvalý travní porost",
-   "t": "sale"
-  },
   "Dolní Újezd|—|Svitavy|49.822|16.261#hzvoaj": {
    "od": "2026-09-14",
    "videno": "2026-12-19",
@@ -9950,16 +9880,6 @@
    "m": "Uherský Brod",
    "o": "Uherské Hradiště",
    "dr": "orná půda",
-   "t": "sale"
-  },
-  "Svatobořice|—|Hodonín|48.977|17.100#8w0u8": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 139000,
-   "v": 2854,
-   "m": "Svatobořice",
-   "o": "Hodonín",
-   "dr": "ostatní plocha",
    "t": "sale"
   },
   "Staré Hutě|—|Uherské Hradiště|49.127|17.278#i22v5g": {
@@ -10129,16 +10049,6 @@
    "v": 2472,
    "m": "Nasavrky",
    "o": "Tábor",
-   "dr": "orná půda",
-   "t": "sale"
-  },
-  "Svatobořice|—|Hodonín|48.985|17.109#1c5eo": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 121540,
-   "v": 2470,
-   "m": "Svatobořice",
-   "o": "Hodonín",
    "dr": "orná půda",
    "t": "sale"
   },
@@ -11022,16 +10932,6 @@
    "dr": "trvalý travní porost",
    "t": "sale"
   },
-  "Brandýs nad Labem|—|Praha-východ|50.180|14.644#9j77s": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 572222,
-   "v": 10667,
-   "m": "Brandýs nad Labem",
-   "o": "Praha-východ",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Velim|—|Kolín|50.065|15.108#5hj40": {
    "od": "2026-09-14",
    "videno": "2026-12-19",
@@ -11310,16 +11210,6 @@
    "m": "Mimoň",
    "o": "Česká Lípa",
    "dr": "ostatní plocha",
-   "t": "sale"
-  },
-  "Pňov|—|Kolín|50.082|15.153#8vch0": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 225000,
-   "v": 4053,
-   "m": "Pňov",
-   "o": "Kolín",
-   "dr": "orná půda",
    "t": "sale"
   },
   "Čachovice|—|Mladá Boleslav|50.277|14.945#25hny": {
@@ -11859,16 +11749,6 @@
    "v": 3473,
    "m": "Kyselovice",
    "o": "Kroměříž",
-   "dr": "orná půda",
-   "t": "sale"
-  },
-  "Svatobořice|—|Hodonín|48.986|17.101#1yktf": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 90000,
-   "v": 1484,
-   "m": "Svatobořice",
-   "o": "Hodonín",
    "dr": "orná půda",
    "t": "sale"
   },
@@ -12720,16 +12600,6 @@
    "m": "Krásná Hora nad Vltavou",
    "o": "Příbram",
    "dr": "lesní pozemek",
-   "t": "sale"
-  },
-  "Svatobořice|—|Hodonín|48.985|17.111#9j7aj": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 69000,
-   "v": 914,
-   "m": "Svatobořice",
-   "o": "Hodonín",
-   "dr": "orná půda",
    "t": "sale"
   },
   "Sokolnice|—|Brno-venkov|49.114|16.726#20l05m": {
@@ -15302,16 +15172,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Hradčany|—|Brno-venkov|49.333|16.440#8yfij": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 449000,
-   "v": 1248,
-   "m": "Hradčany",
-   "o": "Brno-venkov",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Vimperk|—|Prachatice|49.048|13.776#9onm3": {
    "od": "2026-11-03",
    "videno": "2026-12-19",
@@ -15760,16 +15620,6 @@
    "m": "Řehenice",
    "o": "Benešov",
    "dr": "orná půda",
-   "t": "sale"
-  },
-  "Mšené|—|Litoměřice|50.367|14.129#9021b": {
-   "od": "2026-09-14",
-   "videno": "2026-12-19",
-   "c": 2299000,
-   "v": 3529,
-   "m": "Mšené",
-   "o": "Litoměřice",
-   "dr": "zahrada",
    "t": "sale"
   },
   "Šluknov|—|Děčín|51.000|14.447#hxpbi0": {
@@ -16302,26 +16152,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "Mšené|—|Litoměřice|50.364|14.127#3df1q": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3640000,
-   "v": 3001,
-   "m": "Mšené",
-   "o": "Litoměřice",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Nerudova|—|Praha|50.065|14.724#90sax": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2200000,
-   "v": 1760,
-   "m": "Nerudova",
-   "o": "Praha",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Rudoltice|—|Ústí nad Orlicí|49.900|16.564#hxpc53": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -16580,16 +16410,6 @@
    "m": "Vavřinec",
    "o": "Kutná Hora",
    "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Lančíkových|—|Přerov|49.441|17.462#9lf7n": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 1700000,
-   "v": 1015,
-   "m": "Lančíkových",
-   "o": "Přerov",
-   "dr": "zahrada",
    "t": "sale"
   },
   "Brno|—|Brno-město|49.188|16.614#4oh61": {
@@ -17042,16 +16862,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "Milířská|—|Liberec|50.705|15.106#231jh": {
-   "od": "2026-11-19",
-   "videno": "2026-12-19",
-   "c": 6389000,
-   "v": 2198,
-   "m": "Milířská",
-   "o": "Liberec",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Krakovany|—|Kolín|50.072|15.368#9onwn": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -17229,16 +17039,6 @@
    "v": 804,
    "m": "Pěnčín",
    "o": "Prostějov",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Pod Újezdem|—|Příbram|49.775|13.984#9lf64": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 4596840,
-   "v": 1356,
-   "m": "Pod Újezdem",
-   "o": "Příbram",
    "dr": "stavební pozemek",
    "t": "sale"
   },
@@ -17722,16 +17522,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "K Cihelně|—|Plzeň-sever|49.896|13.428#93sll": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 7934200,
-   "v": 1262,
-   "m": "K Cihelně",
-   "o": "Plzeň-sever",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Lipová|—|Přerov|49.404|17.620#pqqp": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -17759,16 +17549,6 @@
    "v": 820,
    "m": "Rudka",
    "o": "Brno-venkov",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Neklanova|—|Praha|50.193|14.313#9nvbc": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 15990000,
-   "v": 2374,
-   "m": "Neklanova",
-   "o": "Praha",
    "dr": "stavební pozemek",
    "t": "sale"
   },
@@ -17810,16 +17590,6 @@
    "m": "Nučice",
    "o": "Praha-východ",
    "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Tovární|—|Praha|50.157|14.739#9qvj6": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 8500000,
-   "v": 1179,
-   "m": "Tovární",
-   "o": "Praha",
-   "dr": "komerční objekt",
    "t": "sale"
   },
   "Kuřimany|—|Strakonice|49.197|13.964#9oone": {
@@ -17870,16 +17640,6 @@
    "m": "Damníkov",
    "o": "Ústí nad Orlicí",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Březová|—|Beroun|49.904|13.885#1feug": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5950000,
-   "v": 783,
-   "m": "Březová",
-   "o": "Beroun",
-   "dr": "stavební pozemek",
    "t": "sale"
   },
   "Karlova Studánka|—|Bruntál|50.071|17.301#9302x": {
@@ -17939,16 +17699,6 @@
    "v": 1188,
    "m": "Škvorec",
    "o": "Praha-východ",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Výhon|—|Brno-venkov|49.045|16.636#91f1m": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 1830000,
-   "v": 230,
-   "m": "Výhon",
-   "o": "Brno-venkov",
    "dr": "stavební pozemek",
    "t": "sale"
   },
@@ -18032,16 +17782,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "Černovolská|—|Praha-západ|50.148|14.349#lejy": {
-   "od": "2026-11-20",
-   "videno": "2026-12-19",
-   "c": 8990000,
-   "v": 1032,
-   "m": "Černovolská",
-   "o": "Praha-západ",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Jesenice|—|Rakovník|50.095|13.474#5cbqd": {
    "od": "2026-10-31",
    "videno": "2026-12-19",
@@ -18080,16 +17820,6 @@
    "m": "České Budějovice",
    "o": "České Budějovice",
    "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Horská|—|Semily|50.559|15.160#418vc": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2200000,
-   "v": 230,
-   "m": "Horská",
-   "o": "Semily",
-   "dr": "chata",
    "t": "sale"
   },
   "Brno|—|Brno-město|49.188|16.617#hzqe8g": {
@@ -18172,16 +17902,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Brázdimská|—|Praha|50.191|14.641#9jalg": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 7999999,
-   "v": 735,
-   "m": "Brázdimská",
-   "o": "Praha",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Zálužice|—|Louny|50.326|13.602#231ba": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -18189,16 +17909,6 @@
    "v": 440,
    "m": "Zálužice",
    "o": "Louny",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "46|—|Mladá Boleslav|50.391|14.969#8vdeo": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3990000,
-   "v": 350,
-   "m": "46",
-   "o": "Mladá Boleslav",
    "dr": "dům",
    "t": "sale"
   },
@@ -18242,16 +17952,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "Tržní|—|Brno-město|49.195|16.635#m2n8": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6590000,
-   "v": 508,
-   "m": "Tržní",
-   "o": "Brno-město",
-   "dr": "komerční objekt",
-   "t": "sale"
-  },
   "Pod Náhonem|—|Nymburk|50.176|15.206#i1utbu": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -18282,16 +17982,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Zlatníky|—|Opava|49.937|17.830#1bj9j": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 17900000,
-   "v": 1301,
-   "m": "Zlatníky",
-   "o": "Opava",
-   "dr": "stavební pozemek",
-   "t": "sale"
-  },
   "Chrudim|—|Chrudim|49.946|15.791#hxy9w2": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -18300,16 +17990,6 @@
    "m": "Chrudim",
    "o": "Chrudim",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Manželů Starých|—|Praha-východ|50.111|14.687#9rje7": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 10990000,
-   "v": 788,
-   "m": "Manželů Starých",
-   "o": "Praha-východ",
-   "dr": "stavební pozemek",
    "t": "sale"
   },
   "Černošice|—|Praha-západ|49.954|14.317#92zc4": {
@@ -18382,16 +18062,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "Spojovací|—|Praha|49.951|14.675#1dp0u": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5750000,
-   "v": 400,
-   "m": "Spojovací",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Pod Náhonem|—|Nymburk|50.170|15.202#i23v5c": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -18400,16 +18070,6 @@
    "m": "Pod Náhonem",
    "o": "Nymburk",
    "dr": "stavební pozemek",
-   "t": "sale"
-  },
-  "Meinlova|—|Karlovy Vary|50.369|12.781#8vcp6": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 9900000,
-   "v": 650,
-   "m": "Meinlova",
-   "o": "Karlovy Vary",
-   "dr": "dům",
    "t": "sale"
   },
   "Pod Farou|—|Šumperk|49.765|16.877#dl2xis": {
@@ -18430,16 +18090,6 @@
    "m": "Havířov",
    "o": "Karviná",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Jindřicha Plachty|—|Ústí nad Labem|50.679|14.121#8vk16": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1100000,
-   "v": 67,
-   "m": "Jindřicha Plachty",
-   "o": "Ústí nad Labem",
-   "dr": "byt",
    "t": "sale"
   },
   "Volfartice|—|Česká Lípa|50.734|14.448#1eop1": {
@@ -18472,26 +18122,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "Radní|—|Jičín|50.329|15.437#1cyn4": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3499000,
-   "v": 200,
-   "m": "Radní",
-   "o": "Jičín",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Čs. armády|—|Praha|50.050|14.733#8vdc4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2650000,
-   "v": 150,
-   "m": "Čs. armády",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Česká Metuje|—|Náchod|50.542|16.176#93mx4": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -18499,36 +18129,6 @@
    "v": 180,
    "m": "Česká Metuje",
    "o": "Náchod",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Kpt. Nálepky|—|Praha|50.188|14.698#9qy2o": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5000000,
-   "v": 282,
-   "m": "Kpt. Nálepky",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Na Aleji|—|Plzeň-sever|49.921|13.405#22dqa": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 18900000,
-   "v": 1056,
-   "m": "Na Aleji",
-   "o": "Plzeň-sever",
-   "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Nivnická|—|Ostrava-město|49.835|18.249#9306i": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 3619600,
-   "v": 201,
-   "m": "Nivnická",
-   "o": "Ostrava-město",
    "dr": "dům",
    "t": "sale"
   },
@@ -18622,36 +18222,6 @@
    "dr": "stavební pozemek",
    "t": "sale"
   },
-  "Nádražní ulice|—|Jindřichův Hradec|49.233|15.062#hzzph5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4499000,
-   "v": 220,
-   "m": "Nádražní ulice",
-   "o": "Jindřichův Hradec",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "tř. Budovatelů|—|Most|50.507|13.635#9pgdr": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 790000,
-   "v": 38,
-   "m": "tř. Budovatelů",
-   "o": "Most",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Obránců míru|—|Praha|50.201|14.694#oaju": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4790000,
-   "v": 228,
-   "m": "Obránců míru",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.106|14.651#9m63o": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -18710,16 +18280,6 @@
    "m": "Třinec",
    "o": "Frýdek-Místek",
    "dr": "garáž",
-   "t": "sale"
-  },
-  "Legií|—|Liberec|50.780|15.051#93slq": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 4590000,
-   "v": 200,
-   "m": "Legií",
-   "o": "Liberec",
-   "dr": "komerční objekt",
    "t": "sale"
   },
   "Cvikov|—|Česká Lípa|50.776|14.636#9qy6k": {
@@ -18782,26 +18342,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Aloise Jiráska|—|Příbram|49.681|14.003#q0qw": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 5999000,
-   "v": 250,
-   "m": "Aloise Jiráska",
-   "o": "Příbram",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Vinohradská|—|Praha|50.125|14.724#92vtt": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 2490000,
-   "v": 103,
-   "m": "Vinohradská",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Zákostelí|—|Ostrava-město|49.728|18.192#9qvja": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -18832,26 +18372,6 @@
    "dr": "chata",
    "t": "sale"
   },
-  "Olšiny|—|Rychnov nad Kněžnou|50.303|16.276#2pg4m": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3000000,
-   "v": 120,
-   "m": "Olšiny",
-   "o": "Rychnov nad Kněžnou",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Okružní|—|Praha-východ|50.053|14.642#9jakh": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 450000,
-   "v": 18,
-   "m": "Okružní",
-   "o": "Praha-východ",
-   "dr": "garáž",
-   "t": "sale"
-  },
   "Vintířov|—|Sokolov|50.229|12.724#90puw": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -18880,16 +18400,6 @@
    "m": "Zdelov",
    "o": "Rychnov nad Kněžnou",
    "dr": "chata",
-   "t": "sale"
-  },
-  "28. října|—|Jindřichův Hradec|49.133|15.011#kk4k": {
-   "od": "2026-11-09",
-   "videno": "2026-12-19",
-   "c": 8500000,
-   "v": 333,
-   "m": "28. října",
-   "o": "Jindřichův Hradec",
-   "dr": "dům",
    "t": "sale"
   },
   "Vintířov|—|Sokolov|50.237|12.716#234x2": {
@@ -18972,16 +18482,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Troubky|—|Přerov|49.436|17.351#91h8l": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 9000000,
-   "v": 320,
-   "m": "Troubky",
-   "o": "Přerov",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Bublava|—|Sokolov|50.368|12.504#9onv0": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -18999,16 +18499,6 @@
    "v": 287,
    "m": "Duchcov",
    "o": "Teplice",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Blažíčkova|—|Praha|50.042|14.443#23bc8": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 9800000,
-   "v": 343,
-   "m": "Blažíčkova",
-   "o": "Praha",
    "dr": "dům",
    "t": "sale"
   },
@@ -19032,16 +18522,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Záhumenní|—|Žďár nad Sázavou|49.475|15.866#9j6dh": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 5799000,
-   "v": 200,
-   "m": "Záhumenní",
-   "o": "Žďár nad Sázavou",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Nerudova|—|Praha|50.068|14.723#9rfxi": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -19049,16 +18529,6 @@
    "v": 61,
    "m": "Nerudova",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Konstantina Biebla|—|Most|50.512|13.636#9pgdk": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 1250000,
-   "v": 43,
-   "m": "Konstantina Biebla",
-   "o": "Most",
    "dr": "byt",
    "t": "sale"
   },
@@ -19092,16 +18562,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Na Pláni|—|Klatovy|49.192|13.676#8ykh4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1700050,
-   "v": 58,
-   "m": "Na Pláni",
-   "o": "Klatovy",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Lažany|—|Blansko|49.355|16.546#20tov": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -19112,16 +18572,6 @@
    "dr": "chata",
    "t": "sale"
   },
-  "Písečná|—|Ústí nad Orlicí|50.050|16.448#924as": {
-   "od": "2026-11-22",
-   "videno": "2026-12-19",
-   "c": 6100000,
-   "v": 206,
-   "m": "Písečná",
-   "o": "Ústí nad Orlicí",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.109|14.649#2plmt": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -19130,16 +18580,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Tyršova|—|Plzeň-sever|49.934|13.391#9lf2h": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 4500000,
-   "v": 150,
-   "m": "Tyršova",
-   "o": "Plzeň-sever",
-   "dr": "dům",
    "t": "sale"
   },
   "Dřínov|—|Kladno|50.275|14.072#9j6g7": {
@@ -19192,36 +18632,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "Čsl. legií|—|Benešov|49.625|15.040#92z9r": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 2490000,
-   "v": 81,
-   "m": "Čsl. legií",
-   "o": "Benešov",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Karla Dvořáčka|—|Vyškov|49.300|17.095#8zzos": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2190000,
-   "v": 71,
-   "m": "Karla Dvořáčka",
-   "o": "Vyškov",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Na Vyhlídce|—|Sokolov|50.104|12.787#9rfxe": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 4980000,
-   "v": 160,
-   "m": "Na Vyhlídce",
-   "o": "Sokolov",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Palkovice|—|Frýdek-Místek|49.636|18.317#91i9b": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
@@ -19262,16 +18672,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "V Kněžívce|—|Praha-západ|50.130|14.280#9pgfg": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 390000,
-   "v": 12,
-   "m": "V Kněžívce",
-   "o": "Praha-západ",
-   "dr": "garáž",
-   "t": "sale"
-  },
   "Tachov|—|Tachov|49.791|12.628#926rv": {
    "od": "2026-11-21",
    "videno": "2026-12-19",
@@ -19280,16 +18680,6 @@
    "m": "Tachov",
    "o": "Tachov",
    "dr": "dům",
-   "t": "sale"
-  },
-  "K. H. Máchy|—|Pardubice|50.138|15.768#9olfx": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2090000,
-   "v": 64,
-   "m": "K. H. Máchy",
-   "o": "Pardubice",
-   "dr": "byt",
    "t": "sale"
   },
   "Černuc|—|Kladno|50.304|14.198#91eyw": {
@@ -19392,16 +18782,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Kamenný vrch|—|Česká Lípa|50.524|14.573#9qvu7": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 2390000,
-   "v": 69,
-   "m": "Kamenný vrch",
-   "o": "Česká Lípa",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Moutnice|—|Brno-venkov|49.051|16.735#25asi": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -19432,16 +18812,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "U Cihelny|—|Jindřichův Hradec|48.892|14.943#90t2k": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 635000,
-   "v": 18,
-   "m": "U Cihelny",
-   "o": "Jindřichův Hradec",
-   "dr": "garáž",
-   "t": "sale"
-  },
   "Vrábče|—|České Budějovice|48.923|14.379#93snf": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -19452,16 +18822,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Malkovského|—|Praha|50.142|14.508#lefh": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 248416,
-   "v": 7,
-   "m": "Malkovského",
-   "o": "Praha",
-   "dr": "komerční objekt",
-   "t": "sale"
-  },
   "Kutná Hora|—|Kutná Hora|49.948|15.269#926uh": {
    "od": "2026-11-21",
    "videno": "2026-12-19",
@@ -19470,16 +18830,6 @@
    "m": "Kutná Hora",
    "o": "Kutná Hora",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Černovická|—|Praha|50.030|14.303#9pgcq": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 750000,
-   "v": 21,
-   "m": "Černovická",
-   "o": "Praha",
-   "dr": "garáž",
    "t": "sale"
   },
   "Karviná|—|Karviná|49.852|18.546#91f3i": {
@@ -19522,16 +18872,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Vodárenská|—|Uherské Hradiště|49.015|17.413#prm6": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 700000,
-   "v": 19,
-   "m": "Vodárenská",
-   "o": "Uherské Hradiště",
-   "dr": "garáž",
-   "t": "sale"
-  },
   "Komárov|—|Beroun|49.807|13.858#9onoi": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -19539,16 +18879,6 @@
    "v": 108,
    "m": "Komárov",
    "o": "Beroun",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Lazna|—|Příbram|49.601|14.283#92a14": {
-   "od": "2026-11-20",
-   "videno": "2026-12-19",
-   "c": 7390000,
-   "v": 200,
-   "m": "Lazna",
-   "o": "Příbram",
    "dr": "dům",
    "t": "sale"
   },
@@ -19632,16 +18962,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "tř. Budovatelů|—|Most|50.499|13.634#8zcua": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2590000,
-   "v": 68,
-   "m": "tř. Budovatelů",
-   "o": "Most",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ohníč|—|Teplice|50.582|13.849#1xxze": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -19660,26 +18980,6 @@
    "m": "Kadaň",
    "o": "Chomutov",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Jesenická|—|Praha|49.978|14.579#8ykeh": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2990000,
-   "v": 78,
-   "m": "Jesenická",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "21232|—|Cheb|50.165|12.468#i5dtzz": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 6500000,
-   "v": 168,
-   "m": "21232",
-   "o": "Cheb",
-   "dr": "dům",
    "t": "sale"
   },
   "Liberec|—|Liberec|50.770|15.061#8w14d": {
@@ -19710,16 +19010,6 @@
    "m": "Vyskytná nad Jihlavou",
    "o": "Jihlava",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Opavská|—|Brno-město|49.180|16.604#9jggc": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 2800000,
-   "v": 72,
-   "m": "Opavská",
-   "o": "Brno-město",
-   "dr": "byt",
    "t": "sale"
   },
   "Dobřichov|—|Kolín|50.081|15.027#8ykei": {
@@ -19792,16 +19082,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Malá Strana|—|Praha|49.965|14.297#9ljaa": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 2950000,
-   "v": 74,
-   "m": "Malá Strana",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Česká Třebová|—|Ústí nad Orlicí|49.900|16.449#233tu": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -19852,16 +19132,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Konecchlumského|—|Praha|50.083|14.364#8v99h": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 23000000,
-   "v": 570,
-   "m": "Konecchlumského",
-   "o": "Praha",
-   "dr": "komerční objekt",
-   "t": "sale"
-  },
   "Liberec|—|Liberec|50.767|15.056#8zcsu": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -19898,26 +19168,6 @@
    "c": 3299000,
    "v": 80,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Obránců míru|—|Praha|50.196|14.686#8zzrf": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2399000,
-   "v": 58,
-   "m": "Obránců míru",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Hlavní|—|Praha|50.227|14.530#8w6kq": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2390000,
-   "v": 57,
-   "m": "Hlavní",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -19972,16 +19222,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Hlinecká|—|Brno-město|49.221|16.490#qo00": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5250000,
-   "v": 124,
-   "m": "Hlinecká",
-   "o": "Brno-město",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.107|14.646#5gu0e": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -20012,16 +19252,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Kosmonautů|—|Jindřichův Hradec|49.128|14.997#9qy3z": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 3600000,
-   "v": 84,
-   "m": "Kosmonautů",
-   "o": "Jindřichův Hradec",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.653#9030o": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -20030,26 +19260,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "chata",
-   "t": "sale"
-  },
-  "Pionýrů|—|Praha|50.116|14.708#8zzm7": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2850000,
-   "v": 66,
-   "m": "Pionýrů",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Záhlinická|—|Kroměříž|49.317|17.474#1za8a": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 1300000,
-   "v": 30,
-   "m": "Záhlinická",
-   "o": "Kroměříž",
-   "dr": "garáž",
    "t": "sale"
   },
   "Sokolov|—|Sokolov|50.179|12.641#1eoun": {
@@ -20072,26 +19282,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Dukelská|—|Nový Jičín|49.640|18.135#9nvce": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 10890000,
-   "v": 250,
-   "m": "Dukelská",
-   "o": "Nový Jičín",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Pionýrů|—|Praha|50.118|14.707#9pwnf": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 3050000,
-   "v": 70,
-   "m": "Pionýrů",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Kobylí|—|Břeclav|48.935|16.889#hzqiac": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -20099,16 +19289,6 @@
    "v": 158,
    "m": "Kobylí",
    "o": "Břeclav",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Československých lesů|—|Frýdek-Místek|49.728|18.280#9t5wm": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5900000,
-   "v": 135,
-   "m": "Československých lesů",
-   "o": "Frýdek-Místek",
    "dr": "dům",
    "t": "sale"
   },
@@ -20120,26 +19300,6 @@
    "m": "Mořinka",
    "o": "Beroun",
    "dr": "chata",
-   "t": "sale"
-  },
-  "Bartošova|—|Brno-město|49.197|16.617#93018": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 3800000,
-   "v": 86,
-   "m": "Bartošova",
-   "o": "Brno-město",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Jilemnického|—|Ústí nad Orlicí|49.975|16.395#92vpc": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 3800000,
-   "v": 86,
-   "m": "Jilemnického",
-   "o": "Ústí nad Orlicí",
-   "dr": "byt",
    "t": "sale"
   },
   "Pertoltice pod Ralskem|—|Česká Lípa|50.675|14.725#9302q": {
@@ -20172,16 +19332,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Přemyslovců|—|Ústí nad Labem|50.668|14.068#9t5vm": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1950000,
-   "v": 43,
-   "m": "Přemyslovců",
-   "o": "Ústí nad Labem",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Děčín|—|Děčín|50.780|14.220#93mnc": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -20190,16 +19340,6 @@
    "m": "Děčín",
    "o": "Děčín",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Boleslavská|—|Praha|50.195|14.683#926p5": {
-   "od": "2026-11-21",
-   "videno": "2026-12-19",
-   "c": 9500000,
-   "v": 208,
-   "m": "Boleslavská",
-   "o": "Praha",
-   "dr": "dům",
    "t": "sale"
   },
   "Duchcov|—|Teplice|50.603|13.752#2sl6p": {
@@ -20252,26 +19392,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Husova|—|České Budějovice|48.984|14.465#9j9sy": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 6490000,
-   "v": 140,
-   "m": "Husova",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Julia Fučíka|—|Kladno|50.131|14.020#91bk5": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 3900000,
-   "v": 84,
-   "m": "Julia Fučíka",
-   "o": "Kladno",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Česká Třebová|—|Ústí nad Orlicí|49.908|16.452#9m54w": {
    "od": "2026-12-19",
    "videno": "2026-12-19",
@@ -20282,16 +19402,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Masarykovo nám|—|Jihlava|49.392|15.588#3de14": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 12900000,
-   "v": 277,
-   "m": "Masarykovo nám",
-   "o": "Jihlava",
-   "dr": "komerční objekt",
-   "t": "sale"
-  },
   "Ústí nad Labem|—|Ústí nad Labem|50.661|14.043#9sz9c": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -20299,26 +19409,6 @@
    "v": 79,
    "m": "Ústí nad Labem",
    "o": "Ústí nad Labem",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Paťanka|—|Praha|50.113|14.390#8zs9y": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 890000,
-   "v": 19,
-   "m": "Paťanka",
-   "o": "Praha",
-   "dr": "garáž",
-   "t": "sale"
-  },
-  "Strmá|—|Praha|50.214|14.447#9nokm": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3750000,
-   "v": 80,
-   "m": "Strmá",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -20350,16 +19440,6 @@
    "m": "Turnov",
    "o": "Semily",
    "dr": "garáž",
-   "t": "sale"
-  },
-  "Kopecká|—|Olomouc|49.625|17.328#8zcwa": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5500000,
-   "v": 116,
-   "m": "Kopecká",
-   "o": "Olomouc",
-   "dr": "dům",
    "t": "sale"
   },
   "Děčín|—|Děčín|50.780|14.215#9rfwm": {
@@ -20402,16 +19482,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Mostecká|—|Praha|49.948|14.328#90pk2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1690000,
-   "v": 35,
-   "m": "Mostecká",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Prachatice|—|Prachatice|49.014|13.999#rgr3": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -20422,26 +19492,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Lidická kolonie|—|Jihlava|49.386|15.598#90p2g": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 17990000,
-   "v": 370,
-   "m": "Lidická kolonie",
-   "o": "Jihlava",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Palackého|—|Praha|50.163|14.395#92zc5": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 2690000,
-   "v": 55,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Šumperk|—|Šumperk|49.968|16.965#92zbh": {
    "od": "2026-11-25",
    "videno": "2026-12-19",
@@ -20449,16 +19499,6 @@
    "v": 79,
    "m": "Šumperk",
    "o": "Šumperk",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Luh|—|Česká Lípa|50.714|14.744#90p2h": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 3600000,
-   "v": 73,
-   "m": "Luh",
-   "o": "Česká Lípa",
    "dr": "byt",
    "t": "sale"
   },
@@ -20502,16 +19542,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Ležnice|—|Karlovy Vary|50.368|12.912#9nyof": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 10000000,
-   "v": 200,
-   "m": "Ležnice",
-   "o": "Karlovy Vary",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.105|14.652#hzv77d": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
@@ -20529,16 +19559,6 @@
    "v": 58,
    "m": "Krupka",
    "o": "Teplice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Bratří Hlaviců|—|Vsetín|49.335|18.004#8vjvx": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3650000,
-   "v": 73,
-   "m": "Bratří Hlaviců",
-   "o": "Vsetín",
    "dr": "byt",
    "t": "sale"
   },
@@ -20572,16 +19592,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Za řekou|—|Znojmo|48.841|16.081#92ze4": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 9900000,
-   "v": 194,
-   "m": "Za řekou",
-   "o": "Znojmo",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Dubňany|—|Hodonín|48.920|17.098#8zcz2": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -20592,16 +19602,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Chmelnici|—|Pardubice|50.091|15.827#20xj5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 23500000,
-   "v": 460,
-   "m": "Na Chmelnici",
-   "o": "Pardubice",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Jilemnice|—|Semily|50.606|15.510#2si2o": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -20609,26 +19609,6 @@
    "v": 68,
    "m": "Jilemnice",
    "o": "Semily",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Bašteckého|—|Praha|50.039|14.336#9olhi": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 975000,
-   "v": 19,
-   "m": "Bašteckého",
-   "o": "Praha",
-   "dr": "garáž",
-   "t": "sale"
-  },
-  "Sídliště|—|Praha|50.200|14.679#9m64q": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3100000,
-   "v": 60,
-   "m": "Sídliště",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -20642,16 +19622,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Říčanská|—|Praha|50.011|14.665#hxycae": {
-   "od": "2026-11-21",
-   "videno": "2026-12-19",
-   "c": 12500000,
-   "v": 240,
-   "m": "Říčanská",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.113|14.646#2pp8v": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -20659,16 +19629,6 @@
    "v": 38,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Křib|—|Žďár nad Sázavou|49.440|16.059#9qy92": {
-   "od": "2026-11-12",
-   "videno": "2026-12-19",
-   "c": 3290000,
-   "v": 63,
-   "m": "Křib",
-   "o": "Žďár nad Sázavou",
    "dr": "byt",
    "t": "sale"
   },
@@ -20712,16 +19672,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Papírenská|—|Praha|50.110|14.401#9lf2a": {
-   "od": "2026-11-29",
-   "videno": "2026-12-19",
-   "c": 4700000,
-   "v": 89,
-   "m": "Papírenská",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Liberec|—|Liberec|50.776|15.061#4paga": {
    "od": "2026-11-28",
    "videno": "2026-12-19",
@@ -20729,16 +19679,6 @@
    "v": 109,
    "m": "Liberec",
    "o": "Liberec",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Dr. Karla Farského|—|Semily|50.677|15.409#3b4o0": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3190000,
-   "v": 60,
-   "m": "Dr. Karla Farského",
-   "o": "Semily",
    "dr": "byt",
    "t": "sale"
   },
@@ -20762,16 +19702,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Havlíčkova|—|České Budějovice|49.217|14.425#4q163": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 3950000,
-   "v": 74,
-   "m": "Havlíčkova",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.107|14.648#od2c": {
    "od": "2026-11-25",
    "videno": "2026-12-19",
@@ -20779,16 +19709,6 @@
    "v": 58,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "U Dráhy|—|Hradec Králové|50.170|15.693#9mf8t": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7488000,
-   "v": 140,
-   "m": "U Dráhy",
-   "o": "Hradec Králové",
    "dr": "byt",
    "t": "sale"
   },
@@ -20820,26 +19740,6 @@
    "m": "Sehradice",
    "o": "Zlín",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Tyršova|—|Plzeň-sever|49.932|13.391#hisj7b": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7000000,
-   "v": 130,
-   "m": "Tyršova",
-   "o": "Plzeň-sever",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Vítězná|—|Trutnov|50.493|15.802#9q6iz": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 8490000,
-   "v": 157,
-   "m": "Vítězná",
-   "o": "Trutnov",
-   "dr": "dům",
    "t": "sale"
   },
   "Sokolov|—|Sokolov|50.179|12.644#93smg": {
@@ -20882,26 +19782,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Horní|—|Semily|50.560|15.160#4q3t6": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2300000,
-   "v": 42,
-   "m": "Horní",
-   "o": "Semily",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Klicperovo náměstí|—|Hradec Králové|50.150|15.460#1bfhk": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 13900000,
-   "v": 253,
-   "m": "Klicperovo náměstí",
-   "o": "Hradec Králové",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Přelouč|—|Pardubice|50.041|15.563#8zs9z": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -20930,16 +19810,6 @@
    "m": "Chrášťany",
    "o": "Benešov",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Sokola|—|Ostrava-město|49.828|18.246#90p1n": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7000000,
-   "v": 127,
-   "m": "Sokola",
-   "o": "Ostrava-město",
-   "dr": "byt",
    "t": "sale"
   },
   "Čáslav|—|Kutná Hora|49.914|15.393#91bl3": {
@@ -20982,16 +19852,6 @@
    "dr": "chata",
    "t": "sale"
   },
-  "Červeného kříže|—|Česká Lípa|50.694|14.557#9305l": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 3890000,
-   "v": 70,
-   "m": "Červeného kříže",
-   "o": "Česká Lípa",
-   "dr": "byt",
-   "t": "sale"
-  },
   "České Budějovice|—|České Budějovice|48.975|14.474#hxshjz": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -21032,16 +19892,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Horská|—|Semily|50.553|15.165#1guyp": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2190000,
-   "v": 39,
-   "m": "Horská",
-   "o": "Semily",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Vlašim|—|Benešov|49.706|14.898#9pwi4": {
    "od": "2026-11-13",
    "videno": "2026-12-19",
@@ -21060,16 +19910,6 @@
    "m": "Kytín",
    "o": "Praha-západ",
    "dr": "chata",
-   "t": "sale"
-  },
-  "Krátká|—|Žďár nad Sázavou|49.644|16.097#hjm9px": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3215000,
-   "v": 57,
-   "m": "Krátká",
-   "o": "Žďár nad Sázavou",
-   "dr": "dům",
    "t": "sale"
   },
   "Nosálov|—|Mělník|50.471|14.673#208br": {
@@ -21112,16 +19952,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Karla Havlíčka Borovského|—|Praha-východ|50.191|14.497#9q3zf": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4190000,
-   "v": 74,
-   "m": "Karla Havlíčka Borovského",
-   "o": "Praha-východ",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Moravská Třebová|—|Svitavy|49.757|16.669#9lf2g": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
@@ -21152,46 +19982,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Palackého|—|Praha|50.167|14.390#8yf8m": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3420000,
-   "v": 60,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Modrého|—|Praha|50.106|14.521#8w3be": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 800000,
-   "v": 14,
-   "m": "Modrého",
-   "o": "Praha",
-   "dr": "garáž",
-   "t": "sale"
-  },
-  "Palackého|—|Praha|50.167|14.397#8yf8n": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4410000,
-   "v": 77,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "kpt. Nálepky|—|Praha|50.186|14.707#5p97n": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3900000,
-   "v": 68,
-   "m": "kpt. Nálepky",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Hartmanice|—|Klatovy|49.165|13.457#263fo": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -21200,16 +19990,6 @@
    "m": "Hartmanice",
    "o": "Klatovy",
    "dr": "dům",
-   "t": "sale"
-  },
-  "U Porcelánky|—|Sokolov|50.208|12.751#9sza9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 1380000,
-   "v": 24,
-   "m": "U Porcelánky",
-   "o": "Sokolov",
-   "dr": "byt",
    "t": "sale"
   },
   "Tuchořice|—|Louny|50.279|13.665#9pd66": {
@@ -21222,16 +20002,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Na Chmelnici|—|Pardubice|50.092|15.826#9m62v": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4150000,
-   "v": 72,
-   "m": "Na Chmelnici",
-   "o": "Pardubice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Zbraslavice|—|Kutná Hora|49.808|15.186#9oon6": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -21239,26 +20009,6 @@
    "v": 78,
    "m": "Zbraslavice",
    "o": "Kutná Hora",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Františka Malíka|—|Most|50.493|13.660#9pwki": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 2250000,
-   "v": 39,
-   "m": "Františka Malíka",
-   "o": "Most",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "nám. Míru|—|Praha|50.075|14.437#9oqz3": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 5100000,
-   "v": 88,
-   "m": "nám. Míru",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -21270,16 +20020,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "chata",
-   "t": "sale"
-  },
-  "Sídliště 1. máje|—|Vsetín|49.462|18.140#4sfs4": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3250000,
-   "v": 56,
-   "m": "Sídliště 1. máje",
-   "o": "Vsetín",
-   "dr": "byt",
    "t": "sale"
   },
   "Klimkovice|—|Ostrava-město|49.790|18.124#2o5wu": {
@@ -21342,16 +20082,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Spojených národů|—|Trutnov|50.440|15.815#9mei4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2190999,
-   "v": 37,
-   "m": "Spojených národů",
-   "o": "Trutnov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ústí nad Labem|—|Ústí nad Labem|50.664|14.035#90ozu": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -21389,16 +20119,6 @@
    "v": 50,
    "m": "Ostrava",
    "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Petřivalského|—|Přerov|49.448|17.460#2o0qv": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3590000,
-   "v": 60,
-   "m": "Petřivalského",
-   "o": "Přerov",
    "dr": "byt",
    "t": "sale"
   },
@@ -21522,26 +20242,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Husova|—|České Budějovice|48.981|14.470#19z4z": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 6700000,
-   "v": 108,
-   "m": "Husova",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Šárka|—|Tachov|49.772|12.870#269bh": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3290000,
-   "v": 53,
-   "m": "Šárka",
-   "o": "Tachov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.198|16.612#2otz5": {
    "od": "2026-11-13",
    "videno": "2026-12-19",
@@ -21559,16 +20259,6 @@
    "v": 185,
    "m": "Kouřim",
    "o": "Kolín",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Budovatelská|—|Praha|50.117|14.563#91hkd": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 10200000,
-   "v": 164,
-   "m": "Budovatelská",
-   "o": "Praha",
    "dr": "dům",
    "t": "sale"
   },
@@ -21610,26 +20300,6 @@
    "m": "Jablonec nad Nisou",
    "o": "Jablonec nad Nisou",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Pecháčkova|—|Praha|50.073|14.409#9qvj9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3700000,
-   "v": 59,
-   "m": "Pecháčkova",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "U Rozvodny|—|Chrudim|49.988|15.843#22cva": {
-   "od": "2026-11-09",
-   "videno": "2026-12-19",
-   "c": 20500000,
-   "v": 326,
-   "m": "U Rozvodny",
-   "o": "Chrudim",
-   "dr": "dům",
    "t": "sale"
   },
   "Nový Jičín|—|Nový Jičín|49.593|18.014#2sl9l": {
@@ -21682,16 +20352,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Marie Majerové|—|Brno-město|49.223|16.633#2q735": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2290000,
-   "v": 36,
-   "m": "Marie Majerové",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Dolní Bečva|—|Vsetín|49.453|18.196#hbw644": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -21699,26 +20359,6 @@
    "v": 88,
    "m": "Dolní Bečva",
    "o": "Vsetín",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Pražská tř|—|České Budějovice|48.979|14.471#9q8sh": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5290000,
-   "v": 83,
-   "m": "Pražská tř",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "B. Němcové|—|Brno-venkov|49.156|16.550#9qs5l": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 2550000,
-   "v": 40,
-   "m": "B. Němcové",
-   "o": "Brno-venkov",
    "dr": "byt",
    "t": "sale"
   },
@@ -21752,32 +20392,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "A. Špetíka|—|Vsetín|49.468|17.994#9q6h4": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 12300000,
-   "v": 192,
-   "m": "A. Špetíka",
-   "o": "Vsetín",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Ostrava|—|Ostrava-město|49.831|18.297#9q2zv": {
    "od": "2026-11-09",
    "videno": "2026-12-19",
    "c": 4490000,
    "v": 70,
    "m": "Ostrava",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Hlavní třída|—|Ostrava-město|49.829|18.179#9j6di": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3400000,
-   "v": 53,
-   "m": "Hlavní třída",
    "o": "Ostrava-město",
    "dr": "byt",
    "t": "sale"
@@ -21812,26 +20432,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Trávníkách|—|České Budějovice|48.951|14.589#21pep": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 12900000,
-   "v": 200,
-   "m": "Na Trávníkách",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Mezidomí|—|Ústí nad Labem|50.662|14.020#92vpd": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 3499000,
-   "v": 54,
-   "m": "Mezidomí",
-   "o": "Ústí nad Labem",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ralsko|—|Česká Lípa|50.584|14.799#1eooy": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -21842,16 +20442,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Zbuzany|—|Rychnov nad Kněžnou|50.149|16.274#rjc4": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 12000000,
-   "v": 184,
-   "m": "Zbuzany",
-   "o": "Rychnov nad Kněžnou",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Šumperk|—|Šumperk|49.961|16.975#9noma": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -21859,16 +20449,6 @@
    "v": 44,
    "m": "Šumperk",
    "o": "Šumperk",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Malostranská|—|Praha|49.926|14.654#8zd0m": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3750000,
-   "v": 57,
-   "m": "Malostranská",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -21892,16 +20472,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Zámecký vrch|—|Karlovy Vary|50.188|12.872#i20ln6": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 7000000,
-   "v": 106,
-   "m": "Zámecký vrch",
-   "o": "Karlovy Vary",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Havířov|—|Karviná|49.775|18.440#9oorv": {
    "od": "2026-12-19",
    "videno": "2026-12-19",
@@ -21912,26 +20482,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Táborská|—|Cheb|50.142|12.271#92z8u": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4900000,
-   "v": 74,
-   "m": "Táborská",
-   "o": "Cheb",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Československé armády|—|Litoměřice|50.507|14.151#1dorq": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 4590000,
-   "v": 69,
-   "m": "Československé armády",
-   "o": "Litoměřice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.114|14.648#9nom9": {
    "od": "2026-11-26",
    "videno": "2026-12-19",
@@ -21939,16 +20489,6 @@
    "v": 60,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "I. Olbrachta|—|České Budějovice|48.971|14.504#9t2rv": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3750000,
-   "v": 56,
-   "m": "I. Olbrachta",
-   "o": "České Budějovice",
    "dr": "byt",
    "t": "sale"
   },
@@ -21962,16 +20502,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Husova|—|České Budějovice|48.975|14.467#91f4f": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 7390000,
-   "v": 110,
-   "m": "Husova",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Desná|—|Svitavy|49.805|16.230#4t6iz": {
    "od": "2026-11-25",
    "videno": "2026-12-19",
@@ -21979,16 +20509,6 @@
    "v": 34,
    "m": "Desná",
    "o": "Svitavy",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "sídliště Svobody|—|Prostějov|49.469|17.096#91cea": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 3707300,
-   "v": 55,
-   "m": "sídliště Svobody",
-   "o": "Prostějov",
    "dr": "byt",
    "t": "sale"
   },
@@ -22002,16 +20522,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Za Jednotou|—|Znojmo|48.842|16.085#9p8x2": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 4990000,
-   "v": 74,
-   "m": "Za Jednotou",
-   "o": "Znojmo",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Nechanice|—|Hradec Králové|50.240|15.634#9rmks": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -22020,16 +20530,6 @@
    "m": "Nechanice",
    "o": "Hradec Králové",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Starý Dvůr|—|Chrudim|49.867|15.598#hzs5a2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3980000,
-   "v": 59,
-   "m": "Starý Dvůr",
-   "o": "Chrudim",
-   "dr": "byt",
    "t": "sale"
   },
   "Ostrava|—|Ostrava-město|49.836|18.297#2pmoa": {
@@ -22072,16 +20572,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "SPC H|—|Bruntál|50.088|17.720#8z9nw": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1699000,
-   "v": 25,
-   "m": "SPC H",
-   "o": "Bruntál",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.649#91ib0": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
@@ -22089,66 +20579,6 @@
    "v": 80,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Arnošta Valenty|—|Praha|50.102|14.574#5gacq": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3280000,
-   "v": 48,
-   "m": "Arnošta Valenty",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Skuteckého|—|Praha|50.066|14.311#93slg": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 820000,
-   "v": 12,
-   "m": "Skuteckého",
-   "o": "Praha",
-   "dr": "garáž",
-   "t": "sale"
-  },
-  "Frýdek|—|Frýdek-Místek|49.680|18.346#qsaz": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3420000,
-   "v": 50,
-   "m": "Frýdek",
-   "o": "Frýdek-Místek",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Padělky VI|—|Zlín|49.227|17.677#2lqko": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4590000,
-   "v": 67,
-   "m": "Padělky VI",
-   "o": "Zlín",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Kulturní|—|Žďár nad Sázavou|49.530|16.257#9nvc2": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5490000,
-   "v": 80,
-   "m": "Kulturní",
-   "o": "Žďár nad Sázavou",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Václava Nového|—|Rokycany|49.726|13.598#8w137": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5700000,
-   "v": 83,
-   "m": "Václava Nového",
-   "o": "Rokycany",
    "dr": "byt",
    "t": "sale"
   },
@@ -22189,16 +20619,6 @@
    "v": 50,
    "m": "Kouřim",
    "o": "Kolín",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "kpt. Jaroše|—|Ostrava-město|49.830|18.202#i201jv": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7200000,
-   "v": 104,
-   "m": "kpt. Jaroše",
-   "o": "Ostrava-město",
    "dr": "byt",
    "t": "sale"
   },
@@ -22252,16 +20672,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Za Villou|—|Kladno|50.183|14.047#8z9nu": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5990000,
-   "v": 86,
-   "m": "Za Villou",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Sousedovice|—|Strakonice|49.230|13.864#4oelj": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -22289,36 +20699,6 @@
    "v": 96,
    "m": "Hradec Králové",
    "o": "Hradec Králové",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "J. A. Komenského|—|Brno-město|49.192|16.600#9rjag": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4190000,
-   "v": 60,
-   "m": "J. A. Komenského",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Za Villou|—|Kladno|50.184|14.053#8z6yv": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3990000,
-   "v": 57,
-   "m": "Za Villou",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Štursova|—|Praha|50.104|14.405#926rx": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5400000,
-   "v": 77,
-   "m": "Štursova",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -22382,26 +20762,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Dubince|—|Praha-východ|49.972|14.801#9q8vj": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 10990000,
-   "v": 155,
-   "m": "Na Dubince",
-   "o": "Praha-východ",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Tyršovo nám|—|Praha-západ|50.164|14.400#90ozt": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3690000,
-   "v": 52,
-   "m": "Tyršovo nám",
-   "o": "Praha-západ",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Jihlava|—|Jihlava|49.401|15.593#91ia7": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -22429,16 +20789,6 @@
    "v": 34,
    "m": "Ústí nad Labem",
    "o": "Ústí nad Labem",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Podvesná X|—|Zlín|49.232|17.682#9lguf": {
-   "od": "2026-11-14",
-   "videno": "2026-12-19",
-   "c": 2870000,
-   "v": 40,
-   "m": "Podvesná X",
-   "o": "Zlín",
    "dr": "byt",
    "t": "sale"
   },
@@ -22472,26 +20822,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Bratří Čapků|—|Praha|50.074|14.708#9oop0": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 4390000,
-   "v": 61,
-   "m": "Bratří Čapků",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Žižkova tř|—|České Budějovice|48.973|14.484#hfgw72": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 97,
-   "m": "Žižkova tř",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.113|14.649#4sfos": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -22522,16 +20852,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Ostrovní|—|Praha|49.918|14.234#9nykr": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4199000,
-   "v": 58,
-   "m": "Ostrovní",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Županovice|—|Příbram|49.718|14.299#8yhok": {
    "od": "2026-11-29",
    "videno": "2026-12-19",
@@ -22540,16 +20860,6 @@
    "m": "Županovice",
    "o": "Příbram",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Mjr. Nováka|—|Ostrava-město|49.782|18.269#8y9np": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3990000,
-   "v": 55,
-   "m": "Mjr. Nováka",
-   "o": "Ostrava-město",
-   "dr": "byt",
    "t": "sale"
   },
   "Mníšek pod Brdy|—|Praha-západ|49.872|14.257#i43ghk": {
@@ -22620,16 +20930,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "N. Frýda|—|České Budějovice|48.992|14.442#9m62r": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 5090000,
-   "v": 69,
-   "m": "N. Frýda",
-   "o": "České Budějovice",
-   "dr": "byt",
    "t": "sale"
   },
   "Skuteč|—|Chrudim|49.839|16.001#9oort": {
@@ -22712,26 +21012,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Palackého|—|Praha|50.162|14.397#9pwof": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 7200000,
-   "v": 97,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Na Homolce|—|Nymburk|50.208|14.862#25ksi": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 17900000,
-   "v": 240,
-   "m": "Na Homolce",
-   "o": "Nymburk",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Humpolec|—|Pelhřimov|49.543|15.361#8y9k5": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -22770,16 +21050,6 @@
    "m": "Miloňovice",
    "o": "Strakonice",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Jana Žižky|—|Příbram|49.783|13.976#nmxt": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4190000,
-   "v": 56,
-   "m": "Jana Žižky",
-   "o": "Příbram",
-   "dr": "byt",
    "t": "sale"
   },
   "Znojmo|—|Znojmo|48.855|16.053#9nze2": {
@@ -22842,42 +21112,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Moravská|—|Brno-město|49.140|16.661#92v9p": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 4190000,
-   "v": 55,
-   "m": "Moravská",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Malecí|—|Náchod|50.358|16.149#8w6mf": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3200000,
-   "v": 42,
-   "m": "Malecí",
-   "o": "Náchod",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ostrava|—|Ostrava-město|49.840|18.290#9lfbi": {
    "od": "2026-11-28",
    "videno": "2026-12-19",
    "c": 4345000,
    "v": 57,
    "m": "Ostrava",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Gen. Hrušky|—|Ostrava-město|49.834|18.256#20l60f": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 2900000,
-   "v": 38,
-   "m": "Gen. Hrušky",
    "o": "Ostrava-město",
    "dr": "byt",
    "t": "sale"
@@ -22912,26 +21152,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Moritze Bauera|—|Most|50.604|13.639#8w4yt": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 9990000,
-   "v": 130,
-   "m": "Moritze Bauera",
-   "o": "Most",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Severovýchod|—|Hradec Králové|50.298|15.908#9qvpk": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3400000,
-   "v": 44,
-   "m": "Severovýchod",
-   "o": "Hradec Králové",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.109|14.644#2lqci": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -22940,16 +21160,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Arnošta Valenty|—|Praha|50.102|14.574#3f09z": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3799000,
-   "v": 49,
-   "m": "Arnošta Valenty",
-   "o": "Praha",
-   "dr": "byt",
    "t": "sale"
   },
   "Plzeň|—|Plzeň-město|49.744|13.373#9pd2m": {
@@ -22982,16 +21192,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Zlatníky|—|Opava|49.942|17.834#20l0a7": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 17900000,
-   "v": 230,
-   "m": "Zlatníky",
-   "o": "Opava",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Liberec|—|Liberec|50.765|15.061#1zawz": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -22999,16 +21199,6 @@
    "v": 50,
    "m": "Liberec",
    "o": "Liberec",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Chelčického|—|Hradec Králové|50.216|15.816#91eyp": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 6400000,
-   "v": 82,
-   "m": "Chelčického",
-   "o": "Hradec Králové",
    "dr": "byt",
    "t": "sale"
   },
@@ -23042,16 +21232,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Heyrovského|—|Brno-město|49.229|16.527#8ykcr": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5790000,
-   "v": 74,
-   "m": "Heyrovského",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.196|16.609#91eyz": {
    "od": "2026-11-29",
    "videno": "2026-12-19",
@@ -23060,16 +21240,6 @@
    "m": "Brno",
    "o": "Brno-město",
    "dr": "garáž",
-   "t": "sale"
-  },
-  "Lidická třída|—|České Budějovice|48.955|14.466#9mdjc": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5100000,
-   "v": 65,
-   "m": "Lidická třída",
-   "o": "České Budějovice",
-   "dr": "byt",
    "t": "sale"
   },
   "České Budějovice|—|České Budějovice|48.974|14.469#9nv9p": {
@@ -23092,16 +21262,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Kpt. O. Jaroše|—|Prostějov|49.481|17.087#90p1q": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3850000,
-   "v": 49,
-   "m": "Kpt. O. Jaroše",
-   "o": "Prostějov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.190|16.612#8vew3": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23112,46 +21272,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Palackého|—|Praha|50.160|14.395#9rqsq": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3790000,
-   "v": 48,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Na Příkopech|—|Chrudim|49.875|15.699#263hh": {
-   "od": "2026-11-20",
-   "videno": "2026-12-19",
-   "c": 3560000,
-   "v": 45,
-   "m": "Na Příkopech",
-   "o": "Chrudim",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Předvoje|—|Praha|50.088|14.340#8w0yq": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 1187000,
-   "v": 15,
-   "m": "Předvoje",
-   "o": "Praha",
-   "dr": "garáž",
-   "t": "sale"
-  },
-  "8. března|—|Ostrava-město|49.856|18.322#93sgy": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 9500000,
-   "v": 120,
-   "m": "8. března",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Liberec|—|Liberec|50.775|15.053#8vf65": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23159,16 +21279,6 @@
    "v": 49,
    "m": "Liberec",
    "o": "Liberec",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Dubková|—|Vsetín|49.464|18.140#9onxp": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5890000,
-   "v": 74,
-   "m": "Dubková",
-   "o": "Vsetín",
    "dr": "byt",
    "t": "sale"
   },
@@ -23212,16 +21322,6 @@
    "dr": "chata",
    "t": "sale"
   },
-  "sídl. E. Beneše|—|Prostějov|49.478|17.112#9pwhy": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 4799000,
-   "v": 60,
-   "m": "sídl. E. Beneše",
-   "o": "Prostějov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.197|16.606#92zdy": {
    "od": "2026-11-24",
    "videno": "2026-12-19",
@@ -23232,16 +21332,6 @@
    "dr": "garáž",
    "t": "sale"
   },
-  "Vítězslava Hálka|—|Benešov|49.715|14.896#8y9hh": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5840000,
-   "v": 73,
-   "m": "Vítězslava Hálka",
-   "o": "Benešov",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Pardubice|—|Pardubice|50.039|15.785#20l55s": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23249,16 +21339,6 @@
    "v": 101,
    "m": "Pardubice",
    "o": "Pardubice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "J. Opletala|—|České Budějovice|48.983|14.444#9me75": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5290000,
-   "v": 66,
-   "m": "J. Opletala",
-   "o": "České Budějovice",
    "dr": "byt",
    "t": "sale"
   },
@@ -23272,32 +21352,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Závodu míru|—|Karlovy Vary|50.251|12.824#93shs": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 5950000,
-   "v": 74,
-   "m": "Závodu míru",
-   "o": "Karlovy Vary",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Hradec Králové|—|Hradec Králové|50.212|15.833#2vrhq": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
    "c": 5150000,
    "v": 64,
    "m": "Hradec Králové",
-   "o": "Hradec Králové",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Pražská třída|—|Hradec Králové|50.203|15.790#25bk7": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4990000,
-   "v": 62,
-   "m": "Pražská třída",
    "o": "Hradec Králové",
    "dr": "byt",
    "t": "sale"
@@ -23310,16 +21370,6 @@
    "m": "Ostrava",
    "o": "Ostrava-město",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Dobrovského|—|Praha|50.201|14.687#khlt": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 13990000,
-   "v": 173,
-   "m": "Dobrovského",
-   "o": "Praha",
-   "dr": "dům",
    "t": "sale"
   },
   "Ostrava|—|Ostrava-město|49.839|18.293#8w6me": {
@@ -23382,16 +21432,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Dobrovského|—|Praha|50.196|14.682#8zcum": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5490000,
-   "v": 67,
-   "m": "Dobrovského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Hevlín|—|Znojmo|48.751|16.380#8yfik": {
    "od": "2026-11-28",
    "videno": "2026-12-19",
@@ -23422,16 +21462,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "S. K. Neumanna|—|Praha|50.194|14.661#9medm": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 4200000,
-   "v": 51,
-   "m": "S. K. Neumanna",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.644#8y8um": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23440,26 +21470,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "byt",
-   "t": "sale"
-  },
-  "U Mlýna|—|České Budějovice|48.832|14.684#8zzu7": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 18999999,
-   "v": 229,
-   "m": "U Mlýna",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Na Libovínek|—|Praha-východ|50.207|14.483#hzqgnr": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 18700000,
-   "v": 225,
-   "m": "Na Libovínek",
-   "o": "Praha-východ",
-   "dr": "dům",
    "t": "sale"
   },
   "Ratenice|—|Kolín|50.088|15.065#91kq6": {
@@ -23489,16 +21499,6 @@
    "v": 156,
    "m": "Čelákovice",
    "o": "Praha-východ",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Za Úvozem|—|Zlín|49.223|17.633#8w544": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 27000000,
-   "v": 324,
-   "m": "Za Úvozem",
-   "o": "Zlín",
    "dr": "dům",
    "t": "sale"
   },
@@ -23552,16 +21552,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Dukelská|—|Nový Jičín|49.639|18.140#8w3c5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3190000,
-   "v": 38,
-   "m": "Dukelská",
-   "o": "Nový Jičín",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Rudimov|—|Zlín|49.076|17.825#i0p2pr": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -23572,16 +21562,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Topolová|—|Praha-západ|50.072|14.268#9m57r": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 6300000,
-   "v": 75,
-   "m": "Topolová",
-   "o": "Praha-západ",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ostrava|—|Ostrava-město|49.830|18.293#8zs7h": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23589,46 +21569,6 @@
    "v": 44,
    "m": "Ostrava",
    "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Dukelská|—|Nový Jičín|49.634|18.137#20l074": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 83,
-   "m": "Dukelská",
-   "o": "Nový Jičín",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "třída T. G. Masaryka|—|Mladá Boleslav|50.409|14.909#9033d": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4550000,
-   "v": 54,
-   "m": "třída T. G. Masaryka",
-   "o": "Mladá Boleslav",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Za Villou|—|Kladno|50.178|14.045#8z6zq": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3290000,
-   "v": 39,
-   "m": "Za Villou",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Kapitána Jaroše|—|Plzeň-město|49.725|13.400#3e3fo": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6499000,
-   "v": 77,
-   "m": "Kapitána Jaroše",
-   "o": "Plzeň-město",
    "dr": "byt",
    "t": "sale"
   },
@@ -23682,56 +21622,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "U Rybníčka|—|České Budějovice|49.115|14.646#hjil2p": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 28980000,
-   "v": 340,
-   "m": "U Rybníčka",
-   "o": "České Budějovice",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Kapitána Jaroše|—|Plzeň-město|49.725|13.399#3e3fq": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4699000,
-   "v": 55,
-   "m": "Kapitána Jaroše",
-   "o": "Plzeň-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Pod Kopcem|—|Jihlava|49.384|15.525#2namb": {
-   "od": "2026-11-14",
-   "videno": "2026-12-19",
-   "c": 9999000,
-   "v": 117,
-   "m": "Pod Kopcem",
-   "o": "Jihlava",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Mikuláše z Husi|—|České Budějovice|48.987|14.483#2ltyj": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 8290000,
-   "v": 97,
-   "m": "Mikuláše z Husi",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Josefa Brabce|—|Ostrava-město|49.836|18.270#5gu17": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3250000,
-   "v": 38,
-   "m": "Josefa Brabce",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Karlovy Vary|—|Karlovy Vary|50.229|12.867#8z77v": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23739,26 +21629,6 @@
    "v": 128,
    "m": "Karlovy Vary",
    "o": "Karlovy Vary",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Frýdek|—|Frýdek-Místek|49.690|18.344#92z7u": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 12900000,
-   "v": 150,
-   "m": "Frýdek",
-   "o": "Frýdek-Místek",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Skřivanská|—|Praha|50.083|14.496#201sw": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 13600000,
-   "v": 158,
-   "m": "Skřivanská",
-   "o": "Praha",
    "dr": "dům",
    "t": "sale"
   },
@@ -23770,16 +21640,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "garáž",
-   "t": "sale"
-  },
-  "Mostecká|—|Praha|49.948|14.323#2ooao": {
-   "od": "2026-11-12",
-   "videno": "2026-12-19",
-   "c": 13800000,
-   "v": 160,
-   "m": "Mostecká",
-   "o": "Praha",
-   "dr": "dům",
    "t": "sale"
   },
   "Frýdek-Místek|—|Frýdek-Místek|49.685|18.352#9jai0": {
@@ -23892,16 +21752,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "K Silu|—|Plzeň-město|49.707|13.323#8zzrj": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8690000,
-   "v": 99,
-   "m": "K Silu",
-   "o": "Plzeň-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Ostrava|—|Ostrava-město|49.830|18.288#201s2": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -23952,26 +21802,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Evžena Rošického|—|Ostrava-město|49.822|18.192#8vetg": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5555000,
-   "v": 63,
-   "m": "Evžena Rošického",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Dukelská|—|Nový Jičín|49.639|18.133#90sb2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3090000,
-   "v": 35,
-   "m": "Dukelská",
-   "o": "Nový Jičín",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Jáchymov|—|Karlovy Vary|50.365|12.931#9j9qf": {
    "od": "2026-11-18",
    "videno": "2026-12-19",
@@ -24012,26 +21842,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Tyršův vrch|—|Praha|50.056|14.454#9qs5d": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 10750000,
-   "v": 121,
-   "m": "Tyršův vrch",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Spáčilova|—|Brno-město|49.190|16.642#9quwf": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 3200000,
-   "v": 36,
-   "m": "Spáčilova",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.654#9q6i2": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -24070,16 +21880,6 @@
    "m": "Vlašim",
    "o": "Benešov",
    "dr": "dům",
-   "t": "sale"
-  },
-  "30. dubna|—|Ostrava-město|49.843|18.287#9or1e": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 2950000,
-   "v": 33,
-   "m": "30. dubna",
-   "o": "Ostrava-město",
-   "dr": "byt",
    "t": "sale"
   },
   "Loučná pod Klínovcem|—|Chomutov|50.419|12.980#9m65q": {
@@ -24182,16 +21982,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "S. K. Neumanna|—|Praha|50.187|14.664#oyzl": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4690000,
-   "v": 52,
-   "m": "S. K. Neumanna",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Horní Počaply|—|Mělník|50.424|14.388#9ldft": {
    "od": "2026-11-15",
    "videno": "2026-12-19",
@@ -24199,16 +21989,6 @@
    "v": 64,
    "m": "Horní Počaply",
    "o": "Mělník",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Palánek|—|Hodonín|49.071|17.038#9mf71": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 5900000,
-   "v": 65,
-   "m": "Palánek",
-   "o": "Hodonín",
    "dr": "byt",
    "t": "sale"
   },
@@ -24232,26 +22012,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Vyhlídce|—|Sokolov|50.104|12.785#90oqy": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 15500000,
-   "v": 170,
-   "m": "Na Vyhlídce",
-   "o": "Sokolov",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Horská|—|Semily|50.552|15.165#hgo9bl": {
-   "od": "2026-11-17",
-   "videno": "2026-12-19",
-   "c": 7300000,
-   "v": 80,
-   "m": "Horská",
-   "o": "Semily",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.645#926ss": {
    "od": "2026-11-21",
    "videno": "2026-12-19",
@@ -24269,16 +22029,6 @@
    "v": 57,
    "m": "Pardubice",
    "o": "Pardubice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Jizerská|—|Praha|49.993|14.652#8zcy5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4150000,
-   "v": 45,
-   "m": "Jizerská",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -24322,16 +22072,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Spojovací|—|Praha|49.948|14.683#8y8sm": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4820800,
-   "v": 52,
-   "m": "Spojovací",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Zlín|—|Zlín|49.225|17.668#9jgg5": {
    "od": "2026-11-14",
    "videno": "2026-12-19",
@@ -24340,16 +22080,6 @@
    "m": "Zlín",
    "o": "Zlín",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Meziříčská|—|Žďár nad Sázavou|49.383|16.095#rgo4": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 2800000,
-   "v": 30,
-   "m": "Meziříčská",
-   "o": "Žďár nad Sázavou",
-   "dr": "byt",
    "t": "sale"
   },
   "Plzeňská|—|Praha|50.047|14.270#2se11": {
@@ -24389,16 +22119,6 @@
    "v": 58,
    "m": "Tuchlovice",
    "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "sídl. Dukelských hrdinů|—|Břeclav|48.762|16.886#91bkx": {
-   "od": "2026-11-29",
-   "videno": "2026-12-19",
-   "c": 3290000,
-   "v": 35,
-   "m": "sídl. Dukelských hrdinů",
-   "o": "Břeclav",
    "dr": "byt",
    "t": "sale"
   },
@@ -24470,16 +22190,6 @@
    "m": "Hospříz",
    "o": "Jindřichův Hradec",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Funkeho|—|Kolín|50.021|15.193#8zyzx": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6190000,
-   "v": 65,
-   "m": "Funkeho",
-   "o": "Kolín",
-   "dr": "byt",
    "t": "sale"
   },
   "Praha|—|Praha|50.106|14.652#1f5ok": {
@@ -24562,16 +22272,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Kapitána Jaroše|—|Plzeň-město|49.731|13.398#8zyzv": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4150000,
-   "v": 43,
-   "m": "Kapitána Jaroše",
-   "o": "Plzeň-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Olomouc|—|Olomouc|49.597|17.246#90oru": {
    "od": "2026-11-08",
    "videno": "2026-12-19",
@@ -24579,16 +22279,6 @@
    "v": 43,
    "m": "Olomouc",
    "o": "Olomouc",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Belgická|—|Praha|49.874|14.412#obd2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4260000,
-   "v": 44,
-   "m": "Belgická",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -24642,36 +22332,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Štítného|—|Praha|50.085|14.451#8yf7s": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5650000,
-   "v": 58,
-   "m": "Štítného",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Slunečná|—|Česká Lípa|50.737|14.486#8w6n4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8691000,
-   "v": 89,
-   "m": "Slunečná",
-   "o": "Česká Lípa",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Jana Zajíce|—|Praha|50.101|14.417#93pak": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5290000,
-   "v": 54,
-   "m": "Jana Zajíce",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Neumětely|—|Beroun|49.856|14.038#3z1wq": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -24699,26 +22359,6 @@
    "v": 63,
    "m": "Plzeň",
    "o": "Plzeň-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Palackého|—|Praha|50.169|14.398#8vb0i": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 12990000,
-   "v": 132,
-   "m": "Palackého",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Vítkovická|—|Praha|50.137|14.508#90t1l": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3650000,
-   "v": 37,
-   "m": "Vítkovická",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -24752,16 +22392,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Palackého třída|—|Brno-město|49.223|16.593#9pd73": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5200000,
-   "v": 52,
-   "m": "Palackého třída",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.188|16.607#418ub": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -24772,26 +22402,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Vít. Nezvala|—|Kladno|50.141|14.076#931t2": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 6900000,
-   "v": 69,
-   "m": "Vít. Nezvala",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Okrsek|—|Nymburk|50.202|14.839#92zbd": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 13800000,
-   "v": 138,
-   "m": "Okrsek",
-   "o": "Nymburk",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.109|14.654#8yfgv": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -24800,26 +22410,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Soudní|—|Praha|50.057|14.440#8yf8h": {
-   "od": "2026-11-28",
-   "videno": "2026-12-19",
-   "c": 6549000,
-   "v": 65,
-   "m": "Soudní",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "28. října|—|Praha|50.162|14.765#2ltoi": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5750000,
-   "v": 57,
-   "m": "28. října",
-   "o": "Praha",
-   "dr": "byt",
    "t": "sale"
   },
   "Lucemburská|—|Praha|50.079|14.458#nmw9": {
@@ -24842,16 +22432,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Na Horizontu|—|Beroun|49.952|14.028#9j78h": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 7290000,
-   "v": 72,
-   "m": "Na Horizontu",
-   "o": "Beroun",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.649#8w6ml": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -24860,16 +22440,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "byt",
-   "t": "sale"
-  },
-  "K Březné|—|Beroun|49.990|14.223#9t2qq": {
-   "od": "2026-11-15",
-   "videno": "2026-12-19",
-   "c": 14900000,
-   "v": 147,
-   "m": "K Březné",
-   "o": "Beroun",
-   "dr": "dům",
    "t": "sale"
   },
   "Praha|—|Praha|50.114|14.652#lgo3": {
@@ -24902,16 +22472,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Výsluní|—|Bruntál|50.108|17.535#hxq4og": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 13990000,
-   "v": 137,
-   "m": "Na Výsluní",
-   "o": "Bruntál",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Mořina|—|Beroun|49.957|14.208#bu74rg": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -24930,16 +22490,6 @@
    "m": "Lipno nad Vltavou",
    "o": "Český Krumlov",
    "dr": "byt",
-   "t": "sale"
-  },
-  "V Aleji|—|Beroun|49.991|14.201#mrwj": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 11990000,
-   "v": 117,
-   "m": "V Aleji",
-   "o": "Beroun",
-   "dr": "dům",
    "t": "sale"
   },
   "Milovice|—|Nymburk|50.224|14.891#1ze68": {
@@ -25012,26 +22562,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Kaskády|—|Hodonín|48.867|17.120#8w6n5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5250000,
-   "v": 51,
-   "m": "Kaskády",
-   "o": "Hodonín",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Stará Tenice|—|Uherské Hradiště|49.068|17.453#9q8ti": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5560000,
-   "v": 54,
-   "m": "Stará Tenice",
-   "o": "Uherské Hradiště",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Sluhy|—|Praha-východ|50.188|14.552#9qvrh": {
    "od": "2026-11-12",
    "videno": "2026-12-19",
@@ -25042,16 +22572,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "tř. Kosmonautů|—|Olomouc|49.597|17.276#2nwpa": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6390000,
-   "v": 62,
-   "m": "tř. Kosmonautů",
-   "o": "Olomouc",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.198|16.617#9m67j": {
    "od": "2026-11-09",
    "videno": "2026-12-19",
@@ -25060,16 +22580,6 @@
    "m": "Brno",
    "o": "Brno-město",
    "dr": "byt",
-   "t": "sale"
-  },
-  "U Hrušky|—|Jindřichův Hradec|49.198|15.140#9pc8z": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 14990000,
-   "v": 145,
-   "m": "U Hrušky",
-   "o": "Jindřichův Hradec",
-   "dr": "dům",
    "t": "sale"
   },
   "Dobřany|—|Plzeň-jih|49.650|13.295#8ykgb": {
@@ -25089,16 +22599,6 @@
    "v": 54,
    "m": "Kladno",
    "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Na Cihelně|—|České Budějovice|48.999|14.556#9nyni": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 67,
-   "m": "Na Cihelně",
-   "o": "České Budějovice",
    "dr": "byt",
    "t": "sale"
   },
@@ -25142,16 +22642,6 @@
    "dr": "dům",
    "t": "sale"
   },
-  "Jana Masaryka|—|Hradec Králové|50.194|15.843#8zs4h": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 3675000,
-   "v": 35,
-   "m": "Jana Masaryka",
-   "o": "Hradec Králové",
-   "dr": "byt",
-   "t": "sale"
-  },
   "České Budějovice|—|České Budějovice|48.971|14.474#2te23": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -25159,16 +22649,6 @@
    "v": 59,
    "m": "České Budějovice",
    "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "V Olšinkách|—|Nymburk|50.094|15.113#9p8ud": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7990000,
-   "v": 76,
-   "m": "V Olšinkách",
-   "o": "Nymburk",
    "dr": "byt",
    "t": "sale"
   },
@@ -25180,26 +22660,6 @@
    "m": "Plzeň",
    "o": "Plzeň-město",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Březová|—|Beroun|49.899|13.888#8y8v4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5890000,
-   "v": 56,
-   "m": "Březová",
-   "o": "Beroun",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Zdeňka Hermana|—|Kladno|50.160|14.061#93mz0": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 15990000,
-   "v": 152,
-   "m": "Zdeňka Hermana",
-   "o": "Kladno",
-   "dr": "dům",
    "t": "sale"
   },
   "Praha|—|Praha|50.113|14.646#1cyrz": {
@@ -25282,26 +22742,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Rakovského|—|Praha|50.010|14.425#8ykh2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7995000,
-   "v": 75,
-   "m": "Rakovského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Hakenova|—|Praha|50.072|14.713#8w4yr": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7499000,
-   "v": 70,
-   "m": "Hakenova",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Nákupní|—|Praha-západ|49.972|14.524#9m56o": {
    "od": "2026-11-10",
    "videno": "2026-12-19",
@@ -25379,16 +22819,6 @@
    "v": 80,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Na Čihadlech|—|Třebíč|49.199|16.142#9rmg0": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7990000,
-   "v": 73,
-   "m": "Na Čihadlech",
-   "o": "Třebíč",
    "dr": "byt",
    "t": "sale"
   },
@@ -25502,16 +22932,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "K Silu|—|Plzeň-město|49.710|13.327#8zzrh": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4990000,
-   "v": 45,
-   "m": "K Silu",
-   "o": "Plzeň-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.652#1zavf": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -25542,16 +22962,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Karlovarská|—|Praha|50.086|14.215#8vd6o": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8900000,
-   "v": 80,
-   "m": "Karlovarská",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Benešov|—|Benešov|49.779|14.689#9riit": {
    "od": "2026-11-18",
    "videno": "2026-12-19",
@@ -25560,16 +22970,6 @@
    "m": "Benešov",
    "o": "Benešov",
    "dr": "byt",
-   "t": "sale"
-  },
-  "10113|—|Praha-západ|49.907|14.529#92z8s": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 16890000,
-   "v": 151,
-   "m": "10113",
-   "o": "Praha-západ",
-   "dr": "dům",
    "t": "sale"
   },
   "Praha|—|Praha|50.104|14.644#9j6dg": {
@@ -25622,26 +23022,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Větrově|—|Jihlava|49.395|15.434#25lmt": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 14299000,
-   "v": 127,
-   "m": "Na Větrově",
-   "o": "Jihlava",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "U Váhy|—|Jičín|50.395|15.674#hivfmh": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 16900000,
-   "v": 150,
-   "m": "U Váhy",
-   "o": "Jičín",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.103|14.653#8zabn": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -25662,32 +23042,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Československé armády|—|Hradec Králové|50.208|15.835#91f1e": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 7800000,
-   "v": 69,
-   "m": "Československé armády",
-   "o": "Hradec Králové",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.652#8w6n6": {
    "od": "2026-11-08",
    "videno": "2026-12-19",
    "c": 11200000,
    "v": 99,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Úpská|—|Praha|50.033|14.579#9t2rs": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5899000,
-   "v": 52,
-   "m": "Úpská",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -25708,16 +23068,6 @@
    "c": 8750000,
    "v": 77,
    "m": "Ukrajinská",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Stříbrského|—|Praha|50.028|14.529#i3hyda": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8650000,
-   "v": 76,
-   "m": "Stříbrského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -25760,16 +23110,6 @@
    "m": "Na Skalce",
    "o": "Domažlice",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Moučná|—|Nymburk|50.156|15.125#9mdj6": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7199000,
-   "v": 63,
-   "m": "Moučná",
-   "o": "Nymburk",
-   "dr": "byt",
    "t": "sale"
   },
   "Olomouc|—|Olomouc|49.596|17.253#90p2j": {
@@ -25862,36 +23202,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "sídl. Hůrka|—|Mělník|50.236|14.304#8z9ns": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4500000,
-   "v": 39,
-   "m": "sídl. Hůrka",
-   "o": "Mělník",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Plukovníka Mráze|—|Praha|50.052|14.543#2n7c8": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 7750000,
-   "v": 67,
-   "m": "Plukovníka Mráze",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Havlíčkovo nám|—|Praha|50.031|14.229#2tdzj": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 8700000,
-   "v": 75,
-   "m": "Havlíčkovo nám",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Mladá Boleslav|—|Mladá Boleslav|50.410|14.902#9nv9l": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -25899,16 +23209,6 @@
    "v": 43,
    "m": "Mladá Boleslav",
    "o": "Mladá Boleslav",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "J. Bendy|—|České Budějovice|48.978|14.434#91blz": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 3600000,
-   "v": 31,
-   "m": "J. Bendy",
-   "o": "České Budějovice",
    "dr": "byt",
    "t": "sale"
   },
@@ -25952,16 +23252,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Vačkářova|—|Praha|49.976|14.577#929zh": {
-   "od": "2026-11-20",
-   "videno": "2026-12-19",
-   "c": 24900000,
-   "v": 213,
-   "m": "Vačkářova",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.115|14.649#4s3fy": {
    "od": "2026-11-09",
    "videno": "2026-12-19",
@@ -25982,46 +23272,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Jana Hrubého|—|Pardubice|50.052|15.748#3kash": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 7300000,
-   "v": 62,
-   "m": "Jana Hrubého",
-   "o": "Pardubice",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Špitálka|—|Olomouc|49.611|17.247#91f0t": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 9190000,
-   "v": 78,
-   "m": "Špitálka",
-   "o": "Olomouc",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Borovanského|—|Praha|50.038|14.342#9jgg8": {
-   "od": "2026-11-29",
-   "videno": "2026-12-19",
-   "c": 9570000,
-   "v": 81,
-   "m": "Borovanského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Václava Rabase|—|Kladno|50.142|14.096#4q4jx": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5680000,
-   "v": 48,
-   "m": "Václava Rabase",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.103|14.644#9qs7f": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -26029,16 +23279,6 @@
    "v": 70,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Koliště|—|Děčín|50.860|14.380#92a08": {
-   "od": "2026-11-20",
-   "videno": "2026-12-19",
-   "c": 10680000,
-   "v": 90,
-   "m": "Koliště",
-   "o": "Děčín",
    "dr": "byt",
    "t": "sale"
   },
@@ -26060,26 +23300,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Zrzavého|—|Praha|50.067|14.311#9024s": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 10490000,
-   "v": 88,
-   "m": "Zrzavého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Jánská|—|Děčín|50.800|14.359#9q6h9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 17890000,
-   "v": 150,
-   "m": "Jánská",
-   "o": "Děčín",
-   "dr": "dům",
    "t": "sale"
   },
   "Dobřichovice|—|Praha-západ|49.925|14.276#9qy0w": {
@@ -26122,16 +23342,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Ke Stáčišti|—|Praha-západ|50.124|14.259#i2n5xv": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 12990000,
-   "v": 108,
-   "m": "Ke Stáčišti",
-   "o": "Praha-západ",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.105|14.645#ptxh": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -26169,16 +23379,6 @@
    "v": 48,
    "m": "Kladno",
    "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Tunelářů|—|Praha|49.967|14.385#8w6m8": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 9200000,
-   "v": 76,
-   "m": "Tunelářů",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -26222,16 +23422,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Pod Zahrady|—|České Budějovice|48.901|14.597#92vr4": {
-   "od": "2026-11-25",
-   "videno": "2026-12-19",
-   "c": 9990000,
-   "v": 82,
-   "m": "Pod Zahrady",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.105|14.648#91f2h": {
    "od": "2026-11-18",
    "videno": "2026-12-19",
@@ -26269,36 +23459,6 @@
    "v": 76,
    "m": "Brno",
    "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Brodského|—|Praha|50.038|14.505#8y9k0": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5500000,
-   "v": 45,
-   "m": "Brodského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Františka Jansy|—|Praha|50.065|14.553#91ezu": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6724000,
-   "v": 55,
-   "m": "Františka Jansy",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Vichrova|—|Nymburk|50.194|14.839#8vcp9": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8198000,
-   "v": 67,
-   "m": "Vichrova",
-   "o": "Nymburk",
    "dr": "byt",
    "t": "sale"
   },
@@ -26350,26 +23510,6 @@
    "m": "Řitka",
    "o": "Praha-západ",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Cejl|—|Brno-město|49.203|16.614#9m63x": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 4050000,
-   "v": 33,
-   "m": "Cejl",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Makovského|—|Praha|50.065|14.307#9q6jy": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 10690000,
-   "v": 87,
-   "m": "Makovského",
-   "o": "Praha",
-   "dr": "byt",
    "t": "sale"
   },
   "Dobřichovice|—|Praha-západ|49.932|14.280#8v95w": {
@@ -26432,16 +23572,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Skalní|—|Česká Lípa|50.780|14.699#25bk9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7700000,
-   "v": 62,
-   "m": "Skalní",
-   "o": "Česká Lípa",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.198|16.616#91bm5": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -26452,36 +23582,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Václava Trojana|—|Praha|50.033|14.611#9m63l": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 11950000,
-   "v": 96,
-   "m": "Václava Trojana",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Bohuslava Martinů|—|Praha|50.000|14.660#90t1h": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4985000,
-   "v": 40,
-   "m": "Bohuslava Martinů",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Vojtěcha Lanny|—|Kladno|50.151|14.098#8y8sn": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5990000,
-   "v": 48,
-   "m": "Vojtěcha Lanny",
-   "o": "Kladno",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.193|16.605#9nvwr": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -26489,16 +23589,6 @@
    "v": 60,
    "m": "Brno",
    "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Zápská|—|Praha|50.178|14.661#9pwjr": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 5999000,
-   "v": 48,
-   "m": "Zápská",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -26672,16 +23762,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Camilla Sitteho|—|Olomouc|49.589|17.257#20l53b": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 10800000,
-   "v": 85,
-   "m": "Camilla Sitteho",
-   "o": "Olomouc",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.110|14.647#90rfy": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -26712,16 +23792,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Škrábkových|—|Praha|50.141|14.519#229pc": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 13600000,
-   "v": 106,
-   "m": "Škrábkových",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Plzeň|—|Plzeň-město|49.744|13.376#229nv": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -26742,52 +23812,12 @@
    "dr": "dům",
    "t": "sale"
   },
-  "1. máje|—|Ostrava-město|49.825|18.261#90rcz": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 3995000,
-   "v": 31,
-   "m": "1. máje",
-   "o": "Ostrava-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "V Brance|—|Praha|50.022|14.219#2q7xq": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 15990000,
-   "v": 124,
-   "m": "V Brance",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.113|14.648#25blw": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
    "c": 6450000,
    "v": 50,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Malkovského|—|Praha|50.142|14.508#9j7hr": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 10990000,
-   "v": 85,
-   "m": "Malkovského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Družby|—|Praha|50.028|14.509#9lf7z": {
-   "od": "2026-11-16",
-   "videno": "2026-12-19",
-   "c": 3750000,
-   "v": 29,
-   "m": "Družby",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -26802,32 +23832,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Trojmezní|—|Praha|50.105|14.673#9m62s": {
-   "od": "2026-11-17",
-   "videno": "2026-12-19",
-   "c": 8290000,
-   "v": 64,
-   "m": "Trojmezní",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.654#9rmlf": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
    "c": 14900000,
    "v": 115,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Mikšovského|—|Praha|50.062|14.381#9oopb": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7000000,
-   "v": 54,
-   "m": "Mikšovského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -26842,16 +23852,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Mladých Běchovic|—|Praha|50.090|14.621#8vjt1": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6485000,
-   "v": 50,
-   "m": "Mladých Běchovic",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Brno|—|Brno-město|49.194|16.607#9t2jl": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -26859,26 +23859,6 @@
    "v": 47,
    "m": "Brno",
    "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Pražského|—|Praha|50.129|14.345#93smj": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 9741200,
-   "v": 75,
-   "m": "Pražského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Přátelství|—|Praha|50.067|14.268#8y8rr": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 6235000,
-   "v": 48,
-   "m": "Přátelství",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -27052,16 +24032,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Slunečná|—|Česká Lípa|50.740|14.488#9m57p": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 13199000,
-   "v": 100,
-   "m": "Slunečná",
-   "o": "Česká Lípa",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.645#8zzns": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -27150,16 +24120,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "byt",
-   "t": "sale"
-  },
-  "Ke Stáčišti|—|Praha-západ|50.121|14.255#i2n5xx": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 14016000,
-   "v": 105,
-   "m": "Ke Stáčišti",
-   "o": "Praha-západ",
-   "dr": "dům",
    "t": "sale"
   },
   "Praha|—|Praha|50.108|14.651#2vf40": {
@@ -27262,36 +24222,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Masarykova|—|Brno-město|49.191|16.607#1belj": {
-   "od": "2026-11-24",
-   "videno": "2026-12-19",
-   "c": 8490000,
-   "v": 63,
-   "m": "Masarykova",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Levského|—|Praha|50.008|14.435#9m5ze": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 8899000,
-   "v": 66,
-   "m": "Levského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Rackova zahrada|—|Praha|50.139|14.551#o7b5": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 7295000,
-   "v": 54,
-   "m": "Rackova zahrada",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.653#1boj1": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -27322,16 +24252,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Lohniského|—|Praha|50.037|14.375#3fmqt": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 9500000,
-   "v": 70,
-   "m": "Lohniského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Milovice|—|Nymburk|50.229|14.894#92ze5": {
    "od": "2026-11-24",
    "videno": "2026-12-19",
@@ -27339,16 +24259,6 @@
    "v": 36,
    "m": "Milovice",
    "o": "Nymburk",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Zálesí|—|Znojmo|48.958|15.778#8zcx4": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8700000,
-   "v": 64,
-   "m": "Zálesí",
-   "o": "Znojmo",
    "dr": "byt",
    "t": "sale"
   },
@@ -27399,16 +24309,6 @@
    "v": 132,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Zámecký vrch|—|Karlovy Vary|50.187|12.866#93mxa": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 8600000,
-   "v": 63,
-   "m": "Zámecký vrch",
-   "o": "Karlovy Vary",
    "dr": "byt",
    "t": "sale"
   },
@@ -27592,16 +24492,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Na Kbeli|—|Praha-západ|50.054|14.168#93008": {
-   "od": "2026-11-23",
-   "videno": "2026-12-19",
-   "c": 15300000,
-   "v": 110,
-   "m": "Na Kbeli",
-   "o": "Praha-západ",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.105|14.650#9pwnj": {
    "od": "2026-11-11",
    "videno": "2026-12-19",
@@ -27622,26 +24512,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "Mikanových|—|Praha|50.169|14.476#8y8ud": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 22000000,
-   "v": 158,
-   "m": "Mikanových",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Žitná|—|Prachatice|49.038|14.128#9pweg": {
-   "od": "2026-11-12",
-   "videno": "2026-12-19",
-   "c": 5990000,
-   "v": 43,
-   "m": "Žitná",
-   "o": "Prachatice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.115|14.647#8y8w8": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -27658,16 +24528,6 @@
    "c": 6699000,
    "v": 48,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Nádražní|—|Praha|50.160|14.394#924aw": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 5303870,
-   "v": 38,
-   "m": "Nádražní",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -27772,16 +24632,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Václava Trojana|—|Praha|50.033|14.611#4p5jc": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 7390000,
-   "v": 52,
-   "m": "Václava Trojana",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.648#9m65d": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -27878,26 +24728,6 @@
    "c": 7300000,
    "v": 51,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Konečná|—|Praha|50.177|14.420#8yfjg": {
-   "od": "2026-11-28",
-   "videno": "2026-12-19",
-   "c": 8590000,
-   "v": 60,
-   "m": "Konečná",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
-  "Československého exilu|—|Praha|50.007|14.416#hzv0k1": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 18755000,
-   "v": 131,
-   "m": "Československého exilu",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -28042,36 +24872,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Spojovací|—|Praha|49.957|14.677#41eit": {
-   "od": "2026-11-21",
-   "videno": "2026-12-19",
-   "c": 12860000,
-   "v": 88,
-   "m": "Spojovací",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Žateckých|—|Praha|50.060|14.434#9t2iy": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7750000,
-   "v": 53,
-   "m": "Žateckých",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Mladých Běchovic|—|Praha|50.090|14.621#hxz8ah": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 21500000,
-   "v": 147,
-   "m": "Mladých Běchovic",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.115|14.645#9lg26": {
    "od": "2026-11-15",
    "videno": "2026-12-19",
@@ -28152,16 +24952,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Františka Jansy|—|Praha|50.065|14.553#91ez3": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8290000,
-   "v": 56,
-   "m": "Františka Jansy",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.653#9q6js": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -28169,16 +24959,6 @@
    "v": 60,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Za Mlýnem|—|Znojmo|48.793|16.024#9quvi": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 4150000,
-   "v": 28,
-   "m": "Za Mlýnem",
-   "o": "Znojmo",
    "dr": "byt",
    "t": "sale"
   },
@@ -28222,16 +25002,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Chvalovka|—|Brno-město|49.218|16.498#2pjds": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 47,
-   "m": "Chvalovka",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.114|14.645#22c99": {
    "od": "2026-11-27",
    "videno": "2026-12-19",
@@ -28272,16 +25042,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Makovského|—|Praha|50.065|14.307#9qy5q": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 6000000,
-   "v": 40,
-   "m": "Makovského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.108|14.655#9mefd": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -28312,26 +25072,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Majdalenky|—|Brno-město|49.236|16.629#9onol": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 11490000,
-   "v": 76,
-   "m": "Majdalenky",
-   "o": "Brno-město",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Zálesí|—|Znojmo|48.957|15.787#9qy33": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5899000,
-   "v": 39,
-   "m": "Zálesí",
-   "o": "Znojmo",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.650#9ldgm": {
    "od": "2026-11-15",
    "videno": "2026-12-19",
@@ -28339,16 +25079,6 @@
    "v": 39,
    "m": "Praha",
    "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Kavaleristů|—|Olomouc|49.596|17.274#9qvj5": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 3790000,
-   "v": 25,
-   "m": "Kavaleristů",
-   "o": "Olomouc",
    "dr": "byt",
    "t": "sale"
   },
@@ -28582,16 +25312,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Nádražní|—|Praha|50.156|14.391#9rilg": {
-   "od": "2026-11-27",
-   "videno": "2026-12-19",
-   "c": 5890000,
-   "v": 38,
-   "m": "Nádražní",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.113|14.654#hzsv6n": {
    "od": "2026-11-22",
    "videno": "2026-12-19",
@@ -28602,32 +25322,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Hradeckých|—|Praha|50.058|14.435#2nbpn": {
-   "od": "2026-11-13",
-   "videno": "2026-12-19",
-   "c": 11670000,
-   "v": 75,
-   "m": "Hradeckých",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.113|14.644#1cypv": {
    "od": "2026-11-24",
    "videno": "2026-12-19",
    "c": 8870000,
    "v": 57,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Makovského|—|Praha|50.065|14.307#9nw5q": {
-   "od": "2026-11-26",
-   "videno": "2026-12-19",
-   "c": 8250000,
-   "v": 53,
-   "m": "Makovského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -28712,16 +25412,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Bratří Venclíků|—|Praha|50.105|14.559#924dl": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7550000,
-   "v": 48,
-   "m": "Bratří Venclíků",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.109|14.646#9t1zh": {
    "od": "2026-11-24",
    "videno": "2026-12-19",
@@ -28802,16 +25492,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Moravcových|—|Praha|50.112|14.516#2pjc1": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 9100000,
-   "v": 57,
-   "m": "Moravcových",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.649#8w6p2": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -28852,16 +25532,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "U Ctěnického Potoka|—|Praha-východ|50.156|14.577#263c9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5790000,
-   "v": 36,
-   "m": "U Ctěnického Potoka",
-   "o": "Praha-východ",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.103|14.653#2sl8g": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -28892,16 +25562,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Chrpová|—|Praha|50.148|14.401#2vret": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 14990000,
-   "v": 93,
-   "m": "Chrpová",
-   "o": "Praha",
-   "dr": "dům",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.104|14.644#9nzc2": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -28928,16 +25588,6 @@
    "c": 5483000,
    "v": 34,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Majerského|—|Praha|50.040|14.509#268g9": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7100000,
-   "v": 44,
-   "m": "Majerského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -28988,16 +25638,6 @@
    "c": 8598000,
    "v": 53,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "José Martího|—|Praha|50.093|14.340#9t2ul": {
-   "od": "2026-11-21",
-   "videno": "2026-12-19",
-   "c": 8599999,
-   "v": 53,
-   "m": "José Martího",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -29072,42 +25712,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Husova|—|České Budějovice|48.976|14.463#8vaw5": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 4249000,
-   "v": 26,
-   "m": "Husova",
-   "o": "České Budějovice",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.112|14.648#4ztgv": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
    "c": 10138328,
    "v": 62,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Mattioliho|—|Praha|50.053|14.512#9t1mt": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 10490000,
-   "v": 64,
-   "m": "Mattioliho",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Levského|—|Praha|50.008|14.435#263eo": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 5250000,
-   "v": 32,
-   "m": "Levského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -29272,32 +25882,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "28. pluku|—|Praha|50.072|14.469#1ze6l": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6290000,
-   "v": 38,
-   "m": "28. pluku",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Milíčova|—|Praha|50.061|14.721#ozs6": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
    "c": 7790000,
    "v": 47,
    "m": "Milíčova",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Kurta Konráda|—|Praha|50.105|14.488#e4zake": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 10790000,
-   "v": 65,
-   "m": "Kurta Konráda",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -29310,16 +25900,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "komerční objekt",
-   "t": "sale"
-  },
-  "Nepomuckých|—|Praha|50.138|14.519#926ue": {
-   "od": "2026-11-21",
-   "videno": "2026-12-19",
-   "c": 12960000,
-   "v": 78,
-   "m": "Nepomuckých",
-   "o": "Praha",
-   "dr": "byt",
    "t": "sale"
   },
   "Olomouc|—|Olomouc|49.598|17.253#9m54y": {
@@ -29412,16 +25992,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Komunardů|—|Praha|50.104|14.450#1c5ka": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 14999900,
-   "v": 90,
-   "m": "Komunardů",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.108|14.652#brcjpx": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -29430,16 +26000,6 @@
    "m": "Praha",
    "o": "Praha",
    "dr": "dům",
-   "t": "sale"
-  },
-  "Brněnská Pole|—|Brno-venkov|49.164|16.719#8vk1b": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7000000,
-   "v": 42,
-   "m": "Brněnská Pole",
-   "o": "Brno-venkov",
-   "dr": "byt",
    "t": "sale"
   },
   "Praha|—|Praha|50.110|14.649#9j7hm": {
@@ -29472,16 +26032,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Miroslava Hajna|—|Praha|50.140|14.520#91ia3": {
-   "od": "2026-12-19",
-   "videno": "2026-12-19",
-   "c": 5700000,
-   "v": 34,
-   "m": "Miroslava Hajna",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.107|14.646#93skt": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -29498,16 +26048,6 @@
    "c": 9399000,
    "v": 56,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Ciolkovského|—|Praha|50.089|14.307#9olgt": {
-   "od": "2026-11-18",
-   "videno": "2026-12-19",
-   "c": 7390000,
-   "v": 44,
-   "m": "Ciolkovského",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -29538,16 +26078,6 @@
    "c": 7590000,
    "v": 45,
    "m": "Milíčova",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Jindřicha Bubeníčka|—|Praha|50.031|14.595#8zs92": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 8100000,
-   "v": 48,
-   "m": "Jindřicha Bubeníčka",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -29732,16 +26262,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Pavla Beneše|—|Praha|50.139|14.519#3yzjj": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7200000,
-   "v": 42,
-   "m": "Pavla Beneše",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Desná|—|Svitavy|49.807|16.230#42u8f": {
    "od": "2026-11-07",
    "videno": "2026-12-19",
@@ -29788,16 +26308,6 @@
    "c": 10990000,
    "v": 64,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Dačického|—|Praha|50.056|14.432#90p2f": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6700000,
-   "v": 39,
-   "m": "Dačického",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -30032,16 +26542,6 @@
    "dr": "komerční objekt",
    "t": "sale"
   },
-  "Dvořákova|—|Praha|50.199|14.685#90pu2": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 7390000,
-   "v": 42,
-   "m": "Dvořákova",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.111|14.652#9t2tp": {
    "od": "2026-11-26",
    "videno": "2026-12-19",
@@ -30088,16 +26588,6 @@
    "c": 8670000,
    "v": 49,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Petra Rezka|—|Praha|50.062|14.436#8w3bb": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5490000,
-   "v": 31,
-   "m": "Petra Rezka",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -30279,16 +26769,6 @@
    "v": 35,
    "m": "Roztoky",
    "o": "Praha-západ",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Družstevní ochoz|—|Praha|50.058|14.448#8y8qr": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 5590000,
-   "v": 31,
-   "m": "Družstevní ochoz",
-   "o": "Praha",
    "dr": "byt",
    "t": "sale"
   },
@@ -30672,32 +27152,12 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Československého exilu|—|Praha|50.007|14.416#9rmp7": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 7490000,
-   "v": 40,
-   "m": "Československého exilu",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.107|14.648#8y9k3": {
    "od": "2026-11-08",
    "videno": "2026-12-19",
    "c": 15000000,
    "v": 80,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Arnošta Staňka|—|Praha|50.058|14.542#9241x": {
-   "od": "2026-11-22",
-   "videno": "2026-12-19",
-   "c": 6190000,
-   "v": 33,
-   "m": "Arnošta Staňka",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -31018,16 +27478,6 @@
    "c": 15690000,
    "v": 82,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Cihlářská|—|Praha|50.081|14.259#9j9s2": {
-   "od": "2026-11-11",
-   "videno": "2026-12-19",
-   "c": 9000000,
-   "v": 47,
-   "m": "Cihlářská",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -31522,16 +27972,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Vodňanského|—|Praha|50.077|14.234#4z297": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 6380000,
-   "v": 31,
-   "m": "Vodňanského",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.114|14.653#9m55w": {
    "od": "2026-12-19",
    "videno": "2026-12-19",
@@ -31592,16 +28032,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Lysolajské údolí|—|Praha|50.125|14.375#9qvpn": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 6470000,
-   "v": 31,
-   "m": "Lysolajské údolí",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.114|14.652#9nyks": {
    "od": "2026-12-18",
    "videno": "2026-12-19",
@@ -31648,16 +28078,6 @@
    "c": 10790000,
    "v": 51,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Arnošta Staňka|—|Praha|50.058|14.542#8w4w0": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 6990000,
-   "v": 33,
-   "m": "Arnošta Staňka",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -31848,16 +28268,6 @@
    "c": 12978500,
    "v": 59,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Moravcových|—|Praha|50.112|14.516#9nv9o": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 18490000,
-   "v": 84,
-   "m": "Moravcových",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -32122,16 +28532,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "Tolstého|—|Praha|49.950|14.327#5hj8k": {
-   "od": "2026-11-10",
-   "videno": "2026-12-19",
-   "c": 13160000,
-   "v": 56,
-   "m": "Tolstého",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.106|14.645#18ghv": {
    "od": "2026-11-17",
    "videno": "2026-12-19",
@@ -32272,16 +28672,6 @@
    "dr": "byt",
    "t": "sale"
   },
-  "28. pluku|—|Praha|50.072|14.469#hxz8d2": {
-   "od": "2026-11-07",
-   "videno": "2026-12-19",
-   "c": 10750000,
-   "v": 43,
-   "m": "28. pluku",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
   "Praha|—|Praha|50.114|14.648#2vmmj": {
    "od": "2026-11-23",
    "videno": "2026-12-19",
@@ -32418,16 +28808,6 @@
    "c": 7750000,
    "v": 27,
    "m": "Praha",
-   "o": "Praha",
-   "dr": "byt",
-   "t": "sale"
-  },
-  "Úvoz|—|Praha|50.053|14.173#926su": {
-   "od": "2026-12-18",
-   "videno": "2026-12-19",
-   "c": 18990000,
-   "v": 60,
-   "m": "Úvoz",
    "o": "Praha",
    "dr": "byt",
    "t": "sale"
@@ -33471,6 +29851,3626 @@
    "o": "Litoměřice",
    "dr": "orná půda",
    "t": "exekuce"
+  },
+  "Rájec-Jestřebí|—|Blansko|49.413|16.624#91bol": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 25750,
+   "v": 1299,
+   "m": "Rájec",
+   "o": "Šumperk",
+   "dr": "ovocný sad",
+   "t": "sale"
+  },
+  "Rájec-Jestřebí|—|Blansko|49.404|16.630#9pwne": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 250000,
+   "v": 9542,
+   "m": "Rájec",
+   "o": "Šumperk",
+   "dr": "ostatní plocha",
+   "t": "sale"
+  },
+  "Míčov-Sušice|—|Chrudim|49.904|15.590#41zxr": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 140000,
+   "v": 3971,
+   "m": "Míčov",
+   "o": "Chrudim",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.982|17.089#3dife": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 105000,
+   "v": 2807,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.981|17.089#1c5ev": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 184370,
+   "v": 4295,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.976|17.092#hzv0k6": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 379000,
+   "v": 8228,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Chlum-Korouhvice|—|Žďár nad Sázavou|49.582|16.307#rhls": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 249000,
+   "v": 5200,
+   "m": "Chlum",
+   "o": "Třebíč",
+   "dr": "trvalý travní porost",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.975|17.097#8w0u8": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 139000,
+   "v": 2854,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "ostatní plocha",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.983|17.095#1c5eo": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 121540,
+   "v": 2470,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.191|14.669#9j77s": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 572222,
+   "v": 10667,
+   "m": "Brandýs nad Labem",
+   "o": "Praha-východ",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Pňov-Předhradí|—|Kolín|50.086|15.148#8vch0": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 225000,
+   "v": 4053,
+   "m": "Pňov",
+   "o": "Kolín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.972|17.097#1yktf": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 90000,
+   "v": 1484,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Svatobořice-Mistřín|—|Hodonín|48.984|17.089#9j7aj": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 69000,
+   "v": 914,
+   "m": "Svatobořice",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Hradčany-Kobeřice|—|Prostějov|49.367|17.126#8yfij": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 449000,
+   "v": 1248,
+   "m": "Hradčany",
+   "o": "Brno-venkov",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Mšené-lázně|—|Litoměřice|50.367|14.131#9021b": {
+   "od": "2026-09-14",
+   "videno": "2026-12-19",
+   "c": 2299000,
+   "v": 3529,
+   "m": "Mšené",
+   "o": "Litoměřice",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Mšené-lázně|—|Litoměřice|50.361|14.132#3df1q": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3640000,
+   "v": 3001,
+   "m": "Mšené",
+   "o": "Litoměřice",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Krásná Lípa|—|Děčín|50.912|14.501#90sax": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2200000,
+   "v": 1760,
+   "m": "Nerudova",
+   "o": "Praha",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Přerov|—|Přerov|49.455|17.448#9lf7n": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 1700000,
+   "v": 1015,
+   "m": "Lančíkových",
+   "o": "Přerov",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Jeřmanice|—|Liberec|50.699|15.095#231jh": {
+   "od": "2026-11-19",
+   "videno": "2026-12-19",
+   "c": 6389000,
+   "v": 2198,
+   "m": "Milířská",
+   "o": "Liberec",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Jince|—|Příbram|49.786|13.977#9lf64": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 4596840,
+   "v": 1356,
+   "m": "Pod Újezdem",
+   "o": "Příbram",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Trubín|—|Beroun|49.941|14.004#93sll": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 7934200,
+   "v": 1262,
+   "m": "K Cihelně",
+   "o": "Plzeň-sever",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Kralupy nad Vltavou|—|Mělník|50.242|14.312#9nvbc": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 15990000,
+   "v": 2374,
+   "m": "Neklanova",
+   "o": "Praha",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Králův Dvůr|—|Beroun|49.944|14.041#9qvj6": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 8500000,
+   "v": 1179,
+   "m": "Tovární",
+   "o": "Praha",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Březová-Oleško|—|Praha-západ|49.920|14.414#1feug": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5950000,
+   "v": 783,
+   "m": "Březová",
+   "o": "Beroun",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Šitbořice|—|Břeclav|49.020|16.786#91f1m": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 1830000,
+   "v": 230,
+   "m": "Výhon",
+   "o": "Brno-venkov",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Únětice|—|Praha-západ|50.152|14.354#lejy": {
+   "od": "2026-11-20",
+   "videno": "2026-12-19",
+   "c": 8990000,
+   "v": 1032,
+   "m": "Černovolská",
+   "o": "Praha-západ",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Vejprty|—|Chomutov|50.491|13.031#418vc": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2200000,
+   "v": 230,
+   "m": "Horská",
+   "o": "Semily",
+   "dr": "chata",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.194|14.660#9jalg": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 7999999,
+   "v": 735,
+   "m": "Brázdimská",
+   "o": "Praha",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Moravský Beroun|—|Olomouc|49.799|17.440#8vdeo": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3990000,
+   "v": 350,
+   "m": "46",
+   "o": "Mladá Boleslav",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Frýdek-Místek|—|Frýdek-Místek|49.686|18.345#m2n8": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6590000,
+   "v": 508,
+   "m": "Tržní",
+   "o": "Brno-město",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Zlatníky-Hodkovice|—|Praha-západ|49.963|14.489#1bj9j": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 17900000,
+   "v": 1301,
+   "m": "Zlatníky",
+   "o": "Opava",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Šestajovice|—|Praha-východ|50.109|14.681#9rje7": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 10990000,
+   "v": 788,
+   "m": "Manželů Starých",
+   "o": "Praha-východ",
+   "dr": "stavební pozemek",
+   "t": "sale"
+  },
+  "Ronov nad Doubravou|—|Chrudim|49.894|15.534#1dp0u": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5750000,
+   "v": 400,
+   "m": "Spojovací",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Pernink|—|Karlovy Vary|50.371|12.779#8vcp6": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 9900000,
+   "v": 650,
+   "m": "Meinlova",
+   "o": "Karlovy Vary",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ústí nad Labem|—|Ústí nad Labem|50.655|14.041#8vk16": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1100000,
+   "v": 67,
+   "m": "Jindřicha Plachty",
+   "o": "Ústí nad Labem",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Netolice|—|Prachatice|49.052|14.195#1cyn4": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3499000,
+   "v": 200,
+   "m": "Radní",
+   "o": "Jičín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Bílovec|—|Nový Jičín|49.754|18.011#8vdc4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2650000,
+   "v": 150,
+   "m": "Čs. armády",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Fulnek|—|Nový Jičín|49.717|17.906#9qy2o": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5000000,
+   "v": 282,
+   "m": "Kpt. Nálepky",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Frýdek-Místek|—|Frýdek-Místek|49.680|18.346#22dqa": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 18900000,
+   "v": 1056,
+   "m": "Na Aleji",
+   "o": "Plzeň-sever",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Dolní Němčí|—|Uherské Hradiště|48.964|17.583#9306i": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 3619600,
+   "v": 201,
+   "m": "Nivnická",
+   "o": "Ostrava-město",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nová Včelnice|—|Jindřichův Hradec|49.240|15.075#hzzph5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4499000,
+   "v": 220,
+   "m": "Nádražní ulice",
+   "o": "Jindřichův Hradec",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Most|—|Most|50.503|13.634#9pgdr": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 790000,
+   "v": 38,
+   "m": "tř. Budovatelů",
+   "o": "Most",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Trnávka|—|Pardubice|50.038|15.463#oaju": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4790000,
+   "v": 228,
+   "m": "Obránců míru",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nová Paka|—|Jičín|50.494|15.511#93slq": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 4590000,
+   "v": 200,
+   "m": "Legií",
+   "o": "Liberec",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Teplice nad Metují|—|Náchod|50.596|16.177#q0qw": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 5999000,
+   "v": 250,
+   "m": "Aloise Jiráska",
+   "o": "Příbram",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Dolní Němčí|—|Uherské Hradiště|48.973|17.580#92vtt": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 2490000,
+   "v": 103,
+   "m": "Vinohradská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Karviná|—|Karviná|49.849|18.537#2pg4m": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3000000,
+   "v": 120,
+   "m": "Olšiny",
+   "o": "Rychnov nad Kněžnou",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Rybitví|—|Pardubice|50.061|15.700#9jakh": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 450000,
+   "v": 18,
+   "m": "Okružní",
+   "o": "Praha-východ",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Jindřichův Hradec|—|Jindřichův Hradec|49.147|15.002#kk4k": {
+   "od": "2026-11-09",
+   "videno": "2026-12-19",
+   "c": 8500000,
+   "v": 333,
+   "m": "28. října",
+   "o": "Jindřichův Hradec",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Troubky-Zdislavice|—|Kroměříž|49.229|17.263#91h8l": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 9000000,
+   "v": 320,
+   "m": "Troubky",
+   "o": "Přerov",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nové Město na Moravě|—|Žďár nad Sázavou|49.565|16.070#23bc8": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 9800000,
+   "v": 343,
+   "m": "Blažíčkova",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Dolní Benešov|—|Opava|49.916|18.109#9j6dh": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 5799000,
+   "v": 200,
+   "m": "Záhumenní",
+   "o": "Žďár nad Sázavou",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Most|—|Most|50.499|13.635#9pgdk": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 1250000,
+   "v": 43,
+   "m": "Konstantina Biebla",
+   "o": "Most",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Broumov|—|Náchod|50.588|16.331#8ykh4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1700050,
+   "v": 58,
+   "m": "Na Pláni",
+   "o": "Klatovy",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vracov|—|Hodonín|48.971|17.207#924as": {
+   "od": "2026-11-22",
+   "videno": "2026-12-19",
+   "c": 6100000,
+   "v": 206,
+   "m": "Písečná",
+   "o": "Ústí nad Orlicí",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Okříšky|—|Třebíč|49.244|15.772#9lf2h": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 4500000,
+   "v": 150,
+   "m": "Tyršova",
+   "o": "Plzeň-sever",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Třebechovice pod Orebem|—|Hradec Králové|50.203|15.992#92z9r": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 2490000,
+   "v": 81,
+   "m": "Čsl. legií",
+   "o": "Benešov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Orlová|—|Karviná|49.840|18.434#8zzos": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2190000,
+   "v": 71,
+   "m": "Karla Dvořáčka",
+   "o": "Vyškov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Studénka|—|Nový Jičín|49.718|18.058#9rfxe": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 4980000,
+   "v": 160,
+   "m": "Na Vyhlídce",
+   "o": "Sokolov",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Hostivice|—|Praha-západ|50.080|14.261#9pgfg": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 390000,
+   "v": 12,
+   "m": "V Kněžívce",
+   "o": "Praha-západ",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Bruntál|—|Bruntál|49.986|17.467#9olfx": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2090000,
+   "v": 64,
+   "m": "K. H. Máchy",
+   "o": "Pardubice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chomutov|—|Chomutov|50.459|13.412#9qvu7": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 2390000,
+   "v": 69,
+   "m": "Kamenný vrch",
+   "o": "Česká Lípa",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kolín|—|Kolín|50.034|15.207#90t2k": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 635000,
+   "v": 18,
+   "m": "U Cihelny",
+   "o": "Jindřichův Hradec",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.654#lefh": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 248416,
+   "v": 7,
+   "m": "Malkovského",
+   "o": "Praha",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Chomutov|—|Chomutov|50.456|13.415#9pgcq": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 750000,
+   "v": 21,
+   "m": "Černovická",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Kralupy nad Vltavou|—|Mělník|50.244|14.316#prm6": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 700000,
+   "v": 19,
+   "m": "Vodárenská",
+   "o": "Uherské Hradiště",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Lišov|—|České Budějovice|49.015|14.609#92a14": {
+   "od": "2026-11-20",
+   "videno": "2026-12-19",
+   "c": 7390000,
+   "v": 200,
+   "m": "Lazna",
+   "o": "Příbram",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Most|—|Most|50.505|13.636#8zcua": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2590000,
+   "v": 68,
+   "m": "tř. Budovatelů",
+   "o": "Most",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Krnov|—|Bruntál|50.091|17.705#8ykeh": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2990000,
+   "v": 78,
+   "m": "Jesenická",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Milhostov|—|Cheb|50.162|12.447#i5dtzz": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 6500000,
+   "v": 168,
+   "m": "21232",
+   "o": "Cheb",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Krnov|—|Bruntál|50.085|17.707#9jggc": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 2800000,
+   "v": 72,
+   "m": "Opavská",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Senomaty|—|Rakovník|50.098|13.659#9ljaa": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 2950000,
+   "v": 74,
+   "m": "Malá Strana",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Jičín|—|Jičín|50.431|15.348#8v99h": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 23000000,
+   "v": 570,
+   "m": "Konecchlumského",
+   "o": "Praha",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Most|—|Most|50.507|13.634#8zzrf": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2399000,
+   "v": 58,
+   "m": "Obránců míru",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chodov|—|Domažlice|49.423|12.831#8w6kq": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2390000,
+   "v": 57,
+   "m": "Hlavní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Trhová Kamenice|—|Chrudim|49.789|15.820#qo00": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5250000,
+   "v": 124,
+   "m": "Hlinecká",
+   "o": "Brno-město",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Jindřichův Hradec|—|Jindřichův Hradec|49.149|15.002#9qy3z": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 3600000,
+   "v": 84,
+   "m": "Kosmonautů",
+   "o": "Jindřichův Hradec",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Stráž pod Ralskem|—|Česká Lípa|50.701|14.795#8zzm7": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2850000,
+   "v": 66,
+   "m": "Pionýrů",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hulín|—|Kroměříž|49.314|17.466#1za8a": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 1300000,
+   "v": 30,
+   "m": "Záhlinická",
+   "o": "Kroměříž",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Vejprty|—|Chomutov|50.490|13.028#9nvce": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 10890000,
+   "v": 250,
+   "m": "Dukelská",
+   "o": "Nový Jičín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Žamberk|—|Ústí nad Orlicí|50.082|16.470#9pwnf": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 3050000,
+   "v": 70,
+   "m": "Pionýrů",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Paskov|—|Frýdek-Místek|49.733|18.288#9t5wm": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5900000,
+   "v": 135,
+   "m": "Československých lesů",
+   "o": "Frýdek-Místek",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Kroměříž|—|Kroměříž|49.301|17.396#93018": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 3800000,
+   "v": 86,
+   "m": "Bartošova",
+   "o": "Brno-město",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ústí nad Orlicí|—|Ústí nad Orlicí|49.979|16.390#92vpc": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 3800000,
+   "v": 86,
+   "m": "Jilemnického",
+   "o": "Ústí nad Orlicí",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ústí nad Labem|—|Ústí nad Labem|50.654|14.038#9t5vm": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1950000,
+   "v": 43,
+   "m": "Přemyslovců",
+   "o": "Ústí nad Labem",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vlkava|—|Mladá Boleslav|50.267|14.963#926p5": {
+   "od": "2026-11-21",
+   "videno": "2026-12-19",
+   "c": 9500000,
+   "v": 208,
+   "m": "Boleslavská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Zdice|—|Beroun|49.910|13.980#9j9sy": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 6490000,
+   "v": 140,
+   "m": "Husova",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ledeč nad Sázavou|—|Havlíčkův Brod|49.691|15.275#91bk5": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 3900000,
+   "v": 84,
+   "m": "Julia Fučíka",
+   "o": "Kladno",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Karviná|—|Karviná|49.858|18.542#3de14": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 12900000,
+   "v": 277,
+   "m": "Masarykovo nám",
+   "o": "Jihlava",
+   "dr": "komerční objekt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.649#8zs9y": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 890000,
+   "v": 19,
+   "m": "Paťanka",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Vratimov|—|Ostrava-město|49.772|18.315#9nokm": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3750000,
+   "v": 80,
+   "m": "Strmá",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Samotišky|—|Olomouc|49.624|17.329#8zcwa": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5500000,
+   "v": 116,
+   "m": "Kopecká",
+   "o": "Olomouc",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Litvínov|—|Most|50.599|13.607#90pk2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1690000,
+   "v": 35,
+   "m": "Mostecká",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Jihlava|—|Jihlava|49.399|15.589#90p2g": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 17990000,
+   "v": 370,
+   "m": "Lidická kolonie",
+   "o": "Jihlava",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Třinec|—|Frýdek-Místek|49.679|18.676#92zc5": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 2690000,
+   "v": 55,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vsetín|—|Vsetín|49.342|17.992#90p2h": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 3600000,
+   "v": 73,
+   "m": "Luh",
+   "o": "Česká Lípa",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Horní Slavkov|—|Sokolov|50.141|12.813#9nyof": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 10000000,
+   "v": 200,
+   "m": "Ležnice",
+   "o": "Karlovy Vary",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Vsetín|—|Vsetín|49.341|17.991#8vjvx": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3650000,
+   "v": 73,
+   "m": "Bratří Hlaviců",
+   "o": "Vsetín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vrchlabí|—|Trutnov|50.627|15.611#92ze4": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 9900000,
+   "v": 194,
+   "m": "Za řekou",
+   "o": "Znojmo",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Týnec nad Sázavou|—|Benešov|49.838|14.591#20xj5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 23500000,
+   "v": 460,
+   "m": "Na Chmelnici",
+   "o": "Pardubice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.103|14.651#9olhi": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 975000,
+   "v": 19,
+   "m": "Bašteckého",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Kovářská|—|Chomutov|50.442|13.049#9m64q": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3100000,
+   "v": 60,
+   "m": "Sídliště",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Všestary|—|Praha-východ|49.951|14.691#hxycae": {
+   "od": "2026-11-21",
+   "videno": "2026-12-19",
+   "c": 12500000,
+   "v": 240,
+   "m": "Říčanská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Česká Třebová|—|Ústí nad Orlicí|49.902|16.442#9qy92": {
+   "od": "2026-11-12",
+   "videno": "2026-12-19",
+   "c": 3290000,
+   "v": 63,
+   "m": "Křib",
+   "o": "Žďár nad Sázavou",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Paskov|—|Frýdek-Místek|49.733|18.285#9lf2a": {
+   "od": "2026-11-29",
+   "videno": "2026-12-19",
+   "c": 4700000,
+   "v": 89,
+   "m": "Papírenská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vysoké nad Jizerou|—|Semily|50.681|15.404#3b4o0": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3190000,
+   "v": 60,
+   "m": "Dr. Karla Farského",
+   "o": "Semily",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Valašské Meziříčí|—|Vsetín|49.471|17.974#4q163": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 3950000,
+   "v": 74,
+   "m": "Havlíčkova",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostopovice|—|Brno-venkov|49.159|16.544#9mf8t": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7488000,
+   "v": 140,
+   "m": "U Dráhy",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Svitávka|—|Blansko|49.503|16.602#hisj7b": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7000000,
+   "v": 130,
+   "m": "Tyršova",
+   "o": "Plzeň-sever",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Velké Přítočno|—|Kladno|50.111|14.124#9q6iz": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 8490000,
+   "v": 157,
+   "m": "Vítězná",
+   "o": "Trutnov",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Bruntál|—|Bruntál|49.988|17.468#4q3t6": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2300000,
+   "v": 42,
+   "m": "Horní",
+   "o": "Semily",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chlumec nad Cidlinou|—|Hradec Králové|50.155|15.456#1bfhk": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 13900000,
+   "v": 253,
+   "m": "Klicperovo náměstí",
+   "o": "Hradec Králové",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Český Těšín|—|Karviná|49.741|18.627#90p1n": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7000000,
+   "v": 127,
+   "m": "Sokola",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Česká Lípa|—|Česká Lípa|50.683|14.538#9305l": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 3890000,
+   "v": 70,
+   "m": "Červeného kříže",
+   "o": "Česká Lípa",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Tanvald|—|Jablonec nad Nisou|50.737|15.299#1guyp": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2190000,
+   "v": 39,
+   "m": "Horská",
+   "o": "Semily",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Smečno|—|Kladno|50.188|14.035#hjm9px": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3215000,
+   "v": 57,
+   "m": "Krátká",
+   "o": "Žďár nad Sázavou",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Sokolov|—|Sokolov|50.186|12.637#9q3zf": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4190000,
+   "v": 74,
+   "m": "Karla Havlíčka Borovského",
+   "o": "Praha-východ",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Úpice|—|Trutnov|50.511|16.011#8yf8m": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3420000,
+   "v": 60,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.647#8w3be": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 800000,
+   "v": 14,
+   "m": "Modrého",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Úpice|—|Trutnov|50.517|16.020#8yf8n": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4410000,
+   "v": 77,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Třinec|—|Frýdek-Místek|49.681|18.676#5p97n": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3900000,
+   "v": 68,
+   "m": "kpt. Nálepky",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chodov|—|Domažlice|49.421|12.835#9sza9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 1380000,
+   "v": 24,
+   "m": "U Porcelánky",
+   "o": "Sokolov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chotěboř|—|Havlíčkův Brod|49.721|15.666#9m62v": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4150000,
+   "v": 72,
+   "m": "Na Chmelnici",
+   "o": "Pardubice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Most|—|Most|50.500|13.631#9pwki": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 2250000,
+   "v": 39,
+   "m": "Františka Malíka",
+   "o": "Most",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hulín|—|Kroměříž|49.319|17.468#9oqz3": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 5100000,
+   "v": 88,
+   "m": "nám. Míru",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Strakonice|—|Strakonice|49.265|13.902#4sfs4": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3250000,
+   "v": 56,
+   "m": "Sídliště 1. máje",
+   "o": "Vsetín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Dvůr Králové nad Labem|—|Trutnov|50.435|15.815#9mei4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2190999,
+   "v": 37,
+   "m": "Spojených národů",
+   "o": "Trutnov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Přerov|—|Přerov|49.456|17.454#2o0qv": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3590000,
+   "v": 60,
+   "m": "Petřivalského",
+   "o": "Přerov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Náměšť nad Oslavou|—|Třebíč|49.213|16.163#19z4z": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 6700000,
+   "v": 108,
+   "m": "Husova",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Prostějov|—|Prostějov|49.467|17.106#269bh": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3290000,
+   "v": 53,
+   "m": "Šárka",
+   "o": "Tachov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Františkovy Lázně|—|Cheb|50.124|12.353#91hkd": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 10200000,
+   "v": 164,
+   "m": "Budovatelská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Přibyslav|—|Havlíčkův Brod|49.579|15.740#9qvj9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3700000,
+   "v": 59,
+   "m": "Pecháčkova",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Neratovice|—|Mělník|50.263|14.520#22cva": {
+   "od": "2026-11-09",
+   "videno": "2026-12-19",
+   "c": 20500000,
+   "v": 326,
+   "m": "U Rozvodny",
+   "o": "Chrudim",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ledeč nad Sázavou|—|Havlíčkův Brod|49.698|15.277#2q735": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2290000,
+   "v": 36,
+   "m": "Marie Majerové",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.976|14.477#9q8sh": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5290000,
+   "v": 83,
+   "m": "Pražská tř",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Krnov|—|Bruntál|50.086|17.705#9qs5l": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 2550000,
+   "v": 40,
+   "m": "B. Němcové",
+   "o": "Brno-venkov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Valašské Meziříčí|—|Vsetín|49.474|17.968#9q6h4": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 12300000,
+   "v": 192,
+   "m": "A. Špetíka",
+   "o": "Vsetín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.832|18.293#9j6di": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3400000,
+   "v": 53,
+   "m": "Hlavní třída",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Studénka|—|Nový Jičín|49.710|18.058#21pep": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 12900000,
+   "v": 200,
+   "m": "Na Trávníkách",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Ústí nad Labem|—|Ústí nad Labem|50.656|14.034#92vpd": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 3499000,
+   "v": 54,
+   "m": "Mezidomí",
+   "o": "Ústí nad Labem",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rychnov nad Kněžnou|—|Rychnov nad Kněžnou|50.168|16.274#rjc4": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 12000000,
+   "v": 184,
+   "m": "Zbuzany",
+   "o": "Rychnov nad Kněžnou",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Týn nad Vltavou|—|České Budějovice|49.218|14.423#8zd0m": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3750000,
+   "v": 57,
+   "m": "Malostranská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Karlovy Vary|—|Karlovy Vary|50.230|12.865#i20ln6": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 7000000,
+   "v": 106,
+   "m": "Zámecký vrch",
+   "o": "Karlovy Vary",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Františkovy Lázně|—|Cheb|50.127|12.344#92z8u": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4900000,
+   "v": 74,
+   "m": "Táborská",
+   "o": "Cheb",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Tábor|—|Tábor|49.408|14.654#1dorq": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 4590000,
+   "v": 69,
+   "m": "Československé armády",
+   "o": "Litoměřice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hodonín|—|Hodonín|48.854|17.123#9t2rv": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3750000,
+   "v": 56,
+   "m": "I. Olbrachta",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Bruntál|—|Bruntál|49.992|17.471#91f4f": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 7390000,
+   "v": 110,
+   "m": "Husova",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Prostějov|—|Prostějov|49.472|17.106#91cea": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 3707300,
+   "v": 55,
+   "m": "sídliště Svobody",
+   "o": "Prostějov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Neratovice|—|Mělník|50.265|14.520#9p8x2": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 4990000,
+   "v": 74,
+   "m": "Za Jednotou",
+   "o": "Znojmo",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hrádek nad Nisou|—|Liberec|50.854|14.847#hzs5a2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3980000,
+   "v": 59,
+   "m": "Starý Dvůr",
+   "o": "Chrudim",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Krnov|—|Bruntál|50.087|17.706#8z9nw": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1699000,
+   "v": 25,
+   "m": "SPC H",
+   "o": "Bruntál",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.645#5gacq": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3280000,
+   "v": 48,
+   "m": "Arnošta Valenty",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.110|14.654#93slg": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 820000,
+   "v": 12,
+   "m": "Skuteckého",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Frýdek-Místek|—|Frýdek-Místek|49.682|18.348#qsaz": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3420000,
+   "v": 50,
+   "m": "Frýdek",
+   "o": "Frýdek-Místek",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Zlín|—|Zlín|49.224|17.666#2lqko": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4590000,
+   "v": 67,
+   "m": "Padělky VI",
+   "o": "Zlín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rožnov pod Radhoštěm|—|Vsetín|49.457|18.147#9nvc2": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5490000,
+   "v": 80,
+   "m": "Kulturní",
+   "o": "Žďár nad Sázavou",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rokycany|—|Rokycany|49.739|13.594#8w137": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5700000,
+   "v": 83,
+   "m": "Václava Nového",
+   "o": "Rokycany",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kladno|—|Kladno|50.148|14.101#i201jv": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7200000,
+   "v": 104,
+   "m": "kpt. Jaroše",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Svinařov|—|Kladno|50.179|14.046#8z9nu": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5990000,
+   "v": 86,
+   "m": "Za Villou",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Žacléř|—|Trutnov|50.662|15.906#9rjag": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4190000,
+   "v": 60,
+   "m": "J. A. Komenského",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Svinařov|—|Kladno|50.180|14.047#8z6yv": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3990000,
+   "v": 57,
+   "m": "Za Villou",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kroměříž|—|Kroměříž|49.297|17.399#926rx": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5400000,
+   "v": 77,
+   "m": "Štursova",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Jevany|—|Praha-východ|49.969|14.811#9q8vj": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 10990000,
+   "v": 155,
+   "m": "Na Dubince",
+   "o": "Praha-východ",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Louny|—|Louny|50.356|13.792#90ozt": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3690000,
+   "v": 52,
+   "m": "Tyršovo nám",
+   "o": "Praha-západ",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Zlín|—|Zlín|49.230|17.663#9lguf": {
+   "od": "2026-11-14",
+   "videno": "2026-12-19",
+   "c": 2870000,
+   "v": 40,
+   "m": "Podvesná X",
+   "o": "Zlín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Příbram|—|Příbram|49.687|14.005#9oop0": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 4390000,
+   "v": 61,
+   "m": "Bratří Čapků",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.970|14.477#hfgw72": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 97,
+   "m": "Žižkova tř",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Choceň|—|Ústí nad Orlicí|50.006|16.224#9nykr": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4199000,
+   "v": 58,
+   "m": "Ostrovní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.839|18.291#8y9np": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3990000,
+   "v": 55,
+   "m": "Mjr. Nováka",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.971|14.479#9m62r": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 5090000,
+   "v": 69,
+   "m": "N. Frýda",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.591|17.247#9pwof": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 7200000,
+   "v": 97,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Lysá nad Labem|—|Nymburk|50.198|14.834#25ksi": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 17900000,
+   "v": 240,
+   "m": "Na Homolce",
+   "o": "Nymburk",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Jince|—|Příbram|49.786|13.980#nmxt": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4190000,
+   "v": 56,
+   "m": "Jana Žižky",
+   "o": "Příbram",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rožnov pod Radhoštěm|—|Vsetín|49.455|18.147#92v9p": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 4190000,
+   "v": 55,
+   "m": "Moravská",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Nové Město nad Metují|—|Náchod|50.348|16.147#8w6mf": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3200000,
+   "v": 42,
+   "m": "Malecí",
+   "o": "Náchod",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.834|18.289#20l60f": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 2900000,
+   "v": 38,
+   "m": "Gen. Hrušky",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Lom|—|Strakonice|49.423|13.984#8w4yt": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 9990000,
+   "v": 130,
+   "m": "Moritze Bauera",
+   "o": "Most",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Zábřeh|—|Šumperk|49.886|16.869#9qvpk": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3400000,
+   "v": 44,
+   "m": "Severovýchod",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.646#3f09z": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3799000,
+   "v": 49,
+   "m": "Arnošta Valenty",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Jesenická|—|Praha|49.978|14.570#20l0a7": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 17900000,
+   "v": 230,
+   "m": "Zlatníky",
+   "o": "Opava",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Hradec Králové|—|Hradec Králové|50.206|15.839#91eyp": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 6400000,
+   "v": 82,
+   "m": "Chelčického",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.597|17.253#8ykcr": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5790000,
+   "v": 74,
+   "m": "Heyrovského",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.981|14.472#9mdjc": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5100000,
+   "v": 65,
+   "m": "Lidická třída",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Prostějov|—|Prostějov|49.468|17.116#90p1q": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3850000,
+   "v": 49,
+   "m": "Kpt. O. Jaroše",
+   "o": "Prostějov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Jihlava|—|Jihlava|49.391|15.594#9rqsq": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3790000,
+   "v": 48,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Mohelnice|—|Šumperk|49.774|16.915#263hh": {
+   "od": "2026-11-20",
+   "videno": "2026-12-19",
+   "c": 3560000,
+   "v": 45,
+   "m": "Na Příkopech",
+   "o": "Chrudim",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.652#8w0yq": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 1187000,
+   "v": 15,
+   "m": "Předvoje",
+   "o": "Praha",
+   "dr": "garáž",
+   "t": "sale"
+  },
+  "Liberec|—|Liberec|50.765|15.055#93sgy": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 9500000,
+   "v": 120,
+   "m": "8. března",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rožnov pod Radhoštěm|—|Vsetín|49.455|18.138#9onxp": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5890000,
+   "v": 74,
+   "m": "Dubková",
+   "o": "Vsetín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Prostějov|—|Prostějov|49.466|17.117#9pwhy": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 4799000,
+   "v": 60,
+   "m": "sídl. E. Beneše",
+   "o": "Prostějov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vlašim|—|Benešov|49.706|14.896#8y9hh": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5840000,
+   "v": 73,
+   "m": "Vítězslava Hálka",
+   "o": "Benešov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.975|14.474#9me75": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5290000,
+   "v": 66,
+   "m": "J. Opletala",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Karlovy Vary|—|Karlovy Vary|50.237|12.868#93shs": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 5950000,
+   "v": 74,
+   "m": "Závodu míru",
+   "o": "Karlovy Vary",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hradec Králové|—|Hradec Králové|50.214|15.831#25bk7": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4990000,
+   "v": 62,
+   "m": "Pražská třída",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Čelákovice|—|Praha-východ|50.157|14.754#khlt": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 13990000,
+   "v": 173,
+   "m": "Dobrovského",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Plzeň|—|Plzeň-město|49.742|13.376#8zcum": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5490000,
+   "v": 67,
+   "m": "Dobrovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Příbram|—|Příbram|49.685|14.012#9medm": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 4200000,
+   "v": 51,
+   "m": "S. K. Neumanna",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Chrustenice|—|Beroun|50.006|14.154#8zzu7": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 18999999,
+   "v": 229,
+   "m": "U Mlýna",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Bašť|—|Praha-východ|50.201|14.476#hzqgnr": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 18700000,
+   "v": 225,
+   "m": "Na Libovínek",
+   "o": "Praha-východ",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Trubín|—|Beroun|49.948|14.005#8w544": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 27000000,
+   "v": 324,
+   "m": "Za Úvozem",
+   "o": "Zlín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Strakonice|—|Strakonice|49.259|13.905#8w3c5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3190000,
+   "v": 38,
+   "m": "Dukelská",
+   "o": "Nový Jičín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Lysá nad Labem|—|Nymburk|50.203|14.836#9m57r": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 6300000,
+   "v": 75,
+   "m": "Topolová",
+   "o": "Praha-západ",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Litomyšl|—|Svitavy|49.868|16.307#20l074": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 83,
+   "m": "Dukelská",
+   "o": "Nový Jičín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Mladá Boleslav|—|Mladá Boleslav|50.416|14.909#9033d": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4550000,
+   "v": 54,
+   "m": "třída T. G. Masaryka",
+   "o": "Mladá Boleslav",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Svinařov|—|Kladno|50.176|14.052#8z6zq": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3290000,
+   "v": 39,
+   "m": "Za Villou",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Boskovice|—|Blansko|49.482|16.665#3e3fo": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6499000,
+   "v": 77,
+   "m": "Kapitána Jaroše",
+   "o": "Plzeň-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vysoký Újezd|—|Benešov|49.815|14.474#hjil2p": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 28980000,
+   "v": 340,
+   "m": "U Rybníčka",
+   "o": "České Budějovice",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Boskovice|—|Blansko|49.488|16.660#3e3fq": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4699000,
+   "v": 55,
+   "m": "Kapitána Jaroše",
+   "o": "Plzeň-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Křemže|—|Český Krumlov|48.904|14.299#2namb": {
+   "od": "2026-11-14",
+   "videno": "2026-12-19",
+   "c": 9999000,
+   "v": 117,
+   "m": "Pod Kopcem",
+   "o": "Jihlava",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.970|14.472#2ltyj": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 8290000,
+   "v": 97,
+   "m": "Mikuláše z Husi",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.841|18.298#5gu17": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3250000,
+   "v": 38,
+   "m": "Josefa Brabce",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Frýdek-Místek|—|Frýdek-Místek|49.692|18.350#92z7u": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 12900000,
+   "v": 150,
+   "m": "Frýdek",
+   "o": "Frýdek-Místek",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Český Brod|—|Kolín|50.076|14.866#201sw": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 13600000,
+   "v": 158,
+   "m": "Skřivanská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Braňany|—|Most|50.544|13.699#2ooao": {
+   "od": "2026-11-12",
+   "videno": "2026-12-19",
+   "c": 13800000,
+   "v": 160,
+   "m": "Mostecká",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Vysoký Újezd|—|Benešov|49.809|14.475#8zzrj": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8690000,
+   "v": 99,
+   "m": "K Silu",
+   "o": "Plzeň-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.830|18.288#8vetg": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5555000,
+   "v": 63,
+   "m": "Evžena Rošického",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Strakonice|—|Strakonice|49.262|13.907#90sb2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3090000,
+   "v": 35,
+   "m": "Dukelská",
+   "o": "Nový Jičín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Liberec|—|Liberec|50.771|15.064#9qs5d": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 10750000,
+   "v": 121,
+   "m": "Tyršův vrch",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Kroměříž|—|Kroměříž|49.295|17.387#9quwf": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 3200000,
+   "v": 36,
+   "m": "Spáčilova",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Ostrava|—|Ostrava-město|49.830|18.288#9or1e": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 2950000,
+   "v": 33,
+   "m": "30. dubna",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Stochov|—|Kladno|50.145|13.966#oyzl": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4690000,
+   "v": 52,
+   "m": "S. K. Neumanna",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vyškov|—|Vyškov|49.283|16.994#9mf71": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 5900000,
+   "v": 65,
+   "m": "Palánek",
+   "o": "Hodonín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Červený Újezd|—|Benešov|49.556|14.604#90oqy": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 15500000,
+   "v": 170,
+   "m": "Na Vyhlídce",
+   "o": "Sokolov",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Vrchlabí|—|Trutnov|50.626|15.614#hgo9bl": {
+   "od": "2026-11-17",
+   "videno": "2026-12-19",
+   "c": 7300000,
+   "v": 80,
+   "m": "Horská",
+   "o": "Semily",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kosmonosy|—|Mladá Boleslav|50.444|14.926#8zcy5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4150000,
+   "v": 45,
+   "m": "Jizerská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Čelákovice|—|Praha-východ|50.157|14.747#8y8sm": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4820800,
+   "v": 52,
+   "m": "Spojovací",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rožnov pod Radhoštěm|—|Vsetín|49.458|18.143#rgo4": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 2800000,
+   "v": 30,
+   "m": "Meziříčská",
+   "o": "Žďár nad Sázavou",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Břeclav|—|Břeclav|48.764|16.884#91bkx": {
+   "od": "2026-11-29",
+   "videno": "2026-12-19",
+   "c": 3290000,
+   "v": 35,
+   "m": "sídl. Dukelských hrdinů",
+   "o": "Břeclav",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kolín|—|Kolín|50.024|15.197#8zyzx": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6190000,
+   "v": 65,
+   "m": "Funkeho",
+   "o": "Kolín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Boskovice|—|Blansko|49.485|16.662#8zyzv": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4150000,
+   "v": 43,
+   "m": "Kapitána Jaroše",
+   "o": "Plzeň-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Prostějov|—|Prostějov|49.470|17.113#obd2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4260000,
+   "v": 44,
+   "m": "Belgická",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.596|17.247#8yf7s": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5650000,
+   "v": 58,
+   "m": "Štítného",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Sázava|—|Benešov|49.875|14.898#8w6n4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8691000,
+   "v": 89,
+   "m": "Slunečná",
+   "o": "Česká Lípa",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Pardubice|—|Pardubice|50.039|15.783#93pak": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5290000,
+   "v": 54,
+   "m": "Jana Zajíce",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Český Brod|—|Kolín|50.072|14.856#8vb0i": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 12990000,
+   "v": 132,
+   "m": "Palackého",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nymburk|—|Nymburk|50.180|15.043#90t1l": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3650000,
+   "v": 37,
+   "m": "Vítkovická",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Nymburk|—|Nymburk|50.190|15.036#9pd73": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5200000,
+   "v": 52,
+   "m": "Palackého třída",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kladno|—|Kladno|50.152|14.102#931t2": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 6900000,
+   "v": 69,
+   "m": "Vít. Nezvala",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Lysá nad Labem|—|Nymburk|50.197|14.837#92zbd": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 13800000,
+   "v": 138,
+   "m": "Okrsek",
+   "o": "Nymburk",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nymburk|—|Nymburk|50.184|15.037#8yf8h": {
+   "od": "2026-11-28",
+   "videno": "2026-12-19",
+   "c": 6549000,
+   "v": 65,
+   "m": "Soudní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Liberec|—|Liberec|50.767|15.060#2ltoi": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5750000,
+   "v": 57,
+   "m": "28. října",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Králův Dvůr|—|Beroun|49.948|14.044#9j78h": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 7290000,
+   "v": 72,
+   "m": "Na Horizontu",
+   "o": "Beroun",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vysoký Újezd|—|Benešov|49.816|14.471#9t2qq": {
+   "od": "2026-11-15",
+   "videno": "2026-12-19",
+   "c": 14900000,
+   "v": 147,
+   "m": "K Březné",
+   "o": "Beroun",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Tursko|—|Praha-západ|50.189|14.324#hxq4og": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 13990000,
+   "v": 137,
+   "m": "Na Výsluní",
+   "o": "Bruntál",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Nová Ves pod Pleší|—|Příbram|49.830|14.256#mrwj": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 11990000,
+   "v": 117,
+   "m": "V Aleji",
+   "o": "Beroun",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Hodonín|—|Hodonín|48.858|17.118#8w6n5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5250000,
+   "v": 51,
+   "m": "Kaskády",
+   "o": "Hodonín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Uherské Hradiště|—|Uherské Hradiště|49.069|17.461#9q8ti": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5560000,
+   "v": 54,
+   "m": "Stará Tenice",
+   "o": "Uherské Hradiště",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.594|17.249#2nwpa": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6390000,
+   "v": 62,
+   "m": "tř. Kosmonautů",
+   "o": "Olomouc",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.193|14.667#9pc8z": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 14990000,
+   "v": 145,
+   "m": "U Hrušky",
+   "o": "Jindřichův Hradec",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Český Brod|—|Kolín|50.075|14.856#9nyni": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 67,
+   "m": "Na Cihelně",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hradec Králové|—|Hradec Králové|50.206|15.827#8zs4h": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 3675000,
+   "v": 35,
+   "m": "Jana Masaryka",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.186|14.660#9p8ud": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7990000,
+   "v": 76,
+   "m": "V Olšinkách",
+   "o": "Nymburk",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Dobříš|—|Příbram|49.785|14.165#8y8v4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5890000,
+   "v": 56,
+   "m": "Březová",
+   "o": "Beroun",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Libušín|—|Kladno|50.172|14.055#93mz0": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 15990000,
+   "v": 152,
+   "m": "Zdeňka Hermana",
+   "o": "Kladno",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.110|14.651#8ykh2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7995000,
+   "v": 75,
+   "m": "Rakovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Poděbrady|—|Nymburk|50.140|15.120#8w4yr": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7499000,
+   "v": 70,
+   "m": "Hakenova",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Dobříš|—|Příbram|49.777|14.169#9rmg0": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7990000,
+   "v": 73,
+   "m": "Na Čihadlech",
+   "o": "Třebíč",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Vysoký Újezd|—|Benešov|49.818|14.471#8zzrh": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4990000,
+   "v": 45,
+   "m": "K Silu",
+   "o": "Plzeň-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kyšice|—|Kladno|50.089|14.108#8vd6o": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8900000,
+   "v": 80,
+   "m": "Karlovarská",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Kostelec u Křížků|—|Praha-východ|49.904|14.562#92z8s": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 16890000,
+   "v": 151,
+   "m": "10113",
+   "o": "Praha-západ",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Dobříš|—|Příbram|49.786|14.165#25lmt": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 14299000,
+   "v": 127,
+   "m": "Na Větrově",
+   "o": "Jihlava",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Šestajovice|—|Praha-východ|50.109|14.675#hivfmh": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 16900000,
+   "v": 150,
+   "m": "U Váhy",
+   "o": "Jičín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Hradec Králové|—|Hradec Králové|50.206|15.832#91f1e": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 7800000,
+   "v": 69,
+   "m": "Československé armády",
+   "o": "Hradec Králové",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Svoboda nad Úpou|—|Trutnov|50.629|15.813#9t2rs": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5899000,
+   "v": 52,
+   "m": "Úpská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.645#i3hyda": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8650000,
+   "v": 76,
+   "m": "Stříbrského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Poděbrady|—|Nymburk|50.137|15.120#9mdj6": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7199000,
+   "v": 63,
+   "m": "Moučná",
+   "o": "Nymburk",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kralupy nad Vltavou|—|Mělník|50.237|14.312#8z9ns": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4500000,
+   "v": 39,
+   "m": "sídl. Hůrka",
+   "o": "Mělník",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.655#2n7c8": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 7750000,
+   "v": 67,
+   "m": "Plukovníka Mráze",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Rudná|—|Praha-západ|50.032|14.236#2tdzj": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 8700000,
+   "v": 75,
+   "m": "Havlíčkovo nám",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "České Budějovice|—|České Budějovice|48.974|14.474#91blz": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 3600000,
+   "v": 31,
+   "m": "J. Bendy",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Dobřejovice|—|Praha-východ|49.988|14.574#929zh": {
+   "od": "2026-11-20",
+   "videno": "2026-12-19",
+   "c": 24900000,
+   "v": 213,
+   "m": "Vačkářova",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Pardubice|—|Pardubice|50.043|15.782#3kash": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 7300000,
+   "v": 62,
+   "m": "Jana Hrubého",
+   "o": "Pardubice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brno|—|Brno-město|49.191|16.606#91f0t": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 9190000,
+   "v": 78,
+   "m": "Špitálka",
+   "o": "Olomouc",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.648#9jgg8": {
+   "od": "2026-11-29",
+   "videno": "2026-12-19",
+   "c": 9570000,
+   "v": 81,
+   "m": "Borovanského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kladno|—|Kladno|50.141|14.109#4q4jx": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5680000,
+   "v": 48,
+   "m": "Václava Rabase",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brno|—|Brno-město|49.192|16.617#92a08": {
+   "od": "2026-11-20",
+   "videno": "2026-12-19",
+   "c": 10680000,
+   "v": 90,
+   "m": "Koliště",
+   "o": "Děčín",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.652#9024s": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 10490000,
+   "v": 88,
+   "m": "Zrzavého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Prštice|—|Brno-venkov|49.116|16.470#9q6h9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 17890000,
+   "v": 150,
+   "m": "Jánská",
+   "o": "Děčín",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Kněževes|—|Žďár nad Sázavou|49.453|15.986#i2n5xv": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 12990000,
+   "v": 108,
+   "m": "Ke Stáčišti",
+   "o": "Praha-západ",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.115|14.649#8w6m8": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 9200000,
+   "v": 76,
+   "m": "Tunelářů",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Přezletice|—|Praha-východ|50.169|14.571#92vr4": {
+   "od": "2026-11-25",
+   "videno": "2026-12-19",
+   "c": 9990000,
+   "v": 82,
+   "m": "Pod Zahrady",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.108|14.655#8y9k0": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5500000,
+   "v": 45,
+   "m": "Brodského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.652#91ezu": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6724000,
+   "v": 55,
+   "m": "Františka Jansy",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Lysá nad Labem|—|Nymburk|50.207|14.828#8vcp9": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8198000,
+   "v": 67,
+   "m": "Vichrova",
+   "o": "Nymburk",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brno|—|Brno-město|49.197|16.615#9m63x": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 4050000,
+   "v": 33,
+   "m": "Cejl",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.103|14.653#9q6jy": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 10690000,
+   "v": 87,
+   "m": "Makovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Statenice|—|Praha-západ|50.137|14.314#25bk9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7700000,
+   "v": 62,
+   "m": "Skalní",
+   "o": "Česká Lípa",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.654#9m63l": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 11950000,
+   "v": 96,
+   "m": "Václava Trojana",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.103|14.645#90t1h": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4985000,
+   "v": 40,
+   "m": "Bohuslava Martinů",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kladno|—|Kladno|50.150|14.101#8y8sn": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5990000,
+   "v": 48,
+   "m": "Vojtěcha Lanny",
+   "o": "Kladno",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.188|14.665#9pwjr": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 5999000,
+   "v": 48,
+   "m": "Zápská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.593|17.251#20l53b": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 10800000,
+   "v": 85,
+   "m": "Camilla Sitteho",
+   "o": "Olomouc",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.110|14.649#229pc": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 13600000,
+   "v": 106,
+   "m": "Škrábkových",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Železná Ruda|—|Klatovy|49.140|13.232#90rcz": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 3995000,
+   "v": 31,
+   "m": "1. máje",
+   "o": "Ostrava-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hostivice|—|Praha-západ|50.076|14.256#2q7xq": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 15990000,
+   "v": 124,
+   "m": "V Brance",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.645#9j7hr": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 10990000,
+   "v": 85,
+   "m": "Malkovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Pardubice|—|Pardubice|50.035|15.782#9lf7z": {
+   "od": "2026-11-16",
+   "videno": "2026-12-19",
+   "c": 3750000,
+   "v": 29,
+   "m": "Družby",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Šestajovice|—|Praha-východ|50.103|14.680#9m62s": {
+   "od": "2026-11-17",
+   "videno": "2026-12-19",
+   "c": 8290000,
+   "v": 64,
+   "m": "Trojmezní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.651#9oopb": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7000000,
+   "v": 54,
+   "m": "Mikšovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.108|14.654#8vjt1": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6485000,
+   "v": 50,
+   "m": "Mladých Běchovic",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.653#93smj": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 9741200,
+   "v": 75,
+   "m": "Pražského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.654#8y8rr": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 6235000,
+   "v": 48,
+   "m": "Přátelství",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Úhonice|—|Praha-západ|50.047|14.191#9m57p": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 13199000,
+   "v": 100,
+   "m": "Slunečná",
+   "o": "Česká Lípa",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Kněževes|—|Žďár nad Sázavou|49.453|15.979#i2n5xx": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 14016000,
+   "v": 105,
+   "m": "Ke Stáčišti",
+   "o": "Praha-západ",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Modřice|—|Brno-venkov|49.123|16.619#1belj": {
+   "od": "2026-11-24",
+   "videno": "2026-12-19",
+   "c": 8490000,
+   "v": 63,
+   "m": "Masarykova",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.644#9m5ze": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 8899000,
+   "v": 66,
+   "m": "Levského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.646#o7b5": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 7295000,
+   "v": 54,
+   "m": "Rackova zahrada",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.651#3fmqt": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 9500000,
+   "v": 70,
+   "m": "Lohniského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.653#8zcx4": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8700000,
+   "v": 64,
+   "m": "Zálesí",
+   "o": "Znojmo",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Karlovy Vary|—|Karlovy Vary|50.230|12.871#93mxa": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 8600000,
+   "v": 63,
+   "m": "Zámecký vrch",
+   "o": "Karlovy Vary",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Úhonice|—|Praha-západ|50.048|14.189#93008": {
+   "od": "2026-11-23",
+   "videno": "2026-12-19",
+   "c": 15300000,
+   "v": 110,
+   "m": "Na Kbeli",
+   "o": "Praha-západ",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.649#8y8ud": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 22000000,
+   "v": 158,
+   "m": "Mikanových",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Hostivice|—|Praha-západ|50.085|14.262#9pweg": {
+   "od": "2026-11-12",
+   "videno": "2026-12-19",
+   "c": 5990000,
+   "v": 43,
+   "m": "Žitná",
+   "o": "Prachatice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kralupy nad Vltavou|—|Mělník|50.238|14.311#924aw": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 5303870,
+   "v": 38,
+   "m": "Nádražní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.654#4p5jc": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 7390000,
+   "v": 52,
+   "m": "Václava Trojana",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Klecany|—|Praha-východ|50.175|14.408#8yfjg": {
+   "od": "2026-11-28",
+   "videno": "2026-12-19",
+   "c": 8590000,
+   "v": 60,
+   "m": "Konečná",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.648#hzv0k1": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 18755000,
+   "v": 131,
+   "m": "Československého exilu",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.652#41eit": {
+   "od": "2026-11-21",
+   "videno": "2026-12-19",
+   "c": 12860000,
+   "v": 88,
+   "m": "Spojovací",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.646#9t2iy": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7750000,
+   "v": 53,
+   "m": "Žateckých",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.648#hxz8ah": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 21500000,
+   "v": 147,
+   "m": "Mladých Běchovic",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.110|14.650#91ez3": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8290000,
+   "v": 56,
+   "m": "Františka Jansy",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hostivice|—|Praha-západ|50.081|14.262#9quvi": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 4150000,
+   "v": 28,
+   "m": "Za Mlýnem",
+   "o": "Znojmo",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brno|—|Brno-město|49.194|16.605#2pjds": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 47,
+   "m": "Chvalovka",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.646#9qy5q": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 6000000,
+   "v": 40,
+   "m": "Makovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brno|—|Brno-město|49.193|16.608#9onol": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 11490000,
+   "v": 76,
+   "m": "Majdalenky",
+   "o": "Brno-město",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.655#9qy33": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5899000,
+   "v": 39,
+   "m": "Zálesí",
+   "o": "Znojmo",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Olomouc|—|Olomouc|49.588|17.249#9qvj5": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 3790000,
+   "v": 25,
+   "m": "Kavaleristů",
+   "o": "Olomouc",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Kralupy nad Vltavou|—|Mělník|50.237|14.305#9rilg": {
+   "od": "2026-11-27",
+   "videno": "2026-12-19",
+   "c": 5890000,
+   "v": 38,
+   "m": "Nádražní",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.103|14.655#2nbpn": {
+   "od": "2026-11-13",
+   "videno": "2026-12-19",
+   "c": 11670000,
+   "v": 75,
+   "m": "Hradeckých",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.108|14.655#9nw5q": {
+   "od": "2026-11-26",
+   "videno": "2026-12-19",
+   "c": 8250000,
+   "v": 53,
+   "m": "Makovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.648#924dl": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7550000,
+   "v": 48,
+   "m": "Bratří Venclíků",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.655#2pjc1": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 9100000,
+   "v": 57,
+   "m": "Moravcových",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Brandýs nad Labem-Stará Boleslav|—|Praha-východ|50.187|14.670#263c9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5790000,
+   "v": 36,
+   "m": "U Ctěnického Potoka",
+   "o": "Praha-východ",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Mukařov|—|Mladá Boleslav|50.563|14.926#2vret": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 14990000,
+   "v": 93,
+   "m": "Chrpová",
+   "o": "Praha",
+   "dr": "dům",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.108|14.654#268g9": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7100000,
+   "v": 44,
+   "m": "Majerského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.646#9t2ul": {
+   "od": "2026-11-21",
+   "videno": "2026-12-19",
+   "c": 8599999,
+   "v": 53,
+   "m": "José Martího",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Modřice|—|Brno-venkov|49.134|16.619#8vaw5": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 4249000,
+   "v": 26,
+   "m": "Husova",
+   "o": "České Budějovice",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.648#9t1mt": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 10490000,
+   "v": 64,
+   "m": "Mattioliho",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.114|14.645#263eo": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 5250000,
+   "v": 32,
+   "m": "Levského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.647#1ze6l": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6290000,
+   "v": 38,
+   "m": "28. pluku",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.654#e4zake": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 10790000,
+   "v": 65,
+   "m": "Kurta Konráda",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.649#926ue": {
+   "od": "2026-11-21",
+   "videno": "2026-12-19",
+   "c": 12960000,
+   "v": 78,
+   "m": "Nepomuckých",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.647#1c5ka": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 14999900,
+   "v": 90,
+   "m": "Komunardů",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Šlapanice|—|Brno-venkov|49.167|16.725#8vk1b": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7000000,
+   "v": 42,
+   "m": "Brněnská Pole",
+   "o": "Brno-venkov",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.646#91ia3": {
+   "od": "2026-12-19",
+   "videno": "2026-12-19",
+   "c": 5700000,
+   "v": 34,
+   "m": "Miroslava Hajna",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.651#9olgt": {
+   "od": "2026-11-18",
+   "videno": "2026-12-19",
+   "c": 7390000,
+   "v": 44,
+   "m": "Ciolkovského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.654#8zs92": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 8100000,
+   "v": 48,
+   "m": "Jindřicha Bubeníčka",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.111|14.645#3yzjj": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7200000,
+   "v": 42,
+   "m": "Pavla Beneše",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.651#90p2f": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6700000,
+   "v": 39,
+   "m": "Dačického",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Jinočany|—|Praha-západ|50.037|14.267#90pu2": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 7390000,
+   "v": 42,
+   "m": "Dvořákova",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.106|14.651#8w3bb": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5490000,
+   "v": 31,
+   "m": "Petra Rezka",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.107|14.654#8y8qr": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 5590000,
+   "v": 31,
+   "m": "Družstevní ochoz",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.651#9rmp7": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 7490000,
+   "v": 40,
+   "m": "Československého exilu",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.103|14.646#9241x": {
+   "od": "2026-11-22",
+   "videno": "2026-12-19",
+   "c": 6190000,
+   "v": 33,
+   "m": "Arnošta Staňka",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Hostivice|—|Praha-západ|50.084|14.253#9j9s2": {
+   "od": "2026-11-11",
+   "videno": "2026-12-19",
+   "c": 9000000,
+   "v": 47,
+   "m": "Cihlářská",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.645#4z297": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 6380000,
+   "v": 31,
+   "m": "Vodňanského",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.104|14.647#9qvpn": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 6470000,
+   "v": 31,
+   "m": "Lysolajské údolí",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.645#8w4w0": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 6990000,
+   "v": 33,
+   "m": "Arnošta Staňka",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.113|14.644#9nv9o": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 18490000,
+   "v": 84,
+   "m": "Moravcových",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.105|14.650#5hj8k": {
+   "od": "2026-11-10",
+   "videno": "2026-12-19",
+   "c": 13160000,
+   "v": 56,
+   "m": "Tolstého",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.112|14.644#hxz8d2": {
+   "od": "2026-11-07",
+   "videno": "2026-12-19",
+   "c": 10750000,
+   "v": 43,
+   "m": "28. pluku",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
+  },
+  "Praha|—|Praha|50.108|14.645#926su": {
+   "od": "2026-12-18",
+   "videno": "2026-12-19",
+   "c": 18990000,
+   "v": 60,
+   "m": "Úvoz",
+   "o": "Praha",
+   "dr": "byt",
+   "t": "sale"
   }
  }
 }
