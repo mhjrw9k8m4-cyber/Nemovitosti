@@ -3668,15 +3668,35 @@ export function mistoZBezrealitky(adresa, uri) {
      Proto se ulice pozná i tehdy, když adresa inzerátu končí
      dvojicí „ulice-město" z téže adresy. */
   let uliceZDvojice = false;
+  let obecZDvojice = null;
   if (!uliceZeSoPou) {
     for (let i = 1; i < casti.length && !uliceZDvojice; i++) {
       const dalsi = jmeno(casti[i]);
       if (!dalsi || /kraj$/i.test(dalsi)) continue;
-      if (u.endsWith('-' + bezDiakritiky(prvni) + '-' + bezDiakritiky(dalsi))) uliceZDvojice = true;
+      /* MĚSTSKÝ OBVOD V ADRESE, ALE NE V ODKAZU (19. 12. 2026).
+         Adresa inzerátu nese u velkých měst číslo obvodu („Praha 5“,
+         „Plzeň 3“), kdežto odkaz má jen jméno města
+         (…-do-zahradek-i-praha). Porovnání se proto zkouší i se jménem
+         bez koncového čísla — a protože o shodě pořád rozhoduje konec
+         odkazu, nedá se tím splést jiné město: číslo se smí utnout jen
+         tehdy, když odkaz tím jménem opravdu končí.
+         Naměřeno na ostrých datech: byt „Do Zahrádek I, Praha 5“
+         (odkaz …-do-zahradek-i-praha) zůstal jako jediný s ulicí
+         v poli pro obec; hlídač scripts/test-misto-prahy.mjs ho hlásil
+         od 17. 12. Obvod se do pole pro obec nedává: obec je Praha
+         a čtvrť si web doplňuje zvlášť (pole `cast`). */
+      for (const varianta of [dalsi, dalsi.replace(/\s+\d+$/, '').trim()]) {
+        if (!varianta) continue;
+        if (!u.endsWith('-' + bezDiakritiky(prvni) + '-' + bezDiakritiky(varianta))) continue;
+        uliceZDvojice = true;
+        obecZDvojice = varianta;
+        break;
+      }
     }
   }
   const jeUlice = uliceZeSoPou || uliceZDvojice;
   if (jeUlice) {
+    if (obecZDvojice) return { place: obecZDvojice.slice(0, 60), ulice: prvni };
     for (let i = 1; i < casti.length; i++) {
       const dalsi = jmeno(casti[i]);
       /* Kraj není obec — adresa ho na konci občas nese a jako místo by

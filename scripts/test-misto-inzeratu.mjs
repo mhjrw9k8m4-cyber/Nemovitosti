@@ -120,6 +120,41 @@ je('samotná ulice bez obce v adrese zůstane, jak byla',
     mistoZBezrealitky('Úštěk - Kalovice', '1002714-nabidka-prodej-pozemku-ustek').place, 'Úštěk');
 }
 
+/* --- MĚSTSKÝ OBVOD V ADRESE, ALE NE V ODKAZU -------------------------
+   Poslední záznam, který po opravě výš pořád nesl ulici v poli pro
+   obec: byt „Do Zahrádek I, Praha 5" s odkazem
+   …-do-zahradek-i-praha. Adresa inzerátu u velkých měst přidává číslo
+   obvodu, kdežto odkaz má jen jméno města — a porovnání na konci
+   odkazu pak nesedlo. Hlídač scripts/test-misto-prahy.mjs ho hlásil
+   od 17. 12. jako jediný zbylý.
+
+   Číslo se smí utnout jen tehdy, když odkaz tím jménem opravdu končí:
+   o shodě dál rozhoduje konec odkazu, takže se tím nedá splést jiné
+   město. Do pole pro obec jde obec, ne obvod — čtvrť si web doplňuje
+   zvlášť (pole `cast`). */
+{
+  const praha = mistoZBezrealitky('Do Zahrádek I, Praha 5',
+    '1015464-nabidka-prodej-bytu-do-zahradek-i-praha');
+  je('obvod v adrese nebrání poznat obec', praha.place, 'Praha');
+  je('a ulice se podrží', praha.ulice, 'Do Zahrádek I');
+  je('obvod se do pole pro obec nedává', praha.place.includes('5'), false);
+
+  const plzen = mistoZBezrealitky('Žižkova, Plzeň 3',
+    '555-nabidka-prodej-bytu-zizkova-plzen');
+  je('totéž v Plzni', plzen.place, 'Plzeň');
+
+  /* Číslo v adrese, které NENÍ obvod, se neutne jinam: obec „Lhota 1"
+     stojí na místě ulice, ne města, takže se o ni vůbec nejde. */
+  je('číslo ve jménu ulice nic nepokazí',
+    mistoZBezrealitky('Lhota 1, Praha', '556-nabidka-prodej-bytu-lhota-1-praha').ulice, 'Lhota 1');
+
+  /* A pojistka proti utnutí naslepo: když odkaz jménem bez čísla
+     nekončí, přepis se nekoná. */
+  const cizi = mistoZBezrealitky('Nerudova, Praha 5', '557-nabidka-prodej-bytu-nerudova-brno');
+  je('jiné město v odkazu přepis nespustí', cizi.place, 'Nerudova');
+  je('a ulice se netvrdí', cizi.ulice, null);
+}
+
 /* --- Hraniční vstupy ------------------------------------------------- */
 je('prázdná adresa nevrací nic', mistoZBezrealitky('', 'x-so-pou-y').place, null);
 je('chybějící adresa nevrací nic', mistoZBezrealitky(null, null).place, null);

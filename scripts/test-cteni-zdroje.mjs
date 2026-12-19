@@ -233,8 +233,21 @@ sedi(C.prectiJakkoli(sMikrodaty, ZAKLAD).nabidky, 'stránka s mikrodaty', 'mikro
   pravda('z „Horní Dolní" se nevyrobí obec „Horní"',
     kde('Pozemek 900 m² v Horní Dolní u Nikde') === null,
     JSON.stringify(kde('Pozemek 900 m² v Horní Dolní u Nikde')));
-  pravda('a z „Dolní Benešov" se nevyrobí „Benešov"',
-    kde('Pozemek v Dolní Benešov 800 m²') === null);
+  /* NESMÍ VZNIKNOUT „BENEŠOV" — ALE „DOLNÍ BENEŠOV" SMÍ.
+     Tady stálo natvrdo `=== null`, a 19. 12. 2026 to spadlo: do dat
+     přibyla nabídka z Dolního Benešova, slovník obcí si ho tím vzal
+     a mistoZTextu správně odpověděl „Dolní Benešov, okres Opava".
+     Zkouška měřila DATA, ne pravidlo — stejná vada, jakou o pár řádků
+     výš popisuje „obec se bere ze slovníku, ne z paměti".
+     Hlídané pravidlo zní: první slovo se nesmí zahodit. Odpověď proto
+     smí být buď nic (když slovník tu obec nezná), anebo celé jméno —
+     „Benešov" samotný je chyba v obou případech. */
+  {
+    const dolni = kde('Pozemek v Dolní Benešov 800 m²');
+    pravda('a z „Dolní Benešov" se nevyrobí „Benešov"',
+      dolni === null || dolni.place === 'Dolní Benešov',
+      JSON.stringify(dolni));
+  }
   pravda('text bez místa nedá nic', kde('Prodej pozemku 1 000 m² za 500 000 Kč') === null);
   pravda('a neznámý okres se za okres nevydává', kde('pozemek, okres Vymyšlený') === null);
   /* Spojky uvnitř jména nesmí jméno rozdělit — a naopak. */

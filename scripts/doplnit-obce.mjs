@@ -40,5 +40,17 @@ for (let i = 0; i < nabidky.length; i++) {
 }
 if (!kolik) { console.log('Není co opravit.'); process.exit(0); }
 if (ZKOUSKA) { console.log(`\nZkouška: opravilo by se ${kolik}. Bez --zkouska se to zapíše.`); process.exit(0); }
+/* ZNAČKY PRO VOLAJÍCÍHO SE DO DAT NEZAPISUJÍ. opravUliceVObci nasazuje
+   opraveným nabídkám `_obecZmenena`, aby si robot přepočítal okres
+   a polohu. Je to vzkaz mezi dvěma kroky robota, ne údaj o nemovitosti:
+   v souboru by zůstal ležet jako pole, které nikdo nečte a žádné
+   data/pole.json ho nepopisuje (hlídač scripts/test-data-rozhrani.mjs
+   by se na něj právem ptal). Vyhazují se proto všechna pole začínající
+   podtržítkem — ta jsou v celém robotovi vyhrazená právě na tohle. */
+let znacek = 0;
+for (const o of nabidky) {
+  for (const k of Object.keys(o)) if (k.startsWith('_')) { delete o[k]; znacek++; }
+}
+if (znacek) console.log(`Odklizeno ${znacek} vnitřních značek, do dat nepatří.`);
 writeFileSync(CESTA, JSON.stringify(data));
 console.log(`\nOpraveno ${kolik} míst. Teď pusťte: node scripts/oprav.mjs`);
