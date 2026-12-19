@@ -694,24 +694,14 @@
       srovnejMeritko();
     }
 
-    var PRESNOST_METRY = { u: 180, o: 900 };
+    var PRESNOST_METRY = { u: 180 };
     var okruh = PRESNOST_METRY[d.pz];
     if (okruh) {
-      var kolo = L.circle([d.lat, d.lng], {
+      L.circle([d.lat, d.lng], {
         radius: okruh, interactive: false,
         color: TYPE[d.type].color, weight: 1.5, opacity: 0.55, dashArray: '5 5',
         fillColor: TYPE[d.type].color, fillOpacity: 0.07,
       }).addTo(m);
-
-      try {
-        var dosah = m.getBoundsZoom(kolo.getBounds(), false, L.point(18, 18));
-        if (isFinite(dosah) && dosah < m.getZoom()) {
-          m.setView(domaStred, Math.max(13, dosah), { animate: false });
-
-          domaZoom = m.getZoom();
-          hlidejZpet();
-        }
-      } catch (e) {   }
     }
 
     L.marker([d.lat, d.lng], {
