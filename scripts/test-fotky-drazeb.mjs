@@ -128,6 +128,8 @@ const CDN = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/31571/
       img.indexOf(FOTKA.FARMY_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
     pravda(`${stranka}: img-src pouští hostitele náhledů aukcí`,
       img.indexOf(FOTKA.VD_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
+    pravda(`${stranka}: img-src pouští hostitele fotek z Exdražeb`,
+      img.indexOf(FOTKA.EX_HOSTITEL) > 0, 'img-src: ' + img.slice(0, 240));
   }
 }
 
@@ -193,6 +195,28 @@ const CDN = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/31571/
     FOTKA.urls({ fz: 'okd', f: '1', fs: ['2'], url: 'https://www.okdrazby.cz/drazba/9' }).length, 2);
 }
 
+/* --- PÁTÝ ZDROJ: EXDRAŽBY, A DOTAZ V ADRESE, KTERÝ NENÍ ZBYTEČNÝ -----
+   Stránka dražby na exdrazby.cz hlásí hlavní fotku v `og:image`.
+   Rozdíl proti OK dražbám, kde se dotaz v adrese zahazoval: tady je
+   nutný. Změřeno sondou 19. 12. 2026 na témž souboru:
+     bez dotazu   200, application/json,     327 B  (popis souboru)
+     s dotazem    200, image/png,        438 940 B  (fotka)
+   Proto je přípona součástí skládané adresy, ne něco, co se uklidí. */
+{
+  const KLIC = '6b1278dc39e02';
+  const CEKANO = 'https://exdrazby.cz/api/file/' + KLIC + '?view=true&size=auction.crop';
+  je('fotka z Exdražeb má změřený tvar adresy', FOTKA.url({ fz: 'ex', f: KLIC }), CEKANO);
+  pravda('a dotaz v adrese tam zůstává', FOTKA.url({ fz: 'ex', f: KLIC }).includes('view=true'));
+  je('klíč souboru se přečte z adresy obrázku', FOTKA.klicSouboru(CEKANO), KLIC);
+  je('cizí hostitel klíč nedá',
+    FOTKA.klicSouboru('https://zlo.example/api/file/' + KLIC), null);
+  je('a klíč se nedá podstrčit', FOTKA.url({ fz: 'ex', f: '../../zlo.jpg' }), null);
+  /* Klíč souboru s odkazem na dražbu nijak nesouvisí, takže se z něj
+     nic nedopočítává — a nabídka bez klíče fotku nemá. */
+  je('bez klíče se adresa neskládá',
+    FOTKA.url({ fz: 'ex', url: 'https://exdrazby.cz/drazba/34244' }), null);
+}
+
 /* --- A ROBOT TY DVĚ POLE OPRAVDU UKLÁDÁ ------------------------------ */
 {
   const zdroj = readFileSync(path.join(KOREN, 'scripts', 'fetch-opportunities.mjs'), 'utf8');
@@ -215,6 +239,18 @@ const CDN = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal/auctions/31571/
   const rezy = readFileSync(path.join(KOREN, 'scripts', 'generate-data-rezy.mjs'), 'utf8');
   pravda('řez pro úvodní stránku drží číslo i u těchhle dvou',
     /cisloFarmy/.test(rezy) && /cisloAukce/.test(rezy), 'generate-data-rezy.mjs');
+
+  /* DOPLNĚNÍ FOTKY U NABÍDEK Z EVIDENCE. Zdroj „Dražby" je otevřená
+     data CEVD, ve kterých fotky nejsou vůbec — každý záznam jen
+     odkazuje na portál, který dražbu vede. Na dva z nich dosáhneme. */
+  pravda('robot umí dojít pro fotku na portál dražby',
+    /doplnFotkyPortalu/.test(zdroj));
+  pravda('zná OK dražby i Exdražby',
+    /PORTALY_S_FOTKOU/.test(zdroj) && /og:image/.test(zdroj));
+  pravda('a má strop dotazů, ať z doplňku není druhý sken',
+    /OKD_DOPLNENI_STROP/.test(zdroj));
+  pravda('fotku doplňuje jen tam, kde žádná není',
+    /if \(!o \|\| o\.f\) continue;/.test(zdroj));
 }
 
 console.log('\nFotky dražeb (OK dražby)');

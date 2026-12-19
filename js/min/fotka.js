@@ -16,6 +16,19 @@
   var VD_PREDPONA = 'https://www.verejnedrazby.cz/media/cache/vypis_aukci/A';
   var VD_HOSTITEL = 'www.verejnedrazby.cz';
 
+  var EX_PREDPONA = 'https://exdrazby.cz/api/file/';
+  var EX_PRIPONA = '?view=true&size=auction.crop';
+  var EX_HOSTITEL = 'exdrazby.cz';
+
+  function klicSouboru(url) {
+    var m = /exdrazby\.cz\/api\/file\/([0-9a-f]{6,32})\b/i.exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  function jeKlicSouboru(c) {
+    return /^[0-9a-f]{6,32}$/i.test(String(c == null ? '' : c));
+  }
+
   function cisloFarmy(url) {
     var m = /farmy\.cz\/nabidka_detail\?nab=(\d+)/.exec(String(url == null ? '' : url));
     return m ? m[1] : null;
@@ -65,6 +78,7 @@
   function platneJmeno(zdroj, jmeno) {
     if (zdroj === 'okd') return cisloFotky(jmeno);
     if (zdroj === 'fa') return poradiFotky(jmeno);
+    if (zdroj === 'ex') return jeKlicSouboru(jmeno);
     return jmenoSedi(jmeno);
   }
 
@@ -82,6 +96,11 @@
         ? String(d.fi) : cisloFarmy(d.url);
       if (!nabidka || !poradiFotky(d.f)) return null;
       return FARMY_PREDPONA + nabidka + '_' + d.f + '.jpg';
+    }
+    if (d.fz === 'ex') {
+
+      if (!jeKlicSouboru(d.f)) return null;
+      return EX_PREDPONA + d.f + EX_PRIPONA;
     }
     if (d.fz === 'vd') {
       var aukce = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
@@ -120,6 +139,11 @@
     FARMY_HOSTITEL: FARMY_HOSTITEL,
     VD_PREDPONA: VD_PREDPONA,
     VD_HOSTITEL: VD_HOSTITEL,
+    EX_PREDPONA: EX_PREDPONA,
+    EX_PRIPONA: EX_PRIPONA,
+    EX_HOSTITEL: EX_HOSTITEL,
+    klicSouboru: klicSouboru,
+    jeKlicSouboru: jeKlicSouboru,
     cisloInzeratu: cisloInzeratu,
     cisloDrazby: cisloDrazby,
     cisloFarmy: cisloFarmy,

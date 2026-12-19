@@ -115,6 +115,7 @@ const FOTKY_DRAZEB = 'https://' + MODUL_FOTEK.OKD_HOSTITEL;
    z paměti. */
 const FOTKY_FAREM = 'https://' + MODUL_FOTEK.FARMY_HOSTITEL;
 const FOTKY_AUKCI = 'https://' + MODUL_FOTEK.VD_HOSTITEL;
+const FOTKY_EXDRAZEB = 'https://' + MODUL_FOTEK.EX_HOSTITEL;
 const GEOKODER = 'https://nominatim.openstreetmap.org';
 
 /* VRSTVY MAPY ZE ZDROJE, NE Z PAMĚTI. Přepínatelné vrstvy (hranice
@@ -148,7 +149,7 @@ export function politika(hashe, eval_) {
     ['script-src', ["'self'", ...(eval_ ? ["'unsafe-eval'"] : []), ...hashe.map((h) => `'${h}'`)]],
     ['style-src', ["'self'", "'unsafe-inline'"]],
     ['img-src', ["'self'", 'data:', 'blob:', SATELIT, ...DLAZDICE, ...vrstvyHosty(), sb,
-      FOTKY_INZERATU, FOTKY_DRAZEB, FOTKY_FAREM, FOTKY_AUKCI]],
+      FOTKY_INZERATU, FOTKY_DRAZEB, FOTKY_FAREM, FOTKY_AUKCI, FOTKY_EXDRAZEB]],
     ['font-src', ["'self'"]],
     ['connect-src', ["'self'", sb, GEOKODER]],
     ['worker-src', ["'self'"]],

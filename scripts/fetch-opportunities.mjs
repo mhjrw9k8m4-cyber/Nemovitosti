@@ -3220,6 +3220,86 @@ const OKD_API = 'https://d1ws838f4e5d65.cloudfront.net/api/v1/portal';
    číslo snímku má šest znaků, dvanáct jich je osmdesát bajtů na
    nabídku. Změřeno 18. 12. na dražbě 31571 — má tři snímky. */
 const OKD_STROP_FOTEK = 12;
+/** Čísla snímků dražby z odpovědi API, v pořadí od hlavní. */
+function okdSnimky(j) {
+  return (Array.isArray(j && j.imageSnippets) ? j.imageSnippets : [])
+    .filter((x) => x && /^\d{1,12}$/.test(String(x.id)))
+    .sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')))
+    .map((x) => String(x.id))
+    .slice(0, OKD_STROP_FOTEK);
+}
+
+/* TÁŽ DRAŽBA PŘIJDE DVĚMA CESTAMI A FOTKU MÁ JEN JEDNA.
+   ====================================================================
+   Zdroj „Dražby" je centrální evidence (cevd.gov.cz): otevřená data,
+   ve kterých fotky nejsou vůbec — každý záznam jen odkazuje na portál,
+   který dražbu vede. A ten portál je u třinácti nabídek osmkrát jiný.
+   Dvě z nich ale vedou na okdrazby.cz, odkud fotky brát umíme, jen se
+   k nim jde přes jiný zdroj.
+   Doplní se tedy tam, kde na ně dosáhneme, a jen tam: podmínkou je,
+   že nabídka fotku nemá a že její odkaz je dražba na OK dražbách.
+   Strop dotazů je úzký schválně — je to doplněk, ne druhý sken. */
+const OKD_DOPLNENI_STROP = 40;
+
+/* DVA PORTÁLY, NA KTERÉ Z EVIDENCE DOSÁHNEME.
+   Každý hlásí fotku jinak a ani jedno se nehádá:
+     · OK dražby — `imageSnippets` z API dražby, týž zdroj jako u
+       vlastní čtečky;
+     · Exdražby — `og:image` v hlavičce stránky, tedy obrázek, který
+       si stránka sama označila za hlavní.
+   Zbylé portály v evidenci fotku buď nemají (prokonzulta, portál
+   gov.cz — změřeno sondou 19. 12.), nebo ji čtení zakazuje
+   (immodrazby.cz: robots.txt odpověděl 403, takže se tam nechodí). */
+const PORTALY_S_FOTKOU = [
+  {
+    jmeno: 'OK dražby',
+    klic: (url) => PK_FOTKA.cisloDrazby(url),
+    async snimky(id) {
+      const r = await stahni(`${OKD_API}/auctions/${id}`,
+        { headers: { ...UA, accept: 'application/json' } });
+      if (r.status !== 200) return [];
+      return { fz: 'okd', snimky: okdSnimky(await r.json()) };
+    },
+  },
+  {
+    jmeno: 'Exdražby',
+    klic: (url) => (/exdrazby\.cz\/drazba\/(\d+)/.exec(String(url || '')) || [])[1] || null,
+    async snimky(id) {
+      const r = await stahni(`https://exdrazby.cz/drazba/${id}`, { headers: UA });
+      if (r.status !== 200) return [];
+      const html = await r.text();
+      const m = /<meta[^>]+property=['"]og:image['"][^>]+content=['"]([^'"]+)['"]/i.exec(html)
+        || /<meta[^>]+content=['"]([^'"]+)['"][^>]+property=['"]og:image['"]/i.exec(html);
+      const klic = m ? PK_FOTKA.klicSouboru(m[1]) : null;
+      return { fz: 'ex', snimky: klic ? [klic] : [] };
+    },
+  },
+];
+
+async function doplnFotkyPortalu(nabidky) {
+  let doplneno = 0, dotazu = 0, marne = 0;
+  for (const o of nabidky || []) {
+    if (!o || o.f) continue;
+    const portal = PORTALY_S_FOTKOU.find((p) => p.klic(o.url));
+    if (!portal) continue;
+    if (dotazu >= OKD_DOPLNENI_STROP) break;
+    dotazu++;
+    let v = null;
+    try { v = await portal.snimky(portal.klic(o.url)); } catch (e) { v = null; }
+    const snimky = (v && v.snimky) || [];
+    if (!snimky.length) { marne++; continue; }
+    o.fz = v.fz;
+    o.f = snimky[0];
+    if (snimky.length > 1) o.fs = snimky.slice(1);
+    doplneno++;
+  }
+  if (dotazu) {
+    console.log(`Fotka doplněná z portálu dražby u nabídek z evidence: ${doplneno} z ${dotazu}`
+      + (marne ? ` (bez fotky nebo bez odpovědi ${marne})` : '') + '.');
+  }
+  return doplneno;
+}
+
 const OKD_DRUH = {
   'Meadows': 'trvalý travní porost', 'Arable land': 'orná půda', 'Fields': 'orná půda',
   'Forests': 'lesní pozemek', 'Forest land': 'lesní pozemek', 'Gardens': 'zahrada',
@@ -3344,11 +3424,7 @@ async function fetchOkdrazby() {
            SEŘAZENO PODLE `created`, ne podle pořadí v poli: první fotka
            je ta, co je na dražbě jako hlavní, a ta se na kartě ukazuje
            sama za všechny. */
-        const snimky = (Array.isArray(j.imageSnippets) ? j.imageSnippets : [])
-          .filter((x) => x && /^\d{1,12}$/.test(String(x.id)))
-          .sort((a, b) => String(a.created || '').localeCompare(String(b.created || '')))
-          .map((x) => String(x.id))
-          .slice(0, OKD_STROP_FOTEK);
+        const snimky = okdSnimky(j);
         out.push({
           place, okres, type: nucena ? 'exekuce' : 'drazba',
           parcel: (pm ? pm[1] : '—').slice(0, 40), _key: 'okd-' + id,
@@ -5614,6 +5690,7 @@ async function fetchNabidkyStatu() {
      není libovolné: podle `place` se o pár desítek řádků níž geokóduje
      (`geocodeName(o.place, o.okres)`), takže dokud tam stojí ulice,
      hledá se v mapě ulice. Oprava proto patří před to. */
+  await doplnFotkyPortalu(fresh);
   const uliceVObci = opravUliceVObci(fresh);
   if (uliceVObci) console.log(`Opraveno míst, kde v poli pro obec stála ulice: ${uliceVObci}.`);
 

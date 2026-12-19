@@ -91,6 +91,31 @@
   var VD_PREDPONA = 'https://www.verejnedrazby.cz/media/cache/vypis_aukci/A';
   var VD_HOSTITEL = 'www.verejnedrazby.cz';
 
+  /* PÁTÝ ZDROJ: EXDRAŽBY. Stránka dražby je aplikace, ale hlavní
+     fotku hlásí sama v hlavičce:
+       <meta property="og:image"
+             content="https://exdrazby.cz/api/file/6b1278dc39e02?view=true&size=auction.crop">
+     Ten dotaz v adrese NENÍ zbytečný, a to je rozdíl proti OK dražbám:
+     bez něj týž odkaz vrátí 200 a `application/json` o 327 B, tedy
+     popis souboru. S ním 200 a `image/png` o 438 940 B. Obojí změřeno
+     sondou 19. 12. 2026. Do dat jde jen klíč souboru; zbytek je pevný.
+     Je to jedna fotka na dražbu, ne galerie: `og:image` hlásí hlavní
+     obrázek stránky a dál se nehádá. */
+  var EX_PREDPONA = 'https://exdrazby.cz/api/file/';
+  var EX_PRIPONA = '?view=true&size=auction.crop';
+  var EX_HOSTITEL = 'exdrazby.cz';
+
+  /** Klíč souboru z adresy obrázku na Exdražbách, nebo null. */
+  function klicSouboru(url) {
+    var m = /exdrazby\.cz\/api\/file\/([0-9a-f]{6,32})\b/i.exec(String(url == null ? '' : url));
+    return m ? m[1] : null;
+  }
+
+  /** Je to klíč souboru, jaký Exdražby používají? */
+  function jeKlicSouboru(c) {
+    return /^[0-9a-f]{6,32}$/i.test(String(c == null ? '' : c));
+  }
+
   /** Číslo nabídky z její adresy na Farmy.cz, nebo null. */
   function cisloFarmy(url) {
     var m = /farmy\.cz\/nabidka_detail\?nab=(\d+)/.exec(String(url == null ? '' : url));
@@ -160,6 +185,7 @@
   function platneJmeno(zdroj, jmeno) {
     if (zdroj === 'okd') return cisloFotky(jmeno);
     if (zdroj === 'fa') return poradiFotky(jmeno);
+    if (zdroj === 'ex') return jeKlicSouboru(jmeno);
     return jmenoSedi(jmeno);
   }
 
@@ -186,6 +212,12 @@
         ? String(d.fi) : cisloFarmy(d.url);
       if (!nabidka || !poradiFotky(d.f)) return null;
       return FARMY_PREDPONA + nabidka + '_' + d.f + '.jpg';
+    }
+    if (d.fz === 'ex') {
+      /* Tady se nic nedopočítává z adresy nabídky: klíč souboru s ní
+         nijak nesouvisí, stojí v datech celý. */
+      if (!jeKlicSouboru(d.f)) return null;
+      return EX_PREDPONA + d.f + EX_PRIPONA;
     }
     if (d.fz === 'vd') {
       var aukce = (d.fi != null && /^\d{1,9}$/.test(String(d.fi)))
@@ -245,6 +277,11 @@
     FARMY_HOSTITEL: FARMY_HOSTITEL,
     VD_PREDPONA: VD_PREDPONA,
     VD_HOSTITEL: VD_HOSTITEL,
+    EX_PREDPONA: EX_PREDPONA,
+    EX_PRIPONA: EX_PRIPONA,
+    EX_HOSTITEL: EX_HOSTITEL,
+    klicSouboru: klicSouboru,
+    jeKlicSouboru: jeKlicSouboru,
     cisloInzeratu: cisloInzeratu,
     cisloDrazby: cisloDrazby,
     cisloFarmy: cisloFarmy,
