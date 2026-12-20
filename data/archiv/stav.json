@@ -32702,16 +32702,6 @@
    "dr": "pozemek",
    "t": "drazba"
   },
-  "Žalhostice|1420/5|Litoměřice|50.523|14.081#1rrla46": {
-   "od": "2026-12-18",
-   "videno": "2026-12-20",
-   "c": 101943,
-   "v": 1104,
-   "m": "Žalhostice",
-   "o": "Litoměřice",
-   "dr": "ostatní plocha",
-   "t": "drazba"
-  },
   "Nalžovice|1605|Příbram|49.719|14.354#zynixz": {
    "od": "2026-12-18",
    "videno": "2026-12-20",
@@ -33351,6 +33341,16 @@
    "o": "Litoměřice",
    "dr": "orná půda",
    "t": "exekuce"
+  },
+  "Žalhostice|—|Litoměřice|50.523|14.081#1rrla46": {
+   "od": "2026-12-18",
+   "videno": "2026-12-20",
+   "c": 101943,
+   "v": 1104,
+   "m": "Žalhostice",
+   "o": "Litoměřice",
+   "dr": "ostatní plocha",
+   "t": "drazba"
   }
  }
 }
