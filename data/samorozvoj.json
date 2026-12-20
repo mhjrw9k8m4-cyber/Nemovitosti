@@ -214,6 +214,11 @@
    "prokazanych": 33,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2026-12-20": {
+   "prokazanych": 33,
+   "slepych": 20,
+   "nalezu": 2
   }
  },
  "zkousky": {
@@ -2297,7 +2302,7 @@
    "poznamka": ""
   },
   "test-naseptavac.mjs": {
-   "kdy": "2026-12-17",
+   "kdy": "2026-12-20",
    "hlidá": 1,
    "chytila": 0,
    "nechytila": 0,
@@ -2309,7 +2314,7 @@
    "pomucky": [
     "scripts/rozbal-hledani.mjs"
    ],
-   "otisk": "40ecf490745c",
+   "otisk": "38bfa942ef4f",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-nastroje-v-dosahu.mjs": {
@@ -2913,7 +2918,7 @@
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/adresa-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-ovladani-vypisu.mjs": {
-   "kdy": "2026-12-03",
+   "kdy": "2026-12-20",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2923,7 +2928,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "6465311bbb05",
+   "otisk": "02c6127ef98f",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-pamet.mjs": {
@@ -3255,7 +3260,7 @@
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/vzorek-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-poznamky.mjs": {
-   "kdy": "2026-12-12",
+   "kdy": "2026-12-20",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -3267,7 +3272,7 @@
    "pomucky": [
     "scripts/vzorek-pozemku.mjs"
    ],
-   "otisk": "15a6ef9d5f01",
+   "otisk": "870bf7cc9fca",
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/vzorek-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-pravni-stranky.mjs": {
@@ -3482,7 +3487,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-prvni-obrazovka.mjs": {
-   "kdy": "2026-12-16",
+   "kdy": "2026-12-20",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -3492,7 +3497,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "dee3ded847d0",
+   "otisk": "291f2440f81c",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-prvni-videno.mjs": {
@@ -3609,8 +3614,15 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   }
  },
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "nalezy": [
+  {
+   "jmeno": "zdroj Dražby nedává na web nic",
+   "trida": "kód",
+   "tiha": 3,
+   "dukaz": "stav „ok\", stáhl 7, síto nepustilo 2, na webu 0",
+   "co": "Mezi stažením a zveřejněním se nabídky ztrácejí beze jména (§371)."
+  },
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
