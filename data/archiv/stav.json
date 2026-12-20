@@ -1592,16 +1592,6 @@
    "dr": "lesní pozemek",
    "t": "sale"
   },
-  "Louka|—|Hodonín|48.909|17.491#8wbik": {
-   "od": "2026-09-14",
-   "videno": "2026-12-20",
-   "c": 90000,
-   "v": 5254,
-   "m": "Louka",
-   "o": "Hodonín",
-   "dr": "lesní pozemek",
-   "t": "sale"
-  },
   "Vysoké Pole|—|Zlín|49.174|17.942#91bu6": {
    "od": "2026-11-18",
    "videno": "2026-12-20",
@@ -7332,16 +7322,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Louka|—|Hodonín|48.918|17.495#92vvr": {
-   "od": "2026-11-25",
-   "videno": "2026-12-20",
-   "c": 92700,
-   "v": 2280,
-   "m": "Louka",
-   "o": "Hodonín",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Brumovice|—|Břeclav|48.966|16.897#kk08": {
    "od": "2026-09-14",
    "videno": "2026-12-20",
@@ -7379,16 +7359,6 @@
    "v": 5422,
    "m": "Kropáčova Vrutice",
    "o": "Mladá Boleslav",
-   "dr": "orná půda",
-   "t": "sale"
-  },
-  "Louka|—|Hodonín|48.913|17.490#92vvq": {
-   "od": "2026-11-25",
-   "videno": "2026-12-20",
-   "c": 105060,
-   "v": 2565,
-   "m": "Louka",
-   "o": "Hodonín",
    "dr": "orná půda",
    "t": "sale"
   },
@@ -7522,16 +7492,6 @@
    "dr": "orná půda",
    "t": "sale"
   },
-  "Louka|—|Hodonín|48.915|17.492#92vvp": {
-   "od": "2026-11-25",
-   "videno": "2026-12-20",
-   "c": 386250,
-   "v": 9371,
-   "m": "Louka",
-   "o": "Hodonín",
-   "dr": "orná půda",
-   "t": "sale"
-  },
   "Pravonín|—|Benešov|49.638|14.949#90pop": {
    "od": "2026-09-14",
    "videno": "2026-12-20",
@@ -7579,16 +7539,6 @@
    "v": 2360,
    "m": "Vřeskovice",
    "o": "Klatovy",
-   "dr": "orná půda",
-   "t": "sale"
-  },
-  "Louka|—|Hodonín|48.916|17.493#92vvk": {
-   "od": "2026-11-25",
-   "videno": "2026-12-20",
-   "c": 125660,
-   "v": 3029,
-   "m": "Louka",
-   "o": "Hodonín",
    "dr": "orná půda",
    "t": "sale"
   },
@@ -8079,16 +8029,6 @@
    "v": 2095,
    "m": "Přestavlky",
    "o": "Přerov",
-   "dr": "orná půda",
-   "t": "sale"
-  },
-  "Louka|—|Hodonín|48.910|17.488#92vvo": {
-   "od": "2026-11-25",
-   "videno": "2026-12-20",
-   "c": 638600,
-   "v": 14856,
-   "m": "Louka",
-   "o": "Hodonín",
    "dr": "orná půda",
    "t": "sale"
   },
@@ -33342,7 +33282,67 @@
    "dr": "orná půda",
    "t": "exekuce"
   },
-  "Žalhostice|—|Litoměřice|50.523|14.081#1rrla46": {
+  "Louka|—|Blansko|49.513|16.433#8wbik": {
+   "od": "2026-09-14",
+   "videno": "2026-12-20",
+   "c": 90000,
+   "v": 5254,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "lesní pozemek",
+   "t": "sale"
+  },
+  "Louka|—|Blansko|49.522|16.437#92vvr": {
+   "od": "2026-11-25",
+   "videno": "2026-12-20",
+   "c": 92700,
+   "v": 2280,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Louka|—|Blansko|49.517|16.433#92vvq": {
+   "od": "2026-11-25",
+   "videno": "2026-12-20",
+   "c": 105060,
+   "v": 2565,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Louka|—|Blansko|49.519|16.435#92vvp": {
+   "od": "2026-11-25",
+   "videno": "2026-12-20",
+   "c": 386250,
+   "v": 9371,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Louka|—|Blansko|49.520|16.435#92vvk": {
+   "od": "2026-11-25",
+   "videno": "2026-12-20",
+   "c": 125660,
+   "v": 3029,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Louka|—|Blansko|49.514|16.430#92vvo": {
+   "od": "2026-11-25",
+   "videno": "2026-12-20",
+   "c": 638600,
+   "v": 14856,
+   "m": "Louka",
+   "o": "Hodonín",
+   "dr": "orná půda",
+   "t": "sale"
+  },
+  "Žalhostice|1420/5|Litoměřice|50.523|14.081#1rrla46": {
    "od": "2026-12-18",
    "videno": "2026-12-20",
    "c": 101943,
