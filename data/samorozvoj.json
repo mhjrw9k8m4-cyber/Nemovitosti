@@ -219,6 +219,11 @@
    "prokazanych": 33,
    "slepych": 20,
    "nalezu": 2
+  },
+  "2026-12-21": {
+   "prokazanych": 35,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -3612,17 +3617,91 @@
    "pomucky": [],
    "otisk": "4111786d3c03",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-fotky-drazeb.mjs": {
+   "kdy": "2026-12-21",
+   "hlidá": 5,
+   "chytila": 2,
+   "nechytila": 4,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "a místo nebo (&& na ||) v js/fotka.js",
+    "obrácené porovnání (>= na >) v scripts/fetch-opportunities.mjs",
+    "obrácené porovnání (<= na <) v scripts/fetch-opportunities.mjs",
+    "obrácená rovnost (=== na !==) v scripts/fetch-opportunities.mjs"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "8223c6436eec",
+   "poznamka": ""
+  },
+  "test-presnost-polohy.mjs": {
+   "kdy": "2026-12-21",
+   "hlidá": 3,
+   "chytila": 1,
+   "nechytila": 5,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v js/snimek.js",
+    "obrácené porovnání (<= na <) v js/snimek.js",
+    "obrácená rovnost (=== na !==) v js/snimek.js",
+    "zahozená pojistka (if … continue) v js/snimek.js",
+    "posunutá konstanta (+1) v js/snimek.js"
+   ],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "138e3e91c45d",
+   "poznamka": ""
+  },
+  "test-rozbalovac.mjs": {
+   "kdy": "2026-12-21",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "05dbfb485087",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-rozbalovatka.mjs": {
+   "kdy": "2026-12-21",
+   "hlidá": 0,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "ed63d9193b9d",
+   "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
+  },
+  "test-rozdel-styly.mjs": {
+   "kdy": "2026-12-21",
+   "hlidá": 3,
+   "chytila": 0,
+   "nechytila": 0,
+   "rovnocenne": [],
+   "slepa": [],
+   "mlcela": [],
+   "nedorucene": [],
+   "nelzeTady": false,
+   "pomucky": [],
+   "otisk": "a366b58223ff",
+   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "nalezy": [
-  {
-   "jmeno": "zdroj Dražby nedává na web nic",
-   "trida": "kód",
-   "tiha": 3,
-   "dukaz": "stav „ok\", stáhl 7, síto nepustilo 2, na webu 0",
-   "co": "Mezi stažením a zveřejněním se nabídky ztrácejí beze jména (§371)."
-  },
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
@@ -3794,7 +3873,8 @@
      "test-okres-poloha.mjs",
      "test-pisma.mjs",
      "test-popisy.mjs",
-     "test-misto-inzeratu.mjs"
+     "test-misto-inzeratu.mjs",
+     "test-fotky-drazeb.mjs"
     ],
     "hlidacu": 33
    },
@@ -3811,7 +3891,8 @@
      "test-geokoder-pamet.mjs",
      "test-okres-poloha.mjs",
      "test-popisy.mjs",
-     "test-misto-inzeratu.mjs"
+     "test-misto-inzeratu.mjs",
+     "test-fotky-drazeb.mjs"
     ],
     "hlidacu": 33
    },
@@ -3827,7 +3908,8 @@
      "test-bezrealitky.mjs",
      "test-geokoder-pamet.mjs",
      "test-popisy.mjs",
-     "test-misto-inzeratu.mjs"
+     "test-misto-inzeratu.mjs",
+     "test-fotky-drazeb.mjs"
     ],
     "hlidacu": 33
    },
@@ -4671,23 +4753,47 @@
    "obrácené porovnání (>= na >)": {
     "chytily": [],
     "mlcely": [
-     "test-kategorie.mjs"
+     "test-kategorie.mjs",
+     "test-presnost-polohy.mjs"
     ],
-    "hlidacu": 3
+    "hlidacu": 4
    },
    "obrácené porovnání (<= na <)": {
     "chytily": [],
     "mlcely": [
-     "test-kategorie.mjs"
+     "test-kategorie.mjs",
+     "test-presnost-polohy.mjs"
     ],
-    "hlidacu": 3
+    "hlidacu": 4
    },
    "obrácená rovnost (=== na !==)": {
     "chytily": [],
     "mlcely": [
-     "test-kategorie.mjs"
+     "test-kategorie.mjs",
+     "test-presnost-polohy.mjs"
     ],
-    "hlidacu": 3
+    "hlidacu": 4
+   },
+   "zahozená pojistka (if … continue)": {
+    "chytily": [],
+    "mlcely": [
+     "test-presnost-polohy.mjs"
+    ],
+    "hlidacu": 4
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [
+     "test-presnost-polohy.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [],
+    "mlcely": [
+     "test-presnost-polohy.mjs"
+    ],
+    "hlidacu": 4
    }
   },
   "scripts/sql-koncovy-stav.mjs": {
@@ -5426,6 +5532,29 @@
    "posunutá konstanta (+1)": {
     "chytily": [
      "test-radce.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   }
+  },
+  "js/fotka.js": {
+   "obrácená rovnost (=== na !==)": {
+    "chytily": [
+     "test-fotky-drazeb.mjs"
+    ],
+    "mlcely": [],
+    "hlidacu": 1
+   },
+   "a místo nebo (&& na ||)": {
+    "chytily": [],
+    "mlcely": [
+     "test-fotky-drazeb.mjs"
+    ],
+    "hlidacu": 2
+   },
+   "posunutá konstanta (+1)": {
+    "chytily": [
+     "test-fotky-drazeb.mjs"
     ],
     "mlcely": [],
     "hlidacu": 1
