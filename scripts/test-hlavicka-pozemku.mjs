@@ -119,9 +119,16 @@ for (const f of stranky) {
      u Hrádku nad Nisou a tahle zkouška to hlásila jako vadu, protože
      znala jen dvě příčky ze tří. Okres je pořád místo; co se hlídá, je,
      že titulek nezůstane bez místa úplně. */
-  const iZ = ocekKde.indexOf(', ');
-  const obecSama = iZ > 0 ? ocekKde.slice(0, iZ) : ocekKde;
-  const okresSam = iZ > 0 ? ocekKde.slice(iZ + 2) : '';
+  /* MÍSTO MÁ OD PROSINCE AŽ TŘI ČÁSTI. U bytů a domů přibyla do
+     řádku místa ULICE: „Brandýs nad Labem-Stará Boleslav, U Ctěnického
+     Potoka, okres Praha-východ“. Dokud se řádek dělil na PRVNÍ čárce,
+     vyšel z toho okres „U Ctěnického Potoka, okres Praha-východ“,
+     který v titulku není — a zkouška ohlásila vadu u správně
+     sestavené stránky. Obec je první část, okres POSLEDNÍ, ať je
+     mezi nimi cokoli. */
+  const casti = ocekKde.split(', ');
+  const obecSama = casti[0];
+  const okresSam = casti.length > 1 ? casti[casti.length - 1] : '';
   const titulekMaMisto = titulek.indexOf(ocekKde) >= 0
     || titulek.indexOf(obecSama) >= 0
     || (!!okresSam && titulek.indexOf(okresSam) >= 0);

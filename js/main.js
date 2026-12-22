@@ -290,9 +290,12 @@
   var BM_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
   /* Fajfka u „Uloženo" na poznámce. Kreslí se tady, ne z listu ikon:
      list (#i-…) ji nemá a kvůli jedné cestě není proč do něj sahat. */
-  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    + '<path d="M20 6 9 17l-5-5"/></svg>';
+  /* Fajfka je z listu ikon (scripts/ikony.mjs, i-hotovo). Kreslila se
+     tady i v tom druhém souboru, tedy dvakrát tatáž kresba — a list ji
+     přitom má. Dokud ikona nemá JMÉNO, má každé místo svou vlastní:
+     přesně tak kdysi vznikly čtyři různé lupy (hlídá
+     scripts/test-ikony.mjs). */
+  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hotovo"/></svg>';
   /* ZNAČKY OVLADAČŮ NAD VÝPISEM.
      Majitel webu: „udělej speciální ikonky u všeho" — každé políčko
      v té řadě má svou značku, aby se od sousedů poznalo dřív, než se
@@ -1111,6 +1114,12 @@
       znacka.className = 'src-stav' + trida;
       znacka.textContent = text;
       znacka.title = popis;
+      /* MEZERA MEZI ČÍSLEM A SLOVEM, i když ji flex nevykreslí.
+         Bez ní stálo v textu stránky „0nedostupný" — čtečka obrazovky
+         i vyhledávač berou obsah živlu, ne jeho rozvržení, a slepené
+         slovo s číslem je pro ně jedno slovo. Hlídá to
+         scripts/test-cislo-a-slovo.mjs. */
+      chip.appendChild(document.createTextNode(' '));
       chip.appendChild(znacka);
     });
   })();

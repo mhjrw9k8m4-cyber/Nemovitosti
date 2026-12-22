@@ -199,17 +199,35 @@ for (const { f, o } of kProhlednuti) {
      že vysvětlivka chybí, aniž by se na ni podívala (§436).
      Podle čeho tedy vybrat? Číslo ZE ZDROJE v servírovaném HTML není
      (PK_POZEMEK ho nenese, bere se z datového souboru okresu), takže
-     se nedá vyfiltrovat předem. Projdou se proto živé stránky bez
-     „pc" a vezme se PRVNÍ, na které se řádek „Parcela" opravdu
-     vykreslil — tedy taková, kde číslo ze zdroje je. Strop je na
-     počtu otevřených stránek, ať zkouška neroste s daty. */
+     se nedá vyfiltrovat podle samotné stránky. Dřív se proto prostě
+     otevřelo prvních 25 živých stránek bez „pc" a vzala se ta, kde se
+     řádek „Parcela" vykreslil. 22. 12. nenašlo těch 25 stránek nic
+     a zkouška zahlásila vadu webu, ačkoli žádná nebyla: číslo parcely
+     ze zdroje má jen 138 nabídek z 3 322, tedy 4 % — náhodných 25
+     stránek na ně natrefí s pravděpodobností asi 64 %, což není
+     zkouška, ale los. Kandidáti se proto berou Z DAT: v mapovem
+     souboru se najdou okresy, které nabídku s číslem opravdu mají,
+     a otevírají se stránky z nich (jméno souboru začíná slugem
+     okresu). Strop na počtu otevřených stránek zůstává, ať zkouška
+     neroste s daty. */
+  const slug = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const okresySCislem = new Set();
+  try {
+    const mapa = JSON.parse(readFileSync(path.join(ROOT, 'data', 'mapa.json'), 'utf8'));
+    for (const x of mapa.opportunities || []) {
+      if (/\d/.test(String(x.parcel || ''))) okresySCislem.add(slug(x.okres));
+    }
+  } catch (e) { /* bez dat se vybírá jako dřív */ }
+  const zOkresu = (f) => [...okresySCislem].some((o) => f.startsWith(`pozemek-${o}-`));
   const kandidati = stranky.filter((f) => {
     if (stavStranky(f) !== 'ziva') return false;
+    if (okresySCislem.size && !zOkresu(f)) return false;
     return !/"pc":/.test(readFileSync(path.join(ROOT, f), 'utf8'));
   });
   const page = await ctx.newPage();
   let maPozn = null, kdeMereno = null;
-  for (const f of kandidati.slice(0, 25)) {
+  for (const f of kandidati.slice(0, 60)) {
     await page.goto(`${BASE}/${f}`, { waitUntil: 'load' });
     await page.waitForSelector('.pz-spec', { timeout: 10000 }).catch(() => {});
     const v = await page.evaluate(() => {

@@ -269,9 +269,7 @@
   var HEART_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
   var POZN_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-poznamka"/></svg>';
 
-  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    + '<path d="M20 6 9 17l-5-5"/></svg>';
+  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hotovo"/></svg>';
   var SHARE_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sdilet"/></svg>';
 
   function pzPopisInzerentaHtml(d) {

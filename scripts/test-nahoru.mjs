@@ -402,27 +402,46 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
   pravda(`stránka pozemku ${POZEMEK} má řádek s hlavní akcí`, jeAkce === true,
     '.pz-akce-hlavni na stránce není');
   if (jeAkce) {
-    /* Kdyby se stránka protáhla ještě po posunu, posune se znovu —
-       jinak by se měřil jiný stav, než o kterém zkouška mluví. Cyklus
-       končí NA STAVU: jak je řádek v pásu, dál se nečeká. */
-    await usadSe();
-    await posun('dno');
-    let misto = await mistoRadku();
-    for (let i = 0; i < 5 && misto && !misto.vPasu; i++) {
-      await usadSe();
-      await posun('dno');
-      misto = await mistoRadku();
+    /* MĚŘÍ SE VÝSLEDEK, NE MECHANISMUS — a je to změřené, ne vymýšlené.
+       Do 22. 12. tu stály dvě kontroly: že se řádek s hlavní akcí dá
+       posunout do pásu knoflíku a že tam knoflík ustoupí. Od té doby
+       je hlavní akce na žádost majitele ÚPLNĚ NAHOŘE, a tím se ten stav
+       stal nedosažitelným: na 390×844 leží řádek na 683 px od začátku
+       stránky, takže do pásu (24–70 px nade dnem okna) by se dostal až
+       při scrollTop −69 — posunout se výš než na začátek nedá. Zkusil
+       jsem i kratší okno: výška by musela být pod 275 px, aby pás vyšel
+       za prahem 500 px, od kterého se knoflík vůbec kreslí. A na monitoru
+       (1280×800) je řádek v připnutém pruhu a stojí na 393–518 px, tedy
+       uprostřed okna, ne u dna. Na žádné z těch tří podob se knoflík
+       s hlavní akcí potkat nemůže.
+       Zůstává tedy to, co ta fotka z iPhonu doopravdy žádala: knoflík
+       na hlavní akci NELEŽÍ. To se měří po celé stránce, ať to dělá
+       rozvržení, nebo ústup z js/hlavicka.js — kdyby se řádek vrátil
+       dolů a ústup se rozbil, tahle kontrola to chytí. */
+    const prekryvy = [];
+    let videtKde = 0;
+    for (let y = 0; y <= 3200; y += 200) {
+      await p.evaluate((yy) => window.scrollTo({ behavior: 'instant', top: yy }), y);
+      await p.waitForTimeout(120);
+      const st = await p.evaluate(() => {
+        const a = document.querySelector('.pz-akce-hlavni');
+        const b2 = document.getElementById('to-top');
+        if (!a || !b2) return null;
+        const ra = a.getBoundingClientRect(), rb = b2.getBoundingClientRect();
+        const show = b2.classList.contains('show') && getComputedStyle(b2).pointerEvents !== 'none';
+        const prekryv = Math.max(0, Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left))
+          * Math.max(0, Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top));
+        return { y: Math.round(window.pageYOffset), show, prekryv: Math.round(prekryv) };
+      });
+      if (!st) continue;
+      if (st.show) videtKde++;
+      if (st.show && st.prekryv > 0) prekryvy.push(st);
     }
-    pravda('řádek s hlavní akcí se posunem opravdu dostal do pásu knoflíku',
-      !!misto && misto.vPasu === true,
-      'posun se nepovedl — kontrola níž by neměřila ústup: ' + JSON.stringify(misto));
-    const uDna = await dokud(p, (s) => s.show === false, 2500);
-    pravda('tlačítko nahoru ustoupí, když je hlavní akce u spodní hrany',
-      uDna && uDna.show === false && uDna.udalosti === 'none', JSON.stringify(uDna));
-    await posun('nahore');
-    const jinde = await dokud(p, (s) => s.show === true, 2500);
-    pravda('a jinde na téže stránce se vrátí', jinde && jinde.show === true
-      && jinde.udalosti === 'auto', JSON.stringify(jinde));
+    pravda('knoflík nikde neleží na řádku s hlavní akcí',
+      prekryvy.length === 0, 'překrývá se na ' + JSON.stringify(prekryvy.slice(0, 3)));
+    // PŘEDPOKLAD: kdyby knoflík nebyl vidět nikde, neměřil by se překryv ničeho
+    pravda('a přitom je na stránce pozemku vidět (jinak by se neměřilo nic)',
+      videtKde >= 5, `vidět jen na ${videtKde} polohách ze 17`);
   }
 
   /* A U SPODNÍ HRANY NESTOJÍ ŽÁDNÁ PŘIPNUTÁ LIŠTA.

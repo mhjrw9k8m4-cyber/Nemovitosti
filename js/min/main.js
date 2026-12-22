@@ -157,9 +157,7 @@
 
   var BM_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zalozka"/></svg>';
 
-  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    + '<path d="M20 6 9 17l-5-5"/></svg>';
+  var RV_FAJFKA = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hotovo"/></svg>';
 
   var IKONY_NASTROJU = {
 
@@ -642,6 +640,8 @@
       znacka.className = 'src-stav' + trida;
       znacka.textContent = text;
       znacka.title = popis;
+
+      chip.appendChild(document.createTextNode(' '));
       chip.appendChild(znacka);
     });
   })();

@@ -470,9 +470,12 @@
   /* Fajfka se kreslí tady, ne z listu ikon: list (#i-…) ji nemá a kvůli
      jedné cestě není proč do něj sahat — vykresluje se na dvou místech
      v tomhle souboru. Tah bere barvu po tlačítku (currentColor). */
-  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor"'
-    + ' stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-    + '<path d="M20 6 9 17l-5-5"/></svg>';
+  /* Fajfka je z listu ikon (scripts/ikony.mjs, i-hotovo). Kreslila se
+     tady i v tom druhém souboru, tedy dvakrát tatáž kresba — a list ji
+     přitom má. Dokud ikona nemá JMÉNO, má každé místo svou vlastní:
+     přesně tak kdysi vznikly čtyři různé lupy (hlídá
+     scripts/test-ikony.mjs). */
+  var FAJFKA_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hotovo"/></svg>';
   var SHARE_SVG = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sdilet"/></svg>';
 
   // Cenový verdikt (světlá verze). Počítá ho společný model js/ceny.js —

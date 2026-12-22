@@ -113,7 +113,20 @@ for (const f of readdirSync(ROOT).filter((x) => x.startsWith('pozemek-') && x.en
      „blok historie se vykreslil: ne" jako vadu webu. Táž příčina jako
      u třinácti dalších zkoušek, proto týž pomocník. */
   if (stavStranky(f) !== 'ziva') continue;
-  if (o.h && o.h.length > 1) { if (sHistorii.length < 3) sHistorii.push({ f, o }); }
+  /* A JEN STRÁNKY, KDE MÁ BÝT CO VIDĚT. Dvě ceny v historii ještě
+     blok nedělají: když všechny kroky spadnou pod mez 3 % (zaokrouhlení
+     u zdroje), web mlčí — a dělá dobře, protože jinak by to vypadalo,
+     že se cena měnila, a neměnila. 22. 12. taková stránka do vzorku
+     spadla (5 250 000 → 5 350 000, tedy +1,9 %) a zkouška z toho
+     udělala vadu webu. Mez se tu nepíše podruhé: ptá se týž modul,
+     který ty kroky skládá (PKZlevneni.krok). */
+  const maCoUkazat = (hist) => {
+    for (let i = 1; i < hist.length; i++) {
+      if (Z.krok(+hist[i - 1][1], +hist[i][1], hist[i][0])) return true;
+    }
+    return false;
+  };
+  if (o.h && o.h.length > 1 && maCoUkazat(o.h)) { if (sHistorii.length < 3) sHistorii.push({ f, o }); }
   else if (bezHistorie.length < 1) bezHistorie.push({ f, o });
 }
 {

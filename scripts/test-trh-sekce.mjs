@@ -113,8 +113,13 @@ for (let i = 0; i < S.krivka.length; i++) {
   pravda('pruhy odpovídají procentům, ne přepočtu na nejdelší řádek',
     sirky.every((w, i) => Math.abs(w - Math.max(1.5, S.krivka[i].podil)) < 0.6),
     `šířky ${JSON.stringify(sirky)}, podíly ${JSON.stringify(S.krivka.map((k) => k.podil))}`);
-  pravda('a nejdelší pruh nesahá do kraje, protože největší podíl je jen ' + nejvic + ' %',
-    Math.max(...sirky) < 60, `nejdelší pruh ${Math.max(...sirky)} %`);
+  /* Mez „pod 60 %" byla údaj o datech, ne pravidlo: 22. 12. největší
+     podíl narostl na 63 % a zkouška zahlásila vadu tam, kde se jen
+     prodalo víc pozemků. Měří se to, oč tu jde: že pruh stojí na
+     stupnici 0–100 %, takže do kraje dojde jedině podíl 100 %. */
+  pravda(`a nejdelší pruh je dlouhý jako největší podíl (${nejvic} %), ne jako celý pás`,
+    Math.abs(Math.max(...sirky) - Math.max(1.5, nejvic)) < 0.6 && (nejvic >= 100 || Math.max(...sirky) < 100),
+    `nejdelší pruh ${Math.max(...sirky)} %, největší podíl ${nejvic} %`);
 }
 
 /* ---- B) žádný medián doby na trhu ---- */
@@ -126,14 +131,43 @@ for (let i = 0; i < S.krivka.length; i++) {
   const text = await page.$eval('main', (m) => m.textContent);
   /* Hledá se tvrzení, ne slovo: v metodice je u slova „medián" napsané,
      proč tam není, a to je v pořádku a musí to tam zůstat. */
-  const tvrzeni = /medi[áa]n\s+(?:doby|délky)\s+(?:na\s+trhu|prodeje)\s*(?:je|:)?\s*\d/i.test(text)
-    || /(?:prům[ěe]rn[áě]|obvykl[áá]?)\s+doba\s+prodeje\s*(?:je|:)?\s*\d/i.test(text)
+  /* Zakázané je PRŮMĚRNÉ ČÍSLO, ne medián. Do 22. 12. tu stál i vzor
+     na „medián doby na trhu je …", protože tehdy žádný vyjít nemohl;
+     teď vychází z kohorty a stránka ho psát SMÍ — shodu s modulem
+     hlídá kontrola níž. Průměr zakázaný zůstává: ten by z cenzurovaného
+     vzorku lhal, ať okno naroste jakkoli. */
+  const tvrzeni = /(?:prům[ěe]rn[áě]|obvykl[áá]?)\s+doba\s+prodeje\s*(?:je|:)?\s*\d/i.test(text)
+    || /prům[ěe]rn[ěe]\s+(?:se\s+)?(?:pozemek\s+)?prod[áa]v[áa]\s+za\s+\d/i.test(text)
     || /pozemek\s+se\s+prod[áa]v[áa]\s+(?:prům[ěe]rn[ěe]\s+)?za\s+\d+\s+dn/i.test(text);
   pravda('stránka netvrdí žádnou „průměrnou dobu prodeje"', !tvrzeni);
-  pravda('ale vysvětluje, proč tu takové číslo není',
+  pravda('a vysvětluje cenzurování zprava (platí, ať medián vyjde, nebo ne)',
     /cenzurov[áa]n[íi]\s+zprava/i.test(text), 'v metodice chybí vysvětlení');
-  pravda('a modul ho opravdu odmítá vydat', S.median === null,
-    'modul vydal medián ' + S.median + ' — pak se musí přepsat i tahle zkouška');
+  /* MEDIÁN UŽ VYCHÁZÍ, A TO SE NA STRÁNCE MUSÍ POZNAT. Do 22. 12. tu
+     stálo „modul ho opravdu odmítá vydat" a stránka psala, že spočítat
+     ho nejde. Pak okno narostlo na 96 dní, většina sledovaných nabídek
+     do 30 dnů zmizela — a tvrzení „nejde to" se stávalo nepravdou,
+     zrovna tak jako by bylo nepravdou číslo spočtené jen z těch, co už
+     zmizely. Zkouška proto nehlídá MLČENÍ, ale SHODU se zdrojem: když
+     modul medián vydá, musí ho stránka napsat, a to s kohortou, ze
+     které je; když ho nevydá, musí stránka napsat, proč tam není. */
+  if (S.median === null) {
+    pravda('a když ho modul nevydá, stránka řekne proč',
+      /nenajdete/i.test(text) && !/Medi[áa]n\s+doby\s+na\s+trhu\s+je/i.test(text),
+      'modul medián nevydal, ale stránka to nevysvětluje');
+  } else {
+    /* ČÍSLA SE HLEDAJÍ V TEXTU BEZ MEZER: stránka sází tisíce
+       s nezlomitelnou mezerou („3 950"), takže `\b3950\b` by v živém
+       textu nenašlo nic — a zkouška by laála za správnou sazbu. */
+    const bezMezer = text.replace(/(\d)[\s\u00a0]+(?=\d)/g, '$1');
+    const psany = /Medi[áa]n\s+doby\s+na\s+trhu\s+je\s+([\d\s\u00a0]+)\s*dn/i.exec(text);
+    pravda(`a když ho vydá (${S.median} dní), stránka ho napíše`,
+      !!psany && cislo(psany[1]) === S.median,
+      psany ? `na stránce ${cislo(psany[1])}, modul ${S.median}` : 'na stránce žádný není');
+    pravda(`a řekne, z jaké kohorty to číslo je (${S.medianZKohorty.zKolika} za ${S.medianZKohorty.dni} dní)`,
+      new RegExp('\\b' + S.medianZKohorty.zKolika + '\\b').test(bezMezer)
+      && new RegExp('\\b' + S.medianZKohorty.dni + '\\b').test(bezMezer),
+      'kohorta u čísla není — bez ní by to byl medián „odkudsi"');
+  }
 }
 
 /* ---- C) věta o slevách sedí na modul ---- */
