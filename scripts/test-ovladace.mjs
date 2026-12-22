@@ -61,6 +61,15 @@ const DVA_RECEPTY = new Map([
      .mc-prep pro použití MIMO panel filtrů". */
   ['mc-prep', { recepty: ['14/600', '13/600'],
     dovod: 'součástka v panelu filtrů (14) a štítek nad výpisem (13)' }],
+  /* `.map-select` má ve stylopisu taky dvě role, a obě jsou tam
+     napsané: samostatný ovladač (16 px, pravidlo
+     `.map-select, .hl-sel, .add-form select`) a HODNOTA V ŘÁDKU
+     panelu filtrů, kde vlevo stojí popisek a vpravo samotná hodnota
+     bez rámu (14 px, pravidlo `.mc-hodnota-radek .map-select`).
+     Je to táž věc jako u `.mc-prep` níž: jedno jméno, dvě role,
+     a obojí doložené u pravidla. */
+  ['map-select', { recepty: ['16/700', '14/600'],
+    dovod: 'samostatný ovladač (16) a hodnota v řádku panelu filtrů (14)' }],
 ]);
 /* Ovladače, které kreslí knihovna, ne náš stylopis. */
 const MIMO = new Set(['leaflet-control-zoom-in', 'leaflet-control-zoom-out',

@@ -74,7 +74,14 @@ try {
        přebít. Jen to, co vidí oko, je tu rozhodující. */
     const plocha = (el) => {
       const c = getComputedStyle(el);
-      return { tvar: c.borderRadius, ram: c.borderTopWidth + ' ' + c.borderTopStyle + ' ' + c.borderTopColor,
+      /* BARVA RÁMU SE POROVNÁVÁ JEN U RÁMU, KTERÝ JE VIDĚT. Při
+         `0px none` je barva něco, co se nevykreslí — a 22. 12. na ni
+         zkouška spadla: karta měla rgb(16, 21, 19), tip rgb(0, 0, 0),
+         obě s nulovou šířkou a stylem none. Shodovat se musí to, co
+         vidí oko (vlastní pravidlo téhle zkoušky, viz komentář výš). */
+      const videtRam = c.borderTopStyle !== 'none' && parseFloat(c.borderTopWidth) > 0;
+      return { tvar: c.borderRadius,
+        ram: videtRam ? c.borderTopWidth + ' ' + c.borderTopStyle + ' ' + c.borderTopColor : 'zadny',
         pozadi: c.backgroundColor, stin: c.boxShadow, odsazeni: c.padding, prechod: c.transition };
     };
     const pismo = (kor, sel) => {
@@ -104,11 +111,29 @@ try {
   if (!m.chybi) {
     je('tip má TUTÉŽ plochu jako karta ve výpisu (tvar, rám, stín, odsazení)',
       m.plochaTipu, m.plochaKarty);
-    /* Že se to neporovnává s prázdnem: deska MUSÍ mít stín, jinak by
-       shoda „obojí nic" prošla a přitom by byla vadou — právě tu měl
-       tip předtím. */
-    pravda('a ten stín není žádný (jinak by shoda nic neznamenala)',
-      m.plochaKarty.stin && m.plochaKarty.stin !== 'none', m.plochaKarty.stin);
+    /* ŽE SE TO NEPOROVNÁVÁ S PRÁZDNEM — A KDE TU PLOCHU HLEDAT.
+       Stávalo tu, že deska musí mít stín. V téhle podobě už karta
+       v klidu nemá nic: změřeno 22. 12. `box-shadow: none`, pozadí
+       průhledné, rám nulový, rohy ostré — identitu nese fotka
+       a sazba. Stín se kreslí až POD MYŠÍ, a to na náhledu
+       (`.opp-item:hover .opp-media{box-shadow:var(--e2)}`). Kotva je
+       proto tam: zdvih musí být na kartě i na tipu, jinak by shoda
+       „obojí nic“ prošla a přitom by byla vadou — právě tu měl tip
+       předtím. */
+    const zdvih = async (sel) => {
+      await p.hover(sel).catch(() => {});
+      await p.waitForTimeout(250);
+      return p.evaluate((s2) => {
+        const e = document.querySelector(s2);
+        const n = e && e.querySelector('.opp-media');
+        return n ? getComputedStyle(n).boxShadow : '';
+      }, sel);
+    };
+    const zdvihKarty = await zdvih('.opp-item');
+    const zdvihTipu = await zdvih('.deal-card');
+    pravda('náhled na kartě se pod myší zvedne (jinak by shoda nic neznamenala)',
+      !!zdvihKarty && zdvihKarty !== 'none', `stín pod myší: „${zdvihKarty}“`);
+    je('a náhled tipu se zvedne týmž stínem', zdvihTipu, zdvihKarty);
 
     je('tip je složený z TÝCHŽ součástek jako karta', m.chybiCasti, []);
     je('a druh pozemku má stejné písmo', m.druhTipu, m.druhKarty);

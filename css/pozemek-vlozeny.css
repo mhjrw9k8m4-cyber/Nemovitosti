@@ -640,6 +640,11 @@
        Pravidla .pzm-kryti, .pzm-kryti-hl a .pzm-kryti-v tím zmizela
        i se značkováním; mrtvý styl po nich nezbyl. */
     .pzm-popis{margin:0; padding:8px 12px; border-top:1px solid var(--line); background:var(--plocha-karta); font-size:13px; line-height:1.6; color:var(--muted);}
+    /* ODKUD TEN BOD JE — týž recept jako .pzm-popis, protože je to táž
+       věc: poznámka pod mapou. Do 22. 12. jméno žádné pravidlo nemělo
+       a věta se kreslila jako odstavec obsahu, tedy větší než poznámka
+       pod ní (našel scripts/test-mrtva-jmena.mjs). */
+    .pzm-presnost{margin:0; padding:8px 12px; border-top:1px solid var(--line); background:var(--plocha-karta); font-size:13px; line-height:1.6; color:var(--muted);}
     /* Vrstva je zapnutá, ale mapa je moc daleko na to, aby ji úřad
        nakreslil. Není to chyba, je to stav — proto ne červená, ale
        značková barva a rovnou tlačítko, které to spraví. */

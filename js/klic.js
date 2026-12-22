@@ -154,12 +154,22 @@
      funkce ne.) Cena se mění průběžně, takže tou se rozlišovat nedá.
      STARÝ TVAR SE DÁL ČTE — viz kliceProCteni; co si kdo uložil dřív,
      se neztratí. */
+  /* A DRUH ROZLIŠUJE I TAM, KDE VÝMĚRA JE — od 22. 12.
+     Rozlišení podle druhu se dělalo jen u nabídek bez výměry, protože
+     tehdy šlo o pozemky a u nich výměra stačila. S byty a domů to
+     přestalo platit: ve Vršovické v Praze stojí na jedněch
+     souřadnicích komerční objekt 40 m² a DVA byty 40 m² — tři různé
+     nabídky, jeden klíč. Uložit jednu znamenalo označit všechny tři
+     a ve „Uložených" se ukázala cena jiné (našel
+     scripts/test-klic-ulozenych.mjs v CI).
+     Dvě nabídky téhož druhu a téže výměry na jednom místě se
+     pořád slijou; rozlišit by je mohla jen cena nebo odkaz, a ani
+     jedno klíč snést nemůže (viz výš). */
   function klicPozemku(d) {
     if (!d) return '';
     var v = (typeof d.area === 'number' && isFinite(d.area)) ? Math.round(d.area) : 0;
-    if (v > 0) return pkey(d) + '#v' + v;
     var dr = String(d.druh == null ? '' : d.druh).trim().toLowerCase();
-    return pkey(d) + '#v0' + (dr ? 'd' + otisk(dr) : '');
+    return pkey(d) + '#v' + v + (dr ? 'd' + otisk(dr) : '');
   }
   /* Klíče, pod kterými se pozemek může mít uložený: nový tvar a starý.
      Jedno místo, aby se všechny části webu ptaly stejně. */

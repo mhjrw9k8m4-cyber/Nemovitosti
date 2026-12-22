@@ -210,10 +210,13 @@ async function sUlozenymi(klice) {
   pravda('záložka na kartě existuje', !r.chyba, r.chyba);
   pravda(`klepnutí uloží jeden klíč (${(r.klice || []).length})`, (r.klice || []).length === 1,
     JSON.stringify(r.klice));
-  /* Nový tvar má na konci „#v<výměra>". Starý ho nemá — a právě tím se
-     pozná, že tlačítko zapisuje nově, ne jen že čtení snese oboje. */
-  pravda('a je v NOVÉM tvaru (pkey + výměra)',
-    (r.klice || []).length === 1 && /#v\d+$/.test(r.klice[0]),
+  /* Nový tvar má na konci „#v<výměra>“ a u známého druhu ještě jeho
+     otisk („#v76d375koa“). Starý nemá ani jedno — a právě tím se pozná,
+     že tlačítko zapisuje nově, ne jen že čtení snáší oboje. Otisk druhu
+     přibyl 22. 12.: bez něj se v Praze ve Vršovické slil byt 40 m²
+     s komerčním objektem 40 m² (js/klic.js). */
+  pravda('a je v NOVÉM tvaru (pkey, výměra a u známého druhu i jeho otisk)',
+    (r.klice || []).length === 1 && /#v\d+(d[0-9a-z]+)?$/.test(r.klice[0]),
     'uložilo se: ' + JSON.stringify(r.klice));
 
   /* A TLAČÍTKO TO MUSÍ DÁT NAJEVO — slovem, ne jen barvou.

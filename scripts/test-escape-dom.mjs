@@ -58,8 +58,13 @@ function pravda(popis, vyslo, proc) {
 }
 
 /* ---- 1) STATICKY: co všechny kopie escapují ---------------------- */
-/* Kopie se poznají podle toho, že v nich stojí &amp; — to je ta
-   náhrada, bez které se žádné escapování nedá napsat. */
+/* Kopie se poznají podle toho, že v nich stojí NÁHRADA &amp; V KÓDU —
+   tedy `'&amp;'` v řetězci u `replace`, nebo v tabulce náhrad. Pouhý
+   výskyt `&amp;` nestačí: 22. 12. na něj zkouška chytila
+   drazby-pozemku-nabidky.html, kde `&amp;` stojí v adrese obrázku
+   (`?view=true&amp;size=…`) — to není escapovač, to je jeho VÝSLEDEK,
+   a žádat po vygenerovaném výpisu ještě `&lt;` a `&quot;` znamená
+   žádat, ať jsou v něm znaky, které v těch datech nejsou. */
 {
   const soubory = [];
   for (const f of readdirSync(path.join(KOREN, 'js'))) if (/\.js$/.test(f)) soubory.push(path.join('js', f));
@@ -67,7 +72,9 @@ function pravda(popis, vyslo, proc) {
   const kopie = [], neuplne = [];
   for (const rel of soubory) {
     const t = readFileSync(path.join(KOREN, rel), 'utf8');
-    if (t.indexOf('&amp;') < 0) continue;
+    /* Jen tam, kde se náhrada OPRAVDU PROVÁDÍ: v uvozovkách u replace
+       nebo v tabulce náhrad. */
+    if (!/['"]&amp;['"]/.test(t)) continue;
     kopie.push(rel);
     /* Čtyři znaky jsou povinné minimum: & < > a dvojitá uvozovka.
        Bez & se dvojí escapování rozsype, bez < > projde značka, bez

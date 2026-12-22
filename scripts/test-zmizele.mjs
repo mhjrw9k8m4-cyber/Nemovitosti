@@ -210,7 +210,7 @@ async function vUlozenych(nastav) {
     r.spatne === 0, `rozešlo se u ${r.spatne} z ${r.kolik}`);
   /* A naopak: tvar, který píše sestavení, musí tomu receptu odpovídat. */
   pravda('a klíč ze seznamu zmizelých má týž tvar',
-    /#v\d+$/.test(A.klic), `ze seznamu: „${A.klic}", z prohlížeče: „${r.ukazka}"`);
+    /#v\d+(d[0-9a-z]+)?$/.test(A.klic), `ze seznamu: „${A.klic}", z prohlížeče: „${r.ukazka}"`);
   await ctx.close();
 }
 

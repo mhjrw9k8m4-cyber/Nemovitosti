@@ -199,7 +199,7 @@ header{border-bottom:1px solid var(--line);padding:12px 0;position:fixed;top:0;l
 }
 body{padding-top:var(--vyska-hlavicky,85px)}
 header.shrink{padding:12px 0}
-@media (min-width:1041px){:root{--vyska-hlavicky:142px}
+@media (min-width:1041px){:root{--vyska-hlavicky:89px}
 }
 
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}

@@ -59,6 +59,15 @@ const KOLA = new Set([
    128 × 80 px v okresní řádce je tedy náhled (10 px) a fotka přes celou
    šířku karty (.ul-thumb) je fotka (14 px). */
 const NAHLEDY = new Set(['okr-foto']);
+/* A PRUH UVNITŘ KARTY JE ŠTÍTEK, I KDYŽ MU TEXT PŘETEČE NA DVA ŘÁDKY.
+   `.mo-rozdil` je závěr karty s odhadem — tenký podklad v barvě toho
+   sdělení, žádný rám, žádný stín (důvod stojí u pravidla
+   v css/styles.css: „aniž by vznikla druhá karta v kartě"). Vyšší
+   než 44 px je jen tím, že se věta na telefonu zalomí na tři řádky
+   (naměřeno 22. 12.: 61 px) — dát mu 14 px by z něj udělalo právě tu
+   vnořenou kartu, které se měl vyhnout. Táž úvaha jako u náhledů výš:
+   rozhoduje role, ne výška. */
+const PRUHY = new Set(['mo-rozdil']);
 const MIMO = new Set([
   /* Vnitřní odkazy leafletového ovládání mají 2 a 0 px z knihovny, ale
      NEVIDÍ SE: `.leaflet-control-zoom` je ořezává (--r-md + overflow
@@ -148,6 +157,7 @@ for (const s of STRANKY) {
     if (x.z === 14 || x.z >= 100) continue;                 /* 14 px nebo pilulka */
     if (!x.jeOvl && x.z === 10 && x.v <= DROBNOST_V) continue;  /* drobnost v desce */
     if (!x.jeOvl && x.z === 10 && x.tridy.some((t) => NAHLEDY.has(t))) continue;
+    if (!x.jeOvl && x.z === 10 && x.tridy.some((t) => PRUHY.has(t))) continue;
     nalez.set(x.jm + ' | r' + x.z + (x.jeOvl ? ' | ovladač' : ' | deska'), { kde: s, v: x.v });
   }
 }

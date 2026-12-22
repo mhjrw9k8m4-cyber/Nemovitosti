@@ -1803,12 +1803,16 @@ header.shrink{padding:12px 0;}
    dosud brala náhradní hodnota 85 px z `var(--vyska-hlavicky, 85px)`,
    protože proměnná byla jen v telefonním bloku — a to přestalo platit
    ve chvíli, kdy značka vyrostla. Naměřeno: lišta 89 px. */
-/* 142 px, NE 89: lišta má od 10. 11. druhý řádek (typy nemovitostí),
-   a tohle číslo je to, o co se pod ni odsazuje obsah. Nechat tu 89 px
-   znamenalo, že nová řada zakryla pás s hledáním — změřeno v prohlížeči
-   hned po první verzi. Číslo je pevné schválně: odsazení musí platit
-   ještě než se stránka vykreslí, takže se nedá spočítat z obsahu. */
-@media (min-width:1041px){ :root{ --vyska-hlavicky:142px; } }
+/* 142 px tu stálo od 10. 11., kdy měla lišta DRUHÝ ŘÁDEK s typy
+   nemovitostí: nechat tehdy 89 px znamenalo, že nová řada zakryla pás
+   s hledáním. Ten řádek už v liště není (typy si vybere člověk ve
+   vyhledávání) a číslo zbylo — nad obsahem tím stál prázdný pruh
+   53 px na KAŽDÉ stránce. Změřeno 22. 12. v prohlížeči na šířkách
+   1100, 1280 a 1600 px, na úvodu i na textové stránce: lišta má všude
+   89 px a jeden řádek. Číslo je pevné schválně: odsazení musí platit
+   ještě než se stránka vykreslí, takže se nedá spočítat z obsahu —
+   a proto je na ně zkouška (scripts/test-hlavicka.mjs, oddíl 3b). */
+@media (min-width:1041px){ :root{ --vyska-hlavicky:89px; } }
 /* ŽÁDNÉ ROZMAZÁNÍ POZADÍ — NIKDE NA WEBU.
    Lepivá hlavička ho mívala na monitoru a na dotykových zařízeních
    byla vypnutá, protože na iPhonu byla hlavní příčinou toho, že

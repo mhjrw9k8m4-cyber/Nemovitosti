@@ -50,9 +50,8 @@
   function klicPozemku(d) {
     if (!d) return '';
     var v = (typeof d.area === 'number' && isFinite(d.area)) ? Math.round(d.area) : 0;
-    if (v > 0) return pkey(d) + '#v' + v;
     var dr = String(d.druh == null ? '' : d.druh).trim().toLowerCase();
-    return pkey(d) + '#v0' + (dr ? 'd' + otisk(dr) : '');
+    return pkey(d) + '#v' + v + (dr ? 'd' + otisk(dr) : '');
   }
 
   function kliceProCteni(d) {

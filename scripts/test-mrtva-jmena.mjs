@@ -59,6 +59,7 @@ function pravda(popis, vyslo, proc) {
    Ke každému KDO ho čte; bez toho tu nemá co dělat. */
 const VYJIMKY = {
   'pz-pozn-skok-t': 'úchyt pro skript: js/pozemek.js si jím přepisuje text v tlačítku „Přidat poznámku"',
+  'pz-pozn-ulozit-t': 'úchyt pro skript: js/pozemek.js si jím po uložení přepisuje slovo v tlačítku mezi „Uložit poznámku“ a „Uloženo“',
   /* Pravidlo na .os-t ve stylopisu BYLO, a to je na tom to poučné: patřilo
      ploché kartě z 11. 11., která slovo v tlačítku schovávala na 1 px
      (karta byla vodorovný řádek a dvě pilulky se slovy se na 116px

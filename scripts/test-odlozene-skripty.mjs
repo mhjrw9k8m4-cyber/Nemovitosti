@@ -377,7 +377,7 @@ await ctx.close();
   pravda('přihlášenému je modul uložených na stránce',
     stazeno5.length > 0, 'nestáhl se — uložené by se na účet nikdy nepřenesly');
   pravda('a uložení dojde na účet (ulozeny_uloz s klíčem pozemku)',
-    doslo && /"p_klic"\s*:\s*"[^"]+#v\d+"/.test(
+    doslo && /"p_klic"\s*:\s*"[^"]+#v\d+(d[0-9a-z]+)?"/.test(
       (rpcVolani.find((v) => v.jmeno === 'ulozeny_uloz') || {}).telo || ''),
     'volání: ' + (rpcVolani.map((v) => v.jmeno).join(', ') || 'žádné'));
   pravda('a stránka u toho nespadla', padlo5.length === 0, padlo5.slice(0, 2).join(' | '));
