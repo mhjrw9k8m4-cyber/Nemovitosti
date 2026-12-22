@@ -832,16 +832,6 @@
    "dr": "pozemek",
    "t": "sale"
   },
-  "se|95|Tachov|49.727|12.548#qi0tgs": {
-   "od": "2026-12-18",
-   "videno": "2026-12-22",
-   "c": 3420000,
-   "v": 5084,
-   "m": "se",
-   "o": "Tachov",
-   "dr": "zahrada",
-   "t": "sale"
-  },
   "Valteřice u Žandova|17/2|Česká Lípa|50.672|14.411#qi11pd": {
    "od": "2026-12-18",
    "videno": "2026-12-22",
@@ -1032,16 +1022,6 @@
    "dr": "pozemek",
    "t": "sale"
   },
-  "SOUČÁSTÍ|—|Kroměříž|49.286|17.415#qk1l7y": {
-   "od": "2026-12-18",
-   "videno": "2026-12-22",
-   "c": 966400,
-   "v": 890,
-   "m": "SOUČÁSTÍ",
-   "o": "Kroměříž",
-   "dr": "zahrada",
-   "t": "sale"
-  },
   "a obec Žitenice|—|Litoměřice|50.523|14.154#qitgbt": {
    "od": "2026-12-18",
    "videno": "2026-12-22",
@@ -1110,16 +1090,6 @@
    "m": "Strýčkovy",
    "o": "Příbram",
    "dr": "ostatní plocha",
-   "t": "sale"
-  },
-  "Hýsly, , součástí|73|Hodonín|48.855|17.132#qir7oo": {
-   "od": "2026-12-18",
-   "videno": "2026-12-22",
-   "c": 320000,
-   "v": 210,
-   "m": "Hýsly, , součástí",
-   "o": "Hodonín",
-   "dr": "zahrada",
    "t": "sale"
   },
   "Bystrc|—|Brno-město|49.242|16.472#1xiuhlh": {
@@ -1282,16 +1252,6 @@
    "dr": "zahrada",
    "t": "sale"
   },
-  "vč. garáže a|266/1|Děčín|50.774|14.211#qjaf8l": {
-   "od": "2026-12-18",
-   "videno": "2026-12-22",
-   "c": 3479000,
-   "v": 1162,
-   "m": "vč. garáže a",
-   "o": "Děčín",
-   "dr": "zahrada",
-   "t": "sale"
-  },
   "Plzeň|11008|Plzeň-město|49.747|13.378#qis07f": {
    "od": "2026-12-18",
    "videno": "2026-12-22",
@@ -1382,16 +1342,6 @@
    "dr": "zahrada",
    "t": "sale"
   },
-  "zahrada|1811|Mělník|50.280|14.500#qghog7": {
-   "od": "2026-12-21",
-   "videno": "2026-12-22",
-   "c": 5700000,
-   "v": 745,
-   "m": "zahrada",
-   "o": "Mělník",
-   "dr": "zahrada",
-   "t": "sale"
-  },
   "Rychnov u Jablonce nad Nisou|221|Jablonec nad Nisou|50.690|15.147#qiqeb1": {
    "od": "2026-12-18",
    "videno": "2026-12-22",
@@ -1400,16 +1350,6 @@
    "m": "Rychnov u Jablonce nad Nisou",
    "o": "Jablonec nad Nisou",
    "dr": "zastavěná plocha",
-   "t": "sale"
-  },
-  "budova č.p|—|Beroun|49.975|14.100#qk4ljc": {
-   "od": "2026-12-18",
-   "videno": "2026-12-22",
-   "c": 13500000,
-   "v": 1080,
-   "m": "budova č.p",
-   "o": "Beroun",
-   "dr": "orná půda",
    "t": "sale"
   },
   "KLETEČNÁ U HUMPOLCE|—|Pelhřimov|49.520|15.303#qjaf7m": {
@@ -33221,6 +33161,66 @@
    "o": "Litoměřice",
    "dr": "orná půda",
    "t": "exekuce"
+  },
+  "Racov|95|Tachov|49.641|12.840#qi0tgs": {
+   "od": "2026-12-18",
+   "videno": "2026-12-22",
+   "c": 3420000,
+   "v": 5084,
+   "m": "se",
+   "o": "Tachov",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "KORYČANY|—|Kroměříž|49.111|17.165#qk1l7y": {
+   "od": "2026-12-18",
+   "videno": "2026-12-22",
+   "c": 966400,
+   "v": 890,
+   "m": "SOUČÁSTÍ",
+   "o": "Kroměříž",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Hýsly|73|Hodonín|49.048|17.192#qir7oo": {
+   "od": "2026-12-18",
+   "videno": "2026-12-22",
+   "c": 320000,
+   "v": 210,
+   "m": "Hýsly, , součástí",
+   "o": "Hodonín",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Boletice nad Labem-Děčín|266/1|Děčín|50.740|14.193#qjaf8l": {
+   "od": "2026-12-18",
+   "videno": "2026-12-22",
+   "c": 3479000,
+   "v": 1162,
+   "m": "vč. garáže a",
+   "o": "Děčín",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Mělník|1811|Mělník|50.347|14.480#qghog7": {
+   "od": "2026-12-21",
+   "videno": "2026-12-22",
+   "c": 5700000,
+   "v": 745,
+   "m": "zahrada",
+   "o": "Mělník",
+   "dr": "zahrada",
+   "t": "sale"
+  },
+  "Králův Dvůr|—|Beroun|49.945|14.045#qk4ljc": {
+   "od": "2026-12-18",
+   "videno": "2026-12-22",
+   "c": 13500000,
+   "v": 1080,
+   "m": "budova č.p",
+   "o": "Beroun",
+   "dr": "orná půda",
+   "t": "sale"
   }
  }
 }

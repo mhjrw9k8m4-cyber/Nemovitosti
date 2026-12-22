@@ -1061,7 +1061,7 @@
 {"k":"Uherské Hradiště|—|Uherské Hradiště|49.067|17.466#qgpyo3","m":"Uherské Hradiště","o":"Uherské Hradiště","dr":"zahrada","t":"sale","v":403,"c":893000,"od":"2026-11-04","do":"2026-11-11","proc":"zmizela"}
 {"k":"Radouňka|—|Jindřichův Hradec|49.169|14.987#qgmspv","m":"Radouňka","o":"Jindřichův Hradec","dr":"zastavěná plocha","t":"sale","v":2129,"c":9127809,"od":"2026-11-05","do":"2026-11-11","proc":"zmizela"}
 {"k":"Antonínov|—|Jablonec nad Nisou|50.778|15.257#qk8819","m":"Antonínov","o":"Jablonec nad Nisou","dr":"trvalý travní porost","t":"sale","v":1338,"c":9908000,"od":"2026-11-05","do":"2026-11-11","proc":"zmizela"}
-{"k":"budova č.p|—|Beroun|49.975|14.100#qk4ljc","m":"budova č.p","o":"Beroun","dr":"orná půda","t":"sale","v":1080,"c":14800000,"od":"2026-11-05","do":"2026-11-11","proc":"zmizela"}
+{"k":"Králův Dvůr|—|Beroun|49.945|14.045#qk4ljc","m":"budova č.p","o":"Beroun","dr":"orná půda","t":"sale","v":1080,"c":14800000,"od":"2026-11-05","do":"2026-11-11","proc":"zmizela"}
 {"k":"Stvolová|—|Blansko|49.593|16.534#i0fvsg","m":"Stvolová","o":"Blansko","dr":"trvalý travní porost","t":"sale","v":7060,"c":170000,"od":"2026-11-10","do":"2026-11-11","proc":"zmizela"}
 {"k":"Samopše|—|Kutná Hora|49.857|14.924#25aww","m":"Samopše","o":"Kutná Hora","dr":"orná půda","t":"sale","v":1062,"c":36050,"od":"2026-10-16","do":"2026-11-11","proc":"zmizela"}
 {"k":"Mladá Vožice|—|Tábor|49.538|14.809#9pgel","m":"Mladá Vožice","o":"Tábor","dr":"orná půda","t":"sale","v":935,"c":31930,"od":"2026-10-20","do":"2026-11-11","proc":"zmizela"}
@@ -1148,7 +1148,7 @@
 {"k":"Lhotice|—|Pelhřimov|49.554|15.256#qijrmr","m":"Lhotice","o":"Pelhřimov","dr":"zastavěná plocha","t":"sale","v":1198,"c":446616,"od":"2026-11-05","do":"2026-11-12","proc":"zmizela"}
 {"k":"Malčice u Mirotic|—|Písek|49.395|14.051#qis1sx","m":"Malčice u Mirotic","o":"Písek","dr":"ostatní plocha","t":"sale","v":190,"c":91000,"od":"2026-11-11","do":"2026-11-12","proc":"zmizela"}
 {"k":"Hůrky|—|Jindřichův Hradec|49.050|15.140#qhvmpy","m":"Hůrky","o":"Jindřichův Hradec","dr":"ostatní plocha","t":"sale","v":861,"c":1000000,"od":"2026-11-04","do":"2026-11-12","proc":"zmizela"}
-{"k":"Hýsly, , součástí|73|Hodonín|48.855|17.132#qir7oo","m":"Hýsly, , součástí","o":"Hodonín","dr":"zahrada","t":"sale","v":210,"c":320000,"od":"2026-11-08","do":"2026-11-12","proc":"zmizela"}
+{"k":"Hýsly|73|Hodonín|49.048|17.192#qir7oo","m":"Hýsly, , součástí","o":"Hodonín","dr":"zahrada","t":"sale","v":210,"c":320000,"od":"2026-11-08","do":"2026-11-12","proc":"zmizela"}
 {"k":"Lvová|—|Liberec|50.782|14.793#qgomrt","m":"Lvová","o":"Liberec","dr":"zastavěná plocha","t":"sale","v":35,"c":64271,"od":"2026-11-05","do":"2026-11-12","proc":"zmizela"}
 {"k":"Dubá|—|Česká Lípa|50.535|14.537#qgomw3","m":"Dubá","o":"Česká Lípa","dr":"zastavěná plocha","t":"sale","v":26,"c":54880,"od":"2026-11-05","do":"2026-11-12","proc":"zmizela"}
 {"k":"Čím|—|Příbram|49.775|14.377#qioale","m":"Čím","o":"Příbram","dr":"zastavěná plocha","t":"sale","v":96,"c":1100000,"od":"2026-11-12","do":"2026-11-12","proc":"zmizela"}
