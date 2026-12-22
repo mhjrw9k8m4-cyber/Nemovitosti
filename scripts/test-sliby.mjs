@@ -442,33 +442,32 @@ async function host(inzeraty, prilezitosti) {
 /* ---- 8) „Zdarma a bez registrace: mapa, filtry, hledání, uložené" ---- */
 {
   const { ctx, p } = await host(null);
-  await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-  await p.waitForTimeout(600);
   const prihlasen = await p.evaluate(() => {
     try { return !!JSON.parse(localStorage.getItem('pk_auth') || 'null'); } catch (e) { return false; }
   });
   pravda('nic z toho nevyžaduje přihlášení', prihlasen === false, 'v prohlížeči je uložené přihlášení');
 
-  /* MAPA SE DOTAHUJE, AŽ JE POTŘEBA — TAKŽE SE NA NI MUSÍ PŘEPNOUT.
-     Knihovna mapy se od zrychlení úvodu načítá až když je mapa vidět
-     (azBudeMapa() v js/main.js). Dokud zkouška hledala dlaždice hned po
-     načtení, nenacházela žádné a hlásila, že mapa bez účtu nejde
-     prohlížet — přitom jde, jen o půl vteřiny později. Přepne se tedy
-     na mapu (na širokém okně je vidět rovnou) a počká se na ně. */
-  const prepinac = await p.$('.mv-toggle .mvt-btn[data-mv="mapa"]');
-  if (prepinac && await prepinac.isVisible()) { await prepinac.click(); }
-  const dlazdiceDosly = await p.waitForFunction(() => {
+  /* MAPA SE MĚŘÍ DŘÍV, NEŽ SE ROZEVROU VŠECHNY ROZBALOVAČKY.
+     Kontroly níž potřebují otevřený panel filtrů, takže blok začínal
+     tím, že otevřel každý <details> na stránce. Jenže otevřený panel
+     filtrů si na širokém okně BERE MÍSTO MAPY — změřeno 22. 12. na
+     1280×900: rám mapy 507 px, s otevřeným panelem 0 px, po zavření
+     zase 507 a Leaflet si uvnitř drží 845×507 po celou dobu, takže se
+     nic nerozbíjí. Zkouška tedy měřila mapu ve stavu, kdy je schovaná
+     záměrně, a hlásila, že mapa bez účtu nejde prohlížet.
+     Měří se proto na stránce tak, jak se načte; rozbaluje se až potom.
+     (Knihovna mapy se navíc dotahuje, až když je mapa vidět — azBudeMapa()
+     v js/main.js — takže se na dlaždice čeká, místo aby se četly hned.) */
+  const mapa = await p.waitForFunction(() => {
     const m = document.getElementById('leaflet-map');
     return !!m && m.getBoundingClientRect().height > 200
       && document.querySelectorAll('#leaflet-map img.leaflet-tile').length > 0;
   }, null, { timeout: 20000 }).then(() => true).catch(() => false);
-  const mapa = dlazdiceDosly || await p.evaluate(() => {
-    const m = document.getElementById('leaflet-map');
-    return !!m && m.getBoundingClientRect().height > 200
-      && document.querySelectorAll('#leaflet-map img.leaflet-tile').length > 0;
-  });
   pravda('mapa jde prohlížet bez účtu', mapa,
     'rám mapy je menší než 200 px, nebo se do dvaceti vteřin nenatáhla ani jedna dlaždice');
+
+  await p.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await p.waitForTimeout(600);
 
   /* Hledání. Měří se HLÁŠENÝ počet nalezených, ne počet karet: výpis
      ukazuje jen prvních osm, takže po zúžení z tisíců na desítky by jich

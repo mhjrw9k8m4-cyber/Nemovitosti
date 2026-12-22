@@ -132,10 +132,21 @@ pravda('v předloze jsou barvy k měření', nalezy.length >= 150,
   `nalezeno jen ${nalezy.length} — čte test vůbec css/styles.css?`);
 pravda('paleta má odstínové rodiny', rodiny.size >= 10,
   `rodin jen ${rodiny.size}`);
-pravda('v předloze jsou téměř černé barvy', cerne.length >= 80,
+pravda('v předloze jsou téměř černé barvy', cerne.length >= 40,
   `téměř černých jen ${cerne.length} — nezměnila se mez světlosti?`);
+console.log('    · téměř černých: ' + cerne.length + ', z toho teplých: '
+  + cerne.filter((n) => n.s >= NEUTRALNI_S && n.h >= TEPLO_OD && n.h <= TEPLO_DO).length);
+/* OBA TYHLE POČTY JSOU VZOREK, NE PRAVIDLO — A VZOREK S ÚKLIDEM KLESÁ.
+   22. 12. se v stylopisu sjednotily rámečky a plochy (čtyři zelené krytí
+   na jedno, sedm téměř bílých na pět), takže natvrdo zapsaných barev
+   ubylo a téměř černých zbylo 79 proti mezi 80 — zkouška spadla na
+   úklidu. Týž důvod a táž oprava jako u meze 150 výš: meze se daly
+   DALEKO od skutečného stavu, aby hlídaly nulu (nepřečtený soubor,
+   změněnou mez světlosti), ne trend. Samé pravidlo — každá téměř
+   černá je teplá nebo neutrální — se měří níž a to se neměkčí.
+   Skutečné počty se pro přehled vypisují. */
 pravda('většina téměř černých je teplá, tedy je co hlídat',
-  cerne.filter((n) => n.s >= NEUTRALNI_S && n.h >= TEPLO_OD && n.h <= TEPLO_DO).length >= 60,
+  cerne.filter((n) => n.s >= NEUTRALNI_S && n.h >= TEPLO_OD && n.h <= TEPLO_DO).length >= 30,
   'teplých téměř černých je málo — pak tenhle test nehlídá pravidlo webu');
 
 // --- A) každá barva patří do rodiny palety ---------------------------
