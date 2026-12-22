@@ -25,6 +25,14 @@ const KROKY = [
   // Před regionálními: hrubé hranice okresů čte kontrola ve formuláři,
   // ne stránky — ale ať je hotová, než se razítkují verze.
   ['generate-okresy-hrube.mjs', 'proředěné hranice okresů pro kontrolu ve formuláři'],
+  /* Které nabídky zlevnily — z archivu, pro mapu a výpis. Až za
+     robotem a za archivem (scripts/archiv.mjs běží před oprav.mjs,
+     viz .github/workflows/update-data.yml), ale PŘED regionálními
+     stránkami: nove-pozemky.html z toho souboru čte počet zlevněných do
+     dlaždice. Dokud zlevnění běželo až za nimi, nesla stránka číslo
+     o jedno sestavení starší — 22. 12. hlásila 268, když modul
+     spočítal 339, a chytila to až zkouška. */
+  ['generate-zlevneni.mjs', 'které nabídky zlevnily (data/zlevneni.json)'],
   ['generate-region-pages.mjs', 'stránky krajů a okresů, čísla v úvodu, dražby, rozcestník, sitemap'],
   // Až PO regionálních: ty přepisují sitemap celou, tenhle krok se do ní dopisuje.
   /* PŘED generátorem stránek pozemků: ten čte pozemek.html jako
@@ -36,10 +44,6 @@ const KROKY = [
   /* Řezy dat po okresech — vedle celku, pro toho, kdo chce jeden okres.
      Staví se z hotového data/opportunities.json, tedy až za robotem. */
   ['generate-data-rezy.mjs', 'řezy dat po okresech'],
-  /* Které nabídky zlevnily — z archivu, pro mapu a výpis. Až za
-     robotem a za archivem (scripts/archiv.mjs běží před oprav.mjs,
-     viz .github/workflows/update-data.yml). */
-  ['generate-zlevneni.mjs', 'které nabídky zlevnily (data/zlevneni.json)'],
   /* Tenký řez pro stránku „Na co mám?". Až ZA regionálními stránkami:
      bere z nich jméno okresní stránky, aby odkaz nevedl na 404. */
   ['generate-rozpocet.mjs', 'řez pro stránku „Na co mám?" (data/rozpocet.json)'],
