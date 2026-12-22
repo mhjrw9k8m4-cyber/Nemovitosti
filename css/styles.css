@@ -626,13 +626,30 @@
   /* Zeleň je světlejší než původní navy, takže stejné krytí dalo jen
      2,96 : 1 a test okrajů spadl. Zesíleno na 0,54. */
   --line-ui: rgba(var(--text-rgb),0.55);
+  /* VLASOVÁ LINKA PLOVOUCÍCH PANELŮ NAD MAPOU. Panely, které leží
+     na mapě (ovládání přiblížení, zámek kraje, nápověda, pilulky) měly
+     22. 12. každý jiný odstín téže zeleně: změřeno v prohlížeči
+     rgba(18,70,50) s krytím 0,16 u ovládání přiblížení a 0,22 u zámku
+     kraje i nápovědy. Vedle sebe to vypadá jako nedodělaná věc —
+     „jeden rámeček je takový, druhý makový". Jedna hodnota pro celou
+     tu rodinu je tady. */
+  --line-plovouci: rgba(var(--znacka-hluboka-rgb),0.22);
   /* PODKLAD POD VÝPISEM. Bílé karty na bílé stránce se nezvednou —
      je z toho plocha textu s vlasovými linkami, tedy přesně ten
      „suchý, robotický" dojem. Každý velký realitní web má pod kartami
      jemně tónovaný podklad; karta pak je vidět jako karta, aniž by se
      musela obtáhnout tlustou linkou. Odstín je z téže rodiny jako
      zbytek webu (zelenošedá), ne neutrální šeď. */
-  --plocha-vypis:#F4F6F4;
+  /* ZMĚŘENO 22. 12.: BYLA TO SEDMÁ TÉMĚŘ BÍLÁ, A JEŠTĚ NAOPAK.
+     #F4F6F4 má L* 96,7, plocha stránky #F2F4F3 má 96,0 — rozdíl 0,7,
+     tedy nic, co by oko vzalo jako jinou úroveň; vidět je z toho jen
+     šev tam, kde se obě plochy potkávají (panel u mapy proti stránce).
+     A navíc to šlo proti vlastnímu záměru: podklad měl být TMAVŠÍ než
+     stránka, aby se bílá karta zvedla, a byl světlejší. Teď je to jedna
+     a táž plocha; karta se zvedne proti nim oběma, protože je čistě bílá
+     (L* 100). Říká se to odkazem, ne opisem hexu — kdyby se plocha
+     stránky jednou změnila, podklad půjde s ní. */
+  --plocha-vypis:var(--bg);
   /* PLOVOUCÍ PANEL nad mapou a záhlaví. Psalo se to jako
      rgba(255,255,255,0.95) na deseti místech — a právě tahle bílá
      v tmavém režimu zůstala svítit uprostřed tmavé stránky, protože
@@ -2314,7 +2331,7 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
    přeliv --brand-grad; na ploše 36 px vysoké to nikdo nepozná jako
    záměr, jen to rozmazává hranu barvy. */
 .btn-primary{background-color:var(--plocha-znacka); color:#fff; font-weight:700; font-size:14px; padding:8px 20px; border-radius:var(--r-ovladani);
-  display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; border:1px solid rgba(var(--znacka-hluboka-rgb),0.55); box-shadow:var(--glow); transition:var(--prechod); white-space:nowrap; cursor:pointer;}
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; border:1px solid var(--obrys-tlacitka); box-shadow:var(--glow); transition:var(--prechod); white-space:nowrap; cursor:pointer;}
 .btn-primary:hover{filter:brightness(1.06); box-shadow:var(--glow-lg);}
 
 /* Obrysy ovládacích prvků drží alfu 0,6. Při 0,4 vyjde proti bílé kontrast
@@ -2472,7 +2489,13 @@ h1 em{ color:var(--znacka-svetla);
    nepřibývá a hlídači mřížky se to netýká.
    Čísla jsou tabulková (font-variant-numeric), aby jednotky stály pod
    sebou; bez toho se u 2 882 a 9 rozjede pravý okraj. */
-.zdr-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:32px;
+/* NADPIS ODDÍLU MÁ JEDNU VELIKOST NA CELÉ STRÁNCE. Pět oddílů úvodu
+   leží v .rail a dostávají clamp(32px, 2.8vw, 40px) — na 1280 px tedy
+   35,84 px — kdežto tyhle dva nadpisy měly natvrdo 32 px. Vedle sebe
+   to není hierarchie, ale nedodělanost: tři velikosti téhož řádu nadpisu
+   na jedné stránce (změřeno 22. 12.). Telefonní přepisy na 28 px níž
+   zůstávají. */
+.zdr-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:clamp(32px, 2.8vw, 40px);
   line-height:1.2; letter-spacing:-0.03em; color:var(--text); margin:0;}
 .zdr-lead{max-width:var(--m-text); margin:12px 0 0; font-size:16px;
   line-height:1.6; color:var(--muted);}
@@ -2569,7 +2592,7 @@ h1 em{ color:var(--znacka-svetla);
   background-image:var(--preliv-pas-tmavy);
   padding:calc(var(--oddil-y) * 0.75) 0;}
 .pas-proc .pp-oci{color:var(--text-ondeep-mute); margin:0 0 12px;}
-.pas-proc .pp-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:32px;
+.pas-proc .pp-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:clamp(32px, 2.8vw, 40px);
   line-height:1.2; letter-spacing:-0.03em; color:var(--text-ondeep); margin:0;}
 .pas-proc .pp-lead{max-width:var(--m-text); margin:12px 0 0;
   font-size:16px; line-height:1.6; color:var(--text-ondeep-mute);}
@@ -4399,7 +4422,11 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 .opp-strany{list-style:none; display:flex; align-items:center; justify-content:space-between;
   gap:8px; padding:12px 4px 2px; flex-wrap:wrap;}
 .ops-btn{min-height:44px; padding:0 16px; border-radius:var(--r-ovladani); cursor:pointer;
-  border:1px solid var(--muted); background:transparent; color:var(--text);
+  /* OKRAJ OVLÁDACÍHO PRVKU, NE BARVA TEXTU. Stálo tu var(--muted),
+     tedy šedozelená určená pro popisky — vedle ostatních tlačítek to
+     byl jediný rámeček jiné barvy (změřeno 22. 12.: rgb(88,95,91)
+     proti rgba(16,21,19,0.55) u všech ostatních ovládacích prvků). */
+  border:1px solid var(--line-ui); background:transparent; color:var(--text);
   font:inherit; font-size:14px; font-weight:600; letter-spacing:0.01em;
   display:inline-flex; align-items:center; gap:4px;}
 .ops-btn:hover:not(:disabled){border-color:var(--znacka-svetla); color:var(--znacka-svetla);}
@@ -4714,7 +4741,12 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 /* isolation:isolate uzavře vnitřní z-indexy Leafletu (tečky, popisky), ať panel detailu
    spolehlivě překryje mapu a nic z ní neprosvítá */
 .map-canvas{position:relative; flex:1; min-height:0; isolation:isolate;}
-#leaflet-map{position:absolute; inset:0; background:#eaf2ec;}
+/* PLOCHA POD DLAŽDICEMI JE ZAPUŠTĚNÁ PLOCHA, NE VLASTNÍ ODSTÍN.
+   Stálo tu #eaf2ec — třetí téměř bílá vedle --bg (#F2F4F3) a
+   --plocha-zapustena (#EDEFEE), přitom popis toho tokenu plochu mapy
+   pod dlaždicemi přímo jmenuje. Než se dlaždice natáhnou, problikne
+   právě tahle plocha — a byla o odstín jinde než všechno kolem. */
+#leaflet-map{position:absolute; inset:0; background:var(--plocha-zapustena);}
 /* Podklad mapy — jediné místo, kde se dlaždicím sahá na barvu.
    Barevné dlaždice OpenStreetMap by přebily tečky pozemků, protože tady nese
    informaci právě BARVA TEČKY (prodej / dražba / exekuce / obec). Ztlumit se
@@ -4858,7 +4890,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    zůstala stará tloušťka a tah vyšel 1,74 px, tedy znatelně tučnější
    než zbytek webu. */
 .map-nastroj .mr-ic{width:var(--ik-s); height:var(--ik-s); stroke:currentColor; fill:none; stroke-width:var(--ik-s-tah); stroke-linecap:round; stroke-linejoin:round; flex:none;}
-.map-lock{position:absolute; bottom:12px; right:12px; z-index:600; display:inline-flex; align-items:center; gap:4px; max-width:calc(100% - 24px); background:var(--plocha-plovouci); color:var(--znacka-svetla); border:1px solid rgba(var(--znacka-hluboka-rgb),0.22); border-radius:var(--r-plocha); padding:8px 12px; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; box-shadow:var(--shadow); transition:var(--prechod);}
+.map-lock{position:absolute; bottom:12px; right:12px; z-index:600; display:inline-flex; align-items:center; gap:4px; max-width:calc(100% - 24px); background:var(--plocha-plovouci); color:var(--znacka-svetla); border:1px solid var(--line-plovouci); border-radius:var(--r-plocha); padding:8px 12px; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; box-shadow:var(--shadow); transition:var(--prechod);}
 .map-lock[hidden]{display:none;}
 .map-lock:hover{border-color:var(--znacka-svetla);}
 .map-lock:active{transform:translateY(1px);}
@@ -4878,8 +4910,8 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    (0,2,1), a protože se leaflet.css vkládá AŽ ZA náš stylopis (viz
    js/pozemek.js — knihovna i její styl se stahují až na dohled),
    při rovnosti vyhraje on. Proto tři třídy. */
-.leaflet-container .leaflet-bar.leaflet-control-zoom a{width:46px; height:46px; line-height:44px; font-size:24px; font-weight:600; background:var(--plocha-plovouci); color:var(--znacka-svetla); border:1px solid rgba(var(--znacka-hluboka-rgb),0.16);}
-.leaflet-control-zoom a:first-child{border-bottom:1px solid rgba(var(--znacka-hluboka-rgb),0.16);}
+.leaflet-container .leaflet-bar.leaflet-control-zoom a{width:46px; height:46px; line-height:44px; font-size:24px; font-weight:600; background:var(--plocha-plovouci); color:var(--znacka-svetla); border:1px solid var(--line-plovouci);}
+.leaflet-control-zoom a:first-child{border-bottom:1px solid var(--line-plovouci);}
 .leaflet-control-zoom a:last-child{border-top:none;}
 .leaflet-control-zoom a:hover{background:#fff; color:var(--znacka); }
 .leaflet-control-zoom a:active{background:var(--plocha-zapustena);}
@@ -4895,13 +4927,13 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    tahle značka kraj vybírá taky, jen na ni jde zamířit prstem. */
 .kraj-lock .pk-shluk-kraj, .kraj-lock .pk-shluk-kraj *{pointer-events:auto !important;}
 /* Nápověda „vyberte kraj" (fáze 1) */
-.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid rgba(var(--znacka-hluboka-rgb),0.22); color:var(--text); font-size:13px; font-weight:600; padding:8px 12px; border-radius:var(--r-plocha); box-shadow:var(--e3); pointer-events:none; max-width:calc(100% - 118px);}
+.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text); font-size:13px; font-weight:600; padding:8px 12px; border-radius:var(--r-plocha); box-shadow:var(--e3); pointer-events:none; max-width:calc(100% - 118px);}
 .kraj-hint[hidden]{display:none;}
 .kraj-hint .kh-pin{width:9px; height:9px; border-radius:50%; background:var(--znacka-svetla); box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.22); flex:none;}
 /* Vymazlený nadpis vybraného kraje (fáze 2) */
 .kraj-head{position:absolute; top:12px; left:12px; z-index:600; max-width:calc(100% - 118px); display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid rgba(var(--znacka-hluboka-rgb),0.3); border-radius:var(--r-md); padding:8px 12px 8px 8px; box-shadow:var(--e2);}
 .kraj-head[hidden]{display:none;}
-.kh-back{flex:none; width:38px; height:38px; border-radius:var(--r-sm); border:1px solid rgba(var(--znacka-hluboka-rgb),0.22); background:rgba(var(--znacka-hluboka-rgb),0.06); color:var(--znacka-svetla); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:var(--prechod);}
+.kh-back{flex:none; width:38px; height:38px; border-radius:var(--r-sm); border:1px solid var(--line-plovouci); background:rgba(var(--znacka-hluboka-rgb),0.06); color:var(--znacka-svetla); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:var(--prechod);}
 .kh-back:hover{background:rgba(var(--znacka-hluboka-rgb),0.16); border-color:var(--znacka-svetla);}
 .kh-back:active{transform:translateY(1px);}
 .kh-back svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah); fill:none; stroke:currentColor;  stroke-linecap:round; stroke-linejoin:round;}
@@ -4919,6 +4951,18 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 /* Leaflet popup přebarvení */
 .leaflet-popup-content-wrapper{background:#fff; color:var(--text); border-radius:var(--r-plocha); box-shadow:var(--e3);}
 .leaflet-popup-tip{background:#fff;}
+/* JEDNO PÍSMO PLATÍ I NA MAPĚ. vendor/leaflet/leaflet.css píše celému
+   kontejneru mapy „Helvetica Neue, Arial, Helvetica" a tlačítkům
+   přiblížení dokonce „Lucida Console, Monaco, monospace". Naše vlastní
+   pravidla přepisovala jen bubliny a popisky, takže uvedení zdrojů pod
+   mapou i znaménka + a − svítily cizí rodinou — změřeno 22. 12.
+   v prohlížeči: tři různé rodiny na jedné stránce, kde má být jedna.
+   Vendorový soubor se nesáhne (přepisuje ho aktualizace knihovny),
+   přebíjí se tady. */
+.leaflet-container, .leaflet-container .leaflet-control,
+.leaflet-container .leaflet-control-attribution,
+.leaflet-container .leaflet-control-zoom-in,
+.leaflet-container .leaflet-control-zoom-out{font-family:var(--font-ui);}
 .leaflet-popup-content{margin:12px 16px; font-family:var(--font-ui); min-width:236px;}
 .lp-place{font-size:13px; color:var(--muted); margin-bottom:12px;}
 .lp-btn{flex:1; min-width:62px; text-align:center; background:#fff; border:1.5px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani); padding:8px 8px; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; box-shadow:var(--e1); transition:var(--prechod);}
@@ -7174,7 +7218,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .add-check input{width:18px; height:18px; flex:none; margin-top:1px; accent-color:var(--znacka);}
 .add-check a{color:var(--znacka-svetla);}
 /* Volitelné zvýraznění inzerátu (placený upsell, poctivě označený) */
-.add-boost{border:1px solid rgba(var(--znacka-hluboka-rgb),0.4); background:#EEF4F1; border-radius:var(--r-md); padding:16px 16px;}
+.add-boost{border:1px solid rgba(var(--znacka-hluboka-rgb),0.4); background:var(--surface-2); border-radius:var(--r-md); padding:16px 16px;}
 .boost-head{display:flex; align-items:flex-start; gap:12px; cursor:pointer;}
 .boost-head input{width:20px; height:20px; flex:none; margin-top:2px; accent-color:var(--znacka);}
 .boost-txt{display:flex; flex-direction:column; gap:2px;}
@@ -10516,7 +10560,7 @@ body > footer{flex:none;}
 .vyv-zrus{border:1px solid var(--line-strong); background:none; color:var(--text);}
 .vyv-kopir{border:1px solid var(--obrys-tlacitka); background:#fff; color:var(--znacka-svetla);}
 .vyv-kopir[hidden]{display:none;}
-.vyv-ok{border:1px solid rgba(var(--znacka-hluboka-rgb),0.55); background:var(--plocha-znacka); color:#fff;}
+.vyv-ok{border:1px solid var(--obrys-tlacitka); background:var(--plocha-znacka); color:#fff;}
 .vyv-zrus:disabled, .vyv-kopir:disabled, .vyv-ok:disabled{opacity:0.5; cursor:default;}
 
 /* =====================================================================
@@ -11271,7 +11315,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    volby jsou dvě a obě se vejdou. Tvarem i plochou sedí k „Celá ČR"
    hned vedle — obojí je o tom, co je na mapě vidět. */
 .map-podklad{display:inline-flex; gap:2px; padding:2px;
-  background:var(--plocha-plovouci); border:1px solid rgba(var(--znacka-hluboka-rgb),0.22);
+  background:var(--plocha-plovouci); border:1px solid var(--line-plovouci);
   border-radius:var(--r-plocha); box-shadow:var(--shadow);}
 .map-podklad button{min-height:34px; padding:0 12px; border:0; border-radius:var(--r-md);
   background:none; font-family:inherit; font-size:12px; font-weight:600;
@@ -11367,6 +11411,13 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 
 .dt-uvod{max-width:var(--m-text); margin-top:8px; line-height:1.6; font-size:16px;}
 .dt-adresa{margin:12px 0 0;}
+/* `code` BEZ VLASTNÍHO PŘEDPISU DĚDÍ PROHLÍŽEČOVÝ MONOSPACE.
+   Na data.html je 74 značek <code> (názvy polí, adresy souborů) a bez
+   pravidla se kreslily Courierem či čím jiným má prohlížeč — druhé
+   písmo na stránce, která má mít jedno. Odlišení nese plocha a velikost,
+   ne výměna rodiny (týž důvod jako u zrušeného IBM Plex Mono — viz
+   oddíl o písmech nahoře). */
+code, kbd, samp{font-family:var(--font-popisek);}
 .dt-adresa code{display:inline-block; padding:8px 12px; border-radius:var(--r-sm);
   border:1px solid var(--line-strong); background:var(--plocha-zapustena);
   font-size:14px; overflow-wrap:anywhere;}

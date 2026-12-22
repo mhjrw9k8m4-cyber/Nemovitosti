@@ -6464,6 +6464,9 @@
     vybaveniEl = document.getElementById('mc-vybaveni');
     if (!vybaveniEl || !window.PKVybaveni) return;
     var rada = vybaveniEl.querySelector('.mcv-rada');
+
+    if (rada) rada.textContent = '';
+    VYBAVENI_PILULKY.length = 0;
     var def = window.PKVybaveni.SITE.map(function (x) { return { klic: x.klic, nazev: x.nazev, druh: 'site' }; });
     def.push({ klic: 'celek', nazev: 'Jen celé pozemky', druh: 'celek' });
     def.forEach(function (d) {

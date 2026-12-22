@@ -31,6 +31,7 @@ function pravda(popis, vyslo, proc) {
   if (vyslo) { ok++; zpravy.push('  ✓ ' + popis); }
   else { chyb++; zpravy.push(`  ✕ ${popis}${proc ? '\n      ' + proc : ''}`); }
 }
+import { spuPosledniPocet } from './vzorek-urednich-cen.mjs';
 const cti = (f) => readFileSync(path.join(KOREN, f), 'utf8');
 const idx = cti('index.html');
 const data = JSON.parse(cti('data/opportunities.json'));
@@ -41,8 +42,25 @@ const nabidky = data.opportunities || [];
   const ma = (re) => nabidky.some((o) => re.test(String(o.extra || '')) );
   const drazby = nabidky.filter((o) => o.type === 'drazba' || o.type === 'exekuce').length;
   pravda('slibované zdroje opravdu dodávají data — evidence dražeb', drazby > 0, `dražeb a exekucí: ${drazby}`);
-  pravda('… Státní pozemkový úřad', ma(/SPÚ|státní půd/i),
-    'v datech není jediná nabídka od SPÚ, přestože ho web uvádí jako zdroj');
+  /* SPÚ SMÍ BÝT NA NULE — AŤ TO STRÁNKA ŘEKNE. Úřad prodává podle § 12
+     jen ve vyhlášených kampaních a 22. 12. žádná prodejní neběží
+     (nejbližší začíná 2027-03-12) — doloženo týž hlídkou zdrojů, kterou
+     čte scripts/vzorek-urednich-cen.mjs. Žádat za těch okolností aspoň
+     jednu nabídku znamená žádat po webu, ať si ji vymyslí. Hlídá se
+     proto to, co je doopravdy slib: buď zdroj dodává, nebo u něj na
+     stránce stojí nula — a člověk nechodí marně. */
+  const spuDodava = ma(/SPÚ|státní půd/i);
+  const spuCip = /data-zdroj="SPÚ"[\s\S]{0,400}?data-pk-cislo="zdroj:SPÚ">([\d\s\u00a0]*)</.exec(idx);
+  const spuNapsano = spuCip ? Number(String(spuCip[1]).replace(/[\s\u00a0]/g, '') || '0') : null;
+  pravda('… Státní pozemkový úřad — dodává, nebo u něj stránka píše nulu',
+    spuDodava || spuNapsano === 0,
+    spuCip
+      ? `v datech není nabídka od SPÚ a čip hlásí ${spuNapsano} — buď jedno, nebo druhé lže`
+      : 'čip SPÚ se na úvodu nenašel, není tedy čím měřit');
+  if (!spuDodava) {
+    zpravy.push(`    · pozn.: SPÚ nemá v datech ani jednu nabídku; hlídka zdrojů hlásí `
+      + `${spuPosledniPocet()} — úřad zrovna nemá vyhlášenou prodejní kampaň`);
+  }
   pravda('… inzertní portály', ma(/Bezrealitky|Farmy/i),
     'v datech není jediný inzerát z portálu, přestože je web uvádí jako zdroj');
 
@@ -63,9 +81,24 @@ const nabidky = data.opportunities || [];
      sazba dává; proto se před porovnáním odstraní. */
   const napsano = /data-pk-cislo="zdroje"[^>]*>([\d  ]+)</.exec(idx);
   if (napsano) napsano[1] = napsano[1].replace(/[\s ]/g, '');
-  pravda('počet zdrojů v úvodu sedí se seznamem pod ním',
-    !!napsano && Number(napsano[1]) === cipu,
-    `napsáno ${napsano ? napsano[1] : '?'}, vypsaných zdrojů ${cipu}`);
+  /* ČÍSLO V ÚVODU ŘÍKÁ „zdrojů NA JEDNÉ MAPĚ", TEDY TĚCH, KTERÉ
+     DODÁVAJÍ. Sestavení ho počítá z dat (cisla-do-textu.mjs: počet
+     různých `zdroj` v mapa.json), kdežto čipů je tolik, kolik zdrojů
+     SLEDUJEME — a to nemusí být totéž: 22. 12. sedm dodávalo a osmý
+     (SPÚ) měl nulu, protože úřad zrovna neprodává. Rovnost „číslo =
+     počet čipů" by za těch okolností šla splnit jen tak, že by se
+     uspaný zdroj ze seznamu smazal — a člověk by už nevěděl, že ho
+     hlídáme. Porovnává se tedy s čipy, u kterých stránka píše nenulový
+     počet, a zvlášť se hlídá, že žádný čip nezůstal bez čísla. */
+  const cipyCisla = [...idx.matchAll(/class="source-chip[^"]*" data-zdroj="([^"]+)"[\s\S]{0,500}?data-pk-cislo="zdroj:[^"]*">([\d\s\u00a0]*)</g)]
+    .map((m) => ({ zdroj: m[1], kolik: Number(String(m[2]).replace(/[\s\u00a0]/g, '') || '0') }));
+  const dodavajici = cipyCisla.filter((c) => c.kolik > 0).length;
+  pravda(`každý čip má u sebe počet (${cipyCisla.length} z ${cipu})`,
+    cipyCisla.length === cipu,
+    `${cipu - cipyCisla.length} čipů je bez čísla — pak není poznát, který zdroj zrovna nic nemá`);
+  pravda('počet zdrojů v úvodu sedí s čipy, které dodávají',
+    !!napsano && Number(napsano[1]) === dodavajici,
+    `napsáno ${napsano ? napsano[1] : '?'}, čipů s nenulovým počtem ${dodavajici} (vypsaných zdrojů ${cipu})`);
 
   /* Počet sám o sobě nestačí: dal se nafouknout tím, co zdroj NENÍ. Mezi
      šesti zdroji stál katastr nemovitostí — jenže z něj nepřichází ani
@@ -416,11 +449,26 @@ async function host(inzeraty, prilezitosti) {
   });
   pravda('nic z toho nevyžaduje přihlášení', prihlasen === false, 'v prohlížeči je uložené přihlášení');
 
-  const mapa = await p.evaluate(() => {
+  /* MAPA SE DOTAHUJE, AŽ JE POTŘEBA — TAKŽE SE NA NI MUSÍ PŘEPNOUT.
+     Knihovna mapy se od zrychlení úvodu načítá až když je mapa vidět
+     (azBudeMapa() v js/main.js). Dokud zkouška hledala dlaždice hned po
+     načtení, nenacházela žádné a hlásila, že mapa bez účtu nejde
+     prohlížet — přitom jde, jen o půl vteřiny později. Přepne se tedy
+     na mapu (na širokém okně je vidět rovnou) a počká se na ně. */
+  const prepinac = await p.$('.mv-toggle .mvt-btn[data-mv="mapa"]');
+  if (prepinac && await prepinac.isVisible()) { await prepinac.click(); }
+  const dlazdiceDosly = await p.waitForFunction(() => {
     const m = document.getElementById('leaflet-map');
-    return !!m && m.getBoundingClientRect().height > 200 && document.querySelectorAll('#leaflet-map img.leaflet-tile').length > 0;
+    return !!m && m.getBoundingClientRect().height > 200
+      && document.querySelectorAll('#leaflet-map img.leaflet-tile').length > 0;
+  }, null, { timeout: 20000 }).then(() => true).catch(() => false);
+  const mapa = dlazdiceDosly || await p.evaluate(() => {
+    const m = document.getElementById('leaflet-map');
+    return !!m && m.getBoundingClientRect().height > 200
+      && document.querySelectorAll('#leaflet-map img.leaflet-tile').length > 0;
   });
-  pravda('mapa jde prohlížet bez účtu', mapa);
+  pravda('mapa jde prohlížet bez účtu', mapa,
+    'rám mapy je menší než 200 px, nebo se do dvaceti vteřin nenatáhla ani jedna dlaždice');
 
   /* Hledání. Měří se HLÁŠENÝ počet nalezených, ne počet karet: výpis
      ukazuje jen prvních osm, takže po zúžení z tisíců na desítky by jich

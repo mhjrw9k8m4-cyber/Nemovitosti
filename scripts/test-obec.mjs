@@ -141,10 +141,15 @@ pravda('v legendě má obecní záměr čtverec', vLegende && vLegende.tvar === 
 
 // --- 4) Na mapě se kreslí jako čtverec --------------------------------
 // Čtverec má všechny řádky stejně široké; kolečko se ke krajům zužuje.
+// MĚŘÍ SE NA PŘIBLÍŽENÍ 13. Od 14 výš kreslí mapa místo teček cenovky
+// (js/main.js, PRAH_CENOVEK = 14), takže plátno teček je prázdné — na
+// přiblížení 15 naměřila zkouška 22. 12. nula barevných pixelů a hlásila
+// vadu tam, kde se ten tvar prostě už nekreslí. Táž oprava jako
+// v scripts/test-tvary.mjs.
 const ctverec = await p.evaluate(({ lat, lng }) => {
   const map = window.PK_MAPA;
   if (!map) return null;
-  map.setView([lat, lng], 15, { animate: false });
+  map.setView([lat, lng], 13, { animate: false });
   const pane = document.querySelector('.leaflet-dots-pane') || document.querySelector('[class*="dots"]');
   const cv = pane && pane.querySelector('canvas');
   if (!cv) return null;

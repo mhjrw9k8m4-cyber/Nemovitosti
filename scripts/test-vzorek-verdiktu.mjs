@@ -211,9 +211,14 @@ pravda('počet v textu se rovná tomu, co ze zdroje spočítá model v node',
 pravda('a nikdy není menší než deset (pod to model verdikt nedává)',
   podDeset === 0, `${podDeset} pod deset:\n      ` + ukazky.join('\n      '));
 /* Pojistka proti tomu, aby výjimka výš spolkla všechno: hlášek bez
-   percentilu (podíl) smí být jen menšina prohlédnutých stránek. */
-pravda(`hlášky bez percentilu (podíl) jsou menšina (${jine} z ${jine + sVerdiktem})`,
-  jine < sVerdiktem, `${jine} vynecháno, jen ${sVerdiktem} změřeno — výjimka přerostla pravidlo`);
+   percentilu (podíl) nesmí být víc než verdiktů o ceně.
+   ROVNOST SE UZNÁVÁ, A PROČ: smyčka výš končí, jakmile má KOLIK stránek
+   a zároveň CIL_VERDIKTU verdiktů — při 24 a 12 tedy vyjde 12 ku 12
+   úplně běžně a „menšina" se stane nesplnitelnou podmínkou (přesně tím
+   zkouška 22. 12. spadla). Co se hlídat má, je převaha: až by výjimek
+   bylo víc než měřených verdiktů, měří zkouška hlavně podíly. */
+pravda(`hlášky bez percentilu (podíl) nejsou v převaze (${jine} z ${jine + sVerdiktem})`,
+  jine <= sVerdiktem, `${jine} vynecháno, jen ${sVerdiktem} změřeno — výjimka přerostla pravidlo`);
 
 await browser.close();
 console.log('\nZ kolika nabídek verdikt o ceně vyšel');

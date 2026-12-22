@@ -10807,6 +10807,19 @@
     vybaveniEl = document.getElementById('mc-vybaveni');
     if (!vybaveniEl || !window.PKVybaveni) return;
     var rada = vybaveniEl.querySelector('.mcv-rada');
+    /* POSTAVIT ZNOVU ZNAMENÁ POSTAVIT ZNOVU, NE PŘIDAT DALŠÍ ŘADU.
+       Tahle funkce se volá dvakrát: jednou při sestavení filtrů a podruhé,
+       když se stav obnovuje z adresy (sdílený odkaz, krok zpět, filtr
+       „obec a okolí do 50 km"). Pilulky se přitom jen připojovaly na konec,
+       takže v panelu stálo Elektřina, Voda, Kanalizace, Plyn, Příjezd,
+       Jen celé pozemky — a pak táž šestice znovu. Navíc rostlo pole
+       VYBAVENI_PILULKY, takže prekresliVybaveni() přepočítávalo počty
+       dvakrát a klepnutí na jednu z dvojice přepnulo jen tu svou.
+       Držena je jedna řada: před stavěním se vyprázdní obojí. Stav
+       (zapnuté pilulky) se neztratí — ten sedí v zadaneVybaveni a
+       jenCelek a dosadí ho prekresliVybaveni() hned za tím. */
+    if (rada) rada.textContent = '';
+    VYBAVENI_PILULKY.length = 0;
     var def = window.PKVybaveni.SITE.map(function (x) { return { klic: x.klic, nazev: x.nazev, druh: 'site' }; });
     def.push({ klic: 'celek', nazev: 'Jen celé pozemky', druh: 'celek' });
     def.forEach(function (d) {

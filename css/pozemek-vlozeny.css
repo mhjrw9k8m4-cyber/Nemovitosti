@@ -501,7 +501,7 @@
     .pzm-mapa{position:relative;}
     .pzm-cela-btn{position:absolute; z-index:500; right:10px; top:10px; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;
       /* --r-ovladani jako ostatní ovladače; --r-sm z něj dělalo třetí tvar. */
-      border-radius:var(--r-ovladani); border:1px solid rgba(var(--plocha-tmava-2-rgb),.25); background:rgba(255,255,255,.93); color:var(--znacka-svetla); cursor:pointer; padding:0;
+      border-radius:var(--r-ovladani); border:1px solid var(--line-plovouci); background:var(--plocha-plovouci); color:var(--znacka-svetla); cursor:pointer; padding:0;
       box-shadow:var(--e1); -webkit-tap-highlight-color:transparent;}
     /* Tloušťka tahu se dopočítává k velikosti, ne opisuje z předlohy:
        stejné „stroke-width 2" má při 19 px na obrazovce silnější stopu

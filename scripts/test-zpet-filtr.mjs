@@ -203,6 +203,39 @@ pravda('a v adrese po filtru nic nezbylo', !/[?&#]t=/.test(hashPoZpet), 'hash: '
     + `po zpět hash „${hashC}" (${pocetC}), čekal se ${pocetA}`);
 }
 
+/* ---- PANEL FILTRŮ SE PŘI OBNOVĚ STAVU NESMÍ ZDVOJIT ----------------
+   22. 12. poslal majitel snímek z telefonu: v panelu stály pilulky
+   Elektřina, Voda, Kanalizace, Plyn, Příjezd, Jen celé pozemky — a pod
+   nimi táž šestice znovu. Příčina: postavVybaveni() se volá i při obnově
+   stavu z adresy (sdílený odkaz, krok zpět, filtr „obec a okolí") a
+   pilulky jen připojovala na konec. Změřeno před opravou: 6 → 12 → 18.
+   Hlídá se tady, protože právě obnova stavu z adresy je, co tahle
+   zkouška umí vyvolat. */
+{
+  await p.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(2600);
+  const pilulky = () => p.evaluate(() => {
+    const texty = [...document.querySelectorAll('#mc-vybaveni .mcv-btn .mcp-t')].map((e) => e.textContent.trim());
+    const pocet = {};
+    for (const t of texty) pocet[t] = (pocet[t] || 0) + 1;
+    return { kolik: texty.length, nejvic: Math.max(0, ...Object.values(pocet)),
+      opakovane: Object.entries(pocet).filter(([, n]) => n > 1).map(([t, n]) => `${t}×${n}`) };
+  });
+  const pred = await pilulky();
+  // PŘEDPOKLAD: bez pilulek by kontrola níž měřila nulu
+  pravda(`panel má pilulky vybavení (${pred.kolik})`, pred.kolik > 0,
+    'v panelu žádná pilulka vybavení není — není co zdvojovat ani co měřit');
+  for (const h of ['#t=sale', '#t=drazba']) {
+    await p.evaluate((x) => { location.hash = x; }, h);
+    await p.waitForTimeout(1500);
+  }
+  const po = await pilulky();
+  pravda('a po dvojí obnově stavu z adresy jich není víc',
+    po.kolik === pred.kolik && po.nejvic <= 1,
+    `před ${pred.kolik}, po ${po.kolik}`
+    + (po.opakovane.length ? ' — opakuje se: ' + po.opakovane.join(', ') : ''));
+}
+
 /* ---- CO TAHLE ZKOUŠKA NEHLÍDÁ, A PROČ -------------------------------
    Druhá polovina pravidla zní „posun mapy NESMÍ zakládat položku
    historie" — a tu tady změřenou nemám.
