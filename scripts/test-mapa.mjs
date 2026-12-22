@@ -366,18 +366,25 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
 // Zkoušíme to v NEJŘIDŠÍM kraji (mimo Prahu, ta je na celostátním pohledu
 // jen tečka). V hustém kraji leží tečky tak blízko sebe, že je klepnutí vždy
 // v toleranci a na zálohu by nedošlo — test by pak nic neověřil.
-const vyber = await p.evaluate(() => {
+async function vyberKraj(poradi) { return p.evaluate((poradi) => {
   const m = window.PK_MAPA, r = m.getContainer().getBoundingClientRect();
   const hl = document.querySelector('header').getBoundingClientRect().bottom;
   const poc = {};
   m.eachLayer((l) => { if (l._d && l._d._gkraj) poc[l._d._gkraj] = (poc[l._d._gkraj] || 0) + 1; });
-  let nej = null;
+  /* ŘADA OD NEJŘIDŠÍHO, NE JEDEN KRAJ. Nejřičší kraj je sice ten pravý
+     na měření (viz výš), ale nemusí na něm být co měřit: malý kraj má na
+     celostátním přiblížení sotva pár desítek pixelů a bod „těsně vedle
+     tečky, ale pořád uvnitř kraje" v něm neexistuje. Volá se proto
+     s pořadím a oddíl 2 si vezme další, když na tom předchozím neměří nic. */
+  const radu = [];
   m.eachLayer((l) => {
     if (!l._path || !l.feature) return;
     const k = l.feature.properties.kraj, n = poc[k] || 0;
-    if (n > 3 && k !== 'Praha' && (!nej || n < nej.n)) nej = { k, n, l };
+    if (n > 3 && k !== 'Praha') radu.push({ k, n, l });
   });
-  if (!nej) return { chyba: 'žádný kraj s dostatkem teček', poc };
+  radu.sort((x, y) => x.n - y.n);
+  const nej = radu[poradi || 0] || null;
+  if (!nej) return { chyba: 'žádný kraj s dostatkem teček', poc, poradi: poradi || 0 };
   const bb = nej.l._path.getBoundingClientRect();
   for (let i = 1; i < 9; i++) for (let j = 1; j < 9; j++) {
     const x = Math.round(bb.left + bb.width * i / 9), y = Math.round(bb.top + bb.height * j / 9);
@@ -413,7 +420,8 @@ const vyber = await p.evaluate(() => {
   return { chyba: 'na kraji ' + nej.k + ' nešlo trefit jeho plochu ani značku',
     bb: { l: bb.left, t: bb.top, w: bb.width, h: bb.height },
     hl, ramec: { l: r.left, t: r.top, p: r.right, d: r.bottom }, vrch: q ? q.tagName + '.' + (q.getAttribute('class') || '') : 'nic' };
-});
+}, poradi); }
+const vyber = await vyberKraj(0);
 pravda('našel se kraj, ve kterém se dá zkoušet klepání'
   + (vyber && vyber.pres ? ' (přes ' + vyber.pres + ')' : ''),
   !!(vyber && vyber.x != null), JSON.stringify(vyber));
@@ -639,27 +647,70 @@ async function najdiBod(dalsi) {
     // Stejná čísla jako v main.js: tolerance trefy a okolí, ve kterém má smysl přiblížit.
     const tol = Math.max(30, R + 26), okoli = Math.max(90, tol * 2.4);
     const smery = [[1, 0], [0, 1], [-1, 0], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
+    /* PROČ SE BOD NENAŠEL, SE MUSÍ DOZVĚDĚT I TEN, KDO JEN ČTE LOG CI.
+       „Nenašel se" může znamenat pět různých věcí — kraj je na daném
+       přiblížení menší než odstup, který zkouška měří (Praha má na
+       přiblížení 8 sotva deset pixelů, až každý bod 60 px od tečky leží
+       už v sousedním kraji), tečky jsou příliš nahuštěné, nebo bod zakrývá
+       hlavička kraje. Bez těchto čísel se to z logu nepozná. */
+    const proc = { mimoRam: 0, vzdalenost: 0, jinyKraj: 0, nadTim: {} };
     for (const q of moje) for (const sm of smery) {
       const d = dalsi ? okoli + 70 : (tol + okoli) / 2;
       const x = Math.round(q.x + sm[0] * d), y = Math.round(q.y + sm[1] * d);
-      if (x < r.left + 14 || x > r.right - 14) continue;
-      if (y < Math.max(r.top, hl) + 24 || y > r.bottom - 24) continue;
+      if (x < r.left + 14 || x > r.right - 14) { proc.mimoRam++; continue; }
+      if (y < Math.max(r.top, hl) + 24 || y > r.bottom - 24) { proc.mimoRam++; continue; }
       let min = Infinity;
       for (const u of moje) { const dd = Math.hypot(u.x - x, u.y - y); if (dd < min) min = dd; }
-      if (dalsi ? !(min > okoli + 20) : !(min > tol + 10 && min < okoli - 10)) continue;
+      if (dalsi ? !(min > okoli + 20) : !(min > tol + 10 && min < okoli - 10)) { proc.vzdalenost++; continue; }
       const el = document.elementFromPoint(x, y);
+      const jm = el ? (el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
+        + (el.classList && el.classList[0] ? '.' + el.classList[0] : '')) : 'nic';
+      proc.nadTim[jm] = (proc.nadTim[jm] || 0) + 1;
       let pod = null;
       m.eachLayer((l) => { if (l._path && l._path === el && l.feature) pod = l.feature.properties.kraj; });
-      if (pod !== sel) continue;
+      if (pod !== sel) { proc.jinyKraj++; continue; }
       return { x, y, tol: Math.round(tol), okoli: Math.round(okoli), min: Math.round(min), zoom: m.getZoom(), kraj: sel };
     }
-    return null;
+    return { chyba: true, kraj: sel, tecek: t.length, mych: moje.length,
+      zoom: m.getZoom(), tol: Math.round(tol), okoli: Math.round(okoli), proc };
   }, dalsi);
 }
+/* Vrací buď bod, nebo rozbor — tohle rozliší obojí. */
+const jeBod = (x) => !!x && !x.chyba;
+const procNe = (x) => (!x || !x.chyba) ? '' : ` — kraj ${x.kraj}, jeho teček ${x.mych} z ${x.tecek},`
+  + ` přiblížení ${x.zoom}, tolerance ${x.tol}, okolí ${x.okoli}; zahozeno:`
+  + ` mimo rám ${x.proc.mimoRam}, špatná vzdálenost ${x.proc.vzdalenost},`
+  + ` mimo kraj ${x.proc.jinyKraj}; nad body leží `
+  + (Object.entries(x.proc.nadTim).map(([k, n]) => k + '×' + n).join(', ') || '(nic)');
 
-const vedle = await najdiBod(false);
-pravda('našel se bod těsně vedle tečky (mimo toleranci trefy)', !!vedle,
-  've vybraném kraji nebyl bod mimo toleranci a přitom v okolí tečky');
+/* NA KTERÉM KRAJI SE TO MĚŘÍ, NESMÍ ROZHODOVAT LOS.
+   Oddíl si bere nejřidší kraj — to je správně, v hustém leží každý bod
+   v toleranci trefy a nezměřilo by se nic. Jenže na nejřidším nemusí být
+   co měřit: 22. 12. padlo v CI na Karlovarském (48 teček), kde ze 384
+   užádaných bodů leželo 69 mimo kraj a zbytek měl špatnou vzdálenost —
+   malý kraj má na přiblížení 8 jen pár desítek pixelů a bod 60 px od
+   tečky už leží za jeho hranicí. Který kraj vyjde nejřidší, přitom
+   rozhodují data, která robot mění každý den — takže zelená byla los.
+   Zkouší se proto pořad od nejřidšího: první kraj, ve kterém takový bod
+   existuje, pravidlo změří. Měří se táž věc, jen tam, kde je na ní co
+   měřit. Když nevyjde žádný ze čtyř, je to vada — kontrola spadne. */
+let vedleX = await najdiBod(false);
+let zkusenoKraju = 1;
+for (let i = 1; i < 4 && !jeBod(vedleX); i++) {
+  await p.evaluate(() => { const b = document.getElementById('map-reset'); if (b) b.click(); });
+  await p.waitForTimeout(1600);
+  const dalsi = await vyberKraj(i);
+  if (!dalsi || dalsi.x == null) break;
+  await klepni(dalsi.x, dalsi.y);
+  await p.waitForTimeout(1200);
+  await priprav();
+  zkusenoKraju++;
+  vedleX = await najdiBod(false);
+}
+const vedle = jeBod(vedleX) ? vedleX : null;
+pravda(`našel se bod těsně vedle tečky (mimo toleranci trefy; krajů zkoušeno ${zkusenoKraju})`,
+  !!vedle, 'ani v jednom ze zkoušených krajů nebyl bod mimo toleranci a přitom v okolí tečky'
+  + procNe(vedleX));
 if (vedle) {
   await klepni(vedle.x, vedle.y);
   await p.waitForTimeout(1100);
@@ -670,7 +721,8 @@ if (vedle) {
   pravda('netrefené klepnutí nepřepnulo kraj', po.kraj.indexOf(vedle.kraj) === 0, `hlavička: „${po.kraj}"`);
 }
 
-const daleko = await najdiBod(true);
+const dalekoX = await najdiBod(true);
+const daleko = jeBod(dalekoX) ? dalekoX : null;
 if (daleko) {
   await klepni(daleko.x, daleko.y);
   await p.waitForTimeout(1100);
