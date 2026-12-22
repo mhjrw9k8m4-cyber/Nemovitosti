@@ -159,13 +159,18 @@ for (let i = 0; i < S.krivka.length; i++) {
        s nezlomitelnou mezerou („3 950"), takže `\b3950\b` by v živém
        textu nenašlo nic — a zkouška by laála za správnou sazbu. */
     const bezMezer = text.replace(/(\d)[\s\u00a0]+(?=\d)/g, '$1');
+    /* HRANICE SLOVA SE TU NESKLÁDÁ Z ŘETĚZCE. `'\\b' + číslo + '\\b'`
+       by hlídač sestavených hranic počítal mezi místa, o kterých neví,
+       co v nich bude (scripts/test-mrtva-hranice.mjs, a jeho strop smí
+       jen klesat). U čísla je správná hranice stejně jiná: nesmí před
+       ním ani za ním stát číslice, ať kolem něj je český text jakýkoli. */
+    const maCislo = (kde, n) => new RegExp('(?<![0-9])' + n + '(?![0-9])').test(kde);
     const psany = /Medi[áa]n\s+doby\s+na\s+trhu\s+je\s+([\d\s\u00a0]+)\s*dn/i.exec(text);
     pravda(`a když ho vydá (${S.median} dní), stránka ho napíše`,
       !!psany && cislo(psany[1]) === S.median,
       psany ? `na stránce ${cislo(psany[1])}, modul ${S.median}` : 'na stránce žádný není');
     pravda(`a řekne, z jaké kohorty to číslo je (${S.medianZKohorty.zKolika} za ${S.medianZKohorty.dni} dní)`,
-      new RegExp('\\b' + S.medianZKohorty.zKolika + '\\b').test(bezMezer)
-      && new RegExp('\\b' + S.medianZKohorty.dni + '\\b').test(bezMezer),
+      maCislo(bezMezer, S.medianZKohorty.zKolika) && maCislo(bezMezer, S.medianZKohorty.dni),
       'kohorta u čísla není — bez ní by to byl medián „odkudsi"');
   }
 }
