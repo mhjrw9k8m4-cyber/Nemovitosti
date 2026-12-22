@@ -232,6 +232,17 @@ const nabidky = D.opportunities || [];
    Mez 620 B je tedy nových 591 B plus pět procent, ne kulaté číslo
    s rezervou do zásoby: další tučné pole má spadnout stejně, jako
    spadlo tohle.
+
+   22. 12. 2026 SPADLA ZNOVU, NA 625 B — a zase právem. Změřeno po
+   položkách: 9,2 B na nabídku dělá nové pole `pz` (3 087 z 3 349
+   záznamů) a zbytek přibylé galerie — `fs` měly v prosinci 2 111
+   nabídek, dnes 2 599. Pole `pz` říká, jestli bod na mapě sedí na ulici,
+   nebo jen na střed obce; bez něj mělítko mapy slibovalo přesnost,
+   kterou web nemá (majitel: „bod časti nesedí na místo, kde je
+   nemovitost"). Zkrátit se nedá: chybějící `pz` už znamená třetí stav
+   (zaměřený bod), takže se do něj druhý význam nacpat nesmí.
+   Mez je proto 656 B = naměřených 625 plus pět procent, zase bez
+   rezervy do zásoby.
    A k tomu volný absolutní strop 8 MB: ten neříká „optimalizuj“, ten
    říká „při čtyřnásobku dnešního počtu se na to někdo má přijít
    podívat“. */
@@ -242,7 +253,7 @@ const nabidky = D.opportunities || [];
   pravda('je co měřit: v souboru jsou nabídky', pocet > 100, `nabídek ${pocet}`);
   if (pocet > 100) {
     const naNabidku = b / pocet;
-    pravda('na jednu nabídku nepřipadá víc než 620 B', naNabidku <= 620,
+    pravda('na jednu nabídku nepřipadá víc než 656 B', naNabidku <= 656,
       `${naNabidku.toFixed(0)} B na nabídku (${pocet} nabídek, ${(b / 1024 / 1024).toFixed(2)} MB)`
       + ' — přibylo do každého záznamu tučné pole?');
   }
