@@ -253,8 +253,11 @@ const stavVybiraku = (p) => p.evaluate(() => {
      místa je vidět všechno, co bylo vidět dřív. */
   pravda('naslepo potvrdit nejde', v.potvrditJde === false,
     'při pohledu na celou ČR není okruh vidět, a přesto jde potvrdit');
+  /* Hledá se POKYN, ne jedno sloveso: panel říká „Ukažte místo na
+     mapě." a /klepnut/ na něm 22. 12. ohlásilo prázdno tam, kde stál
+     správný pokyn. Táž oprava jako v scripts/test-pamet.mjs. */
   pravda('a místo počtu stojí, co udělat nejdřív',
-    /klepnut/i.test(v.pocet), v.pocet || '(prázdno)');
+    /klepn|ukažte|vyberte|zvolte|označte/i.test(v.pocet), v.pocet || '(prázdno)');
 
   /* Klepnutí do mapy je jediný způsob, jak se sem člověk dostane — musí
      tedy z pohledu na celou republiku opravdu přiblížit až tam, kde je

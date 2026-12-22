@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import { hlasPad } from './zkouska-pad.mjs';
-import { zivaStranka } from './vzorek-pozemku.mjs';
+import { zivaStranka, stavStranky } from './vzorek-pozemku.mjs';
 
 const { BASE } = await import('./falesna-supabase-chat.mjs');
 await new Promise((r) => setTimeout(r, 300));
@@ -608,8 +608,15 @@ async function otevri(okres, sirka) {
   };
 
   /* --- okres, který křivku má --- */
+  /* JEN ŽIVÉ STRÁNKY. Na vyřazené („Tato nabídka už není aktuální")
+     se detail nekreslí vůbec — a je to tak správně. V CI si takovou
+     zkouška 22. 12. vybrala (pozemek-pisek-milevsko-5y14qa.html, pruh
+     `pz-konec`) a pak čekala 25 s na řádek s hlavní akcí, který tam
+     nikdy nebude: pád místo nálezu. Táž příčina jako u čtrnácti
+     dalších zkoušek, proto týž pomocník. */
   let stranka = null, prvni = null, drzak = null;
   for (const f of kandidati(sGrafem)) {
+    if (stavStranky(f) !== 'ziva') continue;
     const o = await otevriPozemek(f);
     const st = await o.p.evaluate(stavSekce);
     if (st.sekce) { stranka = f; prvni = st; drzak = o; break; }

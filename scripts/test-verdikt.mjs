@@ -238,14 +238,33 @@ for (const typ of ['drazba', 'exekuce']) {
       return { cls: e.className, txt: (e.innerText || '').replace(/\s+/g, ' ') };
     });
     if (!v || /Prodává se podíl/.test(v.txt)) continue;
-    pravda(`${jedna} dostane místo mlčení vysvětlení (${f})`,
-      /pz-verdict info/.test(v.cls) && v.txt.indexOf(slovo + ' neřadíme mezi nabídky') !== -1,
+    /* DVĚ SPRÁVNÉ ODPOVĚDI, NE JEDNA. Když je vyvolávacích cen téhož
+       druhu v okrese příliš málo, stojí na místě pořadí vysvětlení
+       („Dražby neřadíme mezi nabídky… jen N — na pořadí je to málo").
+       Když už jich dost je, pořadí se spočítá — ale JEN MEZI TÝMIŽ:
+       1. 11. byla největší přihrádka 4 kusy, 22. 12. jich má Litoměřice
+       17 a stránka říká „Levnější než 94 % pozemků téhož druhu
+       V DRAŽBĚ v okrese Litoměřice (17 nabídek)". To není vada, to je
+       to, co se tím dělením přihrádek sledovalo. Zkouška proto uzná obojí
+       a u obou žádá POČET; co nesmí nikdy, je srovnat vyvolávací cenu
+       s NABÍDKOVÝMI — právě proto se u pořadí hlídá, že u něj stojí
+       „v dražbě" (resp. „v exekuci"). */
+    const mlceniPryc = /pz-verdict info/.test(v.cls)
+      && v.txt.indexOf(slovo + ' neřadíme mezi nabídky') !== -1
+      && /jen \d+ — na pořadí je to málo/.test(v.txt);
+    /* ŽÁDNÉ `\b` KOLEM ČESKÉHO SLOVA: po „dražbě" žádná hranice slova
+       nestojí, protože „ě" není pro `\b` písmeno (táž past, kterou hlídá
+       scripts/test-mrtva-hranice.mjs — a chytila i mě). */
+    const vlastniPrihradka = new RegExp('(levnějš|dražš)[\\p{L}]* než[^.]*'
+      + (typ === 'drazba' ? 'v dražbě' : 'v exekuci') + '[^.]*\\(\\d+ nabídek\\)', 'iu').test(v.txt);
+    pravda(`${jedna} dostane místo mlčení vysvětlení, nebo pořadí mezi týmiž (${f})`,
+      mlceniPryc || vlastniPrihradka,
       `vyšlo: [${v.cls}] ${v.txt.slice(0, 160)}`);
     pravda('a řekne, kolik srovnatelných nabídek vůbec je',
-      /jen \d+ — na pořadí je to málo/.test(v.txt),
+      /jen \d+ — na pořadí je to málo/.test(v.txt) || /\(\d+ nabídek\)/.test(v.txt),
       `bez počtu je z toho jen tvrzení: ${v.txt.slice(0, 160)}`);
-    pravda('a pořadí mezi nabídkami si NEVYMYSLÍ',
-      !/(levnějš|dražš)[\p{L}]* než/u.test(v.txt),
+    pravda('a pořadí si nevymyslí mezi NABÍDKOVÝMI cenami',
+      !/(levnějš|dražš)[\p{L}]* než/u.test(v.txt) || vlastniPrihradka,
       `vyvolávací cena se nesmí řadit mezi nabídkové: ${v.txt.slice(0, 160)}`);
     overeno++; hotovo = true; break;
   }

@@ -61,16 +61,34 @@ pravda('pochybná je právě ta s hlubokou slevou',
 
 // Konkrétní případy z recenze.
 const benesov = DATA.find((d) => d.okres === 'Benešov' && d.price === 28000 && d.area === 5023);
-const doubravnik = DATA.find((d) => d.place === 'Doubravník');
 if (benesov) {
   const o = M.odhad(benesov);
   pravda('Benešov (orná půda za 6 Kč/m²) je označený jako pochybný',
     !!(o && o.pochybna), o ? `−${o.podOdhadem} %, pochybná: ${o.pochybna}` : 'bez odhadu');
 }
-if (doubravnik) {
-  const o = M.odhad(doubravnik);
-  pravda('Doubravník („stavební pozemek" za 59 Kč/m²) taky',
-    !!(o && o.pochybna), o ? `−${o.podOdhadem} %, pochybná: ${o.pochybna}` : 'bez odhadu');
+/* DRUHÝ PŘÍPAD SE MĚŘÍ NA VZORKU, NE NA ŽIVÝCH DATECH.
+   Stálo tu `DATA.find((d) => d.place === 'Doubravník')`, tedy JAKÁKOLI
+   nabídka v té obci. Ten konkrétní stavební pozemek za 59 Kč/m² už
+   v datech není — 22. 12. jsou v Doubravníku tři nabídky zemědělské
+   půdy za 27 až 44 Kč/m², což je u orné půdy běžná cena, a zkouška
+   po ní chtěla, ať je „pochybná" (−46 %). Soudila tedy jinou nabídku,
+   než o které mluvila. Pravidlo samo — stavební pozemek za cenu pole
+   je podezřelý — se měří na vzorku, který z dat nezmizí: vezme se
+   skutečný stavební pozemek a cena se mu srazí na 20 Kč/m². */
+{
+  const stavebni = DATA.filter((d) => /stavebn/i.test(d.druh || '')
+    && d.price > 0 && d.area > 0 && (M.odhad(d) || {}).podleVelikosti);
+  // PŘEDPOKLAD: bez stavebního pozemku s odhadem není co srazit
+  pravda(`stavebních pozemků s odhadem je dost (${stavebni.length})`, stavebni.length >= 10,
+    'bez nich se tenhle případ nedá změřit');
+  if (stavebni.length) {
+    const vzor = stavebni[0];
+    const levny = { ...vzor, price: Math.round(vzor.area * 20) };
+    const M2 = C.postav(DATA.concat([levny]));
+    const o = M2.odhad(levny);
+    pravda(`stavební pozemek za cenu pole (20 Kč/m² v ${vzor.okres}) je označený jako pochybný`,
+      !!(o && o.pochybna), o ? `−${o.podOdhadem} %, pochybná: ${o.pochybna}` : 'bez odhadu');
+  }
 }
 
 // --- 2) Skóre pro řazení nesmí odměňovat levnost samu o sobě ----------

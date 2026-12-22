@@ -525,8 +525,14 @@ pravda('a není v ní žádné psaní obce ani seznam krajů', vyber.hledani ===
    okruh by byl puntík o pár pixelech — co udělat nejdřív. Prázdno ne.
    Tím „nejdřív" už není vybrat kraj ani najít obec (to z panelu zmizelo),
    ale klepnout do mapy. */
+/* POKYN SE HLEDÁ PODLE SMYSLU, NE PODLE JEDNOHO SLOVESA. Stálo tu
+   jen /klepnut/, takže když panel začal říkat „Ukažte místo na mapě.",
+   zkouška hlásila prázdno tam, kde stál správný pokyn (22. 12.).
+   Hlídá se to, o co jde: buď počet v okruhu, nebo výzva, ať člověk
+   místo ukáže. */
+const POKYN = /klepn|ukažte|vyberte|zvolte|označte/i;
 pravda('rovnou říká, co je v okruhu, nebo co udělat nejdřív',
-  new RegExp('\\d+ ' + SLOVO).test(vyber.pocet) || /klepnut/i.test(vyber.pocet),
+  new RegExp('\\d+ ' + SLOVO).test(vyber.pocet) || POKYN.test(vyber.pocet),
   vyber.pocet || '(prázdno)');
 
 /* Výběr se potvrdí tam, kde mapa stojí; okruh se roztáhne tak, aby v něm

@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 /* ČEKÁ SE NA STAV, NE NA HODINKY: po goto se tu spalo pevně, než se
    rozběhne JS stránky. Viz scripts/zkouska-pripraveno.mjs. */
 import { domUtichlo } from './zkouska-pripraveno.mjs';
@@ -453,9 +454,13 @@ pravda('a při ničem z toho stránka nespadla', chyby.length === 0, chyby.join(
     && d.price > 0 && d.area > 0 && zaMetrM(d) != null);
   const bezne = D.filter((d) => !(CENY.spravniCena && CENY.spravniCena(d))
     && !d.podil && d.price > 0 && d.area > 0 && zaMetrM(d) != null);
+  /* § 12 V DATECH BÝT NEMUSÍ, A NENÍ TO VADA. Když Státní pozemkový
+     úřad zrovna nemá vyhlášenou prodejní kampaň, nabídek s úředně
+     stanovenou cenou je nula — doloženo v scripts/vzorek-urednich-cen.mjs,
+     který se na to ptá hlídky zdrojů, ne věštby. */
   pravda(`v datech je úřední i běžná cena (${uredni.length} a ${bezne.length})`,
-    uredni.length >= 10 && bezne.length >= 10,
-    `§ 12: ${uredni.length}, běžných: ${bezne.length}`);
+    vzorekStaci(uredni.length, 10) && bezne.length >= 10,
+    `§ 12: ${uredni.length}, běžných: ${bezne.length}${procNeni(uredni.length, 10)}`);
   if (uredni.length && bezne.length) {
     const dvojice = [uredni[0], bezne[0]];
     await p.evaluate((k) => localStorage.setItem('pk_fav_v1', JSON.stringify(k)), dvojice.map(klic));

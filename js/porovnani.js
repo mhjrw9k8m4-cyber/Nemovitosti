@@ -235,7 +235,28 @@
       if (!nej || s.length > nej.length) nej = s;
       if (/stavebn/i.test(k) && (!nejStav || s.length > nejStav.length)) nejStav = s;
     });
-    var vyber = nejStav || nej;
+    /* A CENY SE MUSÍ LIŠIT, JINAK UKÁZKA NEUKAZUJE NIC. Nejsilnější
+       skupina může být celá za tutéž cenu za metr — 22. 12. vyšla
+       cena ve všech třech řádcích ukázky na 2 300 Kč/m² a zelená značka
+       „nejlepší cena za metr" pak stála u čísla, které mají i ostatní
+       (našel scripts/test-porovnani.mjs). Projdou se proto skupiny
+       v pořadí podle přednosti a vezme se PRVNÍ, ve které se ty tři
+       vybrané ceny opravdu liší. Když žádná taková není, vezme se
+       nejsilnější jako dosud — ukázka bez rozdílu cen je pořád lepší
+       než žádná. */
+    var poradi = [];
+    if (nejStav) poradi.push(nejStav);
+    if (nej && nej !== nejStav) poradi.push(nej);
+    Object.keys(skupiny).sort().forEach(function (k) {
+      var s2 = skupiny[k];
+      if (s2.length >= 3 && poradi.indexOf(s2) === -1) poradi.push(s2);
+    });
+    var vyber = null;
+    for (var pi = 0; pi < poradi.length; pi++) {
+      var kand = poradi[pi].slice().sort(function (a, b) { return a.m - b.m; });
+      if (kand[0].m !== kand[kand.length - 1].m) { vyber = kand; break; }
+    }
+    if (!vyber) vyber = nejStav || nej;
     if (!vyber) return [];
     vyber = vyber.slice().sort(function (a, b) { return a.m - b.m; });
     /* Ne nejlevnější a nejdražší, ale 25., 50. a 75. percentil — totéž

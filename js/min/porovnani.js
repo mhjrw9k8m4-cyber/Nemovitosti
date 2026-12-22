@@ -141,7 +141,20 @@
       if (!nej || s.length > nej.length) nej = s;
       if (/stavebn/i.test(k) && (!nejStav || s.length > nejStav.length)) nejStav = s;
     });
-    var vyber = nejStav || nej;
+
+    var poradi = [];
+    if (nejStav) poradi.push(nejStav);
+    if (nej && nej !== nejStav) poradi.push(nej);
+    Object.keys(skupiny).sort().forEach(function (k) {
+      var s2 = skupiny[k];
+      if (s2.length >= 3 && poradi.indexOf(s2) === -1) poradi.push(s2);
+    });
+    var vyber = null;
+    for (var pi = 0; pi < poradi.length; pi++) {
+      var kand = poradi[pi].slice().sort(function (a, b) { return a.m - b.m; });
+      if (kand[0].m !== kand[kand.length - 1].m) { vyber = kand; break; }
+    }
+    if (!vyber) vyber = nejStav || nej;
     if (!vyber) return [];
     vyber = vyber.slice().sort(function (a, b) { return a.m - b.m; });
 
