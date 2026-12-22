@@ -290,12 +290,26 @@ export function postav() {
   /* Tokeny každé stránky se čtou PRÁVĚ JEDNOU a pak už se jen slučují:
      stránek je přes dva tisíce a každá si k tomu otířá i slova ze
      svých skriptů. */
+  /* TOKENY SE SLÉVAJÍ HNED, NE AŽ NA KONCI — a je to otázka paměti, ne
+     vkusu. Do 22. 12. se držela čtyři řetězcová sítěka za KAŽDOU
+     stránku zvlášť (`tokenyPro`), a při 15 632 stránkách to přestečalo
+     přes haldu: v CI skončila kontrola odvozených souborů pádem
+     „Reached heap limit — JavaScript heap out of memory" (uvnitř
+     Set.grow, 4 GB), zaťímco u mě na stroji s větší haldou prošla. Zkouška
+     pak hlásila jen „Command failed", protože pád píše do chybového
+     výstupu, ne na standardní — to se opravuje v test-rozdel-styly.mjs.
+     Sloučení je asociativní, takže průběžné slévání dává týž výsledek
+     jako sloučení na konci — jen místo 15 632 sítěk drží čtyři. */
   const dleBaliku = new Map(BALIKY.map((b) => [b.soubor, []]));
-  const tokenyPro = new Map();
+  const tokenyBaliku = new Map(BALIKY.map((b) => [b.soubor, sloucTokeny([])]));
+  const pridej = (cil, t) => {
+    for (const k of Object.keys(cil)) for (const x of t[k]) cil[k].add(x);
+  };
   for (const f of stranky) {
     const t = tokenyStranky(fs.readFileSync(path.join(KOREN, f), 'utf8'));
-    tokenyPro.set(f, t);
-    dleBaliku.get(balikPro(f).soubor).push(f);
+    const kam = balikPro(f).soubor;
+    dleBaliku.get(kam).push(f);
+    pridej(tokenyBaliku.get(kam), t);
   }
   if (!dleBaliku.get('css/uvod.min.css').length) throw new Error('rozdel-styly: index.html nenalezen');
   const baliky = [];
@@ -305,8 +319,9 @@ export function postav() {
     /* „Ostatní" jsou všechny stránky mimo tenhle balík. Pravidlo, které
        nezabere NIKDE (zbytek po smazaných oddílech), tak zůstává —
        mazání mrtvých pravidel je jiná práce s jiným rizikem. */
-    const jine = stranky.filter((f) => balikPro(f).soubor !== b.soubor).map((f) => tokenyPro.get(f));
-    const r = rozdel(zdroj, sloucTokeny(jine), sloucTokeny(moje.map((f) => tokenyPro.get(f))));
+    const jine = BALIKY.filter((x) => x.soubor !== b.soubor && dleBaliku.get(x.soubor).length)
+      .map((x) => tokenyBaliku.get(x.soubor));
+    const r = rozdel(zdroj, sloucTokeny(jine), tokenyBaliku.get(b.soubor));
     baliky.push({ ...b, stranky: moje, css: r.css, vyjmuto: r.vyjmuto, bajtu: r.bajtu });
   }
   return { zdroj, baliky, stranky };

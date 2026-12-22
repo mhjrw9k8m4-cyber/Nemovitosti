@@ -150,7 +150,13 @@ const ZAKLAD = path.join(KOREN, 'css', 'zaklad.min.css');
 pravda('css/zaklad.min.css existuje', fs.existsSync(ZAKLAD), 'spusťte node scripts/oprav.mjs');
 let kontrolaOk = true, vystup = '';
 try { vystup = execFileSync('node', [path.join(KOREN, 'scripts', 'rozdel-styly.mjs'), '--kontrola'], { cwd: KOREN, encoding: 'utf8' }); }
-catch (e) { kontrolaOk = false; vystup = String(e.stdout || e.message); }
+/* I CHYBOVÝ VÝSTUP, NE JEN „Command failed". Pád skriptu (22. 12.
+   došlá halda při 15 632 stránkách) píše do stderr, kdežto tady se
+   četl jen stdout — a zkouška proto o příčině řekla jediné: „Command
+   failed: node …". Hodinu jsem ji hledal v logu běhu. */
+catch (e) { kontrolaOk = false;
+  vystup = String(e.stdout || '').trim() || String(e.stderr || '').trim().split('\n').slice(-3).join(' | ')
+    || String(e.message); }
 pravda('a odpovídá css/styles.css i odkazům ve stránkách', kontrolaOk, vystup.trim().split('\n')[0]);
 
 /* KAŽDÝ BALÍK MUSÍ BÝT MENŠÍ NEŽ ÚPLNÁ KOPIE. Balíků jsou od
