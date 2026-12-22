@@ -95,7 +95,7 @@ const dejNabidku = (jmeno) => podleSouboru.get(jmeno) || null;
    tím neměly co měřit (běhy 1117, 1118). Model přitom pracuje: verdikt
    dostane 1 825 z 3 489 nabídek, tedy 52 %. Vada byla ve vzorku
    zkoušky, ne na webu. */
-const vsechny = fs.readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f))
+const vsechny = fs.readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f))
   .filter((f) => stavStranky(f) === 'ziva').sort();
 /* NEJMÉNĚ tolik stránek, ať se měří i ty BEZ verdiktu (na nich stojí
    kontrola „nikde verdikt neukázal tam, kde ho model nemá“). */

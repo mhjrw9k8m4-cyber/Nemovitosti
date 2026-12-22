@@ -132,14 +132,26 @@
      Předložky tu jsou schválně i ty, které bývají v názvech míst
      („Ústí NAD Labem"): hledá se podřetězcem, takže „usti" a „labem"
      tu obec najdou i bez nich. */
-  var VYPLN = {};
-  ('a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli'
-   + ' jen pouze hledam hledame chci chceme koupim koupit sehnat shanim'
+  /* DĚLÍ SE NA DVĚ, A JE TO POTOM VIDĚT AŽ DOLE. Předložka může být
+     jméno místa (obec „Mezí" se normalizuje na „mezi"), kdežto „pozemek"
+     nebo „prodám" jménem místa nebude nikdy. Z věty se vyhazuje obojí,
+     ale když po rozboru nezbude vůbec nic, předložky se jako text
+     k hledání vrátí a slova o samotném hledání ne — viz konec rozeber(). */
+  /* JEDEN KUS, NE DVA: tenhle řetězec stojí jmenovitě ve výjimce ze sazby
+     (BEZ_SAZBY v scripts/minifikace.mjs), aby „v" a „ve" nedostaly
+     nezlomitelnou mezeru a našeptávač je nepřestal zahazovat. Rozdělený
+     na dva literály už se výjimce nerovná — a zkouška sazby to pozná. */
+  var PREDLOZKY = 'a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli'.split(' ');
+  var NIKDY_MISTO = ('jen pouze hledam hledame chci chceme koupim koupit sehnat shanim'
    + ' prodej prodam prodava nabidka nabidky nabizim inzerce'
    + ' pozemek pozemky pozemku pozemkem pozemcich parcela parcely parcelu parcelou'
    + ' okres okrese okresu obec obce obci'
    + ' potrebuji potrebujeme bych bychom koupe prodeje'
-   + ' prosim dekuji').split(' ').forEach(function (w) { if (w) VYPLN[w] = true; });
+   + ' prosim dekuji').split(' ');
+  var VYPLN = {};
+  var NENI_MISTO_NIKDY = {};
+  PREDLOZKY.concat(NIKDY_MISTO).forEach(function (w) { if (w) VYPLN[w] = true; });
+  NIKDY_MISTO.forEach(function (w) { if (w) NENI_MISTO_NIKDY[w] = true; });
 
   /* Čísla s jednotkou. „1,5 mil" i „1.5 mil" i „500tis".
      Cena ZA METR je vlastní jednotka, ne cena: „do 20 Kč/m²" a
@@ -629,6 +641,28 @@
         ven.casti[oc].slova = (ven.casti[oc].slova || []).concat(zbytek);
         break;
       }
+    }
+
+    /* CELÁ VĚTA SE NESMÍ ROZPUSTIT VE SLOVNÍKU. „Vyhodit výplňové slovo
+       může výpis jen rozšířit" (viz VYPLň) platí jen potud, pokud po něm
+       něco zbude. Názvy míst se ale s výplní potkávají: „Mezí" (okres
+       Plzeň-sever, nabídka ÚZSVM) se znormalizuje na „mezi", což je
+       předložka z rozsahu cen — a z věty nezbude vůbec nic. Člověk pak hledá
+       místo, které v datech JE, a dostane prázdno.
+
+       Když tedy rozbor nenašel nic (žádný odznak) a nezbyl ani text, vrátí
+       se napsaná slova jako text k hledání. Podmínka je schválně na
+       PRÁZDNÉM SEZNAMU ODZNAKŮ, ne jen na prázdném textu: „do 500 tisíc"
+       taky nemá text, ale cenový filtr — a vracet „do 500 tisic" jako
+       jméno obce by hledání zabilo místo aby ho zachránilo. */
+    if (!ven.text && (!ven.casti || !ven.casti.length) && slova.length) {
+      var zbyla = [];
+      for (var zb = 0; zb < slova.length; zb++) {
+        if (!NENI_MISTO_NIKDY[slova[zb]]) zbyla.push(slova[zb]);
+      }
+      /* Samotné „pozemek" místo není a hledat se podle něj nebude:
+         pozemek je tu každý. */
+      ven.text = zbyla.join(' ');
     }
     return ven;
   }

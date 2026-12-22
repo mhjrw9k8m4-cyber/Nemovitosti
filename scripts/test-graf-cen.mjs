@@ -550,7 +550,7 @@ async function otevri(okres, sirka) {
      je uložil generátor), takže by na nich karta nebyla — a kontrola by
      hlásila chybu tam, kde žádná není. I tak se zkouší víc souborů:
      jedna obec může mít nabídek víc a hash v názvu se odsud nedopočítá. */
-  const souborySeznam = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+  const souborySeznam = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
   function kandidati(okres) {
     let zivé = [];
     try {

@@ -63,7 +63,7 @@ const dopredu = [], pozemky = [], bezMeta = [], bezRazitka = [];
 for (const f of stranky) {
   const s = fs.readFileSync(path.join(KOREN, f), 'utf8');
   if (ZNACKA.test(s)) dopredu.push(f);
-  if (!/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f) && f !== 'pozemek.html') continue;
+  if (!/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f) && f !== 'pozemek.html') continue;
   pozemky.push(f);
   const m = META.exec(s);
   if (!m) { bezMeta.push(f); continue; }

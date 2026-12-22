@@ -63,14 +63,17 @@
     ['Moravskoslezský', 'Moravskoslezský', ['moravskoslezsky', 'moravskoslezsky kraj', 'moravskoslezsko', 'moravskoslezskeho']],
   ];
 
-  var VYPLN = {};
-  ('a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli'
-   + ' jen pouze hledam hledame chci chceme koupim koupit sehnat shanim'
+  var PREDLOZKY = 'a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli'.split(' ');
+  var NIKDY_MISTO = ('jen pouze hledam hledame chci chceme koupim koupit sehnat shanim'
    + ' prodej prodam prodava nabidka nabidky nabizim inzerce'
    + ' pozemek pozemky pozemku pozemkem pozemcich parcela parcely parcelu parcelou'
    + ' okres okrese okresu obec obce obci'
    + ' potrebuji potrebujeme bych bychom koupe prodeje'
-   + ' prosim dekuji').split(' ').forEach(function (w) { if (w) VYPLN[w] = true; });
+   + ' prosim dekuji').split(' ');
+  var VYPLN = {};
+  var NENI_MISTO_NIKDY = {};
+  PREDLOZKY.concat(NIKDY_MISTO).forEach(function (w) { if (w) VYPLN[w] = true; });
+  NIKDY_MISTO.forEach(function (w) { if (w) NENI_MISTO_NIKDY[w] = true; });
 
   var NASOBEK = [
     [/^(?:kc\/m2|kc\/m²|\/m2|\/m²|kc\/metr)$/, 1, 'zaMetr'],
@@ -422,6 +425,15 @@
         ven.casti[oc].slova = (ven.casti[oc].slova || []).concat(zbytek);
         break;
       }
+    }
+
+    if (!ven.text && (!ven.casti || !ven.casti.length) && slova.length) {
+      var zbyla = [];
+      for (var zb = 0; zb < slova.length; zb++) {
+        if (!NENI_MISTO_NIKDY[slova[zb]]) zbyla.push(slova[zb]);
+      }
+
+      ven.text = zbyla.join(' ');
     }
     return ven;
   }

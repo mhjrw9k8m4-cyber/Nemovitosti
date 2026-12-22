@@ -31,6 +31,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 const KOREN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, chyb = 0;
@@ -40,7 +41,7 @@ function pravda(popis, vyslo, proc) {
   else { chyb++; zpravy.push(`  ✕ ${popis}${proc ? '\n      ' + proc : ''}`); }
 }
 
-const JE_POZEMEK = /^pozemek-.+-[0-9a-z]{5,8}\.html$/;
+const JE_POZEMEK = /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/;
 /* Stránka okresu má okres v nadpisu, takže ho v řádcích schovává
    schválně — a je to jediná taková. */
 const JE_OKRES = /^pozemky-okres-/;
@@ -153,7 +154,8 @@ pravda(`je co měřit (${stranky.length} výpisových stránek, ${celkemRadku} �
   /* Odkaz na nabídku SPÚ ale zůstat MUSÍ — bez něj by u dvou set
      nabídek nebylo kam kliknout. */
   const sOdkazem = stranky.reduce((n, s) => n + s.radky.filter((r) => /Nabídka SPÚ/.test(r)).length, 0);
-  pravda(`a odkaz na nabídku SPÚ zůstal (${sOdkazem} řádků)`, sOdkazem > 100, String(sOdkazem));
+  pravda(`a odkaz na nabídku SPÚ zůstal (${sOdkazem} řádků)` + procNeni(sOdkazem, 101),
+    vzorekStaci(sOdkazem, 101), String(sOdkazem));
 }
 
 // --- D) ODPOČET DO DRAŽBY -----------------------------------------

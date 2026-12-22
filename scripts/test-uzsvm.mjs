@@ -87,6 +87,19 @@ const PACHT2 = {
   je('a víceslovné místo zůstane celé', U.mistoZNazvu(PACHT.Name), 'Tlumačov na Moravě');
   /* Kdyby za poslední čárkou stálo jen číslo, místo to není. */
   je('číslo za čárkou se za místo nevydává', U.mistoZNazvu('Pozemek p.č. 12, 13/4'), '');
+  /* OBEC STOJÍ I NA ZAČÁTKU NÁZVU. Takhle vypadala nabídka 143848, která se
+     22. 12. dostala na web s obcí „se": poslední část názvu je samé parcelní
+     číslo a po očištění z ní zbyla předložka. Obec je přitom hned v prvním
+     slově. */
+  je('obec z první části názvu',
+    U.mistoZNazvu('Racov, RD č.p. 58, se st.p.č. 95; ppč. 982/1; 984/2'), 'Racov');
+  je('a předložka se za obec nevydává nikdy',
+    U.mistoZNazvu('RD č.p. 58, se st.p.č. 95'), '');
+  /* A úvod názvu se obcí stát nesmí: první část se bere, jen když vypadá
+     jako jméno. */
+  je('„Pozemek" na začátku obec nedělá',
+    U.mistoZNazvu('Pozemek, p.č. 95'), '');
+  je('ani „Stavba"', U.mistoZNazvu('Stavba, st.p.č. 7'), '');
 }
 
 /* ---- 3) PACHT SE NEVYDÁVÁ ZA PRODEJ ---------------------------- */

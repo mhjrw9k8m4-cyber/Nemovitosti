@@ -53,7 +53,6 @@ const JEN_ODKAZ = new Map([
   ['bezrealitky.cz', 'odkaz na původní inzerát u nabídky'],
   ['www.okdrazby.cz', 'odkaz na dražební vyhlášku'],
   ['okdrazby.cz', 'odkaz na dražební vyhlášku'],
-  ['exdrazby.cz', 'odkaz na dražební vyhlášku'],
   ['www.exdrazby.cz', 'odkaz na dražební vyhlášku'],
   ['www.elektronickedrazby.cz', 'odkaz na dražební vyhlášku'],
   ['www.drazbystupka.cz', 'odkaz na dražební vyhlášku'],
@@ -91,7 +90,7 @@ const JEN_ODKAZ = new Map([
 /* Zdroje, které se čtou: ručně psané stránky, všechny skripty a styly.
    Generované stránky pozemků a okresů se neberou — jsou ze šablon,
    které tu jsou, a 2 000 souborů by kontrolu jen zpomalilo. */
-const JE_GENEROVANA = (f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)
+const JE_GENEROVANA = (f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)
   || f.startsWith('pozemky-okres-') || /-kraj\.html$/.test(f);
 
 const soubory = [];

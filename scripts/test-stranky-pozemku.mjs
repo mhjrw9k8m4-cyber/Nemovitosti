@@ -686,7 +686,7 @@ console.log('\nStránky jednotlivých pozemků');
 {
   const sablona = fs.readFileSync(path.join(ROOT, 'pozemek.html'), 'utf8');
   const zive = fs.readdirSync(ROOT)
-    .filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f))
+    .filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f))
     .find((f) => {
       const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
       return h.indexOf('window.PK_POZEMEK=') >= 0 && h.indexOf('window.PK_UKONCENO=') < 0;

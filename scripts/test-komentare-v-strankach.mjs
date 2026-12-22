@@ -44,7 +44,7 @@ function pravda(popis, vyslo, proc) {
    jsou RUČNÍ stránky, jen mají shodný začátek jména. Jméno stránky pozemku
    končí otiskem klíče — týmž vzorem se výš poznávají i soubory ke smazání
    a řádky v mapě webu. */
-const JE_POZEMEK = /^pozemek-[a-z0-9-]+-[0-9a-z]{5,8}\.html$/;
+const JE_POZEMEK = /^pozemek-(?!od-obce\.html$)[a-z0-9-]+-[0-9a-z]{4,8}\.html$/;
 const RUCNI = new Set(['pozemek-od-obce.html', 'pozemky-od-lidi.html']);
 const vsechny = fs.readdirSync(KOREN).filter((f) => /\.html$/.test(f));
 const generovane = vsechny.filter((f) =>

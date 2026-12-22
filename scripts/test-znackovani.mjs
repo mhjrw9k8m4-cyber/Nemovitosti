@@ -75,7 +75,7 @@ pravda('a žádná nezavírá značku, kterou neotevřela',
    nenulově, byla by zkouška zelená navždycky. Vada se proto zkusí
    nasimulovat. */
 {
-  const vzorek = soubory.find((f) => /^pozemek-.*-[0-9a-z]{5,8}\.html$/.test(f));
+  const vzorek = soubory.find((f) => /^pozemek-(?!od-obce\.html$).*-[0-9a-z]{4,8}\.html$/.test(f));
   const h = fs.readFileSync(path.join(KOREN, vzorek), 'utf8');
   pravda('měření pozná přebytečnou zavírací značku',
     bilance(h.replace('</article>', '</article></div>')).konec === -1,

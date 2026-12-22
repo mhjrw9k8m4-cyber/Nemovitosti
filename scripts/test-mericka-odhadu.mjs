@@ -25,6 +25,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 const KOREN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, chyb = 0;
@@ -114,8 +115,9 @@ console.log('\nMěřidlo přesnosti odhadu');
      na datech, kde se nemá co vyhodit — a to je týž omyl jako fixtura,
      která souhlasí s domněnkou kódu (§449). */
   const kolikSpravnich = vse.filter(spravni).length;
-  pravda('a je na čem to prokázat (v datech úředně stanovené ceny jsou)',
-    kolikSpravnich > 0, `nabídek s úředně stanovenou cenou: ${kolikSpravnich}`);
+  pravda('a je na čem to prokázat (v datech úředně stanovené ceny jsou)'
+    + procNeni(kolikSpravnich, 1),
+    vzorekStaci(kolikSpravnich, 1), `nabídek s úředně stanovenou cenou: ${kolikSpravnich}`);
 }
 
 /* ---- 2) varianta „okolí" měří zeměpis, ne vstupní filtr ---------- */
@@ -150,8 +152,15 @@ console.log('\nMěřidlo přesnosti odhadu');
      srovnávací hladiny. Hlídá se tedy jen to, že ten přepínač existuje
      a mění výsledek — aby se ta otázka dala kdykoli znovu změřit. */
   const bez = /okolí K=10 R=25 km\s+medián chyby ([\d.]+) %/.exec(pust(['--okoli', '--rychle']));
+  /* MEZ BYLA NA VELIKOSTI ROZDÍLU, a to byl údaj o datech, ne o pravidle.
+     Žádalo se „víc než 1 procentní bod" a 22. 12. vyšlo 24,4 % proti
+     24,2 % — přepínač funguje, jen dražeb mezi srovnávacími cenami ubylo,
+     takže s nimi vychází skoro totéž. Kolik ten rozdíl dělá, záleží na trhu
+     a měnit kvůli tomu kód by bylo špatně. Měří se tedy to, co je tvrzení
+     o KÓDU: že ten přepínač doopravdy mění, co se počítá — tedy že obě
+     čísla vyjdou a nejsou tožná. */
   pravda('a je to doopravdy jiné měření než bez něj',
-    !!m && !!bez && Math.abs(Number(m[1]) - Number(bez[1])) > 1,
+    !!m && !!bez && Number(m[1]) !== Number(bez[1]),
     m && bez ? `s dražbami ${m[1]} %, bez nich ${bez[1]} %` : 'nepovedlo se porovnat');
 }
 

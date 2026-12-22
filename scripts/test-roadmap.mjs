@@ -83,7 +83,7 @@ maCislo('| Data příležitostí |', 'nabídek po odstranění duplicit', bezDup
 
 /* ---- 3) stránky ----------------------------------------------- */
 const html = fs.readdirSync(KOREN).filter((f) => f.endsWith('.html'));
-const pozemku = html.filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)).length;
+const pozemku = html.filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)).length;
 const okresnich = html.filter((f) => f.startsWith('pozemky-okres-')).length;
 const krajskych = html.filter((f) => /^pozemky-[a-z-]+-kraj\.html$/.test(f)).length;
 maCislo('| Stránky |', 'vlastních stránek pozemků', pozemku);

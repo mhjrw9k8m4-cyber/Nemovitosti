@@ -267,9 +267,19 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
        nevšiml, protože obrázek by se prostě nenačetl. Proto se
        porovnává s číslem vyčteným z `url` v celku bez duplicit. */
     const cisloZUrl = (u) => { const m = /\/(\d{3,})-nabidka-/.exec(String(u || '')); return m ? m[1] : null; };
-    let spatne = 0, bezCisla = 0;
+    /* VÝJIMKA, KTERÁ NENÍ DÍRA. Fotka z Exdražeb (`fz:'ex'`) se neskládá
+       z čísla inzerátu: její adresa je …/api/file/<klíč souboru> a ten
+       klíč stojí celý v poli `f`. Číslo by tam bylo k ničemu, takže se
+       u ní místo něj kontroluje, že ten klíč vypadá jako klíč — jinak by
+       se adresa fotky nespravím způsobem taky nesložila. */
+    let spatne = 0, bezCisla = 0, exKlicu = 0, exSpatnych = 0;
     for (let i = 0; i < Math.min(mapa.length, bezDuplicit.length); i++) {
       if (!mapa[i] || !mapa[i].f) continue;
+      if (mapa[i].fz === 'ex') {
+        exKlicu++;
+        if (!/^[0-9a-f]{6,32}$/i.test(String(mapa[i].f))) exSpatnych++;
+        continue;
+      }
       const ocekavane = cisloZUrl(bezDuplicit[i] && bezDuplicit[i].url);
       if (!mapa[i].fi) { bezCisla++; continue; }
       if (ocekavane && String(mapa[i].fi) !== ocekavane) spatne++;
@@ -277,6 +287,8 @@ pravda(`největší řez je řádově menší než celek (${(bajtuNejvetsi / 102
     pravda('a u každé fotky sedí číslo inzerátu, ze kterého se skládá její adresa',
       spatne === 0 && bezCisla === 0,
       `špatné číslo u ${spatne}, bez čísla ${bezCisla} nabídek s fotkou`);
+    pravda(`a fotka z Exdražeb má místo čísla klíč souboru (${exKlicu})`,
+      exSpatnych === 0, `klíč nevypadá jako klíč u ${exSpatnych} nabídek`);
     /* POČET FOTEK V ODZNAKU MUSÍ SEDĚT NA SKUTEČNOST.
        Úvodní řez nenese jména ostatních fotek (karta vykresluje jen
        první), ale jejich POČET — a ten se nesmí rozejít s tím, kolik

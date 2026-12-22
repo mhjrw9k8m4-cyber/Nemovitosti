@@ -49,7 +49,7 @@ function hotovo() {
   process.exit(0);
 }
 
-const stranky = fs.readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const stranky = fs.readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 pravda(`stránky pozemků se našly (${stranky.length})`, stranky.length > 1000, `jen ${stranky.length}`);
 if (!stranky.length) hotovo();
 

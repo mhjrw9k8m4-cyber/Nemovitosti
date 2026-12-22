@@ -25,6 +25,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const req = createRequire(import.meta.url);
@@ -216,7 +217,12 @@ pravda('žádná vysázená cena za metr není nad mezí', nad.length === 0, nad
     zpravy.push(`    · nedůvěryhodných ${ndv.length}, z toho státní půda ${spuNdv.length}`);
     /* Kdyby data přestala nedůvěryhodné nabídky obsahovat, kontrola pod
        tím by neměla co měřit a tiše by procházela. */
-    pravda(`model nějaké nabídky za nedůvěryhodné má (${ndv.length})`, ndv.length > 0);
+    /* A když je nemá žádné? Dosud jimi byla — jak stojí výš — státní půda,
+       a té teď v datech není ani jedna (SPÚ nemá prodejní kampaň). Prázdno
+       se tedy přizná jako prázdno, místo aby se před ním hřímalo; až se
+       kampaň vyhlásí, měření se vrátí samo. Viz scripts/vzorek-urednich-cen.mjs. */
+    pravda(`model nějaké nabídky za nedůvěryhodné má (${ndv.length})` + procNeni(ndv.length, 1),
+      vzorekStaci(ndv.length, 1));
     const chybi = [];
     const overeno = { urad: 0, overit: 0 };
     let nalezeno = 0;

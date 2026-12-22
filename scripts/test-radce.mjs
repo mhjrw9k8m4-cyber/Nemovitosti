@@ -14,6 +14,7 @@
 //    samostatné kopie rad a přesně takhle se rozešel cenový verdikt.
 import { readFileSync } from 'node:fs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -244,8 +245,9 @@ for (const f of ['../js/main.js', '../js/pozemek.js']) {
   const podily = sOdhadem.filter((d) => d.podil && PK_CENY.zaMetr(d) != null);
   pravda(`a je z čeho měřit (${cele.length} celých, ${podily.length} podílů)`,
     cele.length >= 10 && podily.length >= 5);
-  pravda(`výjimka na § 12 něco vyjímá, a ne všechno (${uredni.length} z ${sOdhadem.length})`,
-    uredni.length >= 10 && uredni.length < sOdhadem.length,
+  pravda(`výjimka na § 12 něco vyjímá, a ne všechno (${uredni.length} z ${sOdhadem.length})`
+    + procNeni(uredni.length, 10),
+    (vzorekStaci(uredni.length, 10) && uredni.length < sOdhadem.length),
     `${uredni.length} z ${sOdhadem.length}`);
   pravda('a u úřední ceny rádce o srovnání s okolím nemluví',
     uredni.every((d) => /nestanovil trh, ale úřad/.test(blok(d, 'Co říká cena'))),

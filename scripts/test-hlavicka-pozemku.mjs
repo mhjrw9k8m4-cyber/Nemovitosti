@@ -59,7 +59,7 @@ function pravda(popis, vyslo, proc) {
 const bezNbsp = (s) => String(s == null ? '' : s).replace(/ /g, ' ');
 const cti = (f) => bezNbsp(readFileSync(path.join(KOREN, f), 'utf8'));
 
-const vsechny = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const vsechny = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 /* Ukončené stránky se sem nepočítají: nabídka v datech není, takže
    nemají co vykreslovat a statická část na nich zůstane celá i s
    nadpisem. Hlídá je scripts/test-ukoncena-v-prohlizeci.mjs. */

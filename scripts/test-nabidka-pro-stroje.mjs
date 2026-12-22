@@ -35,7 +35,7 @@ function pravda(popis, vyslo, proc) {
   else { chyb++; zpravy.push(`  ✕ ${popis}${proc ? '\n      ' + proc : ''}`); }
 }
 
-const soubory = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const soubory = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 let zive = 0, archiv = 0, sNabidkou = 0, bezCeny = 0, pocetDrazeb = 0, pocetPodilu = 0;
 const rozchod = [], spatnaDrazba = [], zamlcenyPodil = [], spatnaMena = [];
 const bezTerminu = [], spatnyTermin = [];

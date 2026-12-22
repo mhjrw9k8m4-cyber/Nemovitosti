@@ -166,17 +166,42 @@ je('stejný den je nula', dny('2026-05-05', '2026-05-05'), 0);
   je('E: a ví, o kolik procent', s.zlevneni.medianSleva, 10);
 }
 
-/* ---- F) na opravdovém archivu musí medián být pořád NELZE ----
-   Tohle je ta kontrola, kvůli které to celé vzniklo. Až okno povyroste
-   a většina pozorovaných nabídek skončí, medián se objeví a tenhle
-   řádek se musí přepsat — do té doby je každé číslo lež. */
+/* ---- F) na opravdovém archivu musí medián sedět NA KŘIVCE ----
+   Tohle je ta kontrola, kvůli které to celé vzniklo. Do 19. 12. 2026
+   tu stálo „medián je NELZE" a bylo to správně: okno bylo krátké a většina
+   nabídek pořád visela. Jakše okno povyrostlo na 96 dní, medián se objevil
+   — a hned ukázal, že se počítal špatně: vyšlo 17 dní, ačkoli táž data
+   v křivce říkala, že do 21 dní je pryč teprve 41 % nabídek. Jedno z těch
+   dvou čísel muselo být špatně a byl to medián (počítal se jen z těch, co
+   už zmizely, tedy z rychlejší poloviny trhu).
+
+   Kontrola proto už neměří ČÍSLO, ale PRAVIDLO: medián a křivka mluví
+   o týchž datech, takže si nesmí odporovat. Do lhůty, kde je pryč míň než
+   půlka, medián spadnout nesmí; za lhůtu, kde je pryč víc než půlka, taky
+   ne. Tohle platí pořád, ať archiv naroste jakkoli. */
 {
   const { uzavrene, stav } = nactiArchiv();
   const dnes = stav.den || new Date().toISOString().slice(0, 10);
   const s = statistiky(uzavrene, stav, dnes);
   je('F: opravdový archiv má co počítat', s.sledovano.pozorovanych > 100, true);
-  je('F: a většina nabídek je pořád živá', s.sledovano.zivych > s.sledovano.pozorovanych / 2, true);
-  je('F: takže medián je NELZE', s.median, null);
+  /* Medián buď není (krátké okno), nebo je to počet dní uvnitř okna
+     a vždycky se říká, z jaké skupiny je. */
+  je('F: medián je buď NELZE, nebo počet dní uvnitř okna',
+    s.median === null || (Number.isInteger(s.median) && s.median > 0 && s.median <= s.okno.dni), true);
+  je('F: a když je, ví se z jaké skupiny',
+    s.median === null
+      ? s.medianZKohorty === null
+      : !!(s.medianZKohorty && s.medianZKohorty.zKolika >= MIN_KOHORTA
+        && s.medianZKohorty.pryc > s.medianZKohorty.zKolika / 2
+        && s.median <= s.medianZKohorty.dni), true);
+  /* A TEĎ TO HLAVNÍ: medián proti křivce. Kdyby se zase počítal jen
+     z ukončených, spadne pod lhůtu, u které křivka hlásí míň než 50 %
+     — a kontrola to řekne, místo aby se na ně čekalo dalších 96 dní. */
+  const spor = s.median === null ? [] : s.krivka.filter((k) => (k.podil < 50 && s.median <= k.dni)
+    || (k.podil > 50 && s.median > k.dni && k.zKolika >= MIN_KOHORTA
+      && s.krivka.some((j) => j.dni < k.dni && j.podil < 50)));
+  je('F: a neodporuje křivce z týchž dat',
+    spor.map((k) => `do ${k.dni} dní ${k.podil} %, medián ${s.median}`), []);
   const spatne = s.krivka.filter((k) => k.pryc > k.zKolika || k.podil < 0 || k.podil > 100
     || k.zKolika < MIN_KOHORTA);
   je('F: každá vypsaná kohorta drží tvar', spatne, []);

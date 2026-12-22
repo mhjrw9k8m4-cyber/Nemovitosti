@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { mapaSouboru } from './generate-parcel-pages.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const req = createRequire(import.meta.url);
@@ -155,12 +156,12 @@ pravda('a aspoň někde stojí varování „cena k ověření"', overit > 0, `v
  * a druhových stránkách, z nich 248 s odznakem „cena k ověření" a 3
  * s „−N % proti okolí". Ověřovat tam není co — tu cenu stanovil úřad —
  * a slevou to není, protože rozdíl proti trhu nevznikl na trhu. */
-pravda(`a u státní půdy stojí „úřední cena (§ 12)" (${urad} řádků)`, urad > 100,
-  `${urad} řádků — pod sto by to neplatilo o ničem`);
+pravda(`a u státní půdy stojí „úřední cena (§ 12)" (${urad} řádků)` + procNeni(urad, 101),
+  vzorekStaci(urad, 101), `${urad} řádků — pod sto by to neplatilo o ničem`);
 {
   const spu = vsechny.filter((o) => MODEL.spravniCena(o));
-  pravda(`nabídek se správní cenou je dost na měření (${spu.length})`, spu.length >= 50,
-    `jen ${spu.length}`);
+  pravda(`nabídek se správní cenou je dost na měření (${spu.length})` + procNeni(spu.length, 50),
+    vzorekStaci(spu.length, 50), `jen ${spu.length}`);
   pravda('žádná z nich nedostane slevu ani varování',
     spu.every((o) => cekano(o) === 'urad'),
     `výjimky: ${spu.filter((o) => cekano(o) !== 'urad').length}`);
@@ -174,9 +175,14 @@ pravda(`a u státní půdy stojí „úřední cena (§ 12)" (${urad} řádků)`
     return od.pochybna || (od.nejisty && od.podOdhadem >= 25 && !od.podil)
       || (od.podOdhadem >= 25 && !od.podil);
   });
-  pravda(`bez té výjimky by varovala nebo slevila většina (${bezVyjimky.length} z ${spu.length})`,
-    bezVyjimky.length > spu.length / 2,
-    `${bezVyjimky.length} — pak výjimka nic neřeší a tohle měření je mylné`);
+  /* Měří se, jen když je na čem: na prázdné množině by „většina z nuly"
+     neznamenala nic a zkouška by jen hřímala do prázdna (viz
+     scripts/vzorek-urednich-cen.mjs). */
+  if (spu.length) {
+    pravda(`bez té výjimky by varovala nebo slevila většina (${bezVyjimky.length} z ${spu.length})`,
+      bezVyjimky.length > spu.length / 2,
+      `${bezVyjimky.length} — pak výjimka nic neřeší a tohle měření je mylné`);
+  }
 }
 pravda('žádný řádek se nerozchází s cenovým modelem', spatne.length === 0,
   spatne.slice(0, 4).join(' | '));

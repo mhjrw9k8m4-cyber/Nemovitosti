@@ -278,7 +278,7 @@ const hlavni = readFileSync(path.join(KOREN, 'novinky.xml'), 'utf8');
   /* Druhá strana: stránka nesmí nabízet kanál, který neexistuje —
      to by byl mrtvý odkaz v hlavičce, který čtečka ohlásí jako chybu. */
   const slibyNaPrazdno = [];
-  for (const f of readdirSync(KOREN).filter((x) => /\.html$/.test(x) && !/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(x))) {
+  for (const f of readdirSync(KOREN).filter((x) => /\.html$/.test(x) && !/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(x))) {
     const t = readFileSync(path.join(KOREN, f), 'utf8');
     for (const m of t.matchAll(/(?:href)="(novinky[a-z0-9-]*\.xml)"/g)) {
       if (!existsSync(path.join(KOREN, m[1]))) slibyNaPrazdno.push(`${f} → ${m[1]}`);

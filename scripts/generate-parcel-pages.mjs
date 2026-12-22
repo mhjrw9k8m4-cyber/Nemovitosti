@@ -213,6 +213,17 @@ export function otisk(s) {
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);
 }
+/* OTISK MŮŽE MÍT I ČTYŘI ZNAKY — a celý web ho dlouho hledal vzorkem
+   `[0-9a-z]{5,8}`. Base36 z čísla menšího než 36^4 (1 679 616, tedy zhruba
+   každý 2 500. klíč) má čtyři znaky, takže taková stránka propadla sítem:
+   úklid ukončených nabídek ji neviděl, do mapy webu se nedostala a v počtech
+   chyběla. Naměřeno 22. 12. na ostrých datech: dvě stránky
+   (pozemek-praha-praha-3qgd, pozemek-decin-jilove-ttbk), z toho jedna
+   nabídky, která už z dat odešla a přesto se tvářila jako živá.
+   Proto je vzorek všude `{4,8}`. Ručně psaná pozemek-od-obce.html se
+   délkou už odlišit nedá („obce" jsou taky čtyři znaky), vyjímá se tedy
+   jménem — a generátor navíc sáhá jen na soubory se značkou
+   window.PK_POZEMEK, což je ta jistota, na které stojí. */
 /** Název souboru: čitelný, a na konci otisk klíče kvůli jednoznačnosti. */
 export function souborPro(d) {
   return `pozemek-${slug(d.okres)}-${slug(d.place)}-${otisk(pkey(d))}.html`;
@@ -2188,7 +2199,7 @@ export function generuj() {
   let smazano = 0, ukonceno = 0, prepsano = 0, prestehovano = 0;
   const zmizele = [];
   for (const f of fs.readdirSync(ROOT)) {
-    if (!/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f) || zive.has(f)) continue;
+    if (!/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f) || zive.has(f)) continue;
     /* Na název se nespoléhat. Ručně psané stránky se jmenují podobně
        (pozemek-od-obce.html) a sáhnout na cizí soubor kvůli shodě vzorku
        je chyba, která se pozná až tím, že ze stránky zbude 404. Mění se
@@ -2249,7 +2260,7 @@ export function generuj() {
        posunuté souřadnice, přepsané parcelní číslo, obojí naráz.
        Stránky vyrobené před 11. 11. otisk v ostrůvku nemají, takže
        propadnou na dosavadní cestu; nové ho nesou od prvního sestavení. */
-    const mujOtiskAdresy = (/window\.PK_POZEMEK=\{(?:[^<]*?)"u":"([0-9a-z]{5,8})"/.exec(obsah) || [])[1];
+    const mujOtiskAdresy = (/window\.PK_POZEMEK=\{(?:[^<]*?)"u":"([0-9a-z]{4,8})"/.exec(obsah) || [])[1];
     const dleAdresy = mujOtiskAdresy ? ziveDleAdresy.get(mujOtiskAdresy) : null;
     const jinde = dleAdresy || (mujKlic && mojeObec && !ziveObce.has(slug(mojeObec))
       ? ziveBezObce.get(klicBezObce(mujKlic.replace(/\\"/g, '"'))) : null);
@@ -2265,7 +2276,7 @@ export function generuj() {
       continue;
     }
 
-    const okres = (f.match(/^pozemek-([a-z0-9-]+?)-[a-z0-9-]+-[0-9a-z]{5,8}\.html$/) || [])[1] || '';
+    const okres = (f.match(/^pozemek-([a-z0-9-]+?)-[a-z0-9-]+-[0-9a-z]{4,8}\.html$/) || [])[1] || '';
     const podobne = (podleOkresu.get(okres) || []).slice(0, 3);
     /* PŘEPISY, KTERÉ PATŘÍ NA KAŽDOU STRÁNKU, MUSÍ PROJÍT I TUDY.
        Větev výš (už ukončená stránka) pouští migrujSkripty
@@ -2356,7 +2367,7 @@ export function doMapyWebu(soubory) {
      z pěti dalších a ve vyhledávači o ní nikdo neví. Vzor je teď týž,
      podle kterého se výš poznávají soubory ke smazání: jméno stránky
      pozemku končí otiskem klíče. */
-  sm = sm.replace(/  <url>\s*<loc>https:\/\/www\.parcelaka\.cz\/pozemek-[^<]*-[0-9a-z]{5,8}\.html<\/loc>[\s\S]*?<\/url>\n/g, '');
+  sm = sm.replace(/  <url>\s*<loc>https:\/\/www\.parcelaka\.cz\/pozemek-(?!od-obce\.html<)[^<]*-[0-9a-z]{4,8}\.html<\/loc>[\s\S]*?<\/url>\n/g, '');
   const bloky = soubory.map((z) => {
     /* Snese i prosté jméno souboru — kdyby tuhle funkci zavolal někdo
        jiný bez data, nesmí z toho být `<lastmod>undefined</lastmod>`. */

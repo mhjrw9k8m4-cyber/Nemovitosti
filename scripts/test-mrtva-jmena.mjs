@@ -114,7 +114,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
    ručně psaný rádce a do měření nepatří. */
 let zivyPozemek = null;
 for (const f of readdirSync(KOREN)) {
-  if (!/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)) continue;
+  if (!/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)) continue;
   const h = readFileSync(path.join(KOREN, f), 'utf8');
   if (h.indexOf('window.PK_POZEMEK=') >= 0 && h.indexOf('window.PK_UKONCENO=') < 0) { zivyPozemek = f; break; }
 }

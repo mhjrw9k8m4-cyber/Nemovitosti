@@ -72,7 +72,7 @@ const STROP_KB = 24;        // dnešní stav 20,4 kB
    spadla z 52,0 na 29,7 kB). Komentáře teď nestojí nic a strop na ně
    není potřeba — hlídá se místo toho, že se do stránky NEDOSTANOU. */
 
-const hotove = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const hotove = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 pravda('je co měřit — vygenerované stránky pozemků se našly',
   hotove.length >= 500, `našlo se ${hotove.length}`);
 

@@ -108,7 +108,7 @@ if (stariDat == null) SKODA('stáří dat', 'v datech není datum obnovení');
 else if (stariDat > 2) SKODA('svěžest dat', `naposledy obnoveno před ${stariDat.toFixed(1)} dny — robot možná stojí`);
 else ANO(`data jsou svěží (obnoveno před ${stariDat.toFixed(1)} dny)`);
 
-const stranek = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)).length;
+const stranek = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)).length;
 if (stranek > 500) ANO(`stránek pozemků na disku: ${stranek}`);
 else NE('stránky pozemků', `jen ${stranek} — spusťte node scripts/oprav.mjs`);
 

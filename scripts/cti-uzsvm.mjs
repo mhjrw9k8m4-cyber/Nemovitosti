@@ -202,7 +202,11 @@ export const SPISOVA_ZNACKA = /\b[A-ZÁ-Ž]{2,4}\/[A-ZÁ-Ž0-9]{1,6}\/\d+\/\d{2,
 export const OZNACENI_PARCELY = /\b(?:st\.?\s*)?(?:p\.?\s*)?p\.?\s*[čc]\.?\s*[\d/]+(?:\s*(?:,|a)\s*[\d/]+)*/gi;
 export const OZNACENI_PARCELY2 = /\bparc(?:ela)?\.?\s*(?:[čc]\.?)?\s*[\d/]+/gi;
 /* Slova, která samo o sobě místem nejsou — po očištění nesmí zbýt jen ono. */
-export const NENI_MISTO = /^(?:pozemek|pozemky|poz|st|stp|parcela|parc|aukce|aukc|id|spoluvl|podíl|podil|prodej|pacht|a|i|č|c|ks)$/i;
+/* PŘEDLOŽKY A SPOJKY TAKÉ MÍSTEM NEJSOU. Naměřeno 22. 12. na ostrých
+   datech: nabídka „Racov, RD č.p. 58, se st.p.č. 95; ppč. 982/1; 984/2"
+   skončila na webu s obcí „se" — z poslední části názvu zbyla po očištění
+   parcelních čísel jediná předložka. Na kartě pak stálo „se, okres Tachov". */
+export const NENI_MISTO = /^(?:pozemek|pozemky|poz|st|stp|parcela|parc|aukce|aukc|id|spoluvl|podíl|podil|prodej|pacht|a|i|č|c|ks|se|s|v|ve|u|o|na|do|od|ze|z|k|ke|po|za|nad|pod|při|pri|mezi|čp|cp|čmu|rd)$/i;
 
 /* KDE JMÉNO OBCE KONČÍ A ZAČÍNÁ TECHNICKÝ POPIS.
    Naměřeno 4. 11. na zveřejněných datech: pět míst, do kterých zasáhl
@@ -262,6 +266,22 @@ export function mistoZNazvu(s) {
   if (jeJmeno) return ocistiMisto(pred);
   /* „Pacht pozemku p.č. 4862/16, Napajedla" → poslední část. */
   const casti = t.split(',').map((x) => x.trim()).filter(Boolean);
+  /* MÍSTO STÁVÁ I NA ZAČÁTKU, PŘED PRVNÍ ČÁRKOU — a předtím se dívalo jen
+     na konec. „Racov, RD č.p. 58, se st.p.č. 95; ppč. 982/1; 984/2" (nabídka
+     143848) má obec hned v prvním slově, kdežto poslední část je samé
+     parcelní číslo — po očištění z ní zbylo „se" a to se vypsalo jako obec.
+     První část se bere jen tehdy, když vypadá jako JMÉNO: aspoň dvě
+     písmena, žádné číslo ani lomítko a neříká se jí „pozemek" — jinak by se
+     obcí stal každý úvod názvu. */
+  if (casti.length > 1) {
+    const prvniCast = casti[0];
+    if (prvniCast.length >= 2 && prvniCast.length <= 60
+      && !/\d|\//.test(prvniCast)
+      && !/^(pozemek|pozemky|pacht|prodej|aukce|st\.?|parc|budova|stavba|jednotka|byt|dum|dům|rd)\b/i.test(prvniCast)) {
+      const zPrvni = ocistiMisto(prvniCast);
+      if (zPrvni) return zPrvni;
+    }
+  }
   const posledni = casti[casti.length - 1] || '';
   /* Poslední část nesmí být jen číslo parcely — pak místo v názvu není. */
   if (casti.length > 1 && !/^[\d/\s]+$/.test(posledni) && !/^p\.?\s*č/i.test(posledni)) {

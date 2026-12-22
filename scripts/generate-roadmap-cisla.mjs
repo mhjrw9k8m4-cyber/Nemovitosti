@@ -66,7 +66,7 @@ export function spocitej() {
     drazeb: nab.filter((d) => d.type === 'drazba').length,
     exekuci: nab.filter((d) => d.type === 'exekuce').length,
     popisy,
-    pozemku: html.filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)).length,
+    pozemku: html.filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)).length,
     okresnich: html.filter((f) => f.startsWith('pozemky-okres-')).length,
     krajskych: html.filter((f) => /^pozemky-[a-z-]+-kraj\.html$/.test(f)).length,
     /* Zkoušky v prohlížeči jedou v NĚKOLIKA směnách vedle sebe, tak se

@@ -127,7 +127,7 @@ pravda(`opakovaných vět se našlo (${opakovane.length})`,
   opakovane.length >= 2 && opakovane.length <= 50,
   `${opakovane.length} — buď pravidlo nic nenajde, nebo začalo jíst i věcný text`);
 
-const stranky = fs.readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const stranky = fs.readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 let sReklamou = 0, sFakty = 0;
 const kde = [];
 for (const f of stranky) {

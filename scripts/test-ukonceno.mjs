@@ -179,7 +179,7 @@ try {
      „nabídka se přestěhovala" a „nabídka zmizela", a tahle zkouška
      měří to druhé. To první měří oddíl na konci souboru. */
   const posun = (t) => String(t)
-    .replace(/,?"u":"[0-9a-z]{5,8}"/g, '')
+    .replace(/,?"u":"[0-9a-z]{4,8}"/g, '')
     .replace(/"k":"([^"|]*)\|([^"|]*)\|([^"|]*)\|(-?\d+(?:\.\d+)?)\|(-?\d+(?:\.\d+)?)"/g,
       (_, o, p, ok, la, lo) => `"k":"${o}|${p}|${ok}|${(Number(la) - 0.002).toFixed(3)}|`
         + `${(Number(lo) - 0.002).toFixed(3)}"`)
@@ -326,7 +326,7 @@ try {
   let ukoncenych = 0, zivych = 0;
   const zleUkoncene = [], zleZive = [];
   for (const f of readdirSync(KOREN)) {
-    if (!/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f)) continue;
+    if (!/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)) continue;
     const h = readFileSync(path.join(KOREN, f), 'utf8');
     if (h.indexOf('window.PK_POZEMEK=') < 0) continue;
     /* ROZLIŠUJE SE PODLE ZNAČKY, NE PODLE VZHLEDU. Dřív tu stálo
@@ -382,14 +382,14 @@ try {
 {
   const dataCesta = path.join(KOREN, 'data', 'opportunities.json');
   const zivaSOtiskem = readdirSync(KOREN)
-    .filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f))
+    .filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f))
     .map((f) => ({ f, h: readFileSync(path.join(KOREN, f), 'utf8') }))
-    .find((x) => x.h.indexOf('PK_UKONCENO') < 0 && /"u":"[0-9a-z]{5,8}"/.test(x.h)
+    .find((x) => x.h.indexOf('PK_UKONCENO') < 0 && /"u":"[0-9a-z]{4,8}"/.test(x.h)
       && !/window\.PK_PRESUNUTO=/.test(x.h));
   pravda('je co měřit — živá stránka s otiskem adresy inzerátu', !!zivaSOtiskem,
     'žádná živá stránka nenese v ostrůvku "u" — pak tahle část neměří nic');
   if (zivaSOtiskem && existsSync(dataCesta)) {
-    const mujOtisk = (/"u":"([0-9a-z]{5,8})"/.exec(zivaSOtiskem.h) || [])[1];
+    const mujOtisk = (/"u":"([0-9a-z]{4,8})"/.exec(zivaSOtiskem.h) || [])[1];
     const data = JSON.parse(readFileSync(dataCesta, 'utf8'));
     const pole = data.opportunities || data;
     const nabidka = pole.find((o) => typeof o.url === 'string' && o.url && otisk(o.url) === mujOtisk);

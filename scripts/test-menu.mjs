@@ -66,7 +66,7 @@ for (const f of fs.readdirSync(KOREN)) {
   if (!f.endsWith('.html')) continue;
   const s = fs.readFileSync(path.join(KOREN, f), 'utf8');
   if (/class="[^"]*nav-toggle/.test(s)) sHamburgerem.push(f);
-  if (/^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f) || f.startsWith('pozemky-okres-') || /-kraj\.html$/.test(f)) continue;
+  if (/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f) || f.startsWith('pozemky-okres-') || /-kraj\.html$/.test(f)) continue;
   const vlozene = [...s.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
   if (VZOR_OBSLUHY.test(vlozene) || /nav\.classList\.toggle\('open'/.test(vlozene)) kopie.push(f);
 }

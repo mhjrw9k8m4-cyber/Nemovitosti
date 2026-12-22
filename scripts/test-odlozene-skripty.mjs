@@ -398,7 +398,7 @@ await ctx.close();
 {
   /* Měří se na ŽIVÉ stránce. Na ukončené se půlka obsahu nekreslí
      a měřilo by se něco jiného. */
-  const VYROBENA = /^pozemek-.+-[0-9a-z]{5,8}\.html$/;
+  const VYROBENA = /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/;
   let zivaStranka = null;
   for (const f of fs.readdirSync(KOREN)) {
     if (!VYROBENA.test(f)) continue;

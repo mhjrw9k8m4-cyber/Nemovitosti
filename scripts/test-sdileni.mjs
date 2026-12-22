@@ -36,7 +36,7 @@ function pravda(popis, vyslo, proc) {
   else { chyb++; zpravy.push(`  ✕ ${popis}${proc ? '\n      ' + proc : ''}`); }
 }
 
-const JE_POZEMEK = /^pozemek-.+-[0-9a-z]{5,8}\.html$/;
+const JE_POZEMEK = /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/;
 const znacka = (s, re) => { const m = re.exec(s); return m ? m[1] : null; };
 
 const vse = [];

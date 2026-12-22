@@ -160,7 +160,7 @@ function titulZeStranky(t) {
 }
 
 const soubory = readdirSync(KOREN)
-  .filter((f) => /^pozemek-praha-.+-[0-9a-z]{5,8}\.html$/.test(f))
+  .filter((f) => /^pozemek-praha-.+-[0-9a-z]{4,8}\.html$/.test(f))
   .filter((f) => !/^pozemek-praha-(vychod|zapad)-/.test(f));
 const spatne = [];
 let zmereno = 0;
@@ -183,7 +183,7 @@ pravda(`žádná pražská stránka netvrdí ulici jako obec (${zmereno} stráne
 
 /* ---- 3) a mimo Prahu se nic nerozlilo ---- */
 const jinde = readdirSync(KOREN)
-  .filter((f) => /^pozemek-benesov-.+-[0-9a-z]{5,8}\.html$/.test(f))
+  .filter((f) => /^pozemek-benesov-.+-[0-9a-z]{4,8}\.html$/.test(f))
   .map((f) => ({ f, t: readFileSync(path.join(KOREN, f), 'utf8') }))
   .filter((x) => x.t.indexOf('PK_UKONCENO') < 0);
 const nadpis = (x) => titulZeStranky(x.t);

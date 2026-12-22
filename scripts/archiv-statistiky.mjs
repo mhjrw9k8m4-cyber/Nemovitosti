@@ -129,14 +129,46 @@ export function statistiky(uzavrene, stav, dnes) {
     krivka.push({ dni: n, zKolika: zpusobile.length, pryc, podil: Math.round((100 * pryc) / zpusobile.length) });
   }
 
-  /* MEDIÁN DOBY NA TRHU — jen když na něj okno stačí.
-     Podmínka: víc než polovina pozorovaných nabídek už skončila.
-     Dokud ne, medián leží za hranicí okna a nedá se změřit. */
+  /* MEDIÁN DOBY NA TRHU — jen když na něj okno stačí, a jen z KOHORTY.
+     Podmínka zůstává: víc než polovina nabídek už musí být pryč.
+     Dokud ne, medián leží za hranicí okna a nedá se změřit.
+
+     JENOMŽE POLOVINA Z ČEHO. Napoprvé se tu počítal medián JEN
+     Z UKONČENÝCH nabídek — a to je táž past, před kterou varuje celý
+     tenhle soubor, jen o patro níž. Naměřeno 22. 12. na ostrém archivu:
+     vyšlo 17 dní, přičemž táž data v křivce říkají, že do 21 dní je pryč
+     41 % a do 30 dní 63 % nabídek. Medián tedy leží mezi 21 a 30 dny
+     a žádných 17 být nemůže: těch 17 je ve skutečnosti medián té rychlejší
+     poloviny trhu, protože nabídky, které visí dál, se do počtu vůbec
+     nedostaly. Číslo spočítané správně ze špatné množiny je pořád nepravda.
+
+     Počítá se proto jako v křivce: vezme se nejkratší lhůta W, kterou
+     jsme u dost velké skupiny nabídek stihli sledovat CELOU, a v ní se
+     našel den, do kterého zmizela půlka té skupiny. Kdo v té lhůtě
+     ještě visel, se nezahazuje — počítá se do jmenovatele jako „déle
+     než W". Menší W se bere schválně: u delších lhůt zbývají jen nejstarší
+     nabídky, a to už není trh, ale jeho výběr. */
   const skoncilo = pozorovane.filter((x) => x.konec).length;
   let median = null;
-  if (pozorovane.length >= MIN_KOHORTA && skoncilo > pozorovane.length / 2) {
-    const d = pozorovane.filter((x) => x.konec).map((x) => dny(x.od, x.konec)).sort((a, b) => a - b);
-    median = d[Math.floor(d.length / 2)];
+  let medianZKohorty = null;
+  for (const W of [3, 7, 14, 21, 30, 60, 90]) {
+    const kohorta = pozorovane.filter((x) => dny(x.od, dnes) >= W);
+    if (kohorta.length < MIN_KOHORTA) continue;
+    /* A KOHORTA MUSÍ BÝT VĚTŠINA TRHU, ne jeho starší křídlo. Bez téhle
+       podmínky by stačilo 120 nabídek z března, které zmizely za dva dny,
+       a medián by řekl „2 dny" i tehdy, když je na trhu dalších 500 nabídek
+       starých jeden den, o nichž se zatím neví nic (zkouška B). Čtenář by
+       v tom četl trh, a je to výběr. */
+    if (kohorta.length < pozorovane.length / 2) continue;
+    const doby = kohorta
+      .filter((x) => x.konec && dny(x.od, x.konec) <= W)
+      .map((x) => dny(x.od, x.konec))
+      .sort((a, b) => a - b);
+    const pul = Math.floor(kohorta.length / 2);
+    if (doby.length <= pul) continue;
+    median = doby[pul];
+    medianZKohorty = { dni: W, zKolika: kohorta.length, pryc: doby.length };
+    break;
   }
 
   /* ZMĚNY CENY. Počítají se ze všech období, ne jen z pozorovaných:
@@ -153,6 +185,10 @@ export function statistiky(uzavrene, stav, dnes) {
     sledovano: { pozorovanych: pozorovane.length, zivych: zive.length, uzavrenych: uzavrene.length },
     krivka,
     median,                       // null = okno na něj zatím nestačí
+    /* Z ČEHO TO ČÍSLO JE. Bez téhle věty by se „21 dní" dalo přečíst
+       jako medián celého trhu, a to není: je to medián skupiny, kterou
+       jsme sledovali celých W dní. */
+    medianZKohorty,
     medianProc: median === null
       ? `okno má ${oknoDni} dní a skončilo jen ${skoncilo} z ${pozorovane.length} pozorovaných nabídek — medián leží za hranicí pozorování a nedá se spočítat`
       : null,
@@ -196,7 +232,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       + '█'.repeat(Math.max(1, Math.round(k.podil / 2))) + `   (${k.pryc} z ${k.zKolika})`);
   }
   console.log('\nMedián doby na trhu');
-  console.log(s.median === null ? `  NELZE: ${s.medianProc}` : `  ${s.median} dní`);
+  console.log(s.median === null ? `  NELZE: ${s.medianProc}`
+    : `  ${s.median} dní (z ${s.medianZKohorty.zKolika} nabídek sledovaných celých`
+      + ` ${s.medianZKohorty.dni} dní, z nichž ${s.medianZKohorty.pryc} za tu dobu zmizelo)`);
   const z = s.zlevneni;
   console.log(`\nZměny ceny: ${z.pocet}× zlevnění u ${z.nabidek} nabídek, ${z.zdrazeni}× zdražení`);
   console.log(z.medianSleva === null

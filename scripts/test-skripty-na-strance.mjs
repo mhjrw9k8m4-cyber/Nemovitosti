@@ -48,7 +48,7 @@ const PARY = [
 /* Jen stránky v korenu — generované i ruční. Stránky pozemků
    (pozemek-*.html) se vynechávají: je jich 2 000 a žádný z hlídaných
    skriptů na nich není, takže by jen prodloužily běh. */
-const JE_POZEMEK = /^pozemek-.+-[0-9a-z]{5,8}\.html$/;
+const JE_POZEMEK = /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/;
 const stranky = readdirSync(KOREN)
   .filter((f) => f.endsWith('.html') && !JE_POZEMEK.test(f))
   .sort();

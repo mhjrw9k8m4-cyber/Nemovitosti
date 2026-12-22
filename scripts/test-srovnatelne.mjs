@@ -21,6 +21,7 @@ import { souborPro } from './generate-parcel-pages.mjs';
 import { srovnatelne, patriKSobe, kmMezi, veta,
   OKRUH_KM, POMER_PLOCHY, MIN_SROVNATELNYCH, MAX_SROVNATELNYCH } from './srovnatelne.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -189,8 +190,9 @@ pravda(`vzdálenost sedí (Praha–Brno ${d.toFixed(0)} km)`, d > 180 && d < 190
      a 20 stránek § 12 dostalo vlastní pořadí proti trhu.
      První kontrola je ta důležitá: bez ní by druhá byla zelená i na
      datech, kde žádná § 12 nabídka není, a nic by neznamenala. */
-  pravda(`model pozná nabídky s úřední cenou a síto je zahodilo (${uredních})`,
-    uredních >= 20, `jen ${uredních} — zkouška níž by neměla co hlídat`);
+  pravda(`model pozná nabídky s úřední cenou a síto je zahodilo (${uredních})`
+    + procNeni(uredních, 20),
+    vzorekStaci(uredních, 20), `jen ${uredních} — zkouška níž by neměla co hlídat`);
   pravda('a žádná taková se nedostala mezi kandidáty na srovnání',
     kand.every((k) => !k.urad), 'síto na § 12 nefunguje');
   pravda('v datech jsou i spoluvlastnické podíly (jinak by se kontrola níž neměla o co opřít)',
@@ -291,7 +293,8 @@ pravda(`vzdálenost sedí (Praha–Brno ${d.toFixed(0)} km)`, d > 180 && d < 190
   const MODEL3 = CENY3.postav(D3);
   const uredni = new Set();
   for (const d of D3) if (MODEL3.spravniCena(d)) uredni.add(souborPro(d));
-  pravda(`stránky s úřední cenou se dohledaly (${uredni.size})`, uredni.size >= 20,
+  pravda(`stránky s úřední cenou se dohledaly (${uredni.size})` + procNeni(uredni.size, 20),
+    vzorekStaci(uredni.size, 20),
     `jen ${uredni.size} — bez nich kontroly níž nic neznamenají`);
 
   let sSekci = 0, sUradnimRadkem = 0, uradniSeSekci = 0, radku = 0, radkuUrad = 0;

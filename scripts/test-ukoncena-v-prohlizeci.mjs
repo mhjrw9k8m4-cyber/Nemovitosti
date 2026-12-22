@@ -48,7 +48,7 @@ const rozkoduj = (s) => bezNbsp(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 /* Ukončené stránky se poznají podle pruhu, který na ně generátor
    přidává — ne podle toho, že nejsou v datech: tím by zkouška
    opisovala totéž pravidlo, které má hlídat. */
-const vsechny = readdirSync(KOREN).filter((f) => /^pozemek-.+-[0-9a-z]{5,8}\.html$/.test(f));
+const vsechny = readdirSync(KOREN).filter((f) => /^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f));
 /* TŘI STAVY, NE DVA. Pruh nahoře (`pz-konec` je jeho rozvržení) nosí
    i stránka, jejíž pozemek se jen PŘESTĚHOVAL na jinou adresu —
    opravilo se jméno obce, a to je součást jména souboru. Pozná se podle

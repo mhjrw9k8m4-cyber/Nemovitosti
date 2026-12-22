@@ -34,6 +34,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import * as META from './regiony-meta.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -112,12 +113,23 @@ for (const d of DATA) {
 /* Kdyby se oba světy v datech přestaly lišit, celá výjimka by byla
    zbytečná — a tahle kontrola by hlídala prázdno. Proto se MĚŘÍ. */
 const zem = podle['Zemědělská půda'] || { spu: [], trh: [] };
-pravda(`státní půda je v datech (${zem.spu.length} nabídek zemědělské půdy)`,
-  zem.spu.length >= 20, 'bez ní tahle kontrola neměří nic');
+pravda(`státní půda je v datech (${zem.spu.length} nabídek zemědělské půdy)`
+  + procNeni(zem.spu.length, 20),
+  vzorekStaci(zem.spu.length, 20), 'bez ní tahle kontrola neměří nic');
 const medSpu = zem.spu.length ? med(zem.spu) : 0, medTrh = zem.trh.length ? med(zem.trh) : 0;
-pravda(`a je jinde než trh (${medSpu.toFixed(0)} proti ${medTrh.toFixed(0)} Kč/m²)`,
-  medTrh > medSpu * 2,
-  'kdyby se ta dvě čísla srovnala, výjimku by nebylo proč držet');
+if (zem.spu.length >= 20) {
+  pravda(`a je jinde než trh (${medSpu.toFixed(0)} proti ${medTrh.toFixed(0)} Kč/m²)`,
+    medTrh > medSpu * 2,
+    'kdyby se ta dvě čísla srovnala, výjimku by nebylo proč držet');
+} else {
+  /* Bez vzorku se rozdíl dvou světů změřit nedá — tak se míří na pravidlo:
+     rozpoznání úřední ceny musí fungovat i tehdy, když ji zrovna nikdo
+     nenabízí. Až SPÚ v březnu kampaň vyhlásí, měření výš se vrátí samo. */
+  pravda('a dokud žádná není, aspoň se pořád pozná',
+    CENY_MODUL.spravniCena({ extra: 'prodej státní půdy (SPÚ, § 12)' }) === true
+    && CENY_MODUL.spravniCena({ extra: 'inzerát – Bezrealitky' }) === false,
+    'rozpoznání úřední ceny se nesmí rozbít jen proto, že ji dnes nikdo nemá');
+}
 const zahr = podle['Zahrada'] || { spu: [], trh: [] };
 if (zahr.spu.length >= 10 && zahr.trh.length >= 10) {
   const a = med(zahr.spu.concat(zahr.trh)), b = med(zahr.trh);

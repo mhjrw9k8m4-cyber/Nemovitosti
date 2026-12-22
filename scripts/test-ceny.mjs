@@ -17,6 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vzorekStaci, procNeni } from './vzorek-urednich-cen.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -1246,8 +1247,8 @@ console.log('\nCenový model — odhad obvyklé ceny a věrohodnost');
   const SYR2 = JSON.parse(readFileSync(new URL('../data/opportunities.json', import.meta.url), 'utf8')).opportunities;
   const M2 = PK_CENY.postav(SYR2);
   const spu = SYR2.filter((o) => PK_CENY.spravniCena(o));
-  pravda(`nabídek se správní cenou je dost na měření (${spu.length})`, spu.length >= 50,
-    `jen ${spu.length} — kontroly níž by neměřily nic`);
+  pravda(`nabídek se správní cenou je dost na měření (${spu.length})` + procNeni(spu.length, 50),
+    vzorekStaci(spu.length, 50), `jen ${spu.length} — kontroly níž by neměřily nic`);
   pravda('žádná z nich nedostane percentil', spu.every((o) => M2.percentil(o) === null),
     `s percentilem: ${spu.filter((o) => M2.percentil(o)).length}`);
   /* A že to NENÍ tím, že by percentil nefungoval vůbec. */
@@ -1258,7 +1259,8 @@ console.log('\nCenový model — odhad obvyklé ceny a věrohodnost');
      se s trhem nesrovnává. Tučné „o N % níž" v něm stát nesmí. */
   const fmt = (x) => String(x);
   const bloky = spu.map((o) => PK_CENY.blokOdhadu(M2, o, { fmt, esc: (x) => x, dlouhy: true })).filter(Boolean);
-  pravda(`blok odhadu se u státní půdy pořád ukazuje (${bloky.length})`, bloky.length >= 50,
+  pravda(`blok odhadu se u státní půdy pořád ukazuje (${bloky.length})` + procNeni(bloky.length, 50),
+    vzorekStaci(bloky.length, 50),
     `jen ${bloky.length} — mlčet by znamenalo nenapsat ani to, co je na trhu`);
   pravda('ale netiskne tučnou slevu', bloky.every((b) => !/<b>o[\s\u00a0]\d+[\s\u00a0]% níž<\/b>/.test(b)),
     `se slevou: ${bloky.filter((b) => /<b>o[\s\u00a0]\d+[\s\u00a0]% níž<\/b>/.test(b)).length}`);
