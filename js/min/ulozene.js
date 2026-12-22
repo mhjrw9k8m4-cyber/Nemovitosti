@@ -40,9 +40,6 @@
       popis: 'Aby tatáž nabídka nesvítila jako nová podruhé.', pocet: jeNeco },
     { klic: 'pk_add_draft_v1', kde: 'local', skupina: 'provoz', nazev: 'Rozepsaný inzerát',
       popis: 'Co jste nedopsali ve formuláři „Přidat nemovitost".', pocet: jeNeco },
-    { klic: 'pk_rv_uvod_v1', kde: 'local', skupina: 'provoz', nazev: 'Viděný úvod rychlého výběru',
-      popis: 'Jen příznak, že už jste vysvětlení četli — podruhé se neukáže.',
-      pocet: jeNeco },
     { klic: 'pk_fav_nahrano_v1', kde: 'local', skupina: 'provoz', nazev: 'Co z uložených zná účet', zUctu: true,
       popis: 'Aby šlo poznat odebrání na jiném zařízení od pozemku uloženého bez přihlášení.',
       pocet: klicuObjektu, jednotka: ['pozemek', 'pozemky', 'pozemků'] },
@@ -85,6 +82,8 @@
 
   var ZRUSENE = [
     { klic: 'pk_up_prefs_v1', kde: 'local' },
+
+    { klic: 'pk_rv_uvod_v1', kde: 'local' },
     { klic: 'pk_upozorneni_znamo_v1', kde: 'local' },
     { klic: 'pk_upozorneni_v1', kde: 'session' }
   ];

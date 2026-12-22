@@ -48,15 +48,20 @@ const KLIC = createRequire(import.meta.url)(path.join(KOREN, 'js', 'klic.js')).P
 
 /* Ze záznamu archivu zpátky na klíč pozemku. Archiv drží klíč nabídky
    (`pkey#otisk adresy`) a u něj zkrácená pole: v = výměra, dr = druh.
-   Klíč pozemku je pkey + výměra, u nabídek bez výměry navíc otisk
-   druhu — viz js/klic.js, kde je napsané proč. */
+   Klíč pozemku je pkey + výměra + otisk druhu — viz js/klic.js.
+   OTISK DRUHU TU MUSÍ BÝT I U NABÍDEK S VÝMĚROU. Do 22. 12. se přidával
+   jen nabídkám bez výměry; když klíč na webu začal druh rozlišovat
+   vždycky (dva byty a komerční objekt 40 m² na jedněch souřadnicích se
+   jinak slily do jednoho), rozcházel se s ním a odznak „Zlevněno" by
+   na mapě neseděl na nic: z 495 řádků zlevneni.json se netrefil ani
+   jeden. Druh je v archivu u všech 3 322 živých záznamů, takže se klíč
+   dá složit celý. */
 export function klicPozemkuZArchivu(klicNabidky, zapis) {
   const pkeyCast = String(klicNabidky).split('#')[0];
   if (!pkeyCast) return '';
   const v = (zapis && typeof zapis.v === 'number' && isFinite(zapis.v)) ? Math.round(zapis.v) : 0;
-  if (v > 0) return pkeyCast + '#v' + v;
   const dr = String((zapis && zapis.dr) == null ? '' : zapis.dr).trim().toLowerCase();
-  return pkeyCast + '#v0' + (dr ? 'd' + KLIC.otisk(dr) : '');
+  return pkeyCast + '#v' + v + (dr ? 'd' + KLIC.otisk(dr) : '');
 }
 
 export function sestav(uzavrene, stav) {

@@ -138,7 +138,7 @@ const schranka = (p) => p.evaluate(() => {
   /* Úvodní obrazovka rychlého výběru se přeskočí jejím vlastním
      záznamem — jinak je políčko poznámky pod ní a nedá se na ně
      klepnout. */
-  const ctx = await kontext({ pk_rv_uvod_v1: '1' });
+  const ctx = await kontext({});
   const p = await ctx.newPage();
   const chybyJs = [];
   p.on('pageerror', (e) => chybyJs.push(String(e).slice(0, 120)));
@@ -162,9 +162,19 @@ const schranka = (p) => p.evaluate(() => {
   const poPozn = await schranka(p);
   pravda('poznámka na kartě rychlého výběru pozemek taky uloží',
     poPozn.favs.length === 1, `uloženo: ${JSON.stringify(poPozn.favs)}`);
-  const stavRv = await p.evaluate(() => (document.getElementById('rv-pozn-stav') || {}).textContent || '');
-  pravda('a karta to taky řekne', /ulož/i.test(stavRv) && /vaše/i.test(stavRv),
-    `stálo tam „${stavRv}"`);
+  /* SLOVO „ULOŽENO" ŘÍKÁ TLAČÍTKO, ŘÁDEK VEDLE JEN TO OSTATNÍ.
+     Od 18. 12. má políčko poznámky vlastní tlačítko, které se po uložení
+     přepíše na „Uloženo" a zhasne; řádek vedle už neopakuje totéž, ale
+     dodává, co tlačítko neřekne — „i mezi vaše pozemky". Zkouška hledala
+     „ulož" v řádku a 22. 12. hlásila vadu tam, kde web říká obojí
+     (táž oprava jako v scripts/test-rychly-prohlizec.mjs). */
+  const hlasi = await p.evaluate(() => ({
+    radek: (document.getElementById('rv-pozn-stav') || {}).textContent || '',
+    tlacitko: ((document.getElementById('rv-pozn-ulozit') || {}).textContent || '').trim(),
+  }));
+  pravda('a karta to taky řekne — tlačítkem i řádkem vedle',
+    /uložen/i.test(hlasi.tlacitko) && /vaše/i.test(hlasi.radek),
+    `tlačítko „${hlasi.tlacitko}", řádek „${hlasi.radek}"`);
 
   /* „Tenhle ne" je rozhodnutí a vyhrává. */
   await p.click('#rv-ne');

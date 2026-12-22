@@ -193,13 +193,22 @@ async function vUlozenych(nastav) {
   await p.goto(`${BASE}/index.html`, { waitUntil: 'load' });
   await p.waitForFunction(() => !!(window.PKKlic && window.PKKlic.klicPozemku),
     null, { timeout: 15000 });
-  /* Recept sestavení: pkey + „#v" + zaokrouhlená výměra. Ověřuje se na
-     opravdových nabídkách, ne na vymyšleném objektu. */
+  /* Recept sestavení: pkey + „#v" + zaokrouhlená výměra + otisk druhu.
+     Otisk přibyl 22. 12.: ve Vršovické v Praze stojí na jedněch
+     souřadnicích komerční objekt 40 m² a dva byty 40 m² a klíč je
+     nerozlišil — uložit jeden znamenalo označit všechny tři. Recept je
+     tu napísaný, jen sám hash se počítá funkcí ze stránky (přepsáný
+     sha-čehosi by nehlídal nic). Ověřuje se na opravdových nabídkách,
+     ne na vymyšleném objektu. */
   const r = await p.evaluate(() => {
     return fetch('data/opportunities.json').then((x) => x.json()).then((j) => {
       const vzorek = (j.opportunities || []).filter((d) => d && d.area > 0).slice(0, 200);
-      const spatne = vzorek.filter((d) =>
-        window.PKKlic.klicPozemku(d) !== window.PKKlic.pkey(d) + '#v' + Math.round(d.area));
+      const ceka = (d) => {
+        const dr = String(d.druh == null ? '' : d.druh).trim().toLowerCase();
+        return window.PKKlic.pkey(d) + '#v' + Math.round(d.area)
+          + (dr ? 'd' + window.PKKlic.otisk(dr) : '');
+      };
+      const spatne = vzorek.filter((d) => window.PKKlic.klicPozemku(d) !== ceka(d));
       return { kolik: vzorek.length, spatne: spatne.length,
         ukazka: vzorek.length ? window.PKKlic.klicPozemku(vzorek[0]) : '' };
     });

@@ -226,11 +226,19 @@ pravda('tvary v legendě se navzájem liší',
 // volno, a teprve pak se měří. Naměřeno s ním:
 //   trojúhelník 4,67–5,01 · kolečko 1,00–1,01 · kosočtverec 1,00–1,08
 // Mez 2,5 tedy leží mezi dvěma skupinami, ne na jedné z nich.
+/* MĚŘÍ SE NA PŘIBLÍŽENÍ 13, NE 14. Od 14 výš už mapa místo teček
+   kreslí cenovky (js/main.js, PRAH_CENOVEK = 14) — plátno teček je
+   tedy prázdné a v značkové vrstvě stí 141 cenovek. Zkouška proto
+   22. 12. hlásila „0 barevných pixelů": měřila přesně na hranici,
+   kde ta vrstva končí. Tvar tečky (trojúhelník u exekuce, kolečko
+   u prodeje, kosočtverec u dražby) se dá měřit jen tam, kde se tečky
+   doopravdy kreslí. */
+const ZOOM_TECEK = 13;
 async function profil(d) {
-  return await p.evaluate(({ lat, lng }) => {
+  return await p.evaluate(({ lat, lng, z }) => {
     const map = window.PK_MAPA;
     if (!map) return null;
-    map.setView([lat, lng], 14, { animate: false });
+    map.setView([lat, lng], z, { animate: false });
     const pane = document.querySelector('.leaflet-dots-pane') || document.querySelector('[class*="dots"]');
     const cv = pane && pane.querySelector('canvas');
     if (!cv) return null;
@@ -259,7 +267,7 @@ async function profil(d) {
       if (radky[0] === 0 && radky[radky.length - 1] === 0) { volno = true; break; }
     }
     return { radky, R, volno };
-  }, { lat: d.lat, lng: d.lng });
+  }, { lat: d.lat, lng: d.lng, z: ZOOM_TECEK });
 }
 /** Horní a dolní desetina VÝŠKY TVARU (ne okna). */
 function kraje(r) {

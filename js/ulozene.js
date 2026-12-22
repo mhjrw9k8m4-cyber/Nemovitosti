@@ -68,9 +68,6 @@
       popis: 'Aby tatáž nabídka nesvítila jako nová podruhé.', pocet: jeNeco },
     { klic: 'pk_add_draft_v1', kde: 'local', skupina: 'provoz', nazev: 'Rozepsaný inzerát',
       popis: 'Co jste nedopsali ve formuláři „Přidat nemovitost".', pocet: jeNeco },
-    { klic: 'pk_rv_uvod_v1', kde: 'local', skupina: 'provoz', nazev: 'Viděný úvod rychlého výběru',
-      popis: 'Jen příznak, že už jste vysvětlení četli — podruhé se neukáže.',
-      pocet: jeNeco },
     { klic: 'pk_fav_nahrano_v1', kde: 'local', skupina: 'provoz', nazev: 'Co z uložených zná účet', zUctu: true,
       popis: 'Aby šlo poznat odebrání na jiném zařízení od pozemku uloženého bez přihlášení.',
       pocet: klicuObjektu, jednotka: ['pozemek', 'pozemky', 'pozemků'] },
@@ -131,6 +128,12 @@
      klíčům další skript do 2 170 stránek by stálo víc, než co to řeší. */
   var ZRUSENE = [
     { klic: 'pk_up_prefs_v1', kde: 'local' },
+    /* Úvodní okénko rychlého výběru je pryč („Pryč s texty, které jen
+       zdržují"), takže příznak „už jsem ho viděl" už nikdo nezapisuje
+       ani nečte — jen leží v prohlížěčích těm, kdo ho zastihli. Patří
+       tedy k zahození, ne mezi „Moje data": tam by to byl řádek, který
+       slibuje smazat něco, co se už nikde neukládá. */
+    { klic: 'pk_rv_uvod_v1', kde: 'local' },
     { klic: 'pk_upozorneni_znamo_v1', kde: 'local' },
     { klic: 'pk_upozorneni_v1', kde: 'session' }
   ];

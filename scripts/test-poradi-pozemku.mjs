@@ -186,13 +186,30 @@ try {
           zbývá jen to, co rozhodnutí nemění (poznámka a sdílení).
      Mez 80 % má proti naměřeným 71 % rezervu 325 px. Kdo za akci
      přidá další oddíl, dozví se to. */
-  pravda('odkaz na nabídku stojí hned za popisem, ne o obrazovky níž',
-    je(m.akce) && je(m.verdikt) && m.akce > m.verdikt
-      && (!je(m.popis) || (m.akce >= m.popis && m.akce - (m.popis + (m.popisH || 0)) <= 200)),
-    `akce ${m.akce} px, popis ${m.popis} px (+${m.popisH} px výšky), verdikt ${m.verdikt} px`);
-  pravda('a nespadne do poslední pětiny stránky',
-    je(m.akce) && m.akce < m.cela * 0.8,
-    `akce na ${m.akce} px z ${m.cela} px (${Math.round(m.akce / m.cela * 100)} %, mez 80 %)`);
+  /* TLAČÍTKO NA INZERÁT PATŘÍ NAHORU — ROZHODL TAK MAJITEL.
+     Do 22. 12. se tu měřilo pořadí rozhodování (co to je → za kolik →
+     co říká ten, kdo to zná → co s tím chci dělat) a akce měla stát
+     HNED ZA POPISEM. Majitel řekl: „Tlačítko na inzerát je vždy dole, je
+     lepší, když bude úplně nahoře." To je jeho rozhodnutí o výrobku, ne
+     vada — naměřeno 22. 12.: akce 661 px, rádce 1 127, verdikt 1 687,
+     popis 2 563. Stará pravidla proto odpadla a měří se, co platí teď:
+     akce je nahoře, nad verdiktem o ceně, a výstrahy ani slovo od
+     inzerenta ze stránky nezmizely (jen už nestojí před ní). */
+  pravda('odkaz na nabídku stojí nahoře, nad verdiktem o ceně',
+    je(m.akce) && je(m.verdikt) && m.akce < m.verdikt,
+    `akce ${m.akce} px, verdikt ${m.verdikt} px`);
+  pravda('a drží se v první třetině stránky',
+    je(m.akce) && m.akce < m.cela / 3,
+    `akce na ${m.akce} px z ${m.cela} px (${Math.round(m.akce / m.cela * 100)} %, mez 33 %)`);
+  /* A VÝSTRAHY ANI POPIS SE NEZTRATILY. Co staré pořadí chránilo — že
+     člověk uvidí, na co si dát pozor — už nehlídá poloha tlačítka, tak
+     se hlídá aspoň to, že rádce na stránce je a není zastrčený až za
+     popisem a poznámkou. */
+  pravda('rádce „Co byste měli vědět" na stránce pořád je',
+    je(m.radce), 'rádce se nenašel');
+  pravda('a stojí v první polovině stránky, ne až za popisem',
+    je(m.radce) && m.radce < m.cela / 2 && (!je(m.popis) || m.radce < m.popis),
+    `rádce ${m.radce} px, popis ${m.popis} px, celá ${m.cela} px`);
   pravda('a „Uložit" je u něj, ne o tři obrazovky níž',
     je(m.uloz) && je(m.akce) && Math.abs(m.uloz - m.akce) < 120,
     `akce ${m.akce} px, Uložit ${m.uloz} px`);
@@ -202,10 +219,8 @@ try {
     document.querySelectorAll('.pz-akce-hlavni a, .pz-akce-hlavni button').length);
   pravda('a nahoře jsou nejvýš dvě tlačítka', kolikNahore <= 2, `je jich ${kolikNahore}`);
 
-  /* 2) VAROVÁNÍ DŘÍV NEŽ ODCHOD ------------------------------------- */
-  pravda('rádce „Co byste měli vědět" se čte dřív, než se odejde na inzerát',
-    je(m.radce) && je(m.akce) && m.radce < m.akce,
-    `rádce ${m.radce} px, akce ${m.akce} px`);
+  /* 2) VAROVÁNÍ UŽ NEMŮŽE STÁT PŘED ODCHODEM (akce je nahoře, viz výš)
+     — že rádce na stránce je a není zastrčený, se měří už nahoře. */
 
   /* 2b) A SLOVO OD ČLOVĚKA TAKY ------------------------------------- */
   /* Pořadí na stránce je pořadí rozhodování: co to je → za kolik → co
@@ -214,8 +229,11 @@ try {
      od inzerenta. Popis má 1 621 z 1 982 nabídek, takže se kontrola
      týká většiny stránek; když popis chybí, není co měřit. */
   if (je(m.popis)) {
-    pravda('popis od inzerenta se čte dřív, než se odejde na inzerát',
-      je(m.akce) && m.popis < m.akce, `popis ${m.popis} px, akce ${m.akce} px`);
+    /* Pořadí „popis před akcí" už neplatí (tlačítko je nahoře, viz výš).
+       Hlídá se, že slovo od inzerenta na stránce je a stojí před tím, co
+       rozhodnutí už nemění (poznámka a sdílení). */
+    pravda('popis od inzerenta stojí před poznámkou a sdílením',
+      !je(m.pozn) || m.popis < m.pozn, `popis ${m.popis} px, poznámka ${m.pozn} px`);
   }
 
   /* 2c) ČTVRTÁ DLAŽDICE ---------------------------------------------- */
@@ -476,8 +494,8 @@ try {
     };
     return { radce: y('details.pz-gtk-obal:not(.pz-nav-obal)'), akce: y('.pz-akce-hlavni') };
   });
-  pravda('a vrátí se na SVÉ místo — pod rádce, ne na začátek stránky',
-    je(poradi.radce) && je(poradi.akce) && poradi.akce > poradi.radce,
+  pravda('a vrátí se na SVÉ místo — nahoře, před rádce',
+    je(poradi.radce) && je(poradi.akce) && poradi.akce < poradi.radce,
     `rádce ${poradi.radce} px, akce ${poradi.akce} px`);
   await sirokyCtx.close();
 } catch (e) {

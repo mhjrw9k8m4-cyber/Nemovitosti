@@ -265,7 +265,8 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
       const m = t.match(/^(\d+)m²$/);
       if (m) { v = Number(m[1]); break; }
     }
-    return { pk: k, vymera: v };
+    const dr = ((document.querySelector('#rv-karta .rv-druh') || {}).textContent || '').trim();
+    return { pk: k, vymera: v, druh: dr };
   });
   /* DOLISTUJEME KE KARTĚ S VÝMĚROU, MÍSTO ABYCHOM BRALI PRVNÍ.
      Tahle část skládá klíč z toho, co karta UKAZUJE, aby neopisovala
@@ -301,7 +302,15 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
   /* HRUBÝ klíč slouží jen k poznání, že je to táž karta; poznámka se
      ukládá pod složený. */
   const pkHrube = karta.pk;
-  const klic = karta.pk ? karta.pk + '#v' + karta.vymera : '';
+  /* DRUH JE OD 22. 12. SOUČÁSTÍ KLÍČE I U NABÍDEK S VÝMĚROU (js/klic.js:
+     dva byty a komerční objekt 40 m² na jedněch souřadnicích se jinak
+     slily v jeden a uložit jeden znamenalo označit všechny tři). Pravidlo
+     „pkey + výměra + druh" je tu napísané, čte se z toho, co karta UKAZUJE
+     — jen SAMOTNÝ OTISK se počítá funkcí ze stránky, protože hash na
+     obrazovce nikde není a přepsání sha-čehosi do zkoušky by nehlídalo nic. */
+  const klic = karta.pk ? await p.evaluate(([pk, v, dr]) => pk + '#v' + v
+    + (dr ? 'd' + window.PKKlic.otisk(String(dr).trim().toLowerCase()) : ''),
+  [karta.pk, karta.vymera, karta.druh]) : '';
   /* PŘEDPOKLAD: kdyby karta výměru neukazovala, složil by se klíč „#v0"
      a kontrola níž by prošla na náhodě. */
   pravda('karta ukazuje výměru, ze které se klíč skládá', karta.vymera > 0,

@@ -79,6 +79,22 @@ try {
     dlazdic++;
     return r.fulfill({ status: 200, contentType: 'image/jpeg', body: telo });
   });
+  /* OBJEDNÁVKY SE POČÍTAJÍ U VŠECH CIZÍCH OBRÁZKŮ, NE JEN U DLAŽDIC ESRI.
+     Karty už na úvodu neukazují letecký náhled, ale SKUTEČNOU FOTKU
+     z inzerátu (majitel: „na úvodní fotce nevidím reálnou fotku ale jen
+     fotku ze shora"). Dlaždice Esri si tedy výpis neobjednává vůbec
+     a počítadlo stálo 22. 12. na nule před rolováním i po něm — zkouška
+     hlásila vadu, ačkoli adres přibylo ze tří na 28. Línost se měří na
+     tom, co se doopravdy stahuje: cizí obrázky (fotky i dlaždice), ne na
+     jednom serveru. Pozn.: v kontejneru jsou jejich hostitelé zablokovaní
+     (403 na proxy), ale OBJEDNÁVKA se počítá při odeslání, ne při
+     úspěchu, takže se měří týž účet za data jako v prohlížeči člověka. */
+  let cizichObrazku = 0;
+  ctx.on('request', (r) => {
+    if (r.resourceType() !== 'image') return;
+    if (/127\.0\.0\.1|localhost/.test(r.url())) return;
+    cizichObrazku++;
+  });
   const p = await ctx.newPage();
   await p.goto(`${BASE}/index.html`, { waitUntil: 'load' });
   /* POHLED SE ŽÁDÁ JMÉNEM, AŤ JE VÝCHOZÍ KTERÝKOLI. Úvodní stránka má na
@@ -95,11 +111,11 @@ try {
     ceka: document.querySelectorAll('svg.opp-map image[data-href]').length,
     ma: document.querySelectorAll('svg.opp-map image[href]').length,
   }));
-  const dlazdicPred = dlazdic;
+  const dlazdicPred = dlazdic + cizichObrazku;
 
   pravda('na stránce jsou letecké náhledy (jinak test nic neměří)',
     pred.snimku >= 10, `náhledů: ${pred.snimku}`);
-  pravda(`před rolováním se objednalo nejvýš ${STROP_PRED_ROLOVANIM} dlaždic`,
+  pravda(`před rolováním se objednalo nejvýš ${STROP_PRED_ROLOVANIM} cizích obrázků`,
     dlazdicPred <= STROP_PRED_ROLOVANIM,
     `objednáno ${dlazdicPred} dlaždic z ${pred.snimku} náhledů — adresy se nejspíš píšou rovnou do značky místo do data-href`);
   pravda('část dlaždic ještě čeká v data-href',
@@ -115,15 +131,15 @@ try {
     ceka: document.querySelectorAll('svg.opp-map image[data-href]').length,
     ma: document.querySelectorAll('svg.opp-map image[href]').length,
   }));
-  pravda('po zarolování na konec dostaly adresu další dlaždice',
-    po.ma > pred.ma && dlazdic > dlazdicPred,
-    `s adresou ${pred.ma} → ${po.ma}, objednáno ${dlazdicPred} → ${dlazdic}`);
+  pravda('po zarolování na konec dostaly adresu další náhledy',
+    po.ma > pred.ma && (dlazdic + cizichObrazku) > dlazdicPred,
+    `s adresou ${pred.ma} → ${po.ma}, objednáno ${dlazdicPred} → ${dlazdic + cizichObrazku}`);
   pravda('žádná probuzená dlaždice nemá prázdnou adresu',
     await p.evaluate(() => ![...document.querySelectorAll('svg.opp-map image[href]')]
       .some((i) => !i.getAttribute('href'))),
     'probuzení doplnilo prázdný href');
 
-  zpravy.push(`  · naměřeno: ${dlazdicPred} dlaždic při načtení, ${dlazdic} po zarolování na konec`
+  zpravy.push(`  · naměřeno: ${dlazdicPred} cizích obrázků při načtení, ${dlazdic + cizichObrazku} po zarolování na konec`
     + ` (${pred.snimku} náhledů, ${pred.ceka} dlaždic čekalo)`);
   await ctx.close();
 } catch (e) {

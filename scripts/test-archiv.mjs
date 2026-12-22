@@ -268,10 +268,25 @@ if (fs.existsSync(ADR)) {
      změně ztratilo, co si kdo uložil dřív. */
   je('starý tvar klíče je pořád mezi klíči pro čtení',
     KLICX.kliceProCteni(sad).indexOf(KLICX.pkey(sad) + '#v0') >= 0, true);
-  /* A u pozemku S VÝMĚROU se nesmělo změnit vůbec nic. */
+  /* A POZEMEK S VÝMĚROU ROZLIŠUJE DRUH TAKY. Do 22. 12. se otisk druhu
+     přidával jen nabídkám bez výměry a tady stálo, že se u těch s ní
+     „nesmělo změnit vůbec nic". Jenže táž past sklapla znovu, už ne
+     na pozemcích: ve Vršovické v Praze stojí na jedněch souřadnicích
+     komerční objekt 40 m² a dva byty 40 m², klíč je nerozínal a uložit
+     jeden znamenalo označit všechny tři. Klíčů v kolizi ubylo ze 180
+     na 17. Starý tvar se dál čte (kontrola níž), takže o uložené nikdo
+     nepřišel. */
   const sVymerou = { ...zaklad, druh: 'orná půda', area: 3732 };
-  je('u pozemku s výměrou zůstal klíč beze změny',
-    KLICX.klicPozemku(sVymerou) === KLICX.pkey(sVymerou) + '#v3732', true);
+  je('u pozemku s výměrou je v klíči výměra i druh',
+    KLICX.klicPozemku(sVymerou)
+      === KLICX.pkey(sVymerou) + '#v3732d' + KLICX.otisk('orná půda'), true);
+  je('a dvě nemovitosti téže výměry na jedněch souřadnicích se liší',
+    KLICX.klicPozemku({ ...zaklad, druh: 'byt 2+kk', area: 40 })
+      !== KLICX.klicPozemku({ ...zaklad, druh: 'komerční objekt', area: 40 }), true);
+  /* A starý tvar S VÝMĚROU se musí dál číst taky — jinak by se ztratilo,
+     co si kdo uložil před 22. 12. */
+  je('starý tvar klíče s výměrou je mezi klíči pro čtení',
+    KLICX.kliceProCteni(sVymerou).indexOf(KLICX.pkey(sVymerou) + '#v3732') >= 0, true);
 }
 
 /* ---- DEN, KDY ZDROJ PŘEZNAČIL IDENTITU, SE NEZAPOČÍTÁVÁ ----------

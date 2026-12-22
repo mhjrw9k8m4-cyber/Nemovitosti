@@ -994,14 +994,31 @@ const TEXT_UCET = 'Na účtu ' + ZNACKA + ' — plot vlevo spadlý.';
           const m = hodnota.match(/^(\d+)m²/);
           if (m) { v = Number(m[1]); break; }
         }
+        /* DRUH — od 22. 12. je v klíči taky, viz níž. Stránka ho ukazuje
+           v dlaždici „Druh pozemku"; když ji nemá, vezme se z ostrůvku. */
+        let dr = '';
+        for (const el of document.querySelectorAll('.pz-klic')) {
+          const popis = ((el.querySelector('span:not(.pz-klic-ic)') || {}).textContent || '').trim();
+          if (!/^Druh/.test(popis)) continue;
+          dr = ((el.querySelector('b') || {}).textContent || '').trim();
+          break;
+        }
+        if (!dr && window.PK_POZEMEK) dr = String(window.PK_POZEMEK.dr || window.PK_POZEMEK.druh || '');
         return {
           klice: Object.keys(JSON.parse(localStorage.getItem('pk_poznamky_v1') || '{}')),
           vymera: v,
+          druh: dr,
+          otisk: dr ? window.PKKlic.otisk(dr.trim().toLowerCase()) : '',
         };
       });
       pravda('a na stránce je vidět výměra, podle které se klíč skládá',
         ulozeno.vymera > 0, 'řádek „Výměra" se nenašel — kontrola níž by měřila nulu');
-      const cekanyKlic = slozena.klic + '#v' + Math.round(ulozeno.vymera);
+      /* A DRUH. Do 22. 12. stačilo pkey + výměra; pak se ukázalo, že pod
+         jedním pkey a touž výměrou leží i různé nemovitosti (Vršovická
+         v Praze: komerční objekt 40 m² a dva byty 40 m²), takže klíč
+         rozlišuje i druh — js/klic.js. */
+      const cekanyKlic = slozena.klic + '#v' + Math.round(ulozeno.vymera)
+        + (ulozeno.otisk ? 'd' + ulozeno.otisk : '');
       pravda('poznámka se uloží pod klíč TÉ karty, ze které jsem přišel',
         ulozeno.klice.indexOf(cekanyKlic) !== -1,
         `uloženo pod ${JSON.stringify(ulozeno.klice)}, čekáno ${cekanyKlic}`);

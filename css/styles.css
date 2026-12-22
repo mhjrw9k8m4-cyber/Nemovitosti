@@ -4074,7 +4074,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    Hlídá scripts/test-odstiny.mjs. */
 .opp-mgrad{position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--text-rgb),0.3) 0%, rgba(var(--text-rgb),0) 30%, rgba(var(--text-rgb),0) 56%, rgba(var(--text-rgb),0.55) 100%); pointer-events:none; z-index:1;}
 /* Odznak kategorie na fotce (vlevo nahoře) */
-.opp-badge{position:absolute; top:10px; left:10px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; letter-spacing:0.02em; padding:4px 8px 4px 8px; border-radius:var(--r-sm); color:#fff; background:rgba(var(--text-rgb),0.74);}
+.opp-badge{position:absolute; top:10px; left:10px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; letter-spacing:0.02em; padding:4px 8px 4px 8px; border-radius:var(--r-sm); color:#fff; background:rgba(var(--text-rgb),0.74);}
 .opp-badge::before{content:""; width:8px; height:8px; border-radius:50%; flex:none;}
 /* Puntík u odznaku nese barvu kategorie — a BERE SI JI OD KARTY, ne ze
    seznamu pravidel. Vypsané byly čtyři kategorie z pěti a na „Přímo od
