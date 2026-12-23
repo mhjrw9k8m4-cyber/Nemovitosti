@@ -1161,9 +1161,19 @@ function okresniStrankaZije(soubor) {
   if (!_okresZije.has(soubor)) _okresZije.set(soubor, fs.existsSync(path.join(ROOT, soubor)));
   return _okresZije.get(soubor);
 }
+/* A TOTÉŽ PLATÍ PRO STRÁNKY DRUHŮ A ROZPOČTŮ.
+   Zametalo se jen po okresních stránkách, jenže odejít může i stránka
+   druhu: generate-region-pages ji smaže, když druh spadne pod čtyřicet
+   nabídek (MIN_DRUH) — „přehled" o pěti řádcích přehled není. Živé stránky
+   si pak odkaz samy nenabídnou (kamDal má jeSoubor), ale UKONČENÉ se
+   nepřepisují, takže na nich odkaz zbyde viset.
+   Změřeno 23. 12.: zahrad kleslo pod mez, stránka zmizela — a 334
+   ukončených stránek na ni dál posílalo (ohlásil test-odkazy).
+   Vzor je proto celá rodina přehledových stránek `pozemky-*.html`;
+   kraje mezi ně patří též — kdyby někdy odešel kraj, platí totéž. */
 export function migrujMrtvyOdkazOkresu(h) {
   const mrtve = new Set();
-  for (const soubor of (h.match(/pozemky-okres-[a-z0-9-]+\.html/g) || [])) {
+  for (const soubor of (h.match(/pozemky-[a-z0-9-]+\.html/g) || [])) {
     if (!okresniStrankaZije(soubor)) mrtve.add(soubor);
   }
   if (!mrtve.size) return h;
@@ -1181,12 +1191,12 @@ export function migrujMrtvyOdkazOkresu(h) {
      ostrůvek [okres, kraj]"). */
   h = h.replace(/(<script type="application\/json" id="pz-kamdal-data">)([\s\S]*?)(<\/script>)/,
     (cele, zac, telo, kon) => {
-      if (telo.indexOf('pozemky-okres-') < 0) return cele;
+      if (telo.indexOf('pozemky-') < 0) return cele;
       let pole;
       try { pole = JSON.parse(telo); } catch (e) { return cele; }
       if (!Array.isArray(pole)) return cele;
       const zbytek = pole.filter((x) => {
-        const m = String((x && x.u) || '').match(/^pozemky-okres-[a-z0-9-]+\.html$/);
+        const m = String((x && x.u) || '').match(/^pozemky-[a-z0-9-]+\.html$/);
         return !m || okresniStrankaZije(m[0]);
       });
       return zbytek.length === pole.length ? cele : zac + JSON.stringify(zbytek) + kon;

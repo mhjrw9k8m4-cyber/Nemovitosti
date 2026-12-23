@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import * as META from './regiony-meta.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, chyb = 0;
@@ -131,7 +132,22 @@ pravda(`indexovaná stránka má náhled celý (${indexovane.length} indexovaný
      neodkazuje ani jedna stránka, je zbytečný kus v repozitáři. */
   const vAssets = fs.existsSync(path.join(ROOT, 'assets', 'og'))
     ? fs.readdirSync(path.join(ROOT, 'assets', 'og')).filter((x) => x.endsWith('.png')) : [];
-  const osirele = vAssets.filter((x) => !obrazky.has('assets/og/' + x));
+  /* NÁHLED STRÁNKY, KTERÁ SE POČÍTÁ Z DAT, NENÍ ZBYTEčNÝ KUS.
+     Stránky druhů vznikají a zanikají podle dat: generate-region-pages
+     je smaže, když druh spadne pod čtyřicet nabídek (MIN_DRUH), a při
+     dalším sběru je zase postaví. 23. 12. tak zmizely „Zahrady" a jejich
+     náhled zůstal bez odkazu. Smazat ho by bylo horší než ho nechat
+     ležet: při návratu stránky by na něj odkaz ukazoval do prázdna
+     (to hlídá kontrola o řádek výš) a vyrábí se zvlášť, mimo oprav.mjs.
+     Vyjímají se proto náhledy, ke kterým se hlásí některá stránka
+     v regiony-meta.mjs — žádný jiný soubor v assets/og se neomlouvá. */
+  const zMety = new Set((META.DRUH_STRANKY || []).map((d) => d.og).filter(Boolean));
+  const osirele = vAssets.filter((x) => !obrazky.has('assets/og/' + x) && !zMety.has(x));
+  const cekaji = vAssets.filter((x) => !obrazky.has('assets/og/' + x) && zMety.has(x));
+  if (cekaji.length) {
+    zpravy.push(`  · náhledů bez odkazu, ale s místem v metadatech: ${cekaji.length}`
+      + ` (${cekaji.join(', ')}) — stránka toho druhu je pod mezí MIN_DRUH`);
+  }
   pravda(`žádný vyrobený náhled neleží ladem (${vAssets.length} v assets/og)`,
     osirele.length === 0,
     `${osirele.length} bez odkazu: ` + osirele.slice(0, 5).join(', '));

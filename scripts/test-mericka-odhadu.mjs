@@ -175,14 +175,19 @@ console.log('\nMěřidlo přesnosti odhadu');
 /* ---- 3) a ta druhá otázka je pojmenovaná zvlášť ------------------ */
 {
   const out = pust(['--okoli', '--rychle', '--i-drazby']);
-  const m = /okolí K=10 R=25 km\s+medián chyby ([\d.]+) %/.exec(out);
+  /* CELÁ ŘÁDKA, NE JEN MEDIÁN. Medián se vypisuje na jedno desetinné
+     místo, takže když dražeb mezi srovnávacími cenami ubude, vyjde s nimi
+     i bez nich totéž číslo — 23. 12. obojí 22,4 % — a kontrola níž by
+     tvrdila, že přepínač nic nedělá, přestože počítá z jiných dat. Řádka
+     nese i počet odhadů a párové skóre, a ta se zaokrouhlením neztrácejí. */
+  const m = /okolí K=10 R=25 km[^\n]*/.exec(out);
   pravda('s --i-drazby se dá změřit i ta druhá otázka (ceny mimo trh)', !!m,
     'přepínač --i-drazby nic nezměnil nebo zkouška spadla');
   /* Že se tím medián chyby OPRAVDU zlepší, je ten samý omyl, jen teď
      pojmenovaný: cena, kterou nestanovil trh, patří jinam než do
      srovnávací hladiny. Hlídá se tedy jen to, že ten přepínač existuje
      a mění výsledek — aby se ta otázka dala kdykoli znovu změřit. */
-  const bez = /okolí K=10 R=25 km\s+medián chyby ([\d.]+) %/.exec(pust(['--okoli', '--rychle']));
+  const bez = /okolí K=10 R=25 km[^\n]*/.exec(pust(['--okoli', '--rychle']));
   /* MEZ BYLA NA VELIKOSTI ROZDÍLU, a to byl údaj o datech, ne o pravidle.
      Žádalo se „víc než 1 procentní bod" a 22. 12. vyšlo 24,4 % proti
      24,2 % — přepínač funguje, jen dražeb mezi srovnávacími cenami ubylo,
@@ -190,9 +195,10 @@ console.log('\nMěřidlo přesnosti odhadu');
      a měnit kvůli tomu kód by bylo špatně. Měří se tedy to, co je tvrzení
      o KÓDU: že ten přepínač doopravdy mění, co se počítá — tedy že obě
      čísla vyjdou a nejsou tožná. */
+  const strucne = (x) => String(x || '').replace(/\s+/g, ' ').trim();
   pravda('a je to doopravdy jiné měření než bez něj',
-    !!m && !!bez && Number(m[1]) !== Number(bez[1]),
-    m && bez ? `s dražbami ${m[1]} %, bez nich ${bez[1]} %` : 'nepovedlo se porovnat');
+    !!m && !!bez && strucne(m[0]) !== strucne(bez[0]),
+    m && bez ? `s dražbami „${strucne(m[0])}", bez nich „${strucne(bez[0])}"` : 'nepovedlo se porovnat');
 }
 
 console.log(zpravy.join('\n'));

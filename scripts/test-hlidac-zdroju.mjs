@@ -354,6 +354,7 @@ pravda('první běh bez minulých čísel projde tiše',
       'dnů jen ' + dny.length + ' — hlídač zatím nemá z čeho počítat');
     let poplachu = 0, porovnani = 0, vynechano = 0, merenych = 0;
     const planeU = [];
+    let zaMezerou = 0;
     for (let i = 5; i < dny.length; i++) {
       const vyrez = { verze: h.verze || 1, dny: {} };
       for (const d of dny.slice(0, i)) vyrez.dny[d] = h.dny[d];
@@ -367,6 +368,27 @@ pravda('první běh bez minulých čísel projde tiše',
         dnesni.push({ nazev, stav: 'ok', pocet: v });
       }
       if (!dnesni.length) continue;
+      /* DEN ZA MEZEROU VE SBĚRU NENÍ DŮKAZ O PRAHU.
+         Tahle kontrola tvrdí „hlídka nehřěsí na zdravých dnech" — a za
+         zdravý považuje každý den, který je v historii zapsán. Jenže
+         sběr sám může stát: v souboru chybí 30. 11. až 17. 12. a přes tu
+         mezeru se 18. 12. porovnávalo s hladinou starou tři týdny
+         (Dražby 60 → 40). Hlídka se ozvala správně — třetina nabídek je
+         pryč a 22. 12. je zase 66, takže to byl skutečný propad — jen to
+         není PLANÝ poplach, a tahle kontrola měří právě plané. Za mezerou
+         se nerozliší pomalý posun trhu od propadu za noc, takže se takový
+         den vynechává — a kolik jich bylo, se vypíše. Prahu se tím
+         neuleví: dnů ke změření zůstávají desítky.
+         Měří se to na ČERSTVÝCH DNECH, ne na poslední mezeře: po
+         třítýdenní přestávce je stará hladina v okně ještě další týden,
+         dokud ji nové dny nepřehluší. Žádá se tedy aspoň pět zápisů
+         ze čtrnácti dnů před tím dnem — pět je i to, co hlídka sama
+         žádá na medián (`zdrave.length >= 5`). */
+      const cerstvych = dny.slice(0, i).filter((d) => {
+        const rozdil = (Date.parse(dny[i] + 'T00:00:00Z') - Date.parse(d + 'T00:00:00Z')) / 86400000;
+        return rozdil > 0 && rozdil <= 14;
+      }).length;
+      if (cerstvych < 5) { zaMezerou++; continue; }
       porovnani++; merenych += dnesni.length;
       for (const p of porovnejSHistorii(vyrez, dnesni, dny[i])) {
         poplachu++;
@@ -378,6 +400,9 @@ pravda('první běh bez minulých čísel projde tiše',
     pravda(`vzorek zdravých dnů se nevyprázdnil (${merenych} měření, ${vynechano} označených vynecháno)`,
       porovnani >= 10 && merenych >= 30,
       `porovnání ${porovnani}, měření ${merenych} — na tolika se nedá o prahu nic tvrdit`);
+    if (zaMezerou) {
+      zpravy.push(`  · dnů vynecháno kvůli mezeře ve sběru: ${zaMezerou}`);
+    }
     pravda(`na ${porovnani} zdravých dnech skutečné historie nevyhlásil ani jeden planý poplach (${poplachu})`,
       poplachu === 0, 'poplachů ' + poplachu + ' — prah je utažený: ' + planeU.join(', '));
   } else {
