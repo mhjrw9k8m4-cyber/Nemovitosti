@@ -561,8 +561,14 @@
        je i v malém zobrazení, takže tady jen ubírá místo; vysvětlivky
        barev zůstávají (bez nich je plán jen skvrna), ale jen na pruh. */
     .pzm-cela-zap .pzm-popis{display:none;}
-    .pzm-cela-zap .pzm-leg{max-height:17vh; overflow:auto; padding:8px 12px;}
-    .pzm-cela-zap .pzm-leg-k img{max-height:11vh; width:auto;}
+    /* VYSVĚTLIVKY VE ZVĚTŠENÍ DRŽÍ MÍSTO MAPĚ. Sedmnáct výšky okna
+       dělalo 133 px a s panelem (136) a přesností (38) zbylo mapě 553 px
+       z 860 — tedy zase okénko, jen jinak zarámované, což hlídá
+       test-mapa-pozemku (žádá půldruhého násobku obvyklých 390 px).
+       Desítka dá mapě ~600 px a vysvětlivky zůstávají celé: rolují se
+       (overflow:auto), jen se nerozlézají. */
+    .pzm-cela-zap .pzm-leg{max-height:10vh; overflow:auto; padding:8px 12px;}
+    .pzm-cela-zap .pzm-leg-k img{max-height:7vh; width:auto;}
     body.pzm-cela-telo{overflow:hidden;}
     /* NASTAVENÍ MAPY MÁ TŘI SKUPINY A KAŽDÁ MÁ JMÉNO.
        Pruh pod mapou byl jedna řada bezejmenných ovladačů: dvě pilulky

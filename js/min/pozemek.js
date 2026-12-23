@@ -166,7 +166,7 @@
       var sir = g.clientWidth || 1;
       var i = Math.max(0, Math.min(fotek - 1, kolikata() + kam));
 
-      g.scrollTo({ left: i * sir, behavior: 'smooth' });
+      g.scrollTo({ left: i * sir });
     }
     if (vlevo) vlevo.addEventListener('click', function () { skoc(-1); });
     if (vpravo) vpravo.addEventListener('click', function () { skoc(1); });
@@ -205,9 +205,9 @@
       }
       var sipky = fotky.length > 1
         ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka" hidden>'
-          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vlevo"/></svg></button>'
           + '<button type="button" class="pzg-sip pzg-vpravo" aria-label="Další fotka">'
-          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vpravo"/></svg></button>'
         : '';
       var cnt = fotky.length > 1
         ? '<span class="opp-count pzg-pocet">' + GALLERY_SVG

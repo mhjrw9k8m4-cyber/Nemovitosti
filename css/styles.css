@@ -4140,15 +4140,23 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    může přetačovat." Prstem se listuje dál; tohle je navíc, ne místo.
    PROČ TADY, A NE VE VLOŽENÉM STYLU STRÁNKY: kreslí je až js/pozemek.js
    po vykreslení, takže na první vykreslení nejsou potřeba. */
-.pzg-sip{position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+/* STŘED BEZ `transform`. Svislé středování dřív dělal translateY(-50%)
+   a stisk se pak musel psát jako translateY(-50%) scale(.94) — jenže
+   stisk je na celém webu jedno gesto, translateY(1px) (hlídá
+   test-prechody). Výška tlačítka je známá (40 px), takže střed sedí
+   i přes `top`, a `transform` zůstane volný pro stisk. */
+.pzg-sip{position:absolute; top:calc(50% - 20px); z-index:4;
   width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center;
   border-radius:50%; border:1px solid var(--line-plovouci); background:rgba(255,255,255,.94);
   color:var(--znacka-hluboka); box-shadow:var(--e2); cursor:pointer;
-  transition:background var(--cas-rychly) ease, transform var(--cas-rychly) ease, box-shadow var(--cas-rychly) ease;}
-.pzg-sip svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2;
-  stroke-linecap:round; stroke-linejoin:round;}
+  transition:background-color var(--cas-rychly) ease, transform var(--cas-rychly) ease, box-shadow var(--cas-rychly) ease;}
+/* Velikost i tah z tokenů — stopa ikony má být všude táž (test-ikony
+   hlídá rozpětí do 0,2 px; vlastní 20 px a tah 2,2 dělalo 1,83 px proti
+   1,44 px u ostatních). */
+.pzg-sip svg{width:var(--ik-s); height:var(--ik-s); fill:none; stroke:currentColor;
+  stroke-width:var(--ik-s-tah); stroke-linecap:round; stroke-linejoin:round;}
 .pzg-sip:hover{background:#fff; box-shadow:var(--e3);}
-.pzg-sip:active{transform:translateY(-50%) scale(.94);}
+.pzg-sip:active{transform:translateY(1px);}
 .pzg-sip[hidden]{display:none;}
 .pzg-vlevo{left:12px;}
 .pzg-vpravo{right:12px;}
@@ -4163,8 +4171,15 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 .pzg-pocet .pzg-ted{font-variant-numeric:tabular-nums;}
 /* Zaostření na galerii musí být vidět — listuje se i klávesnicí. */
 .pz-gallery:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:-2px;}
+/* O PLYNULOSTI ROZHODUJE STYLOPIS, NE SKRIPT. Šipka jen řekne, kam se
+   má doskrolovat; že se tam fotka přesune měkce, stojí tady — a níž
+   se to při „omezeném pohybu" v nastavení systému vypíná. Ze skriptu
+   se to zadávat nesmí (hlídá test-pohyb): volající by tu volbu vzal
+   lidem, kteří si pohyb v systému vypnuli. */
+.pz-gallery{scroll-behavior:smooth;}
 @media (prefers-reduced-motion: reduce){
   .pzg-sip, .pzg-tecka{transition:none;}
+  .pz-gallery{scroll-behavior:auto;}
 }
 /* Srdíčko na fotce (vpravo nahoře) */
 /* Pilulka se slovem, ne kolečko s ikonou — protějšek tlačítka „Skrýt"

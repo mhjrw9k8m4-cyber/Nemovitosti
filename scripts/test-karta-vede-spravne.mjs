@@ -153,7 +153,21 @@ pravda(`prošlo se ${zkouseno} nabídek z kolizních skupin`, zkouseno >= 10,
    Tohle tedy otevře mapu, vyhledá obec, najde ve výpisu kartu s tou
    cenou, KLEPNE na ni a podívá se, kde skončila. Je to dražší a dělá
    se jen u skupin, které se liší pouze cenou — právě tam vada byla. */
-for (const skupina of naKlepnuti.slice(0, 1)) {
+/* A KLEPE SE TAM, KDE JE NA KARTU VIDĚT. Výpis vykreslí jen první
+   dávku karet, takže ve velkém městě může hledaná nabídka zůstat za
+   obzorem: 23. 12. padla kontrola s „karet 24, hledaná nenalezena",
+   protože první kolizí skupina ležela v Praze. Která skupina vyjde
+   první, přitom rozhodují data. Skupiny se proto seřadí podle toho,
+   kolik nabídek je v té obci — od nejmenší — a měří se na té první.
+   Měří se táž věc, jen tam, kde je na ni vidět. */
+const vObci = new Map();
+for (const d of vse) {
+  const k = String(d.place || '');
+  vObci.set(k, (vObci.get(k) || 0) + 1);
+}
+const kolikVObci = (sk) => vObci.get(String((sk[0] || {}).place || '')) || 0;
+const poradi = naKlepnuti.slice().sort((x, y) => kolikVObci(x) - kolikVObci(y));
+for (const skupina of poradi.slice(0, 1)) {
   /* Ta dražší z dvojice: na té první v pořadí se vada nepozná. */
   const cil = skupina.slice().sort((a, b) => b.price - a.price)[0];
   const page = await ctx.newPage();
@@ -166,13 +180,42 @@ for (const skupina of naKlepnuti.slice(0, 1)) {
     const i = document.getElementById('map-search');
     if (i) { i.value = obec; i.dispatchEvent(new Event('input', { bubbles: true })); }
   }, cil.place));
-  const nasel = await page.evaluate((cena) => {
+  /* HLEDÁ SE PODLE ADRESY KARTY, NE PODLE CENY V TEXTU.
+     Praha má 625 nabídek a víc z nich stojí totéž, takže „karta s touhle
+     cenou" není tá nabídka: 23. 12. se tak otevřel byt v jiné ulici za
+     stejných 5 990 000 Kč a kontrola to četla jako vadu webu. Karta nese
+     cíl v odkazu (`c=` cena, `v=` výměra), a to už tu nabídku určuje
+     — právě tyhle dva rozlišovače zkouška hlídá. */
+  const najdi = () => page.evaluate((hledam) => {
     const karty = [...document.querySelectorAll('#opp-list > li')].filter((li) => li.querySelector('.opp-body'));
-    const i = karty.findIndex((li) => String(li.innerText).replace(/[\s\u00a0]/g, '').indexOf(cena + 'Kč') >= 0);
-    return { i, karet: karty.length };
-  }, String(Math.round(cil.price)));
+    const i = karty.findIndex((li) => {
+      const a = li.querySelector('a[href*="pozemek.html"]');
+      const h = a ? String(a.getAttribute('href') || '') : '';
+      return h.indexOf('c=' + hledam.cena) >= 0 && h.indexOf('v=' + hledam.vymera) >= 0;
+    });
+    const kde = document.querySelector('.ops-kde');
+    return { i, karet: karty.length, strana: kde ? kde.textContent.replace(/\s+/g, ' ').trim() : '' };
+  }, { cena: String(Math.round(cil.price)), vymera: String(Math.round(cil.area || 0)) });
+  /* A KDYŽ JE KARTA AŽ NA DALŠÍ STRANĚ, DOLISTUJE SE K NÍ.
+     Výpis má strany po 24 kartách, takže ve velkém městě hledaná
+     nabídka na první straně být nemusí: 23. 12. padla kontrola s „karet
+     24, hledaná nenalezena", protože jediná skupina bez rozdílu výměry
+     leží v Praze (625 nabídek v obci) — a člověk by si prostě přelistoval.
+     Měří se dál totéž: klepnutí na kartu a kam vede. */
+  let nasel = await najdi();
+  for (let kolo = 0; kolo < 30 && nasel.i < 0; kolo++) {
+    const sel = await page.evaluate(() => {
+      const b = [...document.querySelectorAll('.ops-btn')].filter((x) => x.getAttribute('data-krok') === '1' && !x.disabled)[0];
+      if (!b) return false;
+      b.click();
+      return true;
+    });
+    if (!sel) break;
+    await page.waitForTimeout(260);
+    nasel = await najdi();
+  }
   pravda(`ve výpisu se po vyhledání „${cil.place}" našla karta za ${Math.round(cil.price)} Kč`,
-    nasel.i >= 0, `karet ${nasel.karet}, hledaná nenalezena`);
+    nasel.i >= 0, `karet ${nasel.karet}, ${nasel.strana || 'bez stran'} — hledaná nenalezena ani po přelistování`);
   if (nasel.i >= 0) {
     await page.evaluate((i) => {
       const karty = [...document.querySelectorAll('#opp-list > li')].filter((li) => li.querySelector('.opp-body'));
