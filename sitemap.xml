@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.parcelaka.cz/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,25 +14,25 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-podle-okresu.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/drazby-pozemku-nabidky.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/drazby-pozemku.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/exekuce-pozemku.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -86,19 +86,19 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/na-co-mam-pozemek.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/nove-pozemky.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-pohromade.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -110,13 +110,13 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/cena-pozemku.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/data.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
   </url>
@@ -158,1549 +158,607 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-stredocesky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-jihocesky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-plzensky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-karlovarsky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-ustecky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-liberecky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-kralovehradecky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-pardubicky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-vysocina-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-jihomoravsky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-olomoucky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-zlinsky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-moravskoslezsky-kraj.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-praha.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-praha-vychod.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-mlada-boleslav.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-benesov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-mlada-boleslav.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-praha-zapad.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-kladno.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-kolin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-nymburk.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-pribram.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-melnik.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-rakovnik.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-beroun.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-kutna-hora.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-pribram.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-ceske-budejovice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-jindrichuv-hradec.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-tabor.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-pisek.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-tabor.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-strakonice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-cesky-krumlov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-prachatice.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-plzen-jih.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-klatovy.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-plzen-jih.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-plzen-mesto.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-rokycany.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-plzen-sever.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-tachov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-domazlice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-karlovy-vary.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-cheb.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-sokolov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-litomerice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-louny.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-decin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-usti-nad-labem.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-chomutov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-teplice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-most.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-liberec.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-semily.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-ceska-lipa.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-jablonec-nad-nisou.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-trutnov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-hradec-kralove.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-trutnov.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-jicin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-nachod.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-rychnov-nad-kneznou.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-svitavy.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-pardubice.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-chrudim.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-usti-nad-orlici.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-zdar-nad-sazavou.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-trebic.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-havlickuv-brod.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-pelhrimov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-jihlava.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-brno-venkov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-hodonin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-breclav.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-brno-mesto.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-znojmo.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-blansko.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-znojmo.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-vyskov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-prostejov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-prerov.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-olomouc.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-sumperk.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-jesenik.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-uherske-hradiste.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-kromeriz.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-zlin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-kromeriz.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-uherske-hradiste.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-vsetin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-ostrava-mesto.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-karvina.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-frydek-mistek.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-opava.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-okres-novy-jicin.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://www.parcelaka.cz/pozemky-okres-karvina.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-okres-bruntal.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-novy-jicin.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemky-okres-opava.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-orna-puda.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-louka.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-stavebni.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-lesni.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemky-zahrada.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-vinice-sady.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-do-200-tisic.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-do-500-tisic.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-do-1-milionu.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemky-do-2-milionu.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-radkovice-u-prichovic-pa95jy.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-benesov-kondrac-1s5td91.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-karlovy-vary-a-obec-hroznetin-1j5c4zf.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-klatovy-borikovy-9w6n84.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-popovec-u-repniku-16vop8k.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-touchovice-k2q0q8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rakovnik-brezany-u-rakovnika-1hoyzj1.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rokycany-zvikovec-faxmj.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-jarov-u-blovic-1wppogd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-cheb-klaster-tepla-1bai673.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-mlada-boleslav-smilovice-u-lustenic-1c576or.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-prestavlky-u-dnesic-158asog.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-krivce-p3oyar.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-prestavlky-u-dnesic-n6ml80.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-chomutov-mastov-11ymafm.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-trutnov-chotevice-zmr7ke.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-blizejov-1yeivxm.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-mrchojedy-l1th1s.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-breziny-u-decina-ozulg7.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-breclav-klobouky-u-brna-gmn89q.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-podraznice-poz-salw8k.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-breclav-klobouky-u-brna-1n6b9q0.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-jarov-u-blovic-a6woaj.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-kamenna-hora-1tnd7ji.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-zdar-nad-sazavou-netin-1pgdrlu.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-krivce-utuwi6.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-krsov-bj367b.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-kamenna-hora-u2uyh6.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-zalesi-u-prichovic-l6w8em.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-partoltice-1hxng2f.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-rejkovice-kfw5mk.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-tynec-u-plane-k2sfrh.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-klousov-tofgls.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-klatovy-ustalec-ekftp2.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-vsechlapy-u-libcevsi-18vukky.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-klikarov-18cum2p.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-bezdekovec-3a5e8l.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-cernikovice-u-drevce-1pqet70.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rakovnik-luzna-u-rakovnika-oqk2z2.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-stod-1qm0giu.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-stod-1cf5nkf.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-teplice-bzany-1g1ppuv.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tabor-ea-c-cta-114a-xjdaj5.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-zupanovice-1c6cb4w.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-ujezd-u-chocne-dehpw.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-korytka-1h2zkyu.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-korytka-a-co6skv.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-korytka-1ultys2.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-most-rudolice-nad-bilinou-ugerbu.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-libkovice-gjnclo.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-cisarsky-17zehba.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-kostelec-1jsguwt.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-hradec-u-stoda-zh2eg.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-5log8l.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-8qdb0e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tabor-sobeslav-sm2gg.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-fg19tb.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-horsovsky-tyn-vodni-plocha-1dkv5nk.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-chrastice-1gdo2nt.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-zelezna-u-smolova-yl2u6p.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-holysov-1bjuc27.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-hnojnice-1xmq5pq.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-bzi-18gto4y.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-stod-1brfcyz.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-zdar-nad-sazavou-zdar-nad-sazavou-1uespmn.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-teplice-jenisuv-ujezd-zfb28g.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-a-obec-rozvadov-1y2aqfk.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-karvina-darkov-1blbjlp.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-svahy-1rpklyh.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-kladno-pleteny-ujezd-n28khc.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-kolin-vitezov-a-velim-1xijo0j.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-mezi-1m90j00.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-predenice-g98qth.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-nova-ves-u-bezdruzic-1flgxec.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-labem-budov-u-svadova-w083xy.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-cizkovice-16wle45.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-novy-jicin-zilina-u-noveho-jicina-1bt8wei.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-ustek-1n95b89.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-rumburk-xi4xm1.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-cizkovice-1mf8kxt.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-labem-krasne-brezno-6nh8kk.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-znojmo-stitary-na-morave-1e8xngd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-most-rudolice-nad-bilinou-15oscc0.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-nova-bystrice-2vrzh0.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-chomutov-libedice-1kjewjx.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-sedlec-u-ceskych-budejovic-dk4ao8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-rejkovice-1132bfy.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-sazava-u-lanskrouna-a92rx9.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-teplice-bilina-tgigt4.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-horni-libchava-eiuw1e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-11hemsw.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jablonec-nad-nisou-sumburk-nad-desnou-18c4qkh.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-prestice-g6vvne.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-bruntal-a-obec-siroka-niva-rl2szz.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-hracholusky-nade-mzi-pbsfpj.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-oldris-u-blazejova-1ygpe32.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-oldris-u-blazejova-17imr1o.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-oldris-u-blazejova-rjw6jn.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-velka-bukovina-1mzzwod.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-benesov-okres-benesov-nnll4e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-racov-t5jlqe.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-valterice-u-zandova-zvfg72.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-labem-strekov-i0ebhr.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jesenik-domasov-u-jesenika-1nz9ae9.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-kamyk-u-litomeric-18soud8.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jesenik-nova-cervena-voda-13xiptb.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-male-dvorce-619xwe.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-dolni-police-q151mb.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-novy-jicin-studenka-nad-odrou-3mw59m.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-stankov-mesto-1pr4oks.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rakovnik-chotesov-u-rakovnika-1ifq008.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-volfirov-se4od8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-straz-u-tachova-s7aujk.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-ustek-10donge.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-a-obec-hodonin-n3d78f.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-mikulasovice-i7z2js.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jablonec-nad-nisou-jablonec-nad-nisou-19a4hyf.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-nachod-stary-ples-a-18znswy.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-breznice-lm64g9.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-horsovsky-tyn-areal-fadis-134m94.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-krasne-udoli-u-cernosina-1qxojq2.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-cizkovice-ly4xa.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rakovnik-hrebecniky-3kmxhs.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jesenik-bernartice-u-javornika-1vt27f.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-breclav-breclav-1qvhbsj.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-most-becov-u-mostu-wu694c.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rakovnik-horesedly-1eggtr8.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-kromeriz-korycany-1nw8rwm.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-a-obec-zitenice-fpkb7p.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-havlickuv-brod-havlickova-borova-1u0yb2n.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-horsovsky-tyn-1xp5vy9.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-nachod-vlkov-u-jaromere-1dfk6n0.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-spalene-porici-5od397.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-domazlice-horsovsky-tyn-1ddqbnn.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-brucna-9c31l0.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-debolin-192oace.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-dolni-chobolice-1cdni8i.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-stryckovy-1c3vfb.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-hysly-1kiqs72.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-bystrc-9qx7qp.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-breclav-hrusky-j4hyci.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-dysina-1v8cpb8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-plzen-mpni0c.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-dubnany-89vqfn.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hradec-kralove-a-obec-horineves-1cf8kjz.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-a-obec-line-1cywmt6.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-vsetin-kelc-nove-mesto-s4gde5.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-opava-komarov-u-opavy-115opp8.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rychnov-nad-kneznou-dobruska-q35qwd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tachov-rodinny-rekr-domek-c-e-1bm2wpc.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-a-obci-letohrad-ti3qge.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rychnov-nad-kneznou-destne-v-orlickych-horach-1tufqlq.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-bukovec-1qn2va3.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-a-obci-zamberk-szvuy6.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rokycany-zbiroh-f61fnu.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-melnik-veltrusy-1imxkh1.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-decin-boletice-nad-labem-decin-1ydhu9r.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-louny-1lmed5z.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-plzen-omb2p5.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-liberec-liberec-1biklcp.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-tabor-sobeslav-14le186.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-a-obci-letohrad-uii98.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-plzen-6nerom.html</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-plzen-1ywh09e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-venkov-pohorelice-nad-jihlavou-q42b52.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-prerov-stara-ves-u-prerova-1biyo5q.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rychnov-nad-kneznou-rychnov-nad-kneznou-7usvqd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-melnik-melnik-7ejmf4.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-jablonec-nad-nisou-rychnov-u-jablonce-nad-nisou-7shal6.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-litomerice-racineves-1v4cztt.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-teplice-lysec-vwmyfy.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-beroun-kraluv-dvur-fjzatv.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rokycany-rokycany-12l3z9s.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-rokycany-svojkovice-1rf6za3.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pisek-pisek-1qulyhr.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pelhrimov-kletecna-u-humpolce-6mg4oa.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-venkov-rozdrojovice-3jh9cd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-vrbno-nad-lesy-jejiz-soucasti-z87na7.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://www.parcelaka.cz/pozemek-jihlava-jihlava-9wog38.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1963,12 +1021,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-vsetin-valasska-senice-1du5s63.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-vychod-borek-fdemfc.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -2193,12 +1245,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-havlickuv-brod-vysoka-v56ohp.html</loc>
     <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-ostrov-u-macochy-1qm9kvb.html</loc>
-    <lastmod>2026-11-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2553,12 +1599,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-znojmo-morasice-1n4695l.html</loc>
     <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-prerov-stribrnice-no2va2.html</loc>
-    <lastmod>2026-10-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2949,12 +1989,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-tabor-veseli-nad-luznici-1u8fyl2.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-bojkovice-muwjkb.html</loc>
-    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -3549,12 +2583,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-havlickuv-brod-habry-1mf6ghb.html</loc>
     <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-28msvx.html</loc>
-    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -4441,18 +3469,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-prerov-prerov-y5dt01.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-svatoborice-mistrin-1gwhtvs.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-blansko-skrchov-pivr5l.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -4857,12 +3873,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-zdar-nad-sazavou-ujezd-q7hxtf.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-dubnany-wajosd.html</loc>
-    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6163,24 +5173,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-17ln1tr.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-8y9bbr.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-3wium6.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-breclav-kostice-136bvgx.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -6273,12 +5265,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-rakovnik-hrebecniky-nw2bjp.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-28msvr.html</loc>
-    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -6451,12 +5437,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-svatoborice-mistrin-ybcwbt.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-hodonin-rohatec-1pj2mvk.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -6625,12 +5605,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-uherske-hradiste-velehrad-1dng2tz.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-hradec-kralove-dolni-prim-hsicsg.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -6775,12 +5749,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-zlin-spytihnev-1tr7op4.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-klatovy-tynec-kvjeq0.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -6794,12 +5762,6 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-hodonin-lipov-1aeys71.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-lipov-1bjnkrh.html</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -7123,6 +6085,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-nymburk-podebrady-5n97ez.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-vychod-mochov-13vxjvy.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -7141,12 +6109,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-louny-blatno-16kh73h.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-brno-venkov-nemcicky-w31o5l.html</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -7155,6 +6117,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-zdar-nad-sazavou-recice-1b8bax9.html</loc>
     <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-zlin-spytihnev-1tr7op9.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -8467,6 +7435,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-karvina-bohumin-14c0614.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-zapad-psary-1tzddrw.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -8571,12 +7545,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-zapad-bratrinov-90w531.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-krasna-hora-nad-vltavou-iw4t8w.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -8917,6 +7885,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-benesov-neveklov-tm9x2l.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-zapad-mnisek-pod-brdy-sb3zgq.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -9075,12 +8049,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-jesenik-uhelna-1iowq39.html</loc>
     <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-karvina-bohumin-14c0614.html</loc>
-    <lastmod>2026-11-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -9751,24 +8719,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-kolin-poricany-qczgo1.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-j14f3h.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-asr0n9.html</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-trutnov-trutnov-j6i1uj.html</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -9979,8 +8929,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1yl0msv.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1q98pgu.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10071,6 +9021,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-1miqv66.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1mzjcjr.html</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10351,8 +9307,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1m9hb3q.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1nlhrcq.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10363,8 +9319,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-dc0twi.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-ls19m1.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10431,6 +9387,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-liberec-nove-mesto-pod-smrkem-wyii61.html</loc>
     <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-novy-oldrichov-16hr8bc.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -10808,7 +9770,7 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-jesenik-supikovice-kahh1m.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -11161,12 +10123,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-kromeriz-rusava-vmgf2u.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-kutna-hora-zbizuby-1rr4uqt.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -11379,30 +10335,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-kolin-nova-ves-i-a3fj45.html</loc>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-opava-stepankovice-hqn9gf.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-opava-stepankovice-1jiefy1.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-opava-stepankovice-19kv1i7.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-opava-stepankovice-88kepk.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -11815,6 +10747,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-cesky-krumlov-velesin-1tbieuz.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-semily-vitkovice-1np3j29.html</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -11847,12 +10785,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-pisek-hrazany-wf44io.html</loc>
     <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-cesky-krumlov-velesin-1tbieuz.html</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -12289,12 +11221,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-vychod-sestajovice-19hacat.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-cesky-krumlov-horni-plana-1nrn13h.html</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -12403,8 +11329,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-sumperk-pod-farou-9h0sif.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-volfartice-o4dkbm.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -12417,12 +11343,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-karvina-havirov-1l03p9m.html</loc>
     <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-volfartice-o4dkbm.html</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -12440,6 +11360,12 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-gk9d6m.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-2s4t9w.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -12471,6 +11397,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-frydek-mistek-frydek-mistek-1268smy.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-jicin-jicin-95rc9e.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -12518,6 +11450,12 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-yz1vzm.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-9t2fhr.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -12542,12 +11480,6 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-jindrichuv-hradec-nova-vcelnice-1gv89jf.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-most-most-1r25xap.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -12727,18 +11659,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-yz1vzk.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-il915k.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-holany-1h2jn45.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -12800,12 +11720,6 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-nerudova-wkq7wj.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-most-most-qp3i5u.html</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -12877,12 +11791,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-nachod-jaromer-hdfzah.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-havlickuv-brod-sedletin-lttn64.html</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -12915,6 +11823,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-karvina-karvina-1b4hkd9.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-karvina-karvina-1xxaptp.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -12975,12 +11889,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-karvina-karvina-1632pio.html</loc>
     <lastmod>2026-11-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-kromeriz-korycany-1b2guyo.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -13083,18 +11991,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-kutna-hora-kutna-hora-14ewlyo.html</loc>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-karvina-karvina-1xxaptp.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-zapad-jilove-u-prahy-14i2ni8.html</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -13531,6 +12427,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-teplice-teplice-390dcl.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-straz-pod-ralskem-11gc6rm.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -13610,6 +12512,12 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-qhriad.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1y943i9.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -14005,6 +12913,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1dnoqi1.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-sb36ed.html</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -14049,6 +12963,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-lh8wmq.html</loc>
     <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-xw7lq9.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -14120,6 +13040,12 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-o0dvod.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-kymwkg.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -14151,12 +13077,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-j6h49j.html</loc>
     <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-8ydqrg.html</loc>
-    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -14293,18 +13213,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-k3t1mc.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-1olqpqi.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-novy-jicin-frenstat-pod-radhostem-rdens4.html</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -14325,12 +13233,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-7gl03n.html</loc>
     <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-teplice-teplice-390dcl.html</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -14923,6 +13825,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-9a2hc3.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-b51cud.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -15187,12 +14095,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-gh1ltx.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-16z48or.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -15307,7 +14209,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-jih-bukovec-deool1.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-pod-laznou-xswlkx.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -15375,12 +14277,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-hradec-kralove-hradec-kralove-78gqyk.html</loc>
     <lastmod>2026-11-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-trutnov-zacler-t6itce.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -15465,6 +14361,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-1npmf4l.html</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-benesov-vysoky-ujezd-kqm948.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -15591,6 +14493,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-karlovy-vary-karlovy-vary-d893dk.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-kutna-hora-kutna-hora-yzoc7v.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -15813,12 +14721,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-rijdip.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1op2e2v.html</loc>
-    <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -16099,6 +15001,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-k3t1mc.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-karlovy-vary-karlovy-vary-1rxxl4n.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -16131,12 +15039,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-ostrava-mesto-ostrava-2xt8ss.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-eib453.html</loc>
-    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -16303,6 +15205,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-24ft4v.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-mlada-boleslav-mlada-boleslav-1wm5zr2.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -16369,26 +15277,20 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-plzen-mesto-plzen-6nerom.html</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-ostrava-mesto-ostrava-uk2h46.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-24ft4v.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-kladno-slany-7li05s.html</loc>
     <lastmod>2026-11-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-benesov-vysoky-ujezd-kqm948.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -16412,12 +15314,6 @@
   </url>
   <url>
     <loc>https://www.parcelaka.cz/pozemek-ostrava-mesto-ostrava-1s9j0nc.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-karlovy-vary-karlovy-vary-n9j7jr.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -16849,6 +15745,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-zdar-nad-sazavou-zdanice-1c2nfig.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-kladno-slany-ueb3y6.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -16899,6 +15801,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-nymburk-nymburk-u8xf33.html</loc>
     <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-vychod-ricany-1in5s1m.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -16987,6 +15895,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-5b66c6.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-1dprwn9.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -17049,6 +15963,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-e0cubb.html</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-t6vwg4.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -17139,12 +16059,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-pribram-pribram-1dmrzx1.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-nymburk-nymburk-mar3x9.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -17329,12 +16243,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-3jyhel.html</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-semily-turnov-1bbjf0w.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -17445,12 +16353,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-ceske-budejovice-ceske-budejovice-1yo6bqo.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-vychod-brandys-nad-labem-stara-boleslav-clha7.html</loc>
-    <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -17971,6 +16873,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-19wva5m.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-1vnre3b.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-melnik-kralupy-nad-vltavou-ppw2ed.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -18349,6 +17263,24 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-13fq2n2.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-9b3w9b.html</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-4mtrcz.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-brno-venkov-zidlochovice-1amrewy.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -18463,12 +17395,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-xqe923.html</loc>
-    <lastmod>2026-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-6bc115.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -18483,12 +17409,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-olomouc-olomouc-dpra57.html</loc>
     <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-zapad-ritka-t4vtb2.html</loc>
-    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -18673,12 +17593,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-havlickuv-brod-habry-cllfgt.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-18h4njo.html</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
@@ -18859,12 +17773,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1ioaayx.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-14x66u.html</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -18885,12 +17793,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-to167z.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-19wva5m.html</loc>
-    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -19075,6 +17977,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-yz1vzk.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-nymburk-milovice-c6at13.html</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -19101,18 +18009,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-hradec-kralove-hradec-kralove-1ne2lsl.html</loc>
     <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-13fq2n2.html</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-9b3w9b.html</loc>
-    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -19465,6 +18361,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-187kfz9.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-kladno-kladno-370fjn.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -19633,6 +18535,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-brno-mesto-brno-j14f3h.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-olomouc-olomouc-el6cnk.html</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -19711,6 +18619,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-o0dvow.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1o0me0w.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-1dd87sl.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -19719,18 +18639,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-praha-1p1lnyx.html</loc>
     <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-qhriae.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1uqc07f.html</loc>
-    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -19767,6 +18675,18 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-praha-domazlicka-i61jtx.html</loc>
     <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-qhriae.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1uqc07f.html</loc>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -19857,18 +18777,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-olomouc-olomouc-8lp06y.html</loc>
     <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-o0dvow.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-praha-praha-1o0me0w.html</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -20227,12 +19135,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-semily-lomnice-nad-popelkou-57gtky.html</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-znojmo-pavlice-tcoh7l.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -20277,12 +19179,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-brno-venkov-troubsko-9xzu49.html</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-ceska-lipa-struznice-1doa13j.html</loc>
-    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -20407,20 +19303,8 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-nalzovice-1045ya9.html</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.parcelaka.cz/pozemek-litomerice-roudnice-nad-labem-a7q2m0.html</loc>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-pribram-nalzovice-1ddzehq.html</loc>
-    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -20457,6 +19341,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-opava-kravare-1aeo9ao.html</loc>
     <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-pisek-cerhonice-128pjs6.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -20587,6 +19477,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-hodonin-lvmoqc.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-hradec-kralove-vyrava-2w4rbt.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -20671,13 +19567,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-usti-nad-orlici-f14nod.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-plzen-sever-1ef6pht.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-plzen-sever-plzen-sever-1ef6pht.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-usti-nad-orlici-f14nod.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -20701,13 +19597,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-pardubice-horni-jeleni-1cewmyc.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-straznice-na-morave-4eyadb.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-hodonin-straznice-na-morave-4eyadb.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-pardubice-horni-jeleni-1cewmyc.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -20725,13 +19621,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-svitavy-svitavy-nk7e5y.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-novy-jicin-novy-jicin-yao64y.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-novy-jicin-novy-jicin-yao64y.html</loc>
+    <loc>https://www.parcelaka.cz/pozemek-svitavy-svitavy-nk7e5y.html</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
