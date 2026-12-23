@@ -1461,7 +1461,7 @@
 {"k":"Pomněnková|—|Praha|50.082|14.427#9pweh","m":"Pomněnková","o":"Praha","dr":"dům","t":"sale","v":156,"c":17990000,"od":"2026-11-11","do":"2026-11-17","proc":"cena"}
 {"k":"Kladno|—|Kladno|50.135|14.128#2sryn","m":"Kladno","o":"Kladno","dr":"byt","t":"sale","v":54,"c":6190000,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
 {"k":"Benešov|—|Benešov|49.833|14.564#9riit","m":"Benešov","o":"Benešov","dr":"byt","t":"sale","v":48,"c":5250000,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
-{"k":"Beroun|—|Beroun|49.963|14.067#233pd","m":"Beroun","o":"Beroun","dr":"byt","t":"sale","v":26,"c":3290000,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
+{"k":"Beroun|—|Beroun|49.962|14.067#233pd","m":"Beroun","o":"Beroun","dr":"byt","t":"sale","v":26,"c":3290000,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
 {"k":"Praha|—|Praha|50.033|14.417#9q3ze","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":69,"c":8790000,"od":"2026-11-09","do":"2026-11-17","proc":"cena"}
 {"k":"Chodská|—|Praha|50.079|14.424#i230yn","m":"Chodská","o":"Praha","dr":"byt","t":"sale","v":117,"c":17999900,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
 {"k":"Praha|—|Praha|50.114|14.653#9pfk5","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":56,"c":8650000,"od":"2026-11-07","do":"2026-11-17","proc":"cena"}
@@ -2417,9 +2417,9 @@
 {"k":"Čelákovice|—|Praha-východ|50.163|14.789#8yf8j","m":"Čelákovice","o":"Praha-východ","dr":"dům","t":"sale","v":156,"c":13500000,"od":"2026-11-28","do":"2026-11-29","proc":"cena"}
 {"k":"Mladá Boleslav|—|Mladá Boleslav|50.425|14.907#926r0","m":"Mladá Boleslav","o":"Mladá Boleslav","dr":"byt","t":"sale","v":75,"c":6690000,"od":"2026-11-21","do":"2026-11-29","proc":"cena"}
 {"k":"Boskovice|—|Blansko|49.487|16.662#3e3fo","m":"Kapitána Jaroše","o":"Plzeň-město","dr":"byt","t":"sale","v":77,"c":6999000,"od":"2026-11-10","do":"2026-11-29","proc":"cena"}
-{"k":"Blansko|—|Blansko|49.359|16.645#92z9o","m":"Blansko","o":"Blansko","dr":"byt","t":"sale","v":55,"c":4800000,"od":"2026-11-24","do":"2026-11-29","proc":"cena"}
+{"k":"Blansko|—|Blansko|49.360|16.645#92z9o","m":"Blansko","o":"Blansko","dr":"byt","t":"sale","v":55,"c":4800000,"od":"2026-11-24","do":"2026-11-29","proc":"cena"}
 {"k":"České Budějovice|—|České Budějovice|48.984|14.476#2pp35","m":"České Budějovice","o":"České Budějovice","dr":"byt","t":"sale","v":61,"c":5250000,"od":"2026-11-24","do":"2026-11-29","proc":"cena"}
-{"k":"Boskovice|—|Blansko|49.488|16.660#3e3fq","m":"Kapitána Jaroše","o":"Plzeň-město","dr":"byt","t":"sale","v":55,"c":4999000,"od":"2026-11-10","do":"2026-11-29","proc":"cena"}
+{"k":"Boskovice|—|Blansko|49.487|16.662#3e3fq","m":"Kapitána Jaroše","o":"Plzeň-město","dr":"byt","t":"sale","v":55,"c":4999000,"od":"2026-11-10","do":"2026-11-29","proc":"cena"}
 {"k":"Brno|—|Brno-město|49.187|16.609#9242w","m":"Brno","o":"Brno-město","dr":"byt","t":"sale","v":130,"c":9999990,"od":"2026-11-08","do":"2026-11-29","proc":"cena"}
 {"k":"Kladno|—|Kladno|50.130|14.121#m0bk","m":"Kladno","o":"Kladno","dr":"byt","t":"sale","v":52,"c":4800000,"od":"2026-11-25","do":"2026-11-29","proc":"cena"}
 {"k":"Plzeň|—|Plzeň-město|49.772|13.366#93sjz","m":"Plzeň","o":"Plzeň-město","dr":"byt","t":"sale","v":69,"c":6299000,"od":"2026-11-28","do":"2026-11-29","proc":"cena"}
