@@ -27,6 +27,19 @@ import { chromium } from 'playwright-core';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import { adresaPozemku } from './adresa-pozemku.mjs';
 import { hlasPad } from './zkouska-pad.mjs';
+import * as META from './regiony-meta.mjs';
+import { existsSync } from 'node:fs';
+import { fileURLToPath as furl } from 'node:url';
+import pathx from 'node:path';
+/* DRUHOVÁ STRÁNKA, KTERÁ ZROVNA EXISTUJE. Stránky druhů vznikají
+   a zanikají podle dat (generate-region-pages je maže pod čtyřiceti
+   nabídkami), takže napevno zapsaná pozemky-zahrada.html 23. 12.
+   vrátila 404 a zkouška z toho udělala chybu — přitom stačí JEDEN
+   zástupce té předlohy, ať je to kterýkoli druh. */
+const DRUHOVA = (META.DRUH_STRANKY || [])
+  .map((d) => d.soubor)
+  .find((f) => f && existsSync(pathx.join(pathx.resolve(pathx.dirname(furl(import.meta.url)), '..'), f)))
+  || 'pozemky-pole.html';
 
 const { BASE } = await import('./falesna-supabase-chat.mjs');
 await new Promise((r) => setTimeout(r, 300));
@@ -84,7 +97,7 @@ const STRANKY = ['index.html', 'pridat.html', 'cena-pozemku.html',
   'muj-inzerat.html', 'hlidani.html', 'zpravy.html', 'data.html',
   'moje-data.html', 'na-co-mam-pozemek.html', 'nove-pozemky.html',
   'inzerce.html', 'drazby-pozemku.html', 'porovnani.html', 'kontakt.html',
-  'pozemky-zahrada.html', 'pozemky-okres-zlin.html',
+  DRUHOVA, 'pozemky-okres-zlin.html',
   'pozemky-jihomoravsky-kraj.html',
   /* OBSAHOVÁ POLOVINA WEBU. Změřeno pokrytím 29. 10.: hlídači jedné
      soustavy viděli jen aplikační stránky. Třináct článků, rozcestník

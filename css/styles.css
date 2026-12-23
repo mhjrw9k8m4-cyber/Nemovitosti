@@ -3619,9 +3619,16 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    tichou výplň (--plocha-jemna) a řez 700, takže nové rozbalovače
    v hlídání a v inzerátu by vedle své vlastní předlohy svítily bíle
    a o stupeň lehčeji. Právě na tenhle rozdíl majitel ukazoval. */
+/* JEDEN POVRCH PRO VŠECHNA ROZBALOVÁTKA. Předlohou je řazení nad
+   výpisem (.ms-vysledky > .cdd > .cdd-btn); když dostalo čistou plochu
+   a zelený obrys, ostatní zůstala šedá — „Nejvýš" na úvodu a „Okolí"
+   i „Pozemek" v hlídání měly plochu rgba(16,21,19,0.05) a obrys
+   rgba(16,21,19,0.55) proti rgb(248,250,249) a rgba(18,70,50,0.65)
+   u předlohy (změřil test-rozbalovatka 23. 12.). Jedna sestava,
+   jeden povrch — ať stojí kdekoli. */
 .cdd > .cdd-btn{width:100%; min-height:44px; padding:0 12px;
-  border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
-  background:var(--plocha-jemna); color:var(--text); cursor:pointer;
+  border:1px solid var(--obrys-naradi); border-radius:var(--r-ovladani);
+  background:var(--plocha-naradi); color:var(--text); cursor:pointer;
   font:inherit; font-size:16px; font-weight:700; letter-spacing:-0.01em;
   -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
 .cdd > .cdd-btn:hover{border-color:var(--znacka); background:var(--plocha-tlumena);}

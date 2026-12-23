@@ -43,8 +43,10 @@ function pravda(popis, vyslo, proc) {
 /* VÝJIMKY. Jméno třídy a důvod — ne aby se dalo pravidlo obejít, ale aby
    se u každé dalo přečíst, proč platí. */
 const KOLA = new Set([
-  /* Kulatá tlačítka s ikonou: „nahoru" a otvírač nápovědy. */
-  'to-top', 'rv-napoveda-btn',
+  /* Kulatá tlačítka s ikonou: „nahoru", otvírač nápovědy a šipky
+     galerie na stránce nemovitosti (leží na fotce, takže kolo je tu
+     terč pro palec, ne zaoblená deska — jako u „nahoru"). */
+  'to-top', 'rv-napoveda-btn', 'pzg-sip',
   /* Zaškrtnutí po úspěchu, odznak účtu a kolečko v potvrzení e-mailu —
      kolo je tu význam, ne ozdoba: je to terč oka, ne plocha s obsahem. */
   'asx-check', 'pf-avatar', 'auth-sent-ico',
