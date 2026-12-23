@@ -275,6 +275,56 @@
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
 
+  /* OVLÁDÁNÍ GALERIE. Listování samo dělá prohlížeč (scroll-snap),
+     tenhle kód jen (1) posouvá o jednu fotku při klepnutí na šipku,
+     (2) drží tečky a počítadlo na té fotce, která je právě vidět, a
+     (3) schovává šipku na kraji, aby nenabízela, co nejde.
+     Když se skript nenačte, galerie listuje prstem dál — šipky jsou
+     navíc, ne místo. Proto se staví z JS až po vykreslení. */
+  function zapojGalerii(host) {
+    var g = host.querySelector('.pz-gallery');
+    if (!g) return;
+    var fotek = g.querySelectorAll('.pz-shot').length;
+    if (fotek < 2) return;
+    var vlevo = host.querySelector('.pzg-vlevo');
+    var vpravo = host.querySelector('.pzg-vpravo');
+    var tecky = host.querySelectorAll('.pzg-tecka');
+    var ted = host.querySelector('.pzg-ted');
+    function kolikata() {
+      var sir = g.clientWidth || 1;
+      return Math.max(0, Math.min(fotek - 1, Math.round(g.scrollLeft / sir)));
+    }
+    function obnov() {
+      var i = kolikata();
+      if (ted) ted.textContent = String(i + 1);
+      for (var k = 0; k < tecky.length; k++) tecky[k].classList.toggle('je', k === i);
+      if (vlevo) vlevo.hidden = i <= 0;
+      if (vpravo) vpravo.hidden = i >= fotek - 1;
+    }
+    function skoc(kam) {
+      var sir = g.clientWidth || 1;
+      var i = Math.max(0, Math.min(fotek - 1, kolikata() + kam));
+      /* behavior:'smooth' respektuje „omezený pohyb" v nastavení systému:
+         prohlížeč pak posune skokem a nikomu se nezatočí hlava. */
+      g.scrollTo({ left: i * sir, behavior: 'smooth' });
+    }
+    if (vlevo) vlevo.addEventListener('click', function () { skoc(-1); });
+    if (vpravo) vpravo.addEventListener('click', function () { skoc(1); });
+    /* Klávesnice: galerie je zaostřitelná (tabindex), tak ať na šipky
+       slyší i ten, kdo myš nepoužívá. */
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { skoc(-1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { skoc(1); e.preventDefault(); }
+    });
+    var ceka = 0;
+    g.addEventListener('scroll', function () {
+      if (ceka) return;
+      ceka = requestAnimationFrame(function () { ceka = 0; obnov(); });
+    }, { passive: true });
+    window.addEventListener('resize', obnov);
+    obnov();
+  }
+
   function heroLayers(d) {
     var col = TYPE[d.type].color;
     /* FOTKY → listovací galerie (swipe na mobilu).
@@ -298,9 +348,41 @@
            tohle je druhá pojistka, ne první. */
         return '<img class="pz-shot" src="' + esc(p) + '" alt="Fotka nemovitosti ' + (i + 1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">';
       }).join('');
-      var cnt = fotky.length > 1 ? '<span class="opp-count">' + GALLERY_SVG + fotky.length + '</span>' : '';
-      return '<div class="pz-gallery">' + shots + '</div>' +
-        '<span class="opp-mgrad"></span>' +
+      /* ŽE SE FOTKY DAJÍ PŘETÁČET, MUSÍ BÝT VIDĚT.
+         Galerie listovala odjakživa (scroll-snap, prst doleva), ale
+         na obrazovce po ní nebyla ani stopa — jen početkač „9" v rohu,
+         který vypadá jako štítek, ne jako ovládání. Majitel 23. 12.:
+         „měl by být button na přepínání fotek a aby bylo jasné, že tam
+         člověk ty fotky může přetačovat". Přibývá tedy trojí znamení:
+         dvě šipky, řada teček a počítadlo, které už říká „1 / 9", ne
+         jen „9". Listuje se dál i prstem — šipky jsou navíc, ne místo. */
+      var teckyHtml = '';
+      /* Nad deset fotek už tečky nejsou řada, ale čárkovaný proužek:
+         na 390px displeji by jich bylo půl pixelu širokých. Tam nese
+         polohu samo počítadlo. */
+      if (fotky.length > 1 && fotky.length <= 10) {
+        teckyHtml = '<span class="pzg-tecky" aria-hidden="true">'
+          + fotky.map(function (x, i) { return '<i class="pzg-tecka' + (i === 0 ? ' je' : '') + '"></i>'; }).join('')
+          + '</span>';
+      }
+      var sipky = fotky.length > 1
+        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka" hidden>'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+          + '<button type="button" class="pzg-sip pzg-vpravo" aria-label="Další fotka">'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
+        : '';
+      var cnt = fotky.length > 1
+        ? '<span class="opp-count pzg-pocet">' + GALLERY_SVG
+          + '<b class="pzg-ted">1</b> / ' + fotky.length + '</span>'
+        : '';
+      /* TVAR PRO NULU: `n < 5` by ji poslalo do „fotky" (nula fotek
+         není „0 fotky"). Hlídá to scripts/test-mnozstvi.mjs. */
+      var plFotka = fotky.length === 1 ? ' fotka'
+        : (fotky.length >= 2 && fotky.length <= 4 ? ' fotky' : ' fotek');
+      return '<div class="pz-gallery" tabindex="0" role="group" aria-label="Fotky nemovitosti, '
+        + fotky.length + plFotka + '">'
+        + shots + '</div>' +
+        '<span class="opp-mgrad"></span>' + sipky + teckyHtml +
         '<span class="opp-badge ' + d.type + '">' + esc(TYPE[d.type].label) + '</span>' + cnt;
     }
     var S = global.PK_SNIMEK;
@@ -2767,6 +2849,7 @@
        id="pz-fav" a „Uložit" by se přestalo hlásit ke kliknutí.
        Na telefonu se nedělá nic — blok zůstane přesně tam, kde byl, a
        pořadí bloků hlídá scripts/test-poradi-pozemku.mjs na 360 px. */
+    try { zapojGalerii(host); } catch (e) {}
     try { pripniAkce(host); } catch (e) {}
     /* AŽ ZA PŘIPNUTÍM: pripniAkce na monitoru PŘESOUVÁ blok s cenou do
        pravého pruhu, takže se napřed musí ustálit rozvržení a teprve

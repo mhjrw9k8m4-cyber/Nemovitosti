@@ -352,6 +352,78 @@ pravda('a místo stojí POD nadpisem, ne v něm',
   await siroky.close();
 }
 
+/* ---- GALERIE: MUSÍ BÝT VIDĚT, ŽE SE FOTKY PŘETÁČEJÍ ----------------
+   Fotky listovaly odjakživa (scroll-snap), ale na obrazovce po tom
+   nebyla stopa — jen štítek s počtem v rohu. Majitel 23. 12.: „měl by
+   být button na přepínání fotek a aby bylo jasné, že tam člověk ty
+   fotky může přetačovat." Hlídá se tedy, že na stránce s víc fotkami
+   jsou šipky a řada teček, že šipka opravdu přetočí a že se na kraji
+   schová (nenabízí, co nejde).
+   FOTKY SE PODSTRKUJÍ: jejich hostitel je ve zkušebním prostředí
+   nedostupný, a bez obrázků by galerie nevznikla — měřila by se
+   nepřítomnost sítě, ne web. */
+{
+  const gal = await ctx.newPage();
+  const ZASTUPNA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'
+    + '+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await gal.route('**/*', (r) => {
+    const u = new URL(r.request().url());
+    if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return r.continue();
+    if (r.request().resourceType() === 'image') {
+      return r.fulfill({ status: 200, contentType: 'image/png', body: ZASTUPNA });
+    }
+    return r.abort();
+  });
+  /* Stránka s víc fotkami: hledá se mezi živými, dokud se jedna
+     nenajde — které nabídky mají fotky, se s daty mění každý den. */
+  let sFotkami = null;
+  for (const f of stranky.slice(0, 60)) {
+    await gal.goto(`${BASE}/${f}`, { waitUntil: 'load' });
+    await gal.waitForTimeout(700);
+    const kolik = await gal.evaluate(() => document.querySelectorAll('.pz-gallery .pz-shot').length);
+    if (kolik > 1) { sFotkami = { f, kolik }; break; }
+  }
+  pravda('našla se stránka s víc fotkami (jinak zkouška nic neměří)',
+    !!sFotkami, 'mezi šedesáti živými stránkami nebyla ani jedna s dvěma fotkami');
+  if (sFotkami) {
+    const m = await gal.evaluate(() => {
+      const sip = [...document.querySelectorAll('.pzg-sip')];
+      const vp = document.querySelector('.pzg-vpravo');
+      const r = vp ? vp.getBoundingClientRect() : null;
+      return { sipek: sip.length, tecek: document.querySelectorAll('.pzg-tecka').length,
+        pocitadlo: ((document.querySelector('.pzg-pocet') || {}).textContent || '').trim(),
+        vlevoSkryta: !!(document.querySelector('.pzg-vlevo') || {}).hidden,
+        vpravoSkryta: !!(vp || {}).hidden,
+        terc: r ? Math.round(Math.min(r.width, r.height)) : 0 };
+    });
+    pravda(`galerie nabízí obě šipky (${sFotkami.kolik} fotek)`, m.sipek === 2,
+      `šipek ${m.sipek}`);
+    pravda('a na první fotce je vidět jen ta dopředu',
+      m.vlevoSkryta === true && m.vpravoSkryta === false,
+      `vlevo skrytá ${m.vlevoSkryta}, vpravo skrytá ${m.vpravoSkryta}`);
+    pravda('plocha na chycení šipky je aspoň 40 px', m.terc >= 40, `${m.terc} px`);
+    pravda('poloha je čitelná i slovy (počítadlo „1 / N")',
+      /^\s*1\s*\/\s*\d+$/.test(m.pocitadlo.replace(/\s+/g, ' ')), `počítadlo: „${m.pocitadlo}"`);
+    pravda('teček je tolik co fotek (nebo je jich na řadu příliš mnoho)',
+      m.tecek === sFotkami.kolik || (sFotkami.kolik > 10 && m.tecek === 0),
+      `teček ${m.tecek}, fotek ${sFotkami.kolik}`);
+    await gal.click('.pzg-vpravo');
+    await gal.waitForTimeout(900);
+    const po = await gal.evaluate(() => ({
+      pocitadlo: ((document.querySelector('.pzg-pocet') || {}).textContent || '').trim().replace(/\s+/g, ' '),
+      aktivni: [...document.querySelectorAll('.pzg-tecka')].findIndex((e) => e.classList.contains('je')),
+      posun: Math.round((document.querySelector('.pz-gallery') || {}).scrollLeft || 0),
+      vlevoSkryta: !!(document.querySelector('.pzg-vlevo') || {}).hidden }));
+    pravda('šipka opravdu přetočí na druhou fotku',
+      po.posun > 50 && /^2 \/ /.test(po.pocitadlo),
+      `posun ${po.posun} px, počítadlo „${po.pocitadlo}"`);
+    pravda('tečka se posune s ní a objeví se šipka zpět',
+      (po.aktivni === 1 || po.aktivni === -1) && po.vlevoSkryta === false,
+      `aktivní tečka ${po.aktivni}, šipka vlevo skrytá ${po.vlevoSkryta}`);
+  }
+  await gal.close();
+}
+
 await prohlizec.close();
 server.close();
 

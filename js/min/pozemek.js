@@ -142,6 +142,48 @@
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
 
+  function zapojGalerii(host) {
+    var g = host.querySelector('.pz-gallery');
+    if (!g) return;
+    var fotek = g.querySelectorAll('.pz-shot').length;
+    if (fotek < 2) return;
+    var vlevo = host.querySelector('.pzg-vlevo');
+    var vpravo = host.querySelector('.pzg-vpravo');
+    var tecky = host.querySelectorAll('.pzg-tecka');
+    var ted = host.querySelector('.pzg-ted');
+    function kolikata() {
+      var sir = g.clientWidth || 1;
+      return Math.max(0, Math.min(fotek - 1, Math.round(g.scrollLeft / sir)));
+    }
+    function obnov() {
+      var i = kolikata();
+      if (ted) ted.textContent = String(i + 1);
+      for (var k = 0; k < tecky.length; k++) tecky[k].classList.toggle('je', k === i);
+      if (vlevo) vlevo.hidden = i <= 0;
+      if (vpravo) vpravo.hidden = i >= fotek - 1;
+    }
+    function skoc(kam) {
+      var sir = g.clientWidth || 1;
+      var i = Math.max(0, Math.min(fotek - 1, kolikata() + kam));
+
+      g.scrollTo({ left: i * sir, behavior: 'smooth' });
+    }
+    if (vlevo) vlevo.addEventListener('click', function () { skoc(-1); });
+    if (vpravo) vpravo.addEventListener('click', function () { skoc(1); });
+
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { skoc(-1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { skoc(1); e.preventDefault(); }
+    });
+    var ceka = 0;
+    g.addEventListener('scroll', function () {
+      if (ceka) return;
+      ceka = requestAnimationFrame(function () { ceka = 0; obnov(); });
+    }, { passive: true });
+    window.addEventListener('resize', obnov);
+    obnov();
+  }
+
   function heroLayers(d) {
     var col = TYPE[d.type].color;
 
@@ -153,9 +195,31 @@
 
         return '<img class="pz-shot" src="' + esc(p) + '" alt="Fotka nemovitosti ' + (i + 1) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">';
       }).join('');
-      var cnt = fotky.length > 1 ? '<span class="opp-count">' + GALLERY_SVG + fotky.length + '</span>' : '';
-      return '<div class="pz-gallery">' + shots + '</div>' +
-        '<span class="opp-mgrad"></span>' +
+
+      var teckyHtml = '';
+
+      if (fotky.length > 1 && fotky.length <= 10) {
+        teckyHtml = '<span class="pzg-tecky" aria-hidden="true">'
+          + fotky.map(function (x, i) { return '<i class="pzg-tecka' + (i === 0 ? ' je' : '') + '"></i>'; }).join('')
+          + '</span>';
+      }
+      var sipky = fotky.length > 1
+        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka" hidden>'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+          + '<button type="button" class="pzg-sip pzg-vpravo" aria-label="Další fotka">'
+          + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
+        : '';
+      var cnt = fotky.length > 1
+        ? '<span class="opp-count pzg-pocet">' + GALLERY_SVG
+          + '<b class="pzg-ted">1</b> / ' + fotky.length + '</span>'
+        : '';
+
+      var plFotka = fotky.length === 1 ? ' fotka'
+        : (fotky.length >= 2 && fotky.length <= 4 ? ' fotky' : ' fotek');
+      return '<div class="pz-gallery" tabindex="0" role="group" aria-label="Fotky nemovitosti, '
+        + fotky.length + plFotka + '">'
+        + shots + '</div>' +
+        '<span class="opp-mgrad"></span>' + sipky + teckyHtml +
         '<span class="opp-badge ' + d.type + '">' + esc(TYPE[d.type].label) + '</span>' + cnt;
     }
     var S = global.PK_SNIMEK;
@@ -1443,6 +1507,7 @@
     var host = document.getElementById('pz-detail');
     host.innerHTML = html;
 
+    try { zapojGalerii(host); } catch (e) {}
     try { pripniAkce(host); } catch (e) {}
 
     try { pzHlidejVelikostHodnot(host); } catch (e) {}

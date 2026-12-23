@@ -612,6 +612,28 @@
      dělá to, co ta barva měla dělat: o stupeň jiná plocha než karta pod
      ní, ať je ta karta bílá nebo zelenkavá. */
   --plocha-jemna: rgba(var(--text-rgb),0.05);
+  /* TICHÉ OVLADAČE PATŘÍ K ZELENÉMU WEBU, NE K ŠEDÉMU.
+     Nářadí nad výpisem (řazení, Uložené, Procházet po jednom,
+     Stáhnout výběr, Zobrazit skryté) mělo výplň i obrys míchané
+     z tečně černé: šedá na šedém, a to přesto, že všechno kolem
+     — pilulky hledání, „Nabídky v okolí", karty — je zelenavé.
+     Majitel 23. 12.: „potřebuje grafické vylepšení do větší čistoty
+     a osobnosti". Zůstává tichá výplň (bílou klávesu se stínem
+     majitel odmítl 12. 11.), jen je míchaná ze značky.
+     ČÍSLA, ABY SE S KONTRASTEM NEHNULO: šedá výplň 0,05 se od plochy
+     stránky liší 1,10×, zelená 0,055 též 1,10×; šedý obrys 0,55 měl
+     proti ploše 3,98:1, zelený 0,65 má 3,80:1 — obojí nad mezí 3:1,
+     kterou si web pro ovládání drží (--line-ui). */
+  /* A JE SVĚTLEJŠÍ NEŽ STRÁNKA, NE TMAVĚJŠÍ. Tichá šedá výplň byla
+     o stupeň tmavší než plocha pod ní (L* 95,3 proti 96,0), takže pět
+     ovladačů nad výpisem vypadalo jako pět vyhaslých políček. Klávesa
+     má být světlejší než deska, na které leží: #F8FAF9 je L* 98,1,
+     tedy o dva stupně nad stránkou, a má v sobě zelenou — čisté, a
+     pořád to není bílá klávesa s přelivem a stínem, kterou majitel
+     12. 11. odmítl („tohle se nedá pozerat"): žádný přeliv, žádný stín,
+     pořád jedna plošná výplň a hairline. */
+  --plocha-naradi: #F8FAF9;
+  --obrys-naradi: rgba(var(--znacka-hluboka-rgb),0.65);
   --plocha-jemna-vic: rgba(var(--text-rgb),0.075);
   --line: rgba(var(--text-rgb),0.14);
   /* Špendlík místa u obce na kartě (.opp-place::before). Jako maska,
@@ -2720,7 +2742,9 @@ h1 em{ color:var(--znacka-svetla);
    na 32 místech, kdežto 42 by byla nová hodnota jen pro tenhle jeden
    případ. Na tom hlídá scripts/test-jazyk.mjs: slovník odstupů má mít
    nejvýš 22 hodnot, jinak se z návrhu stane sbírka náhodných čísel. */
-.map-search input{width:100%; background:#fff; border:1px solid var(--line-ui); border-radius:var(--r-ovladani); padding:12px 12px 12px 40px; font-size:16px; color:var(--plocha-tmava); font-family:inherit; box-shadow:var(--e1);}
+/* Pole hledání má týž vlas jako nářadí pod ním. Bylo jediné šedé
+   (rgba(16,21,19,0.55)) mezi zelenými obrysy celé hlavy výpisu. */
+.map-search input{width:100%; background:#fff; border:1px solid var(--obrys-naradi); border-radius:var(--r-ovladani); padding:12px 12px 12px 40px; font-size:16px; color:var(--plocha-tmava); font-family:inherit; box-shadow:var(--e1);}
 /* LUPA MĚLA 18 px, OSTATNÍ ZNAČKY V ŘADĚ 16. Pole hledání stojí vedle
    přepínače Seznam/Mapa a nad „Uloženými", řazením a nářadím — a tam
    mají značky šestnáct. Osmnáctka tu byla jediná a v řadě to bylo
@@ -3356,7 +3380,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
   cursor:pointer; min-height:38px; padding:8px 12px; border-radius:var(--r-pill);
   /* Táž tichá výplň jako u filtrů výš — nářadí nad výpisem je jedna
      rodina, ne pět různě hlasitých tlačítek. */
-  border:1px solid var(--line-ui); background:var(--plocha-jemna); color:var(--muted);
+  border:1px solid var(--obrys-naradi); background:var(--plocha-naradi); color:var(--muted);
   transition:var(--prechod);}
 .mc-prep:hover{border-color:var(--znacka); color:var(--znacka);}
 .mc-prep.on{background:var(--plocha-znacka); border-color:transparent; color:#fff;}
@@ -4108,6 +4132,40 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Počet fotek (vlevo dole na náhledu, jen když majitel nahrál víc fotek) */
 .opp-count{position:absolute; left:10px; bottom:10px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; padding:2px 8px 2px 8px; border-radius:var(--r-sm); color:#fff; background:rgba(var(--text-rgb),0.74);}
 .opp-count svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);}
+/* ŠIPKY A TEČKY GALERIE NA STRÁNCE NEMOVITOSTI — ABY BYLO VIDĚT,
+   ŽE SE FOTKY PŘETÁČEJÍ. Listovaly odjakživa (scroll-snap), ale na
+   obrazovce po tom nebyla stopa — jen štítek s počtem v rohu, který
+   vypadá jako popisek, ne jako ovládání. Majitel 23. 12.: „měl by být
+   button na přepínání fotek a aby bylo jasné, že tam člověk ty fotky
+   může přetačovat." Prstem se listuje dál; tohle je navíc, ne místo.
+   PROČ TADY, A NE VE VLOŽENÉM STYLU STRÁNKY: kreslí je až js/pozemek.js
+   po vykreslení, takže na první vykreslení nejsou potřeba. */
+.pzg-sip{position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+  width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:50%; border:1px solid var(--line-plovouci); background:rgba(255,255,255,.94);
+  color:var(--znacka-hluboka); box-shadow:var(--e2); cursor:pointer;
+  transition:background var(--cas-rychly) ease, transform var(--cas-rychly) ease, box-shadow var(--cas-rychly) ease;}
+.pzg-sip svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round;}
+.pzg-sip:hover{background:#fff; box-shadow:var(--e3);}
+.pzg-sip:active{transform:translateY(-50%) scale(.94);}
+.pzg-sip[hidden]{display:none;}
+.pzg-vlevo{left:12px;}
+.pzg-vpravo{right:12px;}
+/* Řada teček dole uprostřed — druhé znamení, a to i pro toho, kdo šipky
+   přehlédne: říká „je toho víc a jsi na první". */
+.pzg-tecky{position:absolute; left:50%; bottom:13px; transform:translateX(-50%); z-index:3;
+  display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:var(--r-pill);
+  background:rgba(20,35,28,.44); pointer-events:none;}
+.pzg-tecka{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55);
+  transition:width var(--cas-zakladni) ease, background var(--cas-zakladni) ease;}
+.pzg-tecka.je{width:16px; border-radius:3px; background:#fff;}
+.pzg-pocet .pzg-ted{font-variant-numeric:tabular-nums;}
+/* Zaostření na galerii musí být vidět — listuje se i klávesnicí. */
+.pz-gallery:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:-2px;}
+@media (prefers-reduced-motion: reduce){
+  .pzg-sip, .pzg-tecka{transition:none;}
+}
 /* Srdíčko na fotce (vpravo nahoře) */
 /* Pilulka se slovem, ne kolečko s ikonou — protějšek tlačítka „Skrýt"
    v druhém rohu snímku. Tmavý podklad, protože leží na fotce. */
@@ -10122,7 +10180,7 @@ body > footer{flex:none;}
      Zadání majitele: „tohle se nedá pozerat, srovnej to podle
      nějakého velkého webu"; na Srealitách i Zillow je nad výsledky
      jeden výrazný prvek a kolem něj tiché čipy. */
-  color:var(--text); background:var(--plocha-jemna); border:1px solid var(--line-ui);
+  color:var(--text); background:var(--plocha-naradi); border:1px solid var(--obrys-naradi);
   /* ZAOBLENÍ JAKO U OSTATNÍCH OVLADAČŮ V TÉŽE ŘADĚ, ne pilulka.
      Pravidlo webu zní (viz --r-ovladani výš): co se ovládá, má
      --r-ovladani; pilulka zůstává ODZNAKU (zapínatelnému filtru)
@@ -10214,9 +10272,15 @@ body > footer{flex:none;}
    s přelivem a stínem, vedle pěti tichých filtrů. Majitel: „tohle se
    nedá pozerat, srovnej to podle nějakého velkého webu."
    Zůstává tedy táž tichá výplň, jakou mají filtry (viz .mf-btn). */
-.ms-vysledky .mc-nastroj, .ms-vysledky .mc-prep:not(.on), .ms-vysledky > .cdd > .cdd-btn{background-color:var(--plocha-jemna); background-image:none; box-shadow:none; border:1px solid var(--line-ui);}
+.ms-vysledky .mc-nastroj, .ms-vysledky .mc-prep:not(.on), .ms-vysledky > .cdd > .cdd-btn{background-color:var(--plocha-naradi); background-image:none; box-shadow:none; border:1px solid var(--obrys-naradi);}
 /* Ikona nese značku, plocha ne — jako u ostatních kláves v sestavě. */
-.mc-rychly .mcn-ic{color:var(--znacka-svetla);}
+/* A NESE JI KAŽDÁ STEJNOU. Změřeno 23. 12. na 390 px: pět ovladačů
+   v jedné sestavě mělo ikony ve třech barvách — „Řazení" a „Procházet
+   po jednom" rgb(36,112,82), „Stáhnout výběr" a „Dražby po termínu"
+   rgb(23,90,64) a „Uložené" černou rgb(16,21,19), protože na ni žádné
+   pravidlo nedosáhlo a zdědila barvu písma. Jedna sestava, jedna barva. */
+.ms-vysledky .mc-nastroj svg, .ms-vysledky .mc-prep:not(.on) svg,
+.ms-vysledky > .cdd > .cdd-btn svg, .mc-rychly .mcn-ic{color:var(--znacka-svetla);}
 
 /* NA ŠIROKÉM DISPLEJI JE VÝPIS V ÚZKÉM SLOUPCI VEDLE MAPY A LIŠTA NAD
    NÍM MU NESMÍ SEBRAT MÍSTO. Naměřeno na 1280×900: nad výpisem stálo

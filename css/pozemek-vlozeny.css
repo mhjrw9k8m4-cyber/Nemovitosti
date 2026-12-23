@@ -78,6 +78,10 @@
        Odečítačům to nevadí: alt se čte dál, barva písma na to nemá vliv. */
     .pz-shot{flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:center; scroll-snap-stop:always; display:block; user-select:none; color:transparent;}
     .pz-media .opp-count{position:absolute; right:13px; bottom:13px; left:auto; z-index:3; display:inline-flex;}
+    /* Šipky a tečky galerie leží v css/styles.css, ne tady: kreslí je
+       až js/pozemek.js po vykreslení, takže do vloženého stylu — ten je
+       pro první vykreslení — nepatří. (Vložený styl má navíc strop
+       240 pravidel, který hlídá scripts/test-vlozeny-styl.mjs.) */
     /* SNÍMEK OD KRAJE KE KRAJI, jako na telefonu u Rightmove, Zillow
        i Idealisty: v rámečku s odsazením vypadá jako ilustrace
        v článku. Záporný okraj musí být PŘESNĚ odsazení .pz-wrap —
