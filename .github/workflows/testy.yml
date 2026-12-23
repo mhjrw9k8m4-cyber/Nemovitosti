@@ -766,6 +766,10 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-okres-poloha.mjs
 
+      - name: Adresa na mapě (stojí nabídka tam, kde má?)
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-adresa-na-mape.mjs
+
       - name: Vlastní stránka pro každý pozemek
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-stranky-pozemku.mjs

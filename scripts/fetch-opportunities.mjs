@@ -689,21 +689,36 @@ async function geocodeName(place, okres) {
   const odp = await geoDotaz(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=cz&q=${q}`, { headers: GEO_UA });
   geoPoDotazu(odp.odpovedel, place);
   if (Array.isArray(odp.data)) {
-    for (const v of odp.data) {
-      const la = +parseFloat(v.lat).toFixed(5), ln = +parseFloat(v.lon).toFixed(5);
-      if (!isFinite(la) || !isFinite(ln)) continue;
-      /* DVĚ PODMÍNKY, NE JEDNA. polohaSediSOkresem měří jen
-             VZDÁLENOST od středu okresu (55 km), takže bod za hranicí
-             republiky jí projde — a taky projel: naměřeno 8. 11. 2026
-             u „Loučné pod Klínovcem" (obec leží přímo na hranici),
-             geokodér vrátil 50.4223,12.97674, což není v žádném českém
-             okrese, a na webu o českých nemovitostech visela nabídka
-             v Německu. Hranice okresů tu rozhodují TOUŽ funkcí, jakou
-             se ptá geocodeObec i zkouška scripts/test-data.mjs. */
-      if (maHranice() && !okresPodleHranice(la, ln)) continue;
-      if (!polohaSediSOkresem(la, ln, okres)) continue;
-      coord = [la, ln];
-      break;
+    /* NEJDŘÍV ODPOVĚĎ UVNITŘ OKRESU, TEPRVE POTOM TA „BLÍZKO".
+       polohaSediSOkresem dovolí 10 km za hranicí schválně — vesnice
+       na hranici tam opravdu leží a hrubé polygony ji nekopírují
+       přesně. Jenže geokodér vrací víc odpovědí a bral se PRVNÍ, která
+       do té meze spadla: „Chodská, Praha" tak skončila 9,2 km za
+       Prahou ve Středočeském kraji, protože stejnojmenná ulice je
+       i tam. Odpovědi se proto projdou dvakrát — nejdřív se hledá ta,
+       která leží v okrese doopravdy, a až když žádná není, platí
+       desetikilometrová shovívavost pro obce na hranici. */
+    const radu = [(x) => kmVenZOkresu(x[0], x[1], okres) === 0,
+      () => true];
+    for (const sito of radu) {
+      for (const v of odp.data) {
+        const la = +parseFloat(v.lat).toFixed(5), ln = +parseFloat(v.lon).toFixed(5);
+        if (!isFinite(la) || !isFinite(ln)) continue;
+        /* DVĚ PODMÍNKY, NE JEDNA. polohaSediSOkresem měří vzdálenost
+           od okresu, takže bod za hranicí republiky jí projde — a taky
+           projel: naměřeno 8. 11. 2026 u „Loučné pod Klínovcem" (obec
+           leží přímo na hranici), geokodér vrátil 50.4223,12.97674, což
+           není v žádném českém okrese, a na webu o českých
+           nemovitostech visela nabídka v Německu. Hranice okresů tu
+           rozhodují TOUŽ funkcí, jakou se ptá geocodeObec i zkouška
+           scripts/test-data.mjs. */
+        if (maHranice() && !okresPodleHranice(la, ln)) continue;
+        if (!polohaSediSOkresem(la, ln, okres)) continue;
+        if (!sito([la, ln])) continue;
+        coord = [la, ln];
+        break;
+      }
+      if (coord) break;
     }
   }
   if (geoZapis(GEO_CACHE, key, coord, odp.odpovedel)) geoCacheDirty = true;
@@ -5749,9 +5764,27 @@ async function fetchNabidkyStatu() {
   const zdrojZastupne = zahodZastupneGps(fresh);
   if (zdrojZastupne) console.log(`Zahozeny zástupné souřadnice od zdroje (jeden bod pro víc obcí): ${zdrojZastupne}.`);
 
-  let refined = 0, zamitnuto = 0;
+  /* BOD NA ULICI SE TADY NESMÍ PŘEPSAT STŘEDEM OBCE.
+     Tenhle průchod dohledává polohu podle názvu OBCE a výsledek
+     zapisuje do o.lat/o.lng — jenže u nabídek z Bezrealitek už bod
+     na ulici nastavil krok 1b výš (pz:'u'). Přepsal ho tedy středem
+     obce s rozptylem, ačkoli štítek „bod na uvedené ulici" zůstal.
+     Změřeno 23. 12. na ostrých datech: z 1 040 nabídek s pz:'u'
+     leželo na své ulici (do 250 m) jen 19, zbylých 1 021 bylo jinde,
+     nejhorší o 27 km — pražské byty z Vinohrad až v Horních
+     Počernicích. Majitel to nahlásil slovy „adresy nesedí".
+     Taková nabídka se proto přeskočí; aby se dvě nabídky z též ulice
+     nesesypaly na jeden bod (klíč uložených nese souřadnice), dostane
+     malý rozptyl kolem TOHO bodu — 0,0012°, tedy do 70 m, což je
+     řád délky úseku ulice, ne kilometry. */
+  let refined = 0, zamitnuto = 0, naUliciPonechano = 0;
   for (const o of fresh) {
     if (o._gps) continue;
+    if (o.pz === 'u' && typeof o.lat === 'number' && typeof o.lng === 'number') {
+      const ju = jitterVCesku(o.lat, o.lng, (o.url || '') + '|ulice', 0.0012);
+      o.lat = ju.lat; o.lng = ju.lng; naUliciPonechano++;
+      continue;
+    }
     let nm = await geocodeName(o.place, o.okres);
     /* Pojistka i na cestě z mezipaměti: ta si pamatuje i výsledky uložené
        dřív, než se okres začal ověřovat. Špatný bod se nesmí vrátit zpátky
@@ -5878,7 +5911,8 @@ async function fetchNabidkyStatu() {
   fresh.forEach((o) => { delete o._gps; delete o._key; delete o._popis; delete o._obecZmenena; });
   if (geoCacheDirty) writeFileSync(GEOCACHE, JSON.stringify(GEO_CACHE, null, 0) + '\n', 'utf8');
   console.log(`Zpřesněno podle názvu KÚ: ${refined}/${fresh.length}.` +
-    (zamitnuto ? ` Zamítnuto jako jiná obec téhož jména: ${zamitnuto} (zůstávají na středu okresu).` : ''));
+    (naUliciPonechano ? ` Ponecháno na ulici: ${naUliciPonechano}.` : '')
+    + (zamitnuto ? ` Zamítnuto jako jiná obec téhož jména: ${zamitnuto} (zůstávají na středu okresu).` : ''));
 
   // Kdy se pozemek objevil poprvé. Data to dosud nenesla, takže se nedalo
   // říct „přibylo dnes" — šlo jen spočítat, co uživatel ještě neviděl, a to

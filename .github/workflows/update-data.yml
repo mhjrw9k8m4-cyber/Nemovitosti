@@ -110,6 +110,14 @@ jobs:
       - name: Archiv nabídek (co zmizelo a co zlevnilo)
         run: node scripts/archiv.mjs
 
+      # Pojistka na polohu: nabídka, která uvádí ulici, má stát na té
+      # ulici, ne ve středu obce. Ulice leží v data/geocode-cache.json,
+      # takže tenhle krok nikam neposlá ani jeden dotaz a trvá vteřinu.
+      # Běží i tak: přepisovat bod na ulici středem obce už se jednou
+      # stalo (1 021 nabídek, nejhorší o 27 km) a stálo to důvěru.
+      - name: Posadit nabídky s adresou na jejich ulici
+        run: node scripts/poloha-adresy.mjs --zapsat
+
       # Nejen přegenerovat stránky, ale spravit všechno odvozené: stránky
       # krajů a okresů, čísla v úvodu, dražby, rozcestník, sitemap, razítka
       # ?v= u skriptů i sloučené SQL. Robot tím strom čtyřikrát denně srovná
