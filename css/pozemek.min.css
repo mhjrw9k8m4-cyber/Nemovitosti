@@ -621,7 +621,7 @@ body:has(.clanek) .add-hero>.add-wrap>*{grid-column:2;min-width:0}
 }
 h1 em{font-style:normal;font-weight:700}
 h1 em::after{content:none;animation:none}
-body{display:flex;flex-direction:column;min-height:calc(100vh - var(--vyska-hlavicky,85px))}
+body{display:flex;flex-direction:column;min-height:calc(100vh - var(--vyska-hlavicky,85px));min-height:calc(100dvh - var(--vyska-hlavicky,85px))}
 body>main{flex:1 0 auto}
 body>footer{flex:none}
 .tv-ctverec{clip-path:polygon(6% 6%,94% 6%,94% 94%,6% 94%)}

@@ -2853,7 +2853,7 @@ h1 em{ color:var(--znacka-svetla);
    O obrysu tu stálo měření kontrastu (0,7 dává 4,10 proti meze 3:1);
    neruší se proto, že by měření bylo špatně, ale proto, že obrys
    zmizel všem ovladačům v téhle řadě a odlišuje je výplň. */
-.map-near-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:8px; padding:12px 12px; border-radius:var(--r-ovladani); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--znacka-svetla); background:var(--plocha-jemna);
+.map-near-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:8px; padding:12px 12px; border-radius:var(--r-ovladani); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--znacka-svetla); background:var(--plocha-naradi);
   border:1.5px solid var(--obrys-tlacitka); transition:var(--prechod);}
 /* Čekání na polohu musí být vidět na tlačítku, ne jen v hlášce, která po
    dvou vteřinách zmizí. Deset sekund ticha po klepnutí se čte jako „nejde to". */
@@ -4430,9 +4430,24 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Bez dat se NEHÁDÁ: prázdná tečka s obrysem neslibuje nic. */
 .pk-cen-nic{--cen:transparent;}
 .pk-cen-nic.pk-cenovka::before, .lg-cen.pk-cen-nic{border:1.5px solid var(--line-strong);}
-/* Výhodná cena smí být vidět o chlup víc: je to to, proč se člověk na
-   mapu dívá. Ne barvou přes celý štítek — jen pevnější linkou. */
-.pk-cenovka.pk-cen-ok{border-color:var(--c-ok-ink);}
+/* VÝHODNÁ CENA JE NA MAPĚ VIDĚT NA PRVNÍ POHLED (23. 12. 2026).
+   Dosud ji nesla jen pevnější linka a osmipixelová tečka — na mapě
+   s patnácti bílými pilulkami nad sebou se to nepozná ani zblízka.
+   Majitel poslal jako příklad mapu, kde je každá cena barevná placka,
+   a k tomu: „předělej tu naši mapu, ať se podobá tomuto." Celou mapu
+   obarvit nejde (to by byla duha a ztratila by se v ní právě ta jedna
+   věc, kvůli které se člověk dívá), ale TO, CO HLEDÁ, barvu dostane:
+   výhodná cena je plná zelená pilulka s bílým písmem — tedy přesně
+   týž odznak, jaký nese „Výhodná cena" na kartě nabídky a v detailu.
+   Ostatní stupně zůstávají bílé s barevnou tečkou, takže zelená mezi
+   nimi svítí. Ocásek i tečka jdou s tím: na plné ploše by bílý puntík
+   vypadal jako dírka a bílý ocásek jako useknutý roh. */
+.pk-cenovka.pk-cen-ok{border-color:var(--plocha-znacka); color:var(--text-ondeep);
+  background:var(--plocha-znacka);}
+.pk-cenovka.pk-cen-ok::before{display:none;}
+.pk-cenovka.pk-cen-ok::after{background:var(--plocha-znacka);
+  border-right-color:var(--plocha-znacka); border-bottom-color:var(--plocha-znacka);
+  border-left-color:var(--plocha-znacka); border-top-color:var(--plocha-znacka);}
 .pk-cenovka-obal:hover .pk-cenovka,
 .pk-cenovka-obal:focus-visible .pk-cenovka{box-shadow:var(--e2); border-color:var(--znacka-svetla); z-index:2;}
 
@@ -10048,7 +10063,15 @@ h1 em::after{content:none; animation:none;}
    je horší než chyba, kterou to má spravit. Rozhodne měření přímo na
    zařízení: js/mereni-hlavicky.js, spustí se adresou index.html?mereni=1.
    Ukáže mimo jiné právě to, že hlavička je položkou flexu. */
-body{display:flex; flex-direction:column; min-height:calc(100vh - var(--vyska-hlavicky, 85px));}
+/* 100dvh VEDLE 100vh (23. 12. 2026). Na telefonu je vh počítaná
+   s plnou výškou okna, tedy VČETNĚ adresního řádku, který se při
+   rolování schová — stránka s málo obsahem proto byla o jeho výšku
+   kratší, než kam dohlédne oko, a pod patičkou zbýval pruh holého
+   pozadí. Majitel: „spousta částí webu působí prázdná jako zeď."
+   dvh měří, co je opravdu vidět; starší prohlížeče, které ho neznají,
+   si nechají řádek nad ním. */
+body{display:flex; flex-direction:column; min-height:calc(100vh - var(--vyska-hlavicky, 85px));
+  min-height:calc(100dvh - var(--vyska-hlavicky, 85px));}
 body > main{flex:1 0 auto;}
 body > footer{flex:none;}
 

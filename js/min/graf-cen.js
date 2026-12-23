@@ -55,7 +55,7 @@
     return 'Na cenu ' + kde + ' je to málo — berte to jako hrubé vodítko. ';
   }
 
-  function kresli(el, H, vyber, kde, strucne) {
+  function kresli(el, H, vyber, kde, strucne, navic) {
     var dny = H.dny, r = vyber.r;
     var body = [];
     for (var i = 0; i < dny.length; i++) {
@@ -67,7 +67,7 @@
     var odsad = st ? (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0) : 0;
     var W = Math.max(280, Math.round((el.clientWidth || 900) - odsad));
 
-    var Hh = W < 560 ? (strucne ? 104 : 150) : (strucne ? 128 : 190);
+    var Hh = (W < 560 ? (strucne ? 104 : 150) : (strucne ? 128 : 190)) + (navic || 0);
 
     var L = W < 560 ? 56 : 68, P = 14, D = 28;
     var min = Infinity, max = -Infinity;
@@ -197,6 +197,26 @@
     plochaEl.addEventListener('touchstart', function (e) { zBodu(e); }, { passive: true });
     plochaEl.addEventListener('touchmove', function (e) { zBodu(e); }, { passive: true });
     plochaEl.addEventListener('touchend', schovej);
+
+    if (!navic) {
+
+      var sekceT = el.closest ? el.closest('.pz-vyvoj') : null;
+      if (sekceT) { sekceT.classList.add('ma-graf'); sekceT.classList.remove('ceka'); }
+      var stT = root.getComputedStyle ? root.getComputedStyle(el) : st;
+      var vnitrek = el.clientHeight
+        - (stT ? (parseFloat(stT.paddingTop) || 0) + (parseFloat(stT.paddingBottom) || 0) : 0);
+      var figEl = el.querySelector('figure.gc');
+      var zbyva = Math.round(vnitrek - (figEl ? figEl.offsetHeight : 0));
+      if (zbyva >= 12) {
+        var krok = Math.min(zbyva, 200);
+        var hotovo = kresli(el, H, vyber, kde, strucne, krok);
+
+        var fig2 = el.querySelector('figure.gc');
+        var prelezlo = fig2 ? Math.round(fig2.offsetHeight - vnitrek) : 0;
+        if (prelezlo > 2 && krok > prelezlo) hotovo = kresli(el, H, vyber, kde, strucne, krok - prelezlo);
+        return hotovo;
+      }
+    }
     return true;
   }
 

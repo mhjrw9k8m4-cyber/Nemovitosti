@@ -33,7 +33,7 @@
   function slova(d) { return SLOVNIK[katKlic(d)] || SLOVNIK.pozemek; }
 
   function stavbaBudovy(k, d) {
-    var plocha = (maVymeru(d) ? '<b>' + m2(d.area) + ' m²</b> podlahové plochy. ' : '');
+    var plocha = (maVymeru(d) ? '<b>' + m2(d.area) + '\u00a0m²</b> podlahové plochy. ' : '');
     switch (k) {
       case 'byt':
         return { klic: 'Co je to za byt', lvl: 'mid', txt: plocha
@@ -84,12 +84,12 @@
     var a = d.area;
     if (k === 'byt') {
       if (a < 30) {
-        return { lvl: 'mid', txt: '<b>' + m2(a) + ' m²</b> je garsoniéra. Dá se v ní bydlet samostatně, '
+        return { lvl: 'mid', txt: '<b>' + m2(a) + '\u00a0m²</b> je garsoniéra. Dá se v ní bydlet samostatně, '
           + 'ale počítejte s tím, že na takhle malý byt <b>některé banky nedají hypotéku</b> (často '
           + 'chtějí aspoň 20–25 m²) a že se hůř prodává rodinám. Na pronájem je naopak nejžádanější.' };
       }
       if (a >= 100) {
-        return { lvl: 'mid', txt: '<b>' + m2(a) + ' m²</b> je velký byt. Zjistěte si, kolik dělají '
+        return { lvl: 'mid', txt: '<b>' + m2(a) + '\u00a0m²</b> je velký byt. Zjistěte si, kolik dělají '
           + '<b>měsíční zálohy a příspěvek do fondu oprav</b> — počítají se z podlahové plochy, '
           + 'takže u takového bytu jdou do tisíců měsíčně, a k ceně se připočítávají napořád.' };
       }
@@ -97,19 +97,19 @@
     }
     if (k === 'dum' || k === 'chata' || k === 'farma') {
       if (a >= 200) {
-        return { lvl: 'mid', txt: '<b>' + m2(a) + ' m²</b> je hodně domu. Vytápění a údržba se počítají '
+        return { lvl: 'mid', txt: '<b>' + m2(a) + '\u00a0m²</b> je hodně domu. Vytápění a údržba se počítají '
           + 'z plochy, ne z ceny — zeptejte se rovnou na <b>roční náklady na topení</b> a na to, '
           + 'kdy se naposledy měnila střecha, okna a rozvody.' };
       }
       if (a < 60) {
-        return { lvl: 'mid', txt: '<b>' + m2(a) + ' m²</b> je malá stavba. U takové plochy bývá otázka, '
+        return { lvl: 'mid', txt: '<b>' + m2(a) + '\u00a0m²</b> je malá stavba. U takové plochy bývá otázka, '
           + 'jestli jde o <b>objekt k bydlení, nebo k rekreaci</b> — zápis v katastru rozhoduje o tom, '
           + 'co se s ní smí dělat a jestli na ni dostanete hypotéku.' };
       }
       return null;
     }
     if (k === 'garaz') {
-      return { lvl: 'mid', txt: '<b>' + m2(a) + ' m²</b> plochy. U garáže si změřte, co se do ní '
+      return { lvl: 'mid', txt: '<b>' + m2(a) + '\u00a0m²</b> plochy. U garáže si změřte, co se do ní '
         + 'vejde: <b>šířka vrat</b> a délka stání rozhodují víc než metry čtvereční — dnešní auta '
         + 'se do starých řadových garáží často nevejdou.' };
     }

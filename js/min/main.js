@@ -3030,9 +3030,10 @@
     DATA.forEach(function (d) {
       if (!isFinite(d.lat) || !isFinite(d.lng)) return;
       if (!visibleBezOkoli(d)) return;
+
       vrstvaTecek.addLayer(L.circleMarker([d.lat, d.lng], {
-        radius: 2.6, weight: 0, fillColor: TYPE[d.type] ? TYPE[d.type].color : '#4361B8',
-        fillOpacity: 0.55, interactive: false
+        radius: 2.2, weight: 0, fillColor: '#2F6B4F',
+        fillOpacity: 0.4, interactive: false
       }));
     });
 
@@ -5357,9 +5358,10 @@
     var k = krajOf(target);
     if (k) selectKraj(k, true);
     highlightShape(target);
+
     function frame() {
       map.invalidateSize();
-      map.setView([target.lat, target.lng], 17, { animate: false });
+      map.setView([target.lat, target.lng], 15, { animate: false });
     }
     frame();
     updateMapView();

@@ -98,7 +98,7 @@
      změřený rozpočet 4,4 obrazovky telefonu a zbývalo do něj 170 px.
      Místo odstavce zůstane věta, co čára je, věta o ose (bez ní se
      křivka čte špatně) a odkaz na podrobnosti. */
-  function kresli(el, H, vyber, kde, strucne) {
+  function kresli(el, H, vyber, kde, strucne, navic) {
     var dny = H.dny, r = vyber.r;
     var body = [];
     for (var i = 0; i < dny.length; i++) {
@@ -129,7 +129,7 @@
        vejde se pod cenu, kam ji předloha dává, místo aby odsunula
        mapu i rádce o půl obrazovky. Na stránce okresu, kde je graf
        hlavní obsah, zůstává velký. */
-    var Hh = W < 560 ? (strucne ? 104 : 150) : (strucne ? 128 : 190);
+    var Hh = (W < 560 ? (strucne ? 104 : 150) : (strucne ? 128 : 190)) + (navic || 0);
     /* OSY MAJÍ ČÍSLA, NE JEN POZNÁMKU POD GRAFEM — podle předlohy ze
        Sreality („Cenový přehled"), kterou poslal majitel 28. 10.:
        vlevo horní a dolní mez osy, dole data. Dosud se rozpětí osy
@@ -353,6 +353,51 @@
     plochaEl.addEventListener('touchstart', function (e) { zBodu(e); }, { passive: true });
     plochaEl.addEventListener('touchmove', function (e) { zBodu(e); }, { passive: true });
     plochaEl.addEventListener('touchend', schovej);
+
+    /* KRESBA SE DOTÁHNE DO REZERVY (23. 12. 2026).
+       Karta na stránce nabídky má ve stylopisu rezervovanou výšku, aby
+       obsah pod ní po dokreslení neposkočil (min-height, viz
+       css/styles.css §311). Kresba je ale nižší než rezerva — naměřeno
+       39 px při 1 280, 50 při 480, 31 při 390 a 84 při 320 — a ten
+       rozdíl zůstával na kartě jako prázdné místo. Majitel na to:
+       „spousta částí webu působí prázdná jako zeď."
+       Nic se neodsouvá: karta má tutéž výšku, jakou měla, jen z díry
+       je graf. Měří se až po vykreslení (dřív se výška obsahu zjistit
+       nedá) a kreslí se znovu jen jednou — druhý průchod už přichází
+       s `navic` a sám se nespouští. Na stránce okresu, kde karta žádnou
+       rezervu nemá, zbývá nula a druhý průchod nenastane.
+       Strop 200 px je pojistka: kdyby někdo rezervu nafoukl, graf se
+       nemá roztáhnout přes celou obrazovku. */
+    if (!navic) {
+      /* NEJDŘÍV ZNAČKA „NAKRESLENO", AŽ POTOM MĚŘENÍ. Karta dostává
+         odsazení 16 px teprve se třídou .ma-graf (css/styles.css
+         §311) — a tu nasazuje volající až po návratu. Kdo měří dřív,
+         počítá s odsazením 0 a dotáhne kresbu o těch 32 px víc, takže
+         karta rezervu přeroste a obsah pod ní po dokreslení poskočí:
+         přesně to, čemu má rezerva bránit. Třída je idempotentní,
+         volající si ji nasadí znovu. */
+      var sekceT = el.closest ? el.closest('.pz-vyvoj') : null;
+      if (sekceT) { sekceT.classList.add('ma-graf'); sekceT.classList.remove('ceka'); }
+      var stT = root.getComputedStyle ? root.getComputedStyle(el) : st;
+      var vnitrek = el.clientHeight
+        - (stT ? (parseFloat(stT.paddingTop) || 0) + (parseFloat(stT.paddingBottom) || 0) : 0);
+      var figEl = el.querySelector('figure.gc');
+      var zbyva = Math.round(vnitrek - (figEl ? figEl.offsetHeight : 0));
+      if (zbyva >= 12) {
+        var krok = Math.min(zbyva, 200);
+        var hotovo = kresli(el, H, vyber, kde, strucne, krok);
+        /* A ZKONTROLOVAT, ŽE SE DO REZERVY VEŠLA. Přidaných N jednotek
+           viewBoxu není N vykreslených pixelů: SVG se škáluje na šířku
+           plochy, takže se přepočítávají poměrem. Místo počítání poměru
+           se změří, o kolik kresba přerostla, a o tolik se přidání
+           zkrátí — po druhém průchodu to sedí na jednotky pixelů a víc
+           průchodů nenastane (`navic` je pak vždy vyplněné). */
+        var fig2 = el.querySelector('figure.gc');
+        var prelezlo = fig2 ? Math.round(fig2.offsetHeight - vnitrek) : 0;
+        if (prelezlo > 2 && krok > prelezlo) hotovo = kresli(el, H, vyber, kde, strucne, krok - prelezlo);
+        return hotovo;
+      }
+    }
     return true;
   }
 

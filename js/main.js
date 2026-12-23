@@ -5262,9 +5262,19 @@
     DATA.forEach(function (d) {
       if (!isFinite(d.lat) || !isFinite(d.lng)) return;
       if (!visibleBezOkoli(d)) return;   // ať tečky sedí s počtem pod mapou
+      /* VE VÝBĚRU MÍSTA JE TEČKA HUSTOTA, NE DRUH (23. 12. 2026).
+         Tečky se tu barvily podle druhu nabídky jako na hlavní mapě —
+         jenže tady se nevybírá nabídka, tady se ukazuje prstem, kde
+         člověk bydlí. Tři tisíce modrých, oranžových a vínových puntíků
+         přes sebe z toho udělaly bodový graf; majitel: „mapa s mé okolí
+         působí neprofesionálně." Jedna tlumená barva značky říká přesně
+         to, co tahle mapa má říct — kde toho je hodně a kde málo — a
+         nechá vyniknout to jediné, co je tu barevné: špendlík a kruh
+         okruhu. Druh se barví na hlavní mapě, kde se podle něj vybírá
+         a kde k tomu je legenda. */
       vrstvaTecek.addLayer(L.circleMarker([d.lat, d.lng], {
-        radius: 2.6, weight: 0, fillColor: TYPE[d.type] ? TYPE[d.type].color : '#4361B8',
-        fillOpacity: 0.55, interactive: false
+        radius: 2.2, weight: 0, fillColor: '#2F6B4F',
+        fillOpacity: 0.4, interactive: false
       }));
     });
 
@@ -9250,9 +9260,19 @@
     var k = krajOf(target);
     if (k) selectKraj(k, true);
     highlightShape(target);                 // špendlík na místě pozemku
+    /* PŘIBLÍŽENÍ, VE KTERÉM JE JEŠTĚ POZNAT, KDE TO JE (23. 12. 2026).
+       Stálo tu 17, tedy pohled na jednu ulici: nabídka uprostřed a kolem
+       ní prázdná mapa bez jediné jiné ceny. Majitel: „přecházení na mapu
+       z různých sekcí mě hodí do mapy, je to nepřehledné, hodně
+       přiblížené." Na 15 je vidět čtvrť nebo celá vesnice — tedy sousední
+       nabídky, ze kterých se teprve pozná, jestli je ta cena dobrá, a
+       cenovky okolo (ty se kreslí od 14. stupně výš). Vyznačená parcela
+       je na 15 pořád dobře vidět: ohraničení kreslí highlightShape a
+       špendlík drží barvu i tvar. Kdo chce blíž, přiblíží si — zpátky
+       na přehled se dostává hůř. */
     function frame() {
       map.invalidateSize();
-      map.setView([target.lat, target.lng], 17, { animate: false });
+      map.setView([target.lat, target.lng], 15, { animate: false });
     }
     frame();
     updateMapView();

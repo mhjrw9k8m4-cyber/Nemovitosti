@@ -1098,7 +1098,7 @@ h1 em::after{content:none;animation:none}
 .add-hero.app-hero h1{color:var(--pas-text)}
 .add-hero.app-hero .sub{color:var(--pas-text-mute)}
 .add-hero.app-hero .sub b{color:var(--pas-text)}
-body{display:flex;flex-direction:column;min-height:calc(100vh - var(--vyska-hlavicky,85px))}
+body{display:flex;flex-direction:column;min-height:calc(100vh - var(--vyska-hlavicky,85px));min-height:calc(100dvh - var(--vyska-hlavicky,85px))}
 body>main{flex:1 0 auto}
 body>footer{flex:none}
 .tv-ctverec{clip-path:polygon(6% 6%,94% 6%,94% 94%,6% 94%)}
