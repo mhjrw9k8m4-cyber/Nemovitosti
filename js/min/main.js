@@ -4801,6 +4801,9 @@
           : '<span class="m">výměra neuvedena</span>') +
 
         (function () {
+
+          var vzdalenostDavaSmysl = (sortMode === 'near') || okoliAktivni();
+          if (!vzdalenostDavaSmysl) return '';
           var od = userPos || mojeMisto;
           if (!od) return '';
           var km = kmOd(od, d);

@@ -190,7 +190,14 @@
      Co se z téhle plochy vystěhovalo: vstupní pole, duchové tlačítko,
      záložka účtu a plocha mapy — ty jsou ovladač nebo zapuštěná plocha
      a mají --plocha-zapustena, jako zbytek svého druhu (viz §216). */
-  --plocha-tlumena:#F7F8F8;
+  /* JEDNA RODINA, NE PĚT SKORO STEJNÝCH BÍLÝCH (23. 12. 2026).
+     Tahle plocha byla jediná NEUTRÁLNÍ šedá (#F7F8F8) mezi samými
+     dozelena laděnými (#F8FAF9 nářadí, #F2F4F3 pozadí, #EDEFEE
+     zapuštěná). Vedle sebe to nevypadá jako dvě plochy, ale jako
+     jedna plocha s vadou tisku — majitel: „vidíš, kolik je tam druhů
+     bílé, musí to do sebe zapadat na celé stránce." Je to táž barva
+     jako nářadí, tak se to říká odkazem, ne druhým hexem. */
+  --plocha-tlumena:var(--plocha-naradi);
   /* Tmavý pás. Web byl celý světlý, takže neměl rytmus — jedna dlouhá
      plocha bez nádechu. Tmavá sekce je to, čím velké weby dělají předěl. */
   --plocha-tmava:#12241A;
@@ -308,11 +315,8 @@
      SMĚR 135° je týž jako v kresbě — světlo přichází zleva shora,
      odkud na webu svítí i hrany desek a stíny padají doprava dolů. */
   --preliv-znacka:linear-gradient(135deg, var(--znacka-svetla) 0%, var(--plocha-znacka) 55%, var(--znacka-hluboka) 100%);
-  /* Hloubka tmavého pásu přes celou šířku: týž rod barev jako značka,
-     jen obráceným směrem (hloubka dole). Vlastní token proto, že
-     --preliv-znacka je psaný na předmět velikosti tlačítka a na ploše
-     1 440 px by jeho 135° diagonála byla vidět jako šikmá šmouha. */
-  --preliv-pas-tmavy:linear-gradient(to top, var(--znacka-hluboka) 0%, var(--plocha-tmava) 62%, var(--plocha-tmava-2) 100%);
+  /* (Token --preliv-pas-tmavy tu byl do 23. 12. Nesl hloubku tmavého
+     pásu „Proč Parcelka"; pás je pryč a nic jiného ho nepoužívalo.) */
 
   
   /* ZNAČKA NA TMAVÉ DESCE. --znacka-svetla je psaná pro bílý podklad a na
@@ -603,7 +607,10 @@
   --plocha-tmava-rgb:18,36,26;
   --accent-warm-bright-rgb:224,184,120;
   --text-ondeep-mute-rgb:201,210,203;
-  --surface-2:#EEF6F1;
+  /* Bledá zeleň pro zvednuté a najeté plochy. Byla to #EEF6F1, tedy
+     o chlup jiná než pás (#EDF3EF) — rozdíl, který nikdo nepozná a
+     každý vidí, když leží vedle sebe. Jedna barva, jedno jméno. */
+  --surface-2:var(--pas-plocha);
   /* JEMNÁ PLOCHA. Třináct míst na webu mělo rgba(228,240,231, 0.04–0.12),
      což je #E4F0E7 — téměř bílá barva z odstraněného tmavého režimu.
      Na světlé kartě z ní není vidět nic: odznaky u nabídek neměly ani
@@ -2600,43 +2607,6 @@ h1 em{ color:var(--znacka-svetla);
    .s-mrizka a pás si ji bere v HTML. Jedna textura, jedno místo.
    Čísla jsou v nadpisovém písmu a ve velikosti nadpisu oddílu: jsou to
    argumenty, ne popisky. */
-/* PŘELIV, NE PLACKA. Napsal jsem pás plnou barvou a hlídač „jedna
-   deska" ho odmítl: každá zelená plocha webu nese světlo značky, a pás
-   je první tmavá plocha přes celou šířku, takže pravidlo platí i na ni.
-   Hlídač měl pravdu dvakrát — zkratka `background:` navíc smetla
-   i mřížku z .s-mrizka, kterou si pás bere v HTML. Proto
-   `background-color` + `background-image`: textura zůstane a plocha má
-   hloubku. Zarážky jdou z tmavé k tmavší odspodu vzhůru, tedy opačně
-   než u tlačítek: tlačítko je předmět, který leží na stránce, a světlo
-   mu padá shora; pás je plocha, do které stránka vchází, a ta má mít
-   hloubku dole. */
-.pas-proc{background-color:var(--plocha-tmava); color:var(--text-ondeep);
-  background-image:var(--preliv-pas-tmavy);
-  padding:calc(var(--oddil-y) * 0.75) 0;}
-.pas-proc .pp-oci{color:var(--text-ondeep-mute); margin:0 0 12px;}
-.pas-proc .pp-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:clamp(32px, 2.8vw, 40px);
-  line-height:1.2; letter-spacing:-0.03em; color:var(--text-ondeep); margin:0;}
-.pas-proc .pp-lead{max-width:var(--m-text); margin:12px 0 0;
-  font-size:16px; line-height:1.6; color:var(--text-ondeep-mute);}
-.pas-proc .pp-mriz{list-style:none; margin:32px 0 0; padding:0;
-  display:grid; gap:28px; grid-template-columns:repeat(3, minmax(0,1fr));}
-.pas-proc .pp-bod{display:block; padding-top:20px;
-  border-top:1px solid rgba(var(--text-ondeep-mute-rgb),0.22);}
-.pas-proc .pp-cislo{display:block; font-family:var(--font-nadpis); font-weight:700;
-  font-size:32px; line-height:1.1; letter-spacing:-0.03em; color:var(--text-ondeep);}
-.pas-proc .pp-titul{display:block; margin-top:4px; font-weight:600; font-size:16px;
-  color:var(--text-ondeep);}
-.pas-proc .pp-text{display:block; margin-top:8px; font-size:16px; line-height:1.6;
-  color:var(--text-ondeep-mute);}
-/* Na telefonu pod sebe; menší pás, ať nepřeroste obrazovku. */
-@media (max-width:860px){
-  .pas-proc .pp-mriz{grid-template-columns:1fr; gap:24px;}
-}
-@media (max-width:560px){
-  .pas-proc{padding:calc(var(--oddil-y) * 0.5) 0;}
-  .pas-proc .pp-nadpis{font-size:28px;}
-  .pas-proc .pp-cislo{font-size:28px;}
-}
 /* Úvody sekcí zarovnané doleva na stejnou osu jako celý web — čitelné, urovnané. */
 /* Rytmus. Mezi sekcemi je 152 px, ale nadpis sekce od svého obsahu dělilo
    40 px — poměr necelé 4 : 1, a to oko ještě čte jako „všechno stejně daleko":
@@ -2689,10 +2659,21 @@ h1 em{ color:var(--znacka-svetla);
    a deska s hledáním v něm seděla natěsno pod lištou. Dole 24 px:
    mezi hlavou a prvním ovladačem výpisu tím vznikne dýchací mezera,
    která tam dosud nebyla. Čísla jsou ze stupnice odstupů. */
+/* DESKA HLEDÁNÍ LEŽÍ NA TÉŽE PLOŠE JAKO VÝPIS (23. 12. 2026).
+   Byla bílá (--plocha-karta) a hned pod ní začínal pás nářadí na
+   pozadí stránky (#F2F4F3) — dvě skoro stejné, ale jiné plochy přes
+   celou šířku, a na každé z nich pilulky jiné barvy: v desce bílé,
+   v pásu --plocha-naradi. Táž věc dvakrát jinak podle toho, v jakém
+   pruhu zrovna leží. Majitel: „vidíš, kolik je tam druhů bílé, musí
+   to do sebe zapadat na celé stránce."
+   Teď je to jedna plocha od hlavičky až k nabídkám a předměty na ní
+   (pole hledání, přepínač, pilulky) jsou to jediné světlé — tedy
+   přesně obráceně, než to bylo. Stín desky odešel s bílou: nemá co
+   zvedat, když je to pozadí, a pás pod hlavičkou uzavírá linka. */
 .map-controls-panel{grid-column:1 / -1; grid-row:1; position:relative;
-  background-color:var(--plocha-karta); color:var(--pas-text);
-  box-shadow:var(--e1);
-  border:0; border-radius:0; padding:20px 16px 24px;}
+  background-color:var(--bg); color:var(--pas-text);
+  border:0; border-bottom:1px solid var(--line); border-radius:0;
+  padding:20px 16px 24px;}
 /* POLE HLEDÁNÍ ZŮSTÁVÁ BÍLÉ. Do pole se píše, a bílá plocha je to
    jediné znamení, které se nedá přečíst špatně — průsvitná výplň na
    desce vypadá jako vypnutý ovladač.
@@ -4499,9 +4480,20 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    k většině nabídek se v seznamu nedalo dostat vůbec.
    Okraj i zaoblení jsou stejné jako u toho tlačítka: ten recept už
    prošel kontrolou okrajů (aspoň 3:1 proti výplni) i předlohou. */
+/* PATKA SE STRANAMI MLUVÍ ŘEČÍ WEBU (23. 12. 2026).
+   Majitel: „toto by chtělo předělat, ať to víc sedí k webu." Seděly
+   tři věci vedle sebe, a každá z jiného webu: dvě obdélníková
+   tlačítka s tenkou šedou linkou, mezi nimi holý text a pod tím
+   zelený odkaz bez plochy. Jinde na webu se takhle nic neovládá —
+   ovladač je tu PILULKA (filtrační čipy, „Seznam / Mapa", záložky
+   účtu). Patka je proto jedna deska jako karta nabídky: bílá plocha,
+   týž poloměr i stín, a v ní dvě pilulky a údaj o straně uprostřed.
+   Odkaz na mapu je její spodní řádek, ne osiřelý text pod ní. */
 .opp-strany{list-style:none; display:flex; align-items:center; justify-content:space-between;
-  gap:8px; padding:12px 4px 2px; flex-wrap:wrap;}
-.ops-btn{min-height:44px; padding:0 16px; border-radius:var(--r-ovladani); cursor:pointer;
+  gap:8px; flex-wrap:wrap; margin-top:16px;
+  padding:12px; background:var(--plocha-karta); border:1px solid var(--line);
+  border-radius:var(--r-plocha); box-shadow:var(--e1);}
+.ops-btn{min-height:44px; padding:0 16px; border-radius:var(--r-pill); cursor:pointer;
   /* OKRAJ OVLÁDACÍHO PRVKU, NE BARVA TEXTU. Stálo tu var(--muted),
      tedy šedozelená určená pro popisky — vedle ostatních tlačítek to
      byl jediný rámeček jiné barvy (změřeno 22. 12.: rgb(88,95,91)
@@ -4513,9 +4505,19 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Vypnuté tlačítko se nesmí tvářit jako klikatelné — ale ani zmizet:
    když je vidět, že „Předchozí" je zašedlé, člověk pozná, že je na
    začátku, místo aby hledal, kam se tlačítko podělo. */
+.ops-btn:active:not(:disabled){transform:translateY(1px);}
 .ops-kde{font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap;}
-.ops-kde b{color:var(--text);}
+.ops-kde b{color:var(--text); font-size:16px;}
 @media (max-width:380px){ .opp-strany{gap:4px;} .ops-btn{padding:0 12px;} }
+/* Odkaz na mapu je spodní řádek téže desky: plná šířka, oddělený
+   linkou, aby bylo poznat, že nepatří k tlačítkům, ale k nabídce
+   „nechte listování a projděte si to na mapě". */
+.opp-strany + .opp-more{list-style:none; margin-top:-1px;
+  padding:12px; text-align:center; font-size:14px; font-weight:600;
+  color:var(--znacka); background:var(--plocha-karta);
+  border:1px solid var(--line); border-top:0;
+  border-radius:0 0 var(--r-plocha) var(--r-plocha);}
+.opp-strany:has(+ .opp-more){border-radius:var(--r-plocha) var(--r-plocha) 0 0;}
 
 /* Okraj musí být proti výplni vidět aspoň 3:1 (hlídá test-okraje) —
    s jemnou linkou vyšlo 1,9:1 a tlačítko na bílé kartě splývalo.
@@ -5910,8 +5912,12 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      přitom nasadily, protože bydlí jinde — v `::before` a v
      `box-shadow` — což mě utvrdilo, že se změna projevila.)
      Píše se tu proto `background-color`, ne `background`. */
+  /* Na telefonu táž plocha jako jinde (23. 12.): deska byla bílá a hned
+     pod ní začínal pás nářadí na pozadí stránky — dvě skoro stejné
+     bílé přes celou šířku. Spodní linka tu zůstává vypnutá; předěl
+     dělá sama změna obsahu, ne čára. */
   .map-controls-panel{order:0; border-right:0; border-bottom:0;
-    background-color:var(--plocha-karta);}
+    background-color:var(--bg);}
   /* A horní linka desky taky pryč: kreslila se na y=105, tedy přesně
      doprostřed toho prázdného pásma pod hlavičkou, a byla třetí
      vlasovou linkou v řadě. Pravidlo o kus výš ji sice ruší, jenže
@@ -6077,8 +6083,11 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      pilulka na webu patří odznakům a kulatým tlačítkům se značkou,
      ovladače mají jedno zaoblení 14 px. Tvar nese `--r-ovladani`
      a stejný i jezdec, aby se kryly přesně. */
+  /* Dráha přepínače nese tutéž plochu jako nářadí v pásu pod ním
+     (23. 12.): dokud byla deska bílá, byl bílý i přepínač a rozdíl
+     nebyl vidět. Na ploše stránky by z bílé byl třetí odstín. */
   .mv-toggle{display:flex; position:relative; flex:1 1 100%; gap:0; margin-top:0;
-    background:var(--plocha-karta);
+    background:var(--plocha-naradi);
     border:0; box-shadow:inset 0 0 0 1px var(--line-ui), var(--e1);
     border-radius:var(--r-ovladani); padding:0; overflow:visible;}
 
@@ -6462,8 +6471,19 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      V šuplíku je tedy obsah od vrchu a nezalamuje se; co se nevejde,
      se roluje (`overflow-y:auto` o dva řádky níž), jak to má každý
      mobilní šuplík. */
-  #nav{position:fixed; top:0; left:0; bottom:0; z-index:91;
-    width:min(88vw, 380px); max-height:none; margin:0; padding:20px 0 28px;
+  /* ŠUPLÍK KONČÍ TAM, KDE KONČÍ JEHO OBSAH (23. 12. 2026).
+     Panel byl přibitý od horní k dolní hraně (top:0; bottom:0), takže
+     pod poslední položkou zbývalo přes 600 px prázdné zapuštěné
+     plochy. Majitel to vyfotil: „spousta částí webu působí prázdná
+     jako zeď." Prázdno se nezaplňuje dalšími odkazy — ty tu dvakrát
+     padly (29. 10. „zbav se těch věcí v menu", 30. 10. „nemáš tam
+     přidávat další věci, jen to menu vykrášlit") — ale tím, že panel
+     je vysoký jako to, co nese. Dole se zaoblí stejně jako vpravo,
+     takže je z toho karta položená přes stránku, ne uříznutý sloupec.
+     Když se obsah nevejde (malá obrazovka na šířku), max-height ho
+     zastaví na výšce okna a panel se roluje jako dřív. */
+  #nav{position:fixed; top:0; left:0; bottom:auto; z-index:91;
+    width:min(88vw, 380px); max-height:100vh; max-height:100dvh; margin:0; padding:20px 0 28px;
     display:flex; flex-direction:column; align-items:stretch; gap:0;
     flex-wrap:nowrap; justify-content:flex-start;
     /* ZAPUŠTĚNÝ PODKLAD, ne bílý. Na bílém se bílé desky řádků ztratí
@@ -6473,8 +6493,9 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
     background:var(--plocha-zapustena); border:0; border-right:1px solid var(--line);
     /* Pravá hrana je zaoblená týmž poloměrem jako desky uvnitř (14 px).
        Ostrý roh dělal z panelu uříznutý sloupec; zaoblení říká, že to
-       je samostatná vrstva ležící na stránce. Vlevo, nahoře a dole se
-       nezaobluje — tam panel končí hranou obrazovky. */
+       je samostatná vrstva ležící na stránce. Vlevo se nezaobluje —
+       tam panel končí hranou obrazovky; dolní roh je od 23. 12. vidět,
+       protože panel končí pod poslední položkou, ne až dole. */
     border-radius:0 var(--r-ovladani) var(--r-ovladani) 0; box-shadow:var(--e3);
     overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
     transform:translateX(-101%); visibility:hidden;
@@ -6934,7 +6955,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
    Přihlášenému proto zůstane jen název stránky a hned pod ním záložky;
    nepřihlášený povídání vidí dál, tomu říká, kam se chystá. */
 html.pk-prihlasen .app-hero .sub{display:none;}
-html.pk-prihlasen .app-hero{padding-bottom:4px;}
+html.pk-prihlasen .app-hero{padding-bottom:12px;}
 
 /* ---------- Osobní stránky: upozornění, zprávy, hlídání, profil ----------
    Nadpis je proti ostatním úvodům sražený: sem člověk nechodí číst, ale
@@ -7132,8 +7153,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    Záložky teď dosedají na tutéž plochu jako nadpis a hlavička končí
    až pod nimi, jednou linkou. Nic se nepřesouvalo — je to pozadí,
    ne jiné rozvržení. */
-.uc-taby{padding:8px 0 16px; background:var(--pas-plocha);
-  border-bottom:1px solid var(--pas-linka); margin-bottom:20px;}
+.uc-taby{padding:0 0 16px; background:var(--pas-plocha);
+  border-bottom:1px solid var(--pas-linka); margin-bottom:24px;}
 .uc-taby .wrap{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;}
 .uc-taby .wrap::-webkit-scrollbar{display:none;}
 /* ZÁLOŽKY ÚČTU MUSÍ VYPADAT JAKO OVLÁDÁNÍ, NE JAKO NADPIS.
@@ -7368,7 +7389,14 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .auth-inp:focus-within .auth-ico{color:var(--znacka-svetla);}
 .auth-eye{position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--muted); padding:8px; display:flex; border-radius:var(--r-sm); line-height:0;}
 .auth-eye:hover{color:var(--text);}
-.auth-eye.on{color:var(--znacka-svetla);}
+/* ZAPNUTÉ OKO JE VIDĚT, NE JEN TUŠIT. Stav nesla jediná věc, barva
+   ikony — a ta sama o sobě neřekne nic, dokud člověk nevidí obě
+   polohy vedle sebe. Odkryté heslo proto drží ikonu v zelené ploše
+   značky, jako každý jiný zapnutý ovladač na webu (pilulky vrstev
+   v mapě, přepínač podkladu), a tvar ikony se mění taky: oko celé
+   = heslo je skryté, oko přeškrtnuté = heslo je vidět. */
+.auth-eye.on{color:var(--znacka); background:var(--plocha-znacka-svetla);}
+.auth-eye:active{transform:translateY(calc(-50% + 1px));}
 .auth-eye svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
 .auth-submit{width:100%; text-align:center; padding:12px; font-size:16px; margin-top:4px;}
 .auth-alt{text-align:center; font-size:14px; color:var(--muted); margin-top:1px;}
@@ -9988,8 +10016,17 @@ h1 em::after{content:none; animation:none;}
    formulář k vyplnění. Dnes to dělí barva desky, takže linka není
    potřeba vůbec.
    ------------------------------------------------------------------ */
+/* JEDEN PÁS, NE DVA ZELENÉ PROUŽKY NAD SEBOU (23. 12. 2026).
+   Nadpis stránky i záložky účtu stály každý ve svém pásu téže zelené
+   (--pas-plocha), a mezi nimi svítilo 24 px pozadí stránky. Na telefonu
+   z toho vyšly dvě zelené desky oddělené světlým řezem — majitel:
+   „opět je tam zelená a pak bílá, vyber jednu barvu nebo to propoj,
+   nemůžeš to oddělit zelenou čarou." Má pravdu: dvě plochy téže barvy
+   vedle sebe nejsou dvě věci, jsou jedna věc s vadou. Hlavička stránky
+   je teď jeden celek — název, cesta zpět a záložky — a končí jedinou
+   linkou dole, tou samou, kterou pod sebou nechává lišta nad výpisem. */
 .add-hero.app-hero{background:var(--pas-plocha); background-image:none;
-  padding:20px 0 28px; margin-bottom:24px;}
+  padding:20px 0 16px; margin-bottom:0;}
 .add-hero.app-hero::before, .add-hero.app-hero::after{content:none;}
 .add-hero.app-hero h1{color:var(--pas-text);}
 .add-hero.app-hero .sub{color:var(--pas-text-mute);}

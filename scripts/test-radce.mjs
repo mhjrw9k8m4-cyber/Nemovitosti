@@ -339,7 +339,22 @@ for (const f of ['../js/main.js', '../js/pozemek.js']) {
      1 658 běžným inzerátům, i těm 1 080 (65 %), kde o pár řádků výš
      stálo „Inzerát zmiňuje příjezdovou cestu". */
   {
-    const bezne = DATA.filter((d) => d.type === 'sale' && !/SPÚ|státní půd/i.test(d.extra || ''));
+    /* JEN TAM, KDE SE PŘÍSTUP ŘEŠÍ. Věta o příjezdu z veřejné cesty
+       patří parcele a stavbě, která na parcele stojí. U bytu a garáže
+       se k jednotce chodí domem — tam by to byla rada o něčem jiném,
+       než co se prodává (viz pristup() v js/radce.js). */
+    const naParcele = (d) => {
+      const k = (globalThis.PKKategorie && globalThis.PKKategorie.klic)
+        ? globalThis.PKKategorie.klic(d.kat || '') : (d.kat || 'pozemek');
+      return k !== 'byt' && k !== 'garaz';
+    };
+    const bezne = DATA.filter((d) => d.type === 'sale' && !/SPÚ|státní půd/i.test(d.extra || '') && naParcele(d));
+    {
+      const jednotky = DATA.filter((d) => d.type === 'sale' && !naParcele(d));
+      const zbytecne = jednotky.filter((d) => /přístup z veřejné cesty/.test(blok(d, 'Na co si dát pozor')));
+      pravda(`u bytů a garáží se o příjezdu z veřejné cesty nemluví (${jednotky.length} nabídek)`,
+        zbytecne.length === 0, 'mluví u: ' + zbytecne.slice(0, 3).map((d) => d.place).join(', '));
+    }
     const sCestou = bezne.filter((d) => (d.site || []).indexOf('cesta') >= 0);
     const bezCesty = bezne.filter((d) => (d.site || []).indexOf('cesta') < 0);
     pravda(`inzerátů, které příjezd samy uvádějí, je dost (${sCestou.length} z ${bezne.length})`,
@@ -387,6 +402,60 @@ console.log('\nRádce u pozemku — rady podle skutečných údajů');
   pravda('a NEtvrdí žádný výnos (kWh, MWh, Kč za rok)',
     !/kwh|mwh|kilowat|megawat|vydělá|výnos [0-9]|ročně [0-9]/i.test(t),
     t.replace(/<[^>]+>/g, ''));
+}
+
+// --- Rady sedí k TYPU NEMOVITOSTI -----------------------------------
+// Rádce se narodil pro pozemky, ale v datech je dnes tisícovka bytů.
+// Majitel poslal snímek bytu 27 m², kde web radil ověřit v územním
+// plánu, „zda se na něm dá stavět", a srovnával cenu s pozemky téhož
+// druhu. U bytu to není nepřesnost, to je nesmysl — a kdo ho přečte,
+// přestane věřit i tomu, co je spočítané správně.
+{
+  // Kategorie se čte z PKKategorie; bez něj by rádce spadl zpátky na
+  // pozemek, takže se načítá i ten modul (a druh, na kterém stojí).
+  new Function(readFileSync(new URL('../js/druh.js', import.meta.url), 'utf8'))();
+  new Function(readFileSync(new URL('../js/kategorie.js', import.meta.url), 'utf8'))();
+
+  const text = (d) => PK_RADCE.rady(d, null).radky.map((x) => x.klic + ' ' + x.txt).join(' ');
+  const otazky = (d) => PK_RADCE.rady(d, null).otazky.join(' ');
+
+  const byt = { kat: 'byt', druh: 'byt', area: 27, price: 2496074, type: 'sale', okres: 'Praha', site: [] };
+  const tb = text(byt);
+  pravda('u bytu se nemluví o stavbě na pozemku',
+    !/Dá se tu stavět|územním plánu|zastavitel/i.test(tb), tb.replace(/<[^>]+>/g, '').slice(0, 200));
+  pravda('u bytu se nemluví o parcelách ani o rozšíření sousedního pozemku',
+    !/parcel|sousedního pozemku|půdního fondu/i.test(tb), tb.replace(/<[^>]+>/g, '').slice(0, 200));
+  pravda('u bytu se radí to, co se u bytu řeší (vlastnictví, SVJ, fond oprav)',
+    /družstevn/i.test(tb) && /SVJ/.test(tb) && /fondu oprav/i.test(tb), tb.replace(/<[^>]+>/g, '').slice(0, 200));
+  pravda('a výměra se bere jako podlahová plocha, ne jako parcela',
+    /garsoniéra/i.test(tb) && /podlahové plochy/i.test(tb), tb.replace(/<[^>]+>/g, '').slice(0, 200));
+  pravda('první otázka u bytu míří na vlastnictví', /vlastnictví/i.test(otazky(byt)), otazky(byt));
+
+  const dum = { kat: 'dum', druh: 'dům', area: 180, price: 7500000, type: 'sale', okres: 'Brno-venkov', site: [] };
+  const td = text(dum);
+  pravda('u domu se řeší pozemek POD domem, ne územní plán',
+    /pozemek pod ní|zahrada a příjezd/i.test(td) && !/Dá se tu stavět/.test(td), td.replace(/<[^>]+>/g, '').slice(0, 200));
+
+  const garaz = { kat: 'garaz', druh: 'garáž', area: 18, price: 350000, type: 'sale', okres: 'Most', site: [] };
+  pravda('u garáže se ptáme, komu patří pozemek pod ní',
+    /pozemek pod garáží/i.test(otazky(garaz)), otazky(garaz));
+
+  // A pozemek zůstal pozemkem: větev pro stavby se nesmí plést do toho,
+  // co web uměl dřív.
+  const orna = { kat: '', druh: 'orná půda', area: 5000, price: 250000, type: 'sale', okres: 'Znojmo', site: [] };
+  pravda('pozemek dál dostává větu o územním plánu a vynětí',
+    /Dá se tu stavět/.test(text(orna)), text(orna).replace(/<[^>]+>/g, '').slice(0, 160));
+
+  // Cenová věta musí srovnávat s tím, co se prodává.
+  const model = {
+    neduveryhodna: () => false,
+    odhad: () => ({ podleVelikosti: true, podOdhadem: 56, zaM2: 92000, vzorek: 231, uroven: 'okres', kde: 'Praha' }),
+  };
+  const cenaRadek = (d) => (PK_RADCE.rady(d, model).radky.find((x) => x.klic === 'Co říká cena') || {}).txt || '';
+  pravda('cena bytu se srovnává s byty, ne s pozemky',
+    /bytů/.test(cenaRadek(byt)) && !/pozemk/i.test(cenaRadek(byt)), cenaRadek(byt).replace(/<[^>]+>/g, ''));
+  pravda('cena pozemku se dál srovnává s pozemky téhož druhu',
+    /pozemků téhož druhu/.test(cenaRadek(orna)), cenaRadek(orna).replace(/<[^>]+>/g, ''));
 }
 
 console.log(zpravy.join('\n'));

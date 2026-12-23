@@ -8111,6 +8111,17 @@
            Delší „vzdušnou čarou ode mě" by stálo +590 px, tedy obrazovku
            a půl, a je proto jen v titulku. */
         (function () {
+          /* VZDÁLENOST JEN TAM, KDE NĚCO ZNAMENÁ. Ukazovala se u každé
+             karty, jakmile web znal nějaké místo — a majitel na to:
+             „když mám vyplněnou polohu, nemá to ukazovat, jak daleko to
+             je ode mě, bez smyslu." Má pravdu: uložené místo seznam
+             neomezuje ani neřadí (viz okoliZap výš), takže „107 km od
+             vás" u bytu v Mostě je číslo bez otázky. Smysl dostane ve
+             dvou případech: když je seznam PODLE vzdálenosti seřazený
+             (číslo vysvětluje pořadí), nebo když je zapnuté okolí
+             (číslo říká, kde v tom okruhu nabídka leží). */
+          var vzdalenostDavaSmysl = (sortMode === 'near') || okoliAktivni();
+          if (!vzdalenostDavaSmysl) return '';
           var od = userPos || mojeMisto;
           if (!od) return '';
           var km = kmOd(od, d);
