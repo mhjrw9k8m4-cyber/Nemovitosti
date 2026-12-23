@@ -693,10 +693,13 @@ const procNe = (x) => (!x || !x.chyba) ? '' : ` — kraj ${x.kraj}, jeho teček 
    rozhodují data, která robot mění každý den — takže zelená byla los.
    Zkouší se proto pořad od nejřidšího: první kraj, ve kterém takový bod
    existuje, pravidlo změří. Měří se táž věc, jen tam, kde je na ní co
-   měřit. Když nevyjde žádný ze čtyř, je to vada — kontrola spadne. */
+   měřit. Čtyři kraje nestačily — 23. 12. padla kontrola v CI i s nimi,
+   protože čtyři nejřidší jsou zrovna čtyři nejmenší a v malém kraji je
+   bod 60 px od tečky už za hranicí. Projdou se tedy všechny kraje; když
+   ani v jednom takový bod není, je to vada — kontrola spadne. */
 let vedleX = await najdiBod(false);
 let zkusenoKraju = 1;
-for (let i = 1; i < 4 && !jeBod(vedleX); i++) {
+for (let i = 1; i < 14 && !jeBod(vedleX); i++) {
   await p.evaluate(() => { const b = document.getElementById('map-reset'); if (b) b.click(); });
   await p.waitForTimeout(1600);
   const dalsi = await vyberKraj(i);

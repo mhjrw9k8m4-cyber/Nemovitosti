@@ -26,7 +26,16 @@ const { BASE } = await import('./falesna-supabase-chat.mjs');
 await new Promise((r) => setTimeout(r, 300));
 
 
-const POZEMEK = adresaPozemku((x) => x.area > 0);
+/* BEZ FOTEK — JINAK SE SNÍMEK NEKRESLÍ.
+   Hlava stránky má dvě podoby a nemíchají se: když nabídka nese fotky,
+   stojí nahoře listovací galerie, a snímek z letecké mapy se kreslí jen
+   tam, kde fotka není (heroLayers v js/pozemek.js). Dokud fotky měla
+   hrstka nabídek, vybral se sem sám pozemek bez nich; s přibývajícími
+   fotkami už ne — 23. 12. padlo v CI pět kontrol s „dlaždic undefined",
+   protože `.pz-media svg.opp-map` na vybrané stránce nebyl. Vybírá se
+   tedy nabídka BEZ fotek: ta, na které je co měřit. */
+const bezFotek = (x) => !x.f && !(x.fs && x.fs.length) && !(x.photos && x.photos.length);
+const POZEMEK = adresaPozemku((x) => x.area > 0 && bezFotek(x));
 let ok = 0, chyb = 0;
 const zpravy = [];
 /* A KDYŽ TO SPADNE, AŤ TO TAKY NĚCO ŘEKNE — viz scripts/zkouska-pad.mjs.
