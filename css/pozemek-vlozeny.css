@@ -541,34 +541,46 @@
     .pzm-zpet-btn{grid-column:1/-1; justify-self:start;}
     .pzm-zpet-btn:hover{border-color:var(--znacka-svetla); background:var(--plocha-tlumena);}
     .pzm-zpet-btn[hidden]{display:none;}
-    .pzm-cela-zap{position:fixed; inset:0; z-index:1200; border-radius:0; border:0; display:flex; flex-direction:column; background:var(--plocha-zapustena);}
-    .pzm-cela-zap .pzm-mapa{flex:1 1 auto; height:auto; min-height:0;}
-    /* VE ZVĚTŠENÍ JE OVLÁDÁNÍ JEDEN ŘÁDEK, NE TŘI.
-       Pod mapou staví mřížka skupiny pod sebe — na telefonu to jinak
-       nejde. Přes celou obrazovku je ale místa vodorovně dost a každý
-       další řádek ubírá právě mapě: naměřeno v okně 1280×860 panel
-       279 px a mapa 448 px, tedy pod polovinu okna. To je přesně ten
-       „jen jinak zarámovaný okénkový" stav, kvůli kterému zvětšení
-       vzniklo (hlídá scripts/test-mapa-pozemku.mjs: mapa musí zabrat
-       přes 55 % okna). Vedle sebe zabere ovládání 93 px. */
-    .pzm-cela-zap .pzm-panel{flex:none; display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px 24px;}
-    .pzm-cela-zap .pzm-grp-v{flex:1 1 320px;}
-    /* (Tady bývalo `.pzm-cela-zap .pzm-vr{display:flex}`. Od 30. 10. je
-        zalamovaná řada i v malém zobrazení, takže výjimka neměla co přebít.) */
-    /* (Pravidlo pro posuvník průhlednosti tu bývalo. Posuvník je
-        od 30. 10. zrušený — viz komentář u .pzm-panel níž.) */
-    /* Ve zvětšení má být vidět hlavně MAPA. Vysvětlující věta k vrstvě
-       je i v malém zobrazení, takže tady jen ubírá místo; vysvětlivky
-       barev zůstávají (bez nich je plán jen skvrna), ale jen na pruh. */
+    /* ZVĚTŠENÍ JE MAPA, NE MAPA S PANELEM POD SEBOU.
+       Majitel poslal vzor, jak to má po přiblížení vypadat: čistá mapa
+       přes celou plochu. Předtím to byla mapa nahoře a pod ní sloupec
+       ovladačů, vysvětlující věty a vysvětlivek — v okně 420×880 zbylo
+       mapě 560 px, tedy pořád okénko, jen bez rámu. Teď mapa leží přes
+       celou obrazovku a ovládání nad ní plave ve skleněných kartách
+       u spodního okraje: panel dole, nad ním věta o přesnosti a úplně
+       nahoře vysvětlivky. Nekopíruje to vzor jedna ku jedné — karty
+       jsou naše, se zeleným obrysem webu a jeho poloměry. */
+    .pzm-cela-zap{position:fixed; inset:0; z-index:1200; border-radius:0; border:0; display:flex; flex-direction:column; justify-content:flex-end; background:var(--plocha-zapustena);}
+    .pzm-cela-zap .pzm-mapa{position:absolute; inset:0; z-index:0; height:auto; min-height:0; border-radius:0;}
+    /* Jedna karta pro všechny tři: týž sklo, obrys i poloměr, ať to
+       nad mapou drží pohromadě jako jedna věc, ne tři přilepené pruhy. */
+    .pzm-cela-zap .pzm-panel,
+    .pzm-cela-zap .pzm-presnost,
+    .pzm-cela-zap .pzm-leg{position:relative; z-index:600; margin:0 12px 12px; padding:12px; border:1px solid var(--obrys-naradi); border-top:1px solid var(--obrys-naradi); border-radius:var(--r-plocha); background:var(--plocha-plovouci-plna); box-shadow:var(--e2);}
+    /* Pořadí v toku je panel → přesnost → vysvětlivky; u spodního
+       okraje má být opačné, proto order. */
+    .pzm-cela-zap .pzm-panel{order:3; flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; max-height:38vh; overflow:auto;}
+    /* Popisek skupiny stojí vedle svých pilulek, ne nad nimi: nad mapou
+       je každý řádek navíc ubraná mapa. */
+    .pzm-cela-zap .pzm-grp{flex:0 1 auto; flex-direction:row; align-items:center; gap:12px;}
+    .pzm-cela-zap .pzm-cap{white-space:nowrap;}
+    /* PILULKY VRSTEV VE ZVĚTŠENÍ LEŽÍ V JEDNÉ ŘADĚ, KTERÁ SE POSOUVÁ.
+       Dole na kartě se jinak zalomí pod sebe (každá chce 150 px) a pět
+       vrstev udělá pět řádků: na telefonu 420×880 zabralo ovládání
+       přes polovinu obrazovky — přesně to, co má zvětšení odstranit.
+       V řadě zabere 44 px a zbytek je mapa; co se nevejde, dojede
+       prstem. Výška 44 px zůstává, prst si nemá na co stěžovat. */
+    .pzm-cela-zap .pzm-grp-v{flex:1 1 100%; min-width:0;}
+    .pzm-cela-zap .pzm-vr{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; padding-bottom:2px;}
+    .pzm-cela-zap .pzm-v{flex:none; padding:8px 12px;}
+    .pzm-cela-zap .pzm-presnost{order:2; flex:none; font-size:12px; line-height:1.4; max-height:5.6em; overflow:auto;}
+    /* Vysvětlivky nahoru a jen tak široké, jak samy potřebují —
+       přes celou šířku by z mapy udělaly pruh. */
+    .pzm-cela-zap .pzm-leg{order:1; flex:none; align-self:flex-start; max-width:min(300px,72vw); max-height:15vh; overflow:auto;}
+    /* Měřítko a uvedení zdrojů se zvednou nad plovoucí karty — jejich
+       výšku měří zmerDno() v js/pozemek.js (viz komentář tamtéž). */
+    .pzm-cela-zap .leaflet-bottom{bottom:var(--pzm-dno,0px);}
     .pzm-cela-zap .pzm-popis{display:none;}
-    /* VYSVĚTLIVKY VE ZVĚTŠENÍ DRŽÍ MÍSTO MAPĚ. Sedmnáct výšky okna
-       dělalo 133 px a s panelem (136) a přesností (38) zbylo mapě 553 px
-       z 860 — tedy zase okénko, jen jinak zarámované, což hlídá
-       test-mapa-pozemku (žádá půldruhého násobku obvyklých 390 px).
-       Desítka dá mapě ~600 px a vysvětlivky zůstávají celé: rolují se
-       (overflow:auto), jen se nerozlézají. */
-    .pzm-cela-zap .pzm-leg{max-height:10vh; overflow:auto; padding:8px 12px;}
-    .pzm-cela-zap .pzm-leg-k img{max-height:7vh; width:auto;}
     body.pzm-cela-telo{overflow:hidden;}
     /* NASTAVENÍ MAPY MÁ TŘI SKUPINY A KAŽDÁ MÁ JMÉNO.
        Pruh pod mapou byl jedna řada bezejmenných ovladačů: dvě pilulky

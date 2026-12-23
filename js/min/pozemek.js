@@ -998,8 +998,26 @@
         var pouziti = celaBtn.querySelector('use');
         if (pouziti) pouziti.setAttribute('href', zap ? IK_DOVNITR : IK_VEN);
       }
+      zmerDno();
       setTimeout(premer, 60);
       setTimeout(premer, 320);
+      setTimeout(zmerDno, 340);
+    }
+
+    function zmerDno() {
+      if (!obal.classList.contains('pzm-cela-zap')) {
+        obal.style.removeProperty('--pzm-dno');
+        return;
+      }
+      var vys = 0;
+      ['pzm-panel', 'pzm-presnost', 'pzm-leg'].forEach(function (t) {
+        var e = obal.querySelector('.' + t);
+        if (e && !e.hidden) { var r = e.getBoundingClientRect(); if (r.height) vys += r.height + 12; }
+      });
+      obal.style.setProperty('--pzm-dno', Math.round(vys) + 'px');
+    }
+    if (global.ResizeObserver) {
+      try { new ResizeObserver(zmerDno).observe(obal); } catch (e) {}
     }
     if (celaBtn) celaBtn.addEventListener('click', function () {
       nastavCelou(!obal.classList.contains('pzm-cela-zap'));
