@@ -1479,13 +1479,20 @@ if (DRAZBA) {
       if (!prepsano) { nesvoje.push(`${soubor}: kostru nic nepřepsalo`); await ctx.close(); continue; }
       precteno++;
       const t = (await p.innerText('body')).replace(/ /g, ' ').replace(/\s+/g, ' ');
-      const mam = (x) => t.indexOf(mez(x).replace(/ /g, ' ')) !== -1;
-      if (!mam(d.area)) nesvoje.push(`${soubor}: neuvádí svou výměru ${mez(d.area)} m²`);
-      if (!mam(d.price)) nesvoje.push(`${soubor}: neuvádí svou cenu ${mez(d.price)} Kč`);
+      /* ČÍSLO SE HLEDÁ I S JEDNOTKOU. Dřív se hledal pouhý řetězec
+         „48", a ten na stránce stojí i jinde — třeba v mediánu
+         „48 085 Kč/m²". Byt o 48 m² vedle pozemku o 28 407 m² tak zkoušku
+         shodil, ačkoli každá stránka nesla své. Hledá se proto celé číslo
+         s jednotkou, a jen takové, před nímž nestojí další číslice. */
+      const kus = (x) => mez(x).replace(/[\s ]/g, '\\s');
+      const mamVymeru = (x) => new RegExp('(?<!\\d)(?<!\\d\\s)' + kus(x) + '\\s*m²').test(t);
+      const mamCenu = (x) => new RegExp('(?<!\\d)(?<!\\d\\s)' + kus(x) + '\\s*Kč').test(t);
+      if (!mamVymeru(d.area)) nesvoje.push(`${soubor}: neuvádí svou výměru ${mez(d.area)} m²`);
+      if (!mamCenu(d.price)) nesvoje.push(`${soubor}: neuvádí svou cenu ${mez(d.price)} Kč`);
       for (const x of cleny) {
         if (x === d) continue;
-        if (mam(x.area)) nesvoje.push(`${soubor}: uvádí sousedovu výměru ${mez(x.area)} m²`);
-        if (mam(x.price)) nesvoje.push(`${soubor}: uvádí sousedovu cenu ${mez(x.price)} Kč`);
+        if (mamVymeru(x.area)) nesvoje.push(`${soubor}: uvádí sousedovu výměru ${mez(x.area)} m²`);
+        if (mamCenu(x.price)) nesvoje.push(`${soubor}: uvádí sousedovu cenu ${mez(x.price)} Kč`);
       }
       await ctx.close();
     }

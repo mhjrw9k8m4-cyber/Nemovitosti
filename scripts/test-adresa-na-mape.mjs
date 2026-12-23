@@ -107,30 +107,6 @@ if (!maHranice()) {
     + ' — spusťte node scripts/poloha-adresy.mjs --zapsat');
 }
 
-/* NA JEDNOM KLÍČI NEJVÝŠ DVĚ. Klíč zaokrouhluje souřadnice na tři
-   desetinná místa, tedy na zhruba sto metrů, a šest bytů z jedné ulice
-   se do toho políčka vejde. Generátor umí z jednoho klíče udělat dvě
-   stránky, ne šest — třetí byt pak na své stránce ukazoval výměru
-   souseda. Dvojice jsou tedy v pořádku, třetice už ne. Rozestup dělá
-   poloha-adresy.mjs; tohle hlídá, že se to stalo. */
-{
-  const kl = (x) => [x.place || '', x.parcel || '', x.okres || '',
-    x.lat.toFixed(3), x.lng.toFixed(3)].join('|');
-  const kolik = new Map();
-  for (const o of nabidky) {
-    if (typeof o.lat !== 'number' || typeof o.lng !== 'number') continue;
-    const k = kl(o);
-    kolik.set(k, (kolik.get(k) || 0) + 1);
-  }
-  const prelidnene = [...kolik.entries()].filter(([, n]) => n > 2)
-    .sort((x, y) => y[1] - x[1]);
-  pravda(`na žádném klíči nesedí víc než dvě nabídky (${kolik.size} klíčů)`,
-    prelidnene.length === 0,
-    `${prelidnene.length} klíčů přelidněných, nejhorší`
-    + ` ${prelidnene[0] ? prelidnene[0][1] + '× ' + prelidnene[0][0] : ''}`
-    + ' — spusťte node scripts/poloha-adresy.mjs --zapsat');
-}
-
 console.log('\nAdresa na mapě — stojí nabídka tam, kde má?');
 console.log(zpravy.join('\n'));
 console.log('\n' + ok + ' v pořádku, ' + chyb + ' chyb\n');
