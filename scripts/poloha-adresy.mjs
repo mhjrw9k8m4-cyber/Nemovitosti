@@ -148,6 +148,65 @@ export function rozborOkresu(nabidky, stredy) {
  * co je na ni navázané. Proto se vrací dvojice starý → nový klíč
  * a volající (CLI níž) je přepíše v archivu a v popisech.
  */
+/**
+ * DVĚ NABÍDKY Z JEDNÉ ULICE SE NESMÍ SLÍT DO JEDNOHO KLÍČE.
+ *
+ * Klíč zaokrouhluje na tři desetinná místa, tedy asi 110 m na sever
+ * a 70 m na východ. Rozptyl kolem bodu ulice je menší, takže šest bytů
+ * z jedné pražské ulice dostalo týž klíč — a generátor umí z jednoho
+ * klíče udělat dvě stránky, ne šest: sedmý byt pak na své stránce
+ * ukazoval výměru souseda (ohlásil test-mapa-pozemku).
+ *
+ * Posouvá se proto, dokud je klíč plný: o jeden krok (0,0015°,
+ * tedy jedno políčko zaokrouhlení) střídavě na čtyři strany, v stále
+ * širších kruzích. U šesti nabídek je to nejvýš asi 250 m — pořád táž
+ * ulice, a každá má svou stránku i svou historii. Hustší hnízda (na
+ * Vršovické jich sedělo patnáct na jednom bodě, protože inzerent dal
+ * do kolonky obce název ulice) se rozlézají dál, do zhruba půl
+ * kilometru; ty stejně nesou štítek „střed obce", ne „na ulici".
+ */
+export function rozestupKlicu(nabidky, prepocitej) {
+  const KROK = 0.0015;
+  /* DVĚ NA JEDNOM KLÍČI SMÍ: generátor z něj udělá dvě stránky
+     (souborPro a souborProDalsi) a tři zkoušky to na ostrých datech
+     měří. Rozestupuje se proto až třetí a další — tam generátoru
+     stránky dojdou a byt by na své stránce nesl výměru souseda. */
+  const KAPACITA = 2;
+  const obsazene = new Map();
+  const volny = (k) => (obsazene.get(k) || 0) < KAPACITA;
+  const zabrat = (k) => obsazene.set(k, (obsazene.get(k) || 0) + 1);
+  let posunuto = 0;
+  for (const o of nabidky || []) {
+    if (typeof o.lat !== 'number' || typeof o.lng !== 'number') continue;
+    let klic = prefixKlice(o);
+    if (volny(klic)) { zabrat(klic); continue; }
+    const puvod = [o.lat, o.lng];
+    /* Krok stranou smí skončit jen tam, kde nabídka opravdu může ležet:
+       v některém okrese a blízko svému. Bez toho vytáhl jeden byt
+       z Prahy do mezery mezi hrubými polygony a test-data ho ohlásil
+       jako pozemek za hranicemi státu. */
+    const smiSem = () => {
+      if (maHranice() && !okresPodleHranice(o.lat, o.lng)) return false;
+      const ven = kmVenZOkresu(o.lat, o.lng, o.okres);
+      return ven == null || ven <= MEZ_OKRES_KM;
+    };
+    for (let kolo = 1; kolo <= 40 && (!volny(klic) || !smiSem()); kolo++) {
+      const kruh = Math.ceil(kolo / 4), smer = kolo % 4;
+      o.lat = +(puvod[0] + (smer === 0 ? kruh : smer === 2 ? -kruh : 0) * KROK).toFixed(5);
+      o.lng = +(puvod[1] + (smer === 1 ? kruh : smer === 3 ? -kruh : 0) * KROK).toFixed(5);
+      if (prepocitej) prepocitej(o);
+      klic = prefixKlice(o);
+    }
+    if (!volny(klic) || !smiSem()) {
+      o.lat = puvod[0]; o.lng = puvod[1];
+      if (prepocitej) prepocitej(o);
+      zabrat(prefixKlice(o));
+    }
+    else { zabrat(klic); posunuto++; }
+  }
+  return posunuto;
+}
+
 export function opravPolohy(nabidky, cache, stredy) {
   const puvodni = new Map();
   for (const o of nabidky || []) {
@@ -166,6 +225,7 @@ export function opravPolohy(nabidky, cache, stredy) {
   for (const x of r.opravy) { x.o.lat = x.lat; x.o.lng = x.lng; x.o.pz = 'u'; prepocitej(x.o); }
   /* Až POTOM okres: přesun na ulici může bod do okresu vrátit,
      takže by se jinak stěhoval na střed zbytečně. */
+  const rozestup = rozestupKlicu(nabidky, prepocitej);
   const z = rozborOkresu(nabidky, stredy);
   for (const x of z.opravy) { x.o.lat = x.lat; x.o.lng = x.lng; x.o.pz = 'o'; prepocitej(x.o); }
   /* PŘEJMENOVÁVÁ SE CELÝ KLÍČ, NE JEN JEHO ZAČÁTEK. Na jednom bodě
@@ -192,7 +252,7 @@ export function opravPolohy(nabidky, cache, stredy) {
     }
   }
   for (const k of sporne) prejmenovat.delete(k);
-  return { prejmenovat, sporne: sporne.size, opraveno: r.opravy.length, sedi: r.sedi, bezUlice: r.bezUlice,
+  return { prejmenovat, sporne: sporne.size, rozestup, opraveno: r.opravy.length, sedi: r.sedi, bezUlice: r.bezUlice,
     mimoOkres: r.mimoOkres, neznama: r.neznama,
     naStred: z.opravy.length,
     naStredPriklady: z.opravy.slice().sort((a, b) => b.km - a.km).slice(0, 3)
@@ -277,9 +337,10 @@ if (process.argv[1] && process.argv[1].endsWith('poloha-adresy.mjs')) {
   if (v.nejhorsi.length) console.log('  nejdál bylo: ' + v.nejhorsi.join(' | '));
   console.log(`Mimo svůj okres bylo ${v.naStred}, ty jdou na střed okresu`
     + (v.naStredPriklady.length ? ': ' + v.naStredPriklady.join(' | ') : '.'));
+  console.log(`Rozestoupeno, aby dvě nabídky neměly jeden klíč: ${v.rozestup}.`);
   console.log(`Nabídek, kterým se tím změnila totožnost: ${v.prejmenovat.size}`
     + ' (jejich historie a popis se přestěhují s nimi).');
-  if (process.argv.includes('--zapsat') && (v.opraveno || v.naStred)) {
+  if (process.argv.includes('--zapsat') && (v.opraveno || v.naStred || v.rozestup)) {
     writeFileSync(cestaData, JSON.stringify(data) + '\n');
     const p = prejmenujKlice(v.prejmenovat);
     console.log(`Zapsáno do data/opportunities.json; přepsáno klíčů:`

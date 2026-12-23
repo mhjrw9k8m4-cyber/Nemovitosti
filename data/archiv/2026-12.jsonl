@@ -74,7 +74,7 @@
 {"k":"Praha|—|Praha|50.107|14.651#20l541","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":52,"c":9900000,"od":"2026-12-18","do":"2026-12-18","proc":"zmizela"}
 {"k":"Brno|—|Brno-město|49.194|16.610#9q6h6","m":"Brno","o":"Brno-město","dr":"byt","t":"sale","v":33,"c":6500000,"od":"2026-11-11","do":"2026-12-18","proc":"zmizela"}
 {"k":"Praha|—|Praha|50.110|14.652#263c3","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":53,"c":10500000,"od":"2026-11-07","do":"2026-12-18","proc":"zmizela"}
-{"k":"Praha|—|Praha|50.061|14.402#4q3l0","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":109,"c":21900000,"od":"2026-11-07","do":"2026-12-18","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.061|14.403#4q3l0","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":109,"c":21900000,"od":"2026-11-07","do":"2026-12-18","proc":"zmizela"}
 {"k":"Praha|—|Praha|50.110|14.652#2639i","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":20,"c":4990000,"od":"2026-11-07","do":"2026-12-18","proc":"zmizela"}
 {"k":"Praha|—|Praha|50.114|14.650#2639g","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":19,"c":5190000,"od":"2026-11-07","do":"2026-12-18","proc":"zmizela"}
 {"k":"Řehenice|468/1|Benešov|49.870|14.629#1elho3s","m":"Řehenice","o":"Benešov","dr":"trvalý travní porost","t":"drazba","v":6445,"c":4754000,"od":"2026-11-20","do":"2026-12-18","proc":"zmizela"}
@@ -113,7 +113,7 @@
 {"k":"Strakonice|—|Strakonice|49.262|13.907#90sb2","m":"Dukelská","o":"Nový Jičín","dr":"byt","t":"sale","v":35,"c":3090000,"od":"2026-12-18","do":"2026-12-19","proc":"zmizela"}
 {"k":"Svinaře|—|Beroun|49.895|14.185#2plzi","m":"Svinaře","o":"Beroun","dr":"stavební pozemek","t":"sale","v":882,"c":4590000,"od":"2026-11-09","do":"2026-12-20","proc":"cena"}
 {"k":"Praha|—|Praha|50.106|14.651#926ug","m":"Praha","o":"Praha","dr":"stavební pozemek","t":"sale","v":1007,"c":12500000,"od":"2026-11-21","do":"2026-12-20","proc":"cena"}
-{"k":"Praha|—|Praha|50.057|14.540#8y9l2","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":34,"c":5537000,"od":"2026-12-18","do":"2026-12-20","proc":"cena"}
+{"k":"Praha|—|Praha|50.055|14.540#8y9l2","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":34,"c":5537000,"od":"2026-12-18","do":"2026-12-20","proc":"cena"}
 {"k":"Býkev|—|Mělník|50.342|14.413#263b9","m":"Býkev","o":"Mělník","dr":"orná půda","t":"sale","v":95000,"c":8455000,"od":"2026-11-10","do":"2026-12-20","proc":"zmizela"}
 {"k":"Jetřichovice|—|Děčín|50.849|14.389#9pd3g","m":"Jetřichovice","o":"Děčín","dr":"zemědělský pozemek","t":"sale","v":10305,"c":1500000,"od":"2026-10-21","do":"2026-12-20","proc":"zmizela"}
 {"k":"Lochenice|—|Hradec Králové|50.269|15.823#4rhhq","m":"Lochenice","o":"Hradec Králové","dr":"stavební pozemek","t":"sale","v":460,"c":4554000,"od":"2026-11-10","do":"2026-12-20","proc":"zmizela"}
