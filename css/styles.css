@@ -7340,7 +7340,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* 24. 12.: bez verzálek, jako všechny ostatní popisky na webu. Řádek
    nad oddílem formuláře je název oddílu („Co prodáváte"), ne razítko —
    a psaný velkými písmeny se četl nejhůř ze všech řádků na stránce. */
-.add-sekce-cap{margin:0; font-family:var(--font-ui); font-size:14px; font-weight:600; color:var(--text);
+.add-sekce-cap{margin:0; font-family:var(--font-ui); font-size:16px; font-weight:600; color:var(--text);
   letter-spacing:0;}
 /* Upřesnění u názvu oddílu („nepovinné · max 8"). Není to nadpis, tak
    není ani verzálkami — jinak by se z názvu stala dlouhá kapitálková
@@ -11325,8 +11325,8 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
   font-weight:600; color:var(--muted); pointer-events:none;}
 .nak-hlavni .nak-vstup input{width:180px; font-size:20px; font-weight:700;}
 .nak-volby{border:0; padding:0; margin:0 0 20px;}
-.nak-volby legend{font-family:var(--font-ui); font-size:13px; font-weight:600;
-  letter-spacing:0; color:var(--popisek); padding:0; margin-bottom:8px;}
+.nak-volby legend{font-family:var(--font-ui); font-size:16px; font-weight:600;
+  letter-spacing:0; color:var(--text); padding:0; margin-bottom:8px;}
 .nak-volba{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
   gap:12px; padding:8px 0; border-top:1px solid var(--line); min-height:44px; cursor:pointer;}
 .nak-volba:last-child{border-bottom:1px solid var(--line);}
@@ -11375,8 +11375,11 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
   border-radius:var(--r-ovladani); background:var(--surface-2); color:var(--muted);}
 .sml-blok{border:0; padding:0; margin:0 0 24px;}
 .sml-blok:last-child{margin-bottom:0;}
-.sml-blok legend{font-family:var(--font-ui); font-size:13px; font-weight:600;
-  letter-spacing:0; color:var(--popisek); padding:0; margin:0 0 12px;}
+/* Návěští skupiny je o stupeň větší než popisky polí pod ním
+   (14/600): když verzálky skončily, musí nad nimi vyčnívat velikostí,
+   ne velkými písmeny. Stejně .nak-volby legend a .add-sekce-cap. */
+.sml-blok legend{font-family:var(--font-ui); font-size:16px; font-weight:600;
+  letter-spacing:0; color:var(--text); padding:0; margin:0 0 12px;}
 /* Dva sloupce na šířku, jeden na telefonu. Pole, které potřebuje celou
    řádku (adresa, výběr způsobu platby), si ji vezme přes .sml-siroke. */
 .sml-form{display:block;}
