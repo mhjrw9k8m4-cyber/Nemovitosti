@@ -11624,7 +11624,7 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 .md-smaz-skup:hover{border-color:var(--c-exekuce); color:var(--c-exekuce);}
 /* Deska má 16 px odsazení jako všechny ostatní (viz test-deska). */
 .md-radek{display:flex; align-items:center; gap:12px; padding:16px;
-  border:1px solid var(--line); border-radius:var(--r-plocha);
+  border:0; border-radius:var(--r-plocha);
   background:var(--plocha-karta); margin-top:8px;}
 .md-r-text{min-width:0; flex:1 1 auto;}
 .md-r-text b{display:block; font-size:14px;}

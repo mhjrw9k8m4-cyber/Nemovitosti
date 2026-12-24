@@ -325,7 +325,11 @@ const vlozeneStranky = readdirSync('.')
       ['404.html', 'body', 'color', 'text', 'barva textu'],
       ['404.html', '.card', 'background', 'plocha-karta', 'plocha karty'],
       ['404.html', '.card', 'border-radius', 'r-plocha', 'zaoblení karty'],
-      ['404.html', '.card', 'box-shadow', 'e1', 'stín karty'],
+      /* 24. 12.: stín karty se tu už nekontroluje, protože žádný není.
+         Desky na webu od přestavby do stylu karty nabídky stín nemají
+         (karta ve výpisu je fotka a text, bez rámu a bez stínu), takže
+         by tahle kontrola hlídala opis hodnoty, která nikde nestojí.
+         Plocha, zaoblení a barvy se opisují dál. */
       ['404.html', 'p', 'color', 'muted', 'barva poznámky'],
       ['404.html', 'a', 'background', 'plocha-znacka', 'plocha tlačítka'],
       ['404.html', 'a', 'border-radius', 'r-md', 'zaoblení tlačítka'],
@@ -352,8 +356,9 @@ const vlozeneStranky = readdirSync('.')
     pravda(`stránky s vlastním stylem opisují tokeny přesně (${OPSANE.length} hodnot)`,
       rozesle.length === 0, rozesle.join(' | '));
     /* Obrysy nesou kromě barvy i šířku, takže se porovnává jen ta barva. */
-    const obrysy = [['404.html', '.card', 'line', 'obrys karty'],
-      ['404.html', 'a.sec', 'line-strong', 'obrys záložní akce']];
+    /* Deska na 404 rám nemá (viz výš), takže se tu hlídá jen obrys
+       záložní akce — tlačítka rám dál mají. */
+    const obrysy = [['404.html', 'a.sec', 'line-strong', 'obrys záložní akce']];
     const spatne = obrysy.filter(([soubor, sel, token]) => {
       const d = deklarace(soubor, sel, 'border');
       return !d || zhustit(d).indexOf(zhustit(rozbal(tabulka[token] || ''))) < 0;
