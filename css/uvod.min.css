@@ -342,6 +342,7 @@ h1 em{color:var(--znacka-svetla);background:none;-webkit-text-fill-color:current
 .opp-figures .m .m-celek{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
 .opp-figures .m .m-celek::before{content:"\00a0· "}
 .section{padding:var(--oddil-y) 0}
+main>section>.wrap>:last-child{margin-bottom:0}
 .section.pt-0{padding-top:0}
 .section.band{background:var(--plocha-karta);padding-top:var(--oddil-y);padding-bottom:var(--oddil-y)}
 .section-head{max-width:var(--m-sloupec);margin:0 0 28px;text-align:left}

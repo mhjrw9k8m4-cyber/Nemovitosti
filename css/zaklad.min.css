@@ -198,6 +198,7 @@ h1 em{color:var(--znacka-svetla);background:none;-webkit-text-fill-color:current
 .sources .wrap{text-align:left}
 
 .section{padding:var(--oddil-y) 0}
+main>section>.wrap>:last-child{margin-bottom:0}
 .section.pt-0{padding-top:0}
 .section.band{background:var(--plocha-karta);padding-top:var(--oddil-y);padding-bottom:var(--oddil-y)}
 .section-head{max-width:var(--m-sloupec);margin:0 0 28px;text-align:left}
@@ -1351,7 +1352,9 @@ body:has(.dt-telo) .st-hlava .st-wrap>.zpet-btn{justify-self:start}
 
 
 
-.st-hlava{background:var(--bg);border-bottom:1px solid var(--line);padding:20px 0 28px;margin-bottom:var(--mezera-bloku)}
+.st-hlava{background:var(--bg);border-bottom:1px solid var(--line);padding:20px 0 28px}
+main>.st-hlava + *{padding-top:20px}
+main>.st-hlava + *>:first-child{margin-top:0}
 .st-wrap{max-width:var(--m-wrap);margin:0 auto;padding:0 var(--okraj-stranky)}
 .st-odznak{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:var(--r-pill);background:var(--pas-dlazdice);margin-bottom:0;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--pas-text);justify-self:start;align-self:start;width:max-content;max-width:100%}
 .st-odznak::before{content:"";width:6px;height:6px;border-radius:var(--r-pill);background:var(--pas-akcent)}

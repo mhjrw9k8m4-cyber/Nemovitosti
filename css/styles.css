@@ -2598,6 +2598,11 @@ h1 em{ color:var(--znacka-svetla);
    jen 64/56 a 56/48 — takže zrovna ty, co mají být předěl, dýchaly
    nejmíň. Rytmus je teď jedno číslo a mění se na jednom místě. */
 .section{padding:var(--oddil-y) 0;}
+/* POSLEDNÍ PRVEK V ODDÍLE UŽ SVŮJ OKRAJ NEPŘIDÁVÁ (24. 12.).
+   Mezeru mezi oddíly drží jejich odsazení; když k němu poslední
+   odstavec přidá ještě svůj spodní okraj, vyjde jedna hranice na
+   80 px a druhá na 92 — naměřeno na úvodní stránce. */
+main > section > .wrap > :last-child{margin-bottom:0;}
 /* POMOCNÁ TŘÍDA .pt-0 BYLA OSM MĚSÍCŮ MRTVÁ. Je deklarovaná výš
    (`.pt-0{padding-top:0}`, stejná síla výběru 0-1-0), ale `.section` ji
    přebíjí, protože stojí v souboru níž a zkrácený zápis `padding` přepíše
@@ -12212,8 +12217,15 @@ code, kbd, samp{font-family:var(--font-popisek);}
 /* --- pás hlavičky stránky: tmavá plocha, bílé písmo ------------------
    Tmavá plocha pod bílým textem je jediný povolený průsvitný směr
    (CLAUDE.md, oddíl „zakázáno") — má spočitatelný strop kontrastu. */
-.st-hlava{background:var(--bg); border-bottom:1px solid var(--line); padding:20px 0 28px;
-  margin-bottom:var(--mezera-bloku);}
+.st-hlava{background:var(--bg); border-bottom:1px solid var(--line); padding:20px 0 28px;}
+/* MEZERA ZA PRUHEM S NADPISEM JE NA CELÉM WEBU STEJNÁ (24. 12.).
+   Stránky s .section.tesne-nahore začínají tělo 20 px pod pruhem,
+   kdežto tenhle pruh měl pod sebou 12px okraj — a na „Mých datech"
+   se k němu ještě přičetl okraj prvního odstavce, takže vyšlo 24.
+   Tři hodnoty pro tutéž mezeru. Teď ji drží odsazení těla, ne okraj
+   pruhu: okraj by se s okrajem prvního prvku uvnitř zase sečetl. */
+main > .st-hlava + *{padding-top:20px;}
+main > .st-hlava + * > :first-child{margin-top:0;}
 .st-wrap{max-width:var(--m-wrap); margin:0 auto; padding:0 var(--okraj-stranky);}
 /* (.st-zpet zrušeno 1. 11. — tichý šedý odkaz na pásu nahradilo
    tlačítko .zpet-btn, jeden recept pro celý web, viz výš.) */
