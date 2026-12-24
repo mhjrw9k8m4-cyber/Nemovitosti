@@ -4394,60 +4394,38 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    na předloze visí nad mapou bez ukotvení a u hustých nabídek není
    poznat, která patří kam. */
 .pk-cenovka-obal{width:0; height:0;}
+/* BAREVNÁ PILULKA, PŘESNĚ PODLE PŘEDLOHY (24. 12. 2026).
+   Do 23. 12. tu byla bílá karta s barevnou tečkou a špičkou k bodu
+   a nad ní odstavec o tom, proč je to lepší než předloha. Nebylo.
+   Majitel poslal předlohu dvakrát a podruhé k tomu: „doslova jsem ti
+   poslal předlohu, tak to udělej podle ní." Dělá se podle ní:
+   výplň nese soud o ceně, písmo je bílé, tvar je nízká pilulka bez
+   ocásku. Na mapě je pak vidět CENOVÁ MAPA — kde je levno a kde draho
+   se pozná z barev dřív, než se stihne přečíst jediné číslo; to bílá
+   karta s osmipixelovou tečkou nedokázala.
+   Bílý obrys je tam proto, aby se dvě pilulky vedle sebe nesloučily
+   do jedné skvrny a aby barva držela i nad tmavým podkladem (les,
+   voda, letecká mapa). Stín je náš --e1, ne cizí.
+   Výplně jsou tmavé tóny soustavy, ne syté: bílé písmo na nich má
+   kontrast přes 4,5:1 (dražba proto bere --c-drazba-ink, na světlé
+   oranžové by bílá nebyla čitelná). */
 .pk-cenovka{position:absolute; left:var(--ocas, 0px); top:0; transform:translate(-50%,-128%);
-  display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  display:inline-flex; align-items:center; white-space:nowrap;
   padding:4px 8px; border-radius:var(--r-pill);
-  background:var(--plocha-karta); color:var(--text);
+  background:var(--cen, var(--muted)); color:var(--text-ondeep);
   font-size:12px; font-weight:700; line-height:1.2; letter-spacing:-0.01em;
-  border:1px solid var(--line-ui); box-shadow:var(--e1); cursor:pointer;}
-/* Tečka nese soud o ceně — týmž modelem, jakým se rozhoduje odznak
-   u ceny na stránce nabídky (PK_CENY.percentil). Barvu drží proměnná,
-   ať ji nastavuje jedno pravidlo na třídu a ne tři na každý kus. */
-.pk-cenovka::before{content:""; width:8px; height:8px; border-radius:50%;
-  background:var(--cen, var(--muted)); flex:0 0 auto;}
-/* Špička dolů, k místu. Kreslí se obrysovým trikem (dva průhledné
-   okraje + jeden barevný), protože skutečný trojúhelník by znamenal
-   druhý prvek navíc u každé z desítek cenovek. */
-/* OCÁSEK JE OTOČENÝ ČTVEREČEK, NE TROJÚHELNÍK Z RÁMEČKŮ. Trojúhelník
-   se v CSS dělá pětipixelovými a šestipixelovými rámečky a soustava
-   webu zná čtyři šířky rámečku (1, 1.5, 2, 3 px) — test-soustava to
-   správně shodil. Otočený čtvereček vypadá stejně a drží i linku
-   kolem pilulky: dvě spodní hrany mají týž 1px rámeček jako ona. */
-.pk-cenovka::after{content:""; position:absolute; top:100%; left:calc(50% - var(--ocas, 0px));
-  width:8px; height:8px; margin:-4px 0 0 -4px; background:var(--plocha-karta);
-  border-right:1px solid var(--line-ui); border-bottom:1px solid var(--line-ui);
-  transform:rotate(45deg);}
-/* Druhá poloha: pod bodem (rozmisťování ji použije, když nahoře nezbylo
-   místo). Špička se musí obrátit vzhůru, jinak ukazuje pryč od bodu. */
+  border:1px solid var(--plocha-karta); box-shadow:var(--e1); cursor:pointer;}
+/* Druhá poloha: pod bodem (rozmisťování ji použije, když nahoře
+   nezbylo místo). */
 .pk-cenovka.pk-cen-dole{transform:translate(-50%,30%);}
-.pk-cenovka.pk-cen-dole::after{top:auto; bottom:100%; margin:0 0 -4px -4px;
-  border-right:0; border-bottom:0;
-  border-left:1px solid var(--line-ui); border-top:1px solid var(--line-ui);}
-.pk-cen-ok{--cen:var(--c-ok-ink);}
+.pk-cen-ok{--cen:var(--plocha-znacka);}
 .pk-cen-stred{--cen:var(--c-sale);}
 .pk-cen-vys{--cen:var(--c-exekuce);}
-.pk-cen-drazba{--cen:var(--c-drazba);}
-/* Bez dat se NEHÁDÁ: prázdná tečka s obrysem neslibuje nic. */
-.pk-cen-nic{--cen:transparent;}
-.pk-cen-nic.pk-cenovka::before, .lg-cen.pk-cen-nic{border:1.5px solid var(--line-strong);}
-/* VÝHODNÁ CENA JE NA MAPĚ VIDĚT NA PRVNÍ POHLED (23. 12. 2026).
-   Dosud ji nesla jen pevnější linka a osmipixelová tečka — na mapě
-   s patnácti bílými pilulkami nad sebou se to nepozná ani zblízka.
-   Majitel poslal jako příklad mapu, kde je každá cena barevná placka,
-   a k tomu: „předělej tu naši mapu, ať se podobá tomuto." Celou mapu
-   obarvit nejde (to by byla duha a ztratila by se v ní právě ta jedna
-   věc, kvůli které se člověk dívá), ale TO, CO HLEDÁ, barvu dostane:
-   výhodná cena je plná zelená pilulka s bílým písmem — tedy přesně
-   týž odznak, jaký nese „Výhodná cena" na kartě nabídky a v detailu.
-   Ostatní stupně zůstávají bílé s barevnou tečkou, takže zelená mezi
-   nimi svítí. Ocásek i tečka jdou s tím: na plné ploše by bílý puntík
-   vypadal jako dírka a bílý ocásek jako useknutý roh. */
-.pk-cenovka.pk-cen-ok{border-color:var(--plocha-znacka); color:var(--text-ondeep);
-  background:var(--plocha-znacka);}
-.pk-cenovka.pk-cen-ok::before{display:none;}
-.pk-cenovka.pk-cen-ok::after{background:var(--plocha-znacka);
-  border-right-color:var(--plocha-znacka); border-bottom-color:var(--plocha-znacka);
-  border-left-color:var(--plocha-znacka); border-top-color:var(--plocha-znacka);}
+.pk-cen-drazba{--cen:var(--c-drazba-ink);}
+/* Bez dat se NEHÁDÁ: šedá pilulka neslibuje nic. V legendě je to
+   prázdné kolečko s obrysem, tam by šedá splynula s písmem. */
+.pk-cen-nic{--cen:var(--muted);}
+.lg-cen.pk-cen-nic{background:transparent; border:1.5px solid var(--line-strong);}
 .pk-cenovka-obal:hover .pk-cenovka,
 .pk-cenovka-obal:focus-visible .pk-cenovka{box-shadow:var(--e2); border-color:var(--znacka-svetla); z-index:2;}
 
@@ -4911,15 +4889,22 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    A hlavně NADPIS — bez něj je to řádek čtyř slov s puntíky a není
    řečeno, že je to klíč k mapě. Zní podle toho, co se zrovna barví:
    podle druhu „Co znamenají značky", podle ceny „Co znamenají barvy". */
+/* TENKÝ PRUH POD MAPOU, NE DRUHÁ KARTA (24. 12. 2026).
+   Vysvětlivky měly čtrnáctku, tučné písmo a čtrnáctipixelové tečky —
+   blok vysoký 150 px, který pod mapou vážil víc než mapa sama.
+   Na předloze, kterou majitel poslal, je legenda jedna tenká řádka
+   u spodní hrany mapy: malé tečky, drobné šedé písmo, nic víc.
+   Takhle: třináctka, tečky 10 px, klidná barva. Vysvětlivka se čte,
+   když ji člověk hledá, a jinak nepřekáží. */
 .map-legend{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 16px;
-  padding:12px; border-top:1px solid var(--line); background:var(--plocha-karta);
-  font-size:14px; font-weight:600; color:var(--text);}
+  padding:8px 12px; border-top:1px solid var(--line); background:var(--plocha-karta);
+  font-size:13px; font-weight:600; color:var(--muted);}
 .map-legend:empty{display:none;}
 /* Týž hlas, jakým mluví ostatní drobné popisky webu (viz --popisek-proklad). */
-.lg-nadpis{flex:1 1 100%; font-family:var(--font-popisek); font-size:12px; font-weight:600;
+.lg-nadpis{flex:1 1 100%; font-family:var(--font-popisek); font-size:11px; font-weight:600;
   letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek);}
 .lg-item{display:flex; align-items:center; gap:8px; white-space:nowrap;}
-.lg-dot{width:14px; height:14px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
+.lg-dot{width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
 .lg-ring{position:relative; background:var(--c-drazba);}
 .lg-ring::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--c-drazba); opacity:0.75; animation:mping 1.7s ease-out infinite;}
 .lg-urgent{color:var(--znacka-svetla);}
@@ -4952,7 +4937,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
     font-size:13px; padding:12px 20px 16px; gap:12px;
     border-bottom:1px solid var(--line-strong);}
   .map-legend .lg-nadpis{grid-column:1 / -1; margin-bottom:2px;}
-  .lg-dot{width:13px; height:13px;}
+  .lg-dot{width:11px; height:11px;}
 }
 /* Zámek mapy — mapa se hýbe jen když je odemčená */
 /* Lehké přepínání posouvání mapy (bez těžkého overlay) */
@@ -6497,21 +6482,34 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      takže je z toho karta položená přes stránku, ne uříznutý sloupec.
      Když se obsah nevejde (malá obrazovka na šířku), max-height ho
      zastaví na výšce okna a panel se roluje jako dřív. */
-  #nav{position:fixed; top:0; left:0; bottom:auto; z-index:91;
-    width:min(88vw, 380px); max-height:100vh; max-height:100dvh; margin:0; padding:20px 0 28px;
+  /* BÍLÝ LIST, NE DESKY V ŠEDI (24. 12. 2026).
+     Šuplík byl zapuštěná šedá plocha a na ní bílé desky se stínem —
+     krabice v krabici, a pod poslední z nich zbytek šedi. Majitel:
+     „toto je hrůza, chce to něco jiného, teď to tam působí navíc."
+     Má pravdu: v mobilních aplikacích je postranní nabídka JEDEN
+     list. Řádky na něm nejsou kachlíky, jsou to řádky — oddělené
+     vlasem, který začíná u nápisu, ne u hrany. Zmizí tím celá jedna
+     vrstva (plocha + stín + zaoblení u každé položky) a zůstane, co
+     tam patří: nápisy pod sebou a mezi nimi vzduch.
+     Panel zase sahá od shora dolů. Když končil pod obsahem, visel
+     uprostřed obrazovky jako uříznutý kus. Prázdno pod poslední
+     položkou neřeší zkrácení panelu, ale to, že dole je patička
+     (odkud jsou data) — a bílá plocha pod ní je list, ne zeď. */
+  #nav{position:fixed; top:0; left:0; bottom:0; z-index:91;
+    width:min(88vw, 380px); margin:0; padding:20px 0 20px;
     display:flex; flex-direction:column; align-items:stretch; gap:0;
     flex-wrap:nowrap; justify-content:flex-start;
     /* ZAPUŠTĚNÝ PODKLAD, ne bílý. Na bílém se bílé desky řádků ztratí
        a zbyde seznam oddělený linkami — přesně to, co majitel
        vyfotil. Je to táž předloha jako všude jinde na webu: zapuštěná
        plocha a na ní desky. */
-    background:var(--plocha-zapustena); border:0; border-right:1px solid var(--line);
+    background:var(--plocha-karta); border:0; border-right:1px solid var(--line);
     /* Pravá hrana je zaoblená týmž poloměrem jako desky uvnitř (14 px).
        Ostrý roh dělal z panelu uříznutý sloupec; zaoblení říká, že to
        je samostatná vrstva ležící na stránce. Vlevo se nezaobluje —
        tam panel končí hranou obrazovky; dolní roh je od 23. 12. vidět,
        protože panel končí pod poslední položkou, ne až dole. */
-    border-radius:0 var(--r-ovladani) var(--r-ovladani) 0; box-shadow:var(--e3);
+    border-radius:0; box-shadow:var(--e3);
     overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
     transform:translateX(-101%); visibility:hidden;
     transition:transform var(--cas-zakladni) var(--ease), visibility 0s linear var(--cas-zakladni);}
@@ -6567,10 +6565,10 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      ve značce k tomu není potřeba. */
   #nav a:not(.btn-primary){
     flex:none; display:flex; align-items:center; gap:12px; white-space:nowrap;
-    min-height:56px; padding:0 16px; margin:0 16px;
-    border:0; border-radius:var(--r-ovladani);
+    min-height:56px; padding:0 20px; margin:0;
+    border:0; border-radius:0;
     font-family:var(--font-ui); font-size:16px; font-weight:600; letter-spacing:-0.01em;
-    color:var(--text); background:var(--plocha-karta); box-shadow:var(--e1);
+    color:var(--text); background:none; box-shadow:none;
     transition:var(--prechod);}
   /* VLÁSEČNICE ZAČÍNÁ U TEXTU, NE U HRANY DESKY (13. 11.).
      Linka mezi řádky šla od kraje ke kraji a rozřízla desku vejpůl.
@@ -6580,13 +6578,9 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      Kreslí se přelivem na pozadí, ne stínem ani rámem: stín by se
      nedal odsadit a rám by zvedl výšku řádku o pixel. */
   #nav a:not(.btn-primary) + a:not(.btn-primary){
-    border-top-left-radius:0; border-top-right-radius:0;
-    box-shadow:var(--e1);
     background-image:linear-gradient(var(--line), var(--line));
-    background-repeat:no-repeat; background-size:calc(100% - 50px) 1px;
-    background-position:50px 0;}
-  #nav a:not(.btn-primary):has(+ a:not(.btn-primary)){
-    border-bottom-left-radius:0; border-bottom-right-radius:0;}
+    background-repeat:no-repeat; background-size:calc(100% - 54px) 1px;
+    background-position:54px 0;}
   /* ZNAČKA JE ZE SADY, NE OBRÁZEK V CSS. Řádky nabídky měly ikonu jako
      `background-image` v ::before — tedy tvar opsaný do stylopisu
      podruhé, vedle sady v scripts/ikony.mjs. Pravidlo webu zní „jedna
@@ -6612,8 +6606,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      proužek jsem zkusil taky a v zaobleném rohu z něj byl výčnělek
      (vyfoceno), takže tu není. */
   #nav a:not(.btn-primary).active, #nav a:not(.btn-primary)[aria-current="page"]{
-    color:var(--plocha-znacka); background:var(--plocha-karta);
-    box-shadow:var(--e1);}
+    color:var(--plocha-znacka); background:none;}
 
   /* =================================================================
      ŠUPLÍK JE ROZDĚLENÝ NA ODDÍLY, NE JEDEN SEZNAM SEDMNÁCTI ŘÁDKŮ.
@@ -6642,7 +6635,10 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      Šestnáctka je ta, kterou měly řádky nabídky, a je to týž okraj
      jako u karet ve výpisu. */
   #nav > .nav-hlava, #nav > .btn-primary, #nav > .nav-pata{
-    margin-inline:16px; width:auto; box-sizing:border-box;}
+    margin-inline:20px; width:auto; box-sizing:border-box;}
+  /* Patička sedne na dno listu: pod poslední položkou tak není hluché
+     místo, ale konec stránky — vlas nad ní říká, kde nabídka končí. */
+  #nav > .nav-pata{margin-top:auto; padding-top:16px; border-top:1px solid var(--line);}
   /* POŘADÍ ŠUPLÍKU shora dolů: hlava (−4), křížek (−3), „Přidat
      nemovitost" (−2), hledání (1), ceny (5), účet (7), patička (9).
      Mezi „ceny" a „účet" stála do 12. 11. řada druhů nemovitostí;
@@ -6700,12 +6696,12 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      je v nich ve značce), takže všechny linky v šuplíku začínají na
      jedné svislici. Stisk ztlumí plochu, ať je poznat,
      že se klepnutí chytlo — do 13. 11. nedělal vůbec nic. */
-  #nav .nav-sk > .nav-sk-panel > a:not(.btn-primary){min-height:52px; padding:0 16px;
+  #nav .nav-sk > .nav-sk-panel > a:not(.btn-primary){min-height:52px; padding:0 20px;
     margin:0; border:0; border-radius:0; box-shadow:none;
     background:none;
     background-image:linear-gradient(var(--line), var(--line));
-    background-repeat:no-repeat; background-size:calc(100% - 50px) 1px;
-    background-position:50px 0;
+    background-repeat:no-repeat; background-size:calc(100% - 54px) 1px;
+    background-position:54px 0;
     font-size:16px; font-weight:500;}
   #nav .nav-sk > .nav-sk-panel > a:not(.btn-primary):active{
     background-color:var(--plocha-tlumena);}
@@ -6717,7 +6713,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      řádků (mřížka; s flexem spadla šipka pod e-mail — naměřeno). */
   .nav-ucet-sk > summary{display:grid; grid-template-columns:auto 1fr;
     column-gap:12px; row-gap:1px; align-items:center; min-height:68px;
-    padding:12px 16px; font-size:16px; font-weight:600; letter-spacing:-0.01em;
+    padding:12px 20px; font-size:16px; font-weight:600; letter-spacing:-0.01em;
     text-transform:none; color:var(--text);
     /* ZELENÝ PÁS PŘES CELOU HLAVU JE PRYČ (13. 11.). Plocha s 5%
        zelení dělala z hlavičky účtu podbarvený řádek — na majitelově
@@ -6888,9 +6884,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      poznámkou — touž díru o kus níž. Naměřeno, zahozeno.)
      Skupina účtu je JEDNA deska s několika řádky: summary je její
      hlava, odkazy uvnitř zůstávají ploché. */
-  #nav .nav-ucet-sk{margin:8px 16px; border:0;
-    border-radius:var(--r-ovladani); background:var(--plocha-karta);
-    box-shadow:var(--e1); overflow:hidden;}
+  /* 24. 12.: deska pod skupinou účtu padla s celým šuplíkem. Na bílém
+     listu by to byla bílá krabice na bílém — jediné, co z ní bylo
+     vidět, byl stín, a ten dělal z nabídky vrstvený objekt. Oddíl
+     teď odděluje vzduch nad ním a vlas mezi řádky, jako všude jinde
+     v listu. */
+  #nav .nav-ucet-sk{margin:16px 0 0; border:0; border-top:1px solid var(--line);
+    border-radius:0; background:none; box-shadow:none;}
   /* Dělicí čára mezi procházením a účtem je od téhle chvíle ta linka
      nad dolním blokem — druhá by byla čára přes prázdno. */
   #nav .nav-del{display:none;}
