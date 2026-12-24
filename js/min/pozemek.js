@@ -1802,12 +1802,15 @@
 
     var hotovy = document.getElementById('pz-detail');
     if (hotovy && hotovy.querySelector('.pz-staticky')) return;
-    document.title = 'Pozemek nenalezen — Parcelka';
+
+    document.title = 'Nabídka nenalezena — Parcelka';
     neindexovat();
     document.getElementById('pz-detail').innerHTML =
-      '<div class="pz-empty"><h1>Pozemek nenalezen</h1>' +
-      '<p>Tento pozemek se nepodařilo najít — možná už byl z nabídky stažen.</p>' +
-      '<p><a href="index.html#mapa">Zpět na mapu a seznam nabídek</a></p></div>';
+      '<div class="pz-empty">' +
+      '<div class="pz-empty-ico" aria-hidden="true"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg></div>' +
+      '<h1>Nabídka nenalezena</h1>' +
+      '<p>Tuhle nabídku se nepodařilo najít — možná už byla stažena.</p>' +
+      '<a class="btn-primary" href="index.html#mapa">Zpět na mapu a seznam nabídek</a></div>';
   }
 
   function kmBetween(la1, ln1, la2, ln2) {

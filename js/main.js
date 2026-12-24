@@ -9484,19 +9484,38 @@
          nabídka nevrátila do balíčku (scripts/test-rychly-prohlizec.mjs).
          Podle jména obce by to poznat nešlo — obcí s víc pozemky jsou
          v datech stovky. */
-      + '<article class="rv-karta" id="rv-karta" data-pk="' + esc(pkey(d)) + '">'
+      + '<article class="rv-karta" id="rv-karta" data-pk="' + esc(pkey(d)) + '"'
+        /* data-druh je druhý díl klíče uložených (js/klic.js): syrový
+           `druh` z dat, ne složený název, který karta tiskne.
+           Od 24. 12. ho karta ukáže jako „Dražba bytu", a z toho se
+           klíč poskládat nedá — čte ho odtud
+           scripts/test-rychly-prohlizec.mjs. */
+      + ' data-druh="' + esc(String(d.druh == null ? '' : d.druh)) + '">'
       + '<div class="rv-obraz">' + obraz
         + '<span class="opp-badge ' + d.type + '">' + esc((TYPE[d.type] || {}).label || '') + '</span>'
         + '<span class="rv-razitko ano" aria-hidden="true">Uloženo</span>'
         + '<span class="rv-razitko ne" aria-hidden="true">Tenhle ne</span></div>'
+      /* POŘADÍ KARTY NABÍDKY (24. 12. 2026). Karta rychlého procházení
+         je táž nabídka jako ve výpisu, ač ji člověk třídí prstem — četla
+         se ale obráceně: nejdřív cena, pak ulice, okres, a teprve dole
+         malým písmem „byt" a dvě pilulky s čísly. Teď stojí v tomtéž
+         pořadí jako kartě nabídky: co se prodává a kolik toho je,
+         kde to je (se špendíkem), a pak až cena největším písmem.
+         Jméno skládá táž funkce jako na kartě i na stránce nabídky
+         (PKCisteni.hlavaNabidky), takže se nemůžou rozejít. */
       + '<div class="rv-telo">'
-        + '<div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
-        + '<div class="rv-misto">' + esc(d.place || '') + '</div>'
-        + (d.okres && d.okres !== d.place ? '<div class="rv-okres">okres ' + esc(d.okres) + '</div>' : '')
-        + '<div class="rv-druh">' + esc(d.druh || '') + '</div>'
-        + '<div class="rv-cisla">'
-          + (d.area > 0 ? '<span class="rv-cislo">' + fmt(d.area) + '\u00a0m²</span>' : '')
-          + (zaM2 != null ? '<span class="rv-cislo">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
+        + '<div class="rv-nadpis"><b class="rv-druh">'
+          + PKCisteni.sazba(esc(PKCisteni.hlavaNabidky(
+              (katNadpis(d) || (d.druh ? d.druh.charAt(0).toUpperCase() + d.druh.slice(1) : '')) || 'Pozemek', d.type)))
+          + '</b>'
+          + (d.area > 0 ? '<span class="rv-figures">\u00b7\u00a0' + fmt(d.area) + '\u00a0m²</span>' : '')
+        + '</div>'
+        + '<div class="rv-misto"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spendlik"/></svg>'
+          + esc(d.place || '')
+          + (d.okres && d.okres !== d.place ? '<span class="rv-okres">\u00b7\u00a0okres ' + esc(d.okres) + '</span>' : '')
+        + '</div>'
+        + '<div class="rv-cenarad"><div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
+          + (zaM2 != null ? '<span class="rv-zam2">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
         + '</div>'
         /* POZNÁMKA ROVNOU NA KARTĚ. Při třídění po jedné je právě ta
            chvíle, kdy člověk ví, proč si pozemek nechává — a dosud to

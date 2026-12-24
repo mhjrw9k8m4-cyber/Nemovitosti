@@ -136,7 +136,10 @@ for (const f of vzorek) {
   const zdroj = bezNbsp(readFileSync(path.join(KOREN, f), 'utf8'));
   const h1 = (zdroj.match(/<article class="pz-staticky">[\s\S]*?<h1>(.*?)<\/h1>/) || [])[1] || '';
   const v = await otevri(f);
-  if (/Pozemek nenalezen/.test(v.text)) vyprazdnene.push(f);
+  /* Hláška se 24. 12. přejmenovala na „Nabídka nenalezena“ (pod
+     odkazem bývá i dům nebo chata). Hlídáme obě znění: kdyby se
+     někde vrátilo to staré, je to pořád vyprázdněná stránka. */
+  if (/Pozemek nenalezen|Nabídka nenalezena/.test(v.text)) vyprazdnene.push(f);
   if (!/není aktuální/.test(v.text)) bezPruhu.push(f);
   if (h1 && v.text.indexOf(h1) < 0) vyprazdnene.push(`${f} (chybí nadpis „${h1}")`);
   /* TITULEK SE SROVNÁVÁ S TÍM, CO SERVÍRUJE SOUBOR, ne s nadpisem.
@@ -157,7 +160,7 @@ for (const f of vzorek) {
   if (titulZdroje && v.titulek.trim() !== titulZdroje.trim())
     spatnyTitulek.push(`${f}: servírováno „${titulZdroje}", vykresleno „${v.titulek}"`);
 }
-pravda('ukončená stránka po vykreslení nehlásí „Pozemek nenalezen"',
+pravda('ukončená stránka po vykreslení nehlásí „Nabídka nenalezena“',
   vyprazdnene.length === 0, `${vyprazdnene.length}×: ${vyprazdnene.slice(0, 3).join(', ')}`);
 pravda('a pruh „nabídka už není aktuální" na ní zůstává',
   bezPruhu.length === 0, bezPruhu.slice(0, 3).join(', '));

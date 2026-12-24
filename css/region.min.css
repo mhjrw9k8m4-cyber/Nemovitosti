@@ -472,7 +472,7 @@ to{opacity:1;transform:none}
 .okr-item:hover .okr-foto{box-shadow:var(--e2)}
 .okr-item:hover a.okr-place{text-decoration-color:currentColor}
 .okr-list .okr-item{border-radius:var(--r-plocha)}
-.okr-item .okr-badge{font-size:12px;font-weight:600;letter-spacing:var(--odznak-proklad);text-transform:uppercase;padding:2px 8px;border-radius:var(--r-pill);border:1px solid currentColor}
+.okr-item .okr-badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);border:1px solid currentColor}
 .okr-sleva{color:var(--c-ok-ink)}
 .okr-overit{color:var(--c-exekuce-ink)}
 .okr-badge.t-sale{color:var(--c-sale-ink)}

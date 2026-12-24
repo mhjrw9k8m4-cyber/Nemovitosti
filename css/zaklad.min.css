@@ -1173,7 +1173,7 @@ to{opacity:1;transform:none}
 .nak-vstup i{position:absolute;right:12px;font-style:normal;font-size:13px;font-weight:600;color:var(--muted);pointer-events:none}
 .nak-hlavni .nak-vstup input{width:180px;font-size:20px;font-weight:700}
 .nak-volby{border:0;padding:0;margin:0 0 20px}
-.nak-volby legend{font-family:var(--font-popisek);font-size:12px;font-weight:600;letter-spacing:var(--popisek-proklad);text-transform:uppercase;color:var(--popisek);padding:0;margin-bottom:8px}
+.nak-volby legend{font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:0;color:var(--popisek);padding:0;margin-bottom:8px}
 .nak-volba{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer}
 .nak-volba:last-child{border-bottom:1px solid var(--line)}
 .nak-volba>input[type=checkbox]{width:20px;height:20px;accent-color:var(--znacka-svetla);cursor:pointer}
@@ -1208,7 +1208,7 @@ to{opacity:1;transform:none}
 .sml-predvypln{font-size:14px;line-height:1.6;margin:0 0 20px;padding:8px 12px;border-radius:var(--r-ovladani);background:var(--surface-2);color:var(--muted)}
 .sml-blok{border:0;padding:0;margin:0 0 24px}
 .sml-blok:last-child{margin-bottom:0}
-.sml-blok legend{font-family:var(--font-popisek);font-size:12px;font-weight:600;letter-spacing:var(--popisek-proklad);text-transform:uppercase;color:var(--popisek);padding:0;margin:0 0 12px}
+.sml-blok legend{font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:0;color:var(--popisek);padding:0;margin:0 0 12px}
 .sml-form{display:block}
 .sml-blok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
 .sml-blok legend{grid-column:1 / -1}
@@ -1305,7 +1305,7 @@ main>.md-uvod{max-width:62ch;margin:20px auto 0;padding:0 20px}
 .md-smaz-vse{min-height:44px;margin-top:8px;padding:0 16px;border:1px solid var(--c-exekuce);border-radius:var(--r-ovladani);background:none;font:inherit;font-size:14px;font-weight:700;color:var(--c-exekuce);cursor:pointer}
 .md-smaz-vse:hover{background:var(--c-exekuce);color:#fff}
 .md-pozn{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
-.md-prazdno{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--r-plocha);background:var(--plocha-karta)}
+.md-prazdno{margin-top:24px;padding:16px;border-radius:var(--r-plocha);background:var(--plocha-karta)}
 .md-prazdno h2{font-size:20px;margin:0 0 4px}
 .md-hotovo{margin:0 0 12px;padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--znacka);background:var(--plocha-karta);font-size:14px;font-weight:600}
 .md-nacitam{color:var(--muted)}

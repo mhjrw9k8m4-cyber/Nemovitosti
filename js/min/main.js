@@ -5501,19 +5501,27 @@
     for (var i = duchu; i >= 1; i--) duchove += '<div class="rv-duch rv-duch' + i + '" aria-hidden="true"></div>';
     deck.innerHTML = '<div class="rv-stoh">' + duchove
 
-      + '<article class="rv-karta" id="rv-karta" data-pk="' + esc(pkey(d)) + '">'
+      + '<article class="rv-karta" id="rv-karta" data-pk="' + esc(pkey(d)) + '"'
+
+      + ' data-druh="' + esc(String(d.druh == null ? '' : d.druh)) + '">'
       + '<div class="rv-obraz">' + obraz
         + '<span class="opp-badge ' + d.type + '">' + esc((TYPE[d.type] || {}).label || '') + '</span>'
         + '<span class="rv-razitko ano" aria-hidden="true">Uloženo</span>'
         + '<span class="rv-razitko ne" aria-hidden="true">Tenhle ne</span></div>'
+
       + '<div class="rv-telo">'
-        + '<div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
-        + '<div class="rv-misto">' + esc(d.place || '') + '</div>'
-        + (d.okres && d.okres !== d.place ? '<div class="rv-okres">okres ' + esc(d.okres) + '</div>' : '')
-        + '<div class="rv-druh">' + esc(d.druh || '') + '</div>'
-        + '<div class="rv-cisla">'
-          + (d.area > 0 ? '<span class="rv-cislo">' + fmt(d.area) + '\u00a0m²</span>' : '')
-          + (zaM2 != null ? '<span class="rv-cislo">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
+        + '<div class="rv-nadpis"><b class="rv-druh">'
+          + PKCisteni.sazba(esc(PKCisteni.hlavaNabidky(
+              (katNadpis(d) || (d.druh ? d.druh.charAt(0).toUpperCase() + d.druh.slice(1) : '')) || 'Pozemek', d.type)))
+          + '</b>'
+          + (d.area > 0 ? '<span class="rv-figures">\u00b7\u00a0' + fmt(d.area) + '\u00a0m²</span>' : '')
+        + '</div>'
+        + '<div class="rv-misto"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spendlik"/></svg>'
+          + esc(d.place || '')
+          + (d.okres && d.okres !== d.place ? '<span class="rv-okres">\u00b7\u00a0okres ' + esc(d.okres) + '</span>' : '')
+        + '</div>'
+        + '<div class="rv-cenarad"><div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
+          + (zaM2 != null ? '<span class="rv-zam2">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
         + '</div>'
 
         + (window.PKPoznamky ? ('<div class="rv-pozn-box">'

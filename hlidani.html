@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=41bd434a">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=93518de9">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -291,9 +291,11 @@
     .hl-souhrn.prazdno{background:rgba(var(--c-exekuce-rgb),.09); border-color:rgba(var(--c-exekuce-rgb),.24);}
     /* Recept popisku pole z hledání (.mc-cap). Mělo 13/700 tišší
        barvou; hledání má 12/600 verzálkami s prokladem. */
-    .hl-lbl{display:block; margin:8px 2px 4px; font-family:var(--font-popisek);
-      font-size:12px; font-weight:600; color:var(--popisek);
-      letter-spacing:var(--popisek-proklad); text-transform:uppercase;}
+    /* 24. 12.: bez verzálek, společně s .mc-cap v hledání, ze kterého
+       je tenhle popisek opsaný. */
+    .hl-lbl{display:block; margin:8px 2px 4px; font-family:var(--font-ui);
+      font-size:13px; font-weight:600; color:var(--popisek);
+      letter-spacing:0;}
     /* ===============================================================
        ŘEČ PANELU Z ÚVODNÍ STRÁNKY (1. 11.)
        ===============================================================
@@ -407,9 +409,12 @@
        S `minmax(0, 1fr)` je karta 280 px, stránka 320 a z karty
        nevyčuhuje nic (ověřeno týmž měřením). */
     .hl-sezn{display:grid; grid-template-columns:minmax(0, 1fr); gap:12px;}
-    .hl-item{padding:16px; border:1px solid var(--line); border-radius:var(--r-plocha);
-      background:var(--plocha-karta); box-shadow:var(--e1); transition:var(--prechod);}
-    .hl-item:hover{box-shadow:var(--e2);}
+    /* 24. 12.: bez rámu a bez stínu. Uložené hlídání je deska na ploše
+       stránky, stejně jako karta nabídky — a ta se pozná podle plochy,
+       ne podle obtažení. Najetí myší proto mění plochu, ne stín. */
+    .hl-item{padding:16px; border:0; border-radius:var(--r-plocha);
+      background:var(--plocha-karta); transition:var(--prechod);}
+    .hl-item:hover{background:rgba(var(--plocha-znacka-svetla-rgb),0.08);}
     .hl-itop{display:flex; align-items:center; gap:8px;}
     .hl-iname{font-weight:700; font-size:16px; color:var(--text); flex:1; min-width:0;}
         /* PLNÁ PLOCHA SE BERE Z --plocha-znacka, NE Z --znacka.

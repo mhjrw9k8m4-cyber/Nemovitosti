@@ -762,7 +762,7 @@
     .pz-pozn-pole:focus{border-color:var(--znacka-svetla);}
     .pz-pozn-kde{margin:8px 0 0; font-size:12px; line-height:1.5;
       color:var(--muted);}
-    .pz-loading, .pz-empty{padding:64px 16px; text-align:center; color:var(--muted);}
+    .pz-loading{padding:64px 16px; text-align:center; color:var(--muted);}
     /* NEŽ SKRIPT DOPLNÍ CELÝ DETAIL, DRŽÍ SE TU VÝŠKA OBRAZOVKY.
        Vygenerovaná stránka nese statický náhled vysoký 343 px (mobil),
        kdežto vykreslený detail má 2 015 px. Patička tím stála na prvním
@@ -773,7 +773,6 @@
        nezmenší; a když skript nedoběhne, zbude dole prázdno místo
        patičky nalepené pod odstavec. */
     #pz-detail{min-height:100vh;}
-    .pz-empty a{color:var(--znacka-svetla); font-weight:600;}
   
     /* PRST POTŘEBUJE 44 PX. Web si tu mez klade sám, jenže měřila se jen
        na úvodní stránce — sem o ní nikdo nevěděl. Změřeno na 390×844:

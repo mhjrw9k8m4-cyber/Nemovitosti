@@ -260,12 +260,17 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
   const prectiKartu = () => p.evaluate(() => {
     const k = (document.getElementById('rv-karta') || { dataset: {} }).dataset.pk || '';
     let v = 0;
-    for (const el of document.querySelectorAll('#rv-karta .rv-cislo')) {
-      const t = (el.textContent || '').replace(/[\s\u00a0]/g, '');
+    /* Výměra stojí od 24. 12. za názvem nabídky („· 1 104 m²"),
+       jako na kartě ve výpisu; dřív to byla pilulka .rv-cislo. */
+    for (const el of document.querySelectorAll('#rv-karta .rv-figures')) {
+      const t = (el.textContent || '').replace(/[\s\u00a0\u00b7]/g, '');
       const m = t.match(/^(\d+)m²$/);
       if (m) { v = Number(m[1]); break; }
     }
-    const dr = ((document.querySelector('#rv-karta .rv-druh') || {}).textContent || '').trim();
+    /* Druh se čte z data-druh, ne z nadpisu: do klíče jde syrový
+       `druh` z dat („byt"), kdežto nadpis karty tiskne složené jméno
+       nabídky („Dražba bytu"). */
+    const dr = ((document.getElementById('rv-karta') || { dataset: {} }).dataset.druh || '').trim();
     return { pk: k, vymera: v, druh: dr };
   });
   /* DOLISTUJEME KE KARTĚ S VÝMĚROU, MÍSTO ABYCHOM BRALI PRVNÍ.
