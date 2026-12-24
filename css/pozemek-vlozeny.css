@@ -607,12 +607,17 @@
     .pzm-cap{font-family:var(--font-popisek); font-size:12px; font-weight:600; color:var(--popisek); letter-spacing:var(--popisek-proklad); text-transform:uppercase;}
     /* Podklad je JEDEN ovladač se dvěma polohami — proto zapuštěná dráha
        a v ní nadzvednutá poloha, ne dvě tlačítka vedle sebe. */
-    .pzm-zaklad{display:flex; gap:2px; background:var(--plocha-zapustena); border:1px solid var(--line); border-radius:var(--r-pill); padding:4px;}
-    .pzm-z{height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0 12px; border:0; background:transparent; border-radius:var(--r-pill); font:inherit; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
+    /* 24. 12.: týž tvar i týž jazyk jako přepínač Seznam/Mapa nad
+       výpisem — zaoblení ovladačů (ne pilulka, ta patří odznakům)
+       a zapnutá poloha plnou značkovou zelení s bílým písmem. Dokud
+       byla zapnutá poloha bílá, nebylo na první pohled poznat, která
+       ze dvou je zapnutá; vedle sebe pak web mluvil dvěma hlasy. */
+    .pzm-zaklad{display:flex; gap:2px; background:var(--plocha-naradi); border:1px solid var(--line); border-radius:var(--r-ovladani); padding:4px;}
+    .pzm-z{height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0 12px; border:0; background:transparent; border-radius:var(--r-ovladani); font:inherit; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
     /* Jen v přepínači podkladu se obě poloviny dělí o řádek rovným dílem.
        `pzm-z` nosí i drobné „Zkusit znovu" u spadlé vrstvy — to se roztáhnout nesmí. */
     .pzm-zaklad > .pzm-z{flex:1 1 0;}
-    .pzm-z.on{background:var(--plocha-karta); color:var(--znacka-svetla); box-shadow:var(--e1);}
+    .pzm-z.on{background:var(--plocha-znacka); color:var(--text-ondeep); box-shadow:var(--e1);}
     /* ZALAMOVANÁ ŘADA, NE MŘÍŽKA — a proč to tu nejdřív bylo špatně.
        Mřížka `repeat(auto-fit,minmax(150px,1fr))` měla prázdné sloupce
        srazit, jenže ve stejné mřížce bydlí i hláška o spadlých službách

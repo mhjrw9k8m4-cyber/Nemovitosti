@@ -4486,7 +4486,11 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
   gap:8px; flex-wrap:wrap; margin-top:16px;
   padding:12px; background:var(--plocha-karta); border:1px solid var(--line);
   border-radius:var(--r-plocha); box-shadow:var(--e1);}
-.ops-btn{min-height:44px; padding:0 16px; border-radius:var(--r-pill); cursor:pointer;
+/* 24. 12.: zpátky na --r-ovladani. Pilulkový tvar, který sem přišel
+   s přestavbou lišty stránkování, shodila test-zaobleni: pravidlo webu
+   je jedno zaoblení na všechno, čím se ovládá, a pilulka zůstává
+   odznakům. */
+.ops-btn{min-height:44px; padding:0 16px; border-radius:var(--r-ovladani); cursor:pointer;
   /* OKRAJ OVLÁDACÍHO PRVKU, NE BARVA TEXTU. Stálo tu var(--muted),
      tedy šedozelená určená pro popisky — vedle ostatních tlačítek to
      byl jediný rámeček jiné barvy (změřeno 22. 12.: rgb(88,95,91)
@@ -4904,7 +4908,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 .lg-nadpis{flex:1 1 100%; font-family:var(--font-popisek); font-size:11px; font-weight:600;
   letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek);}
 .lg-item{display:flex; align-items:center; gap:8px; white-space:nowrap;}
-.lg-dot{width:10px; height:10px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
+.lg-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
 .lg-ring{position:relative; background:var(--c-drazba);}
 .lg-ring::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--c-drazba); opacity:0.75; animation:mping 1.7s ease-out infinite;}
 .lg-urgent{color:var(--znacka-svetla);}
@@ -4937,7 +4941,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
     font-size:13px; padding:12px 20px 16px; gap:12px;
     border-bottom:1px solid var(--line-strong);}
   .map-legend .lg-nadpis{grid-column:1 / -1; margin-bottom:2px;}
-  .lg-dot{width:11px; height:11px;}
+  .lg-dot{width:13px; height:13px;}
 }
 /* Zámek mapy — mapa se hýbe jen když je odemčená */
 /* Lehké přepínání posouvání mapy (bez těžkého overlay) */
