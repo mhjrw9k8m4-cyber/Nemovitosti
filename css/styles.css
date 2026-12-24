@@ -1405,8 +1405,17 @@ html.pk-prihlasen #prodej-card[hidden], html.pk-prihlasen #mi-panel[hidden]{disp
 /* Lišta postupu scrollování */
 
 /* Živá tečka (pulzující) */
-.live-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-warm); margin-right:4px; position:relative; vertical-align:middle;}
-.live-dot::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--accent-warm); animation:livepulse 1.8s ease-out infinite;}
+/* JEDNA DRUHÁ BARVA, A TA ZNAMENÁ (24. 12. 2026).
+   =====================================================================
+   Majitel: „sjednoť konečně celý web do jednoho designu." Měď byla na
+   webu ve dvou úplně různých rolích: jako OZDOBA (odrážky, čísla kroků,
+   čísla v článku, obsah článku, hover na dlaždicích, podtržení slova
+   v nadpisu, tečka „živě") a jako ZNAČENÍ (varování, dražba, exekuce,
+   rozdíl proti odhadu). Z první role odchází — tam, kde jde jen o to,
+   aby něco bylo barevné, mluví web zelenou, stejně jako karta nabídky.
+   Ve druhé zůstává: tam ta barva nese význam a zelená by lhala. */
+.live-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--plocha-znacka); margin-right:4px; position:relative; vertical-align:middle;}
+.live-dot::after{content:""; position:absolute; inset:0; border-radius:50%; background:var(--plocha-znacka); animation:livepulse 1.8s ease-out infinite;}
 @keyframes livepulse{0%{transform:scale(1); opacity:0.7;} 100%{transform:scale(3); opacity:0;}}
 
 /* Jemná záře tlačítka (statická, ne blikající) */
@@ -1428,7 +1437,7 @@ h1 em{position:relative; z-index:0;}
 /* Linka jde ZA písmena (z-index:-1). Kdyby ležela nad nimi, přeškrtla by
    ocásky u „y" a „j" a vypadalo by to jako chyba; takhle to čte jako
    zvýrazňovač. */
-h1 em::after{ position:absolute; left:0; right:0; bottom:-1px; height:6px; border-radius:2px; background:var(--accent-warm); opacity:0.85; z-index:-1; transform:scaleX(0); transform-origin:left;}
+h1 em::after{ position:absolute; left:0; right:0; bottom:-1px; height:6px; border-radius:2px; background:var(--plocha-znacka); opacity:0.25; z-index:-1; transform:scaleX(0); transform-origin:left;}
 @keyframes undersweep{to{transform:scaleX(1);}}
 
 /* Značka „vaše poloha" (režim Nejblíž ke mně) — s jemným pulzem */
@@ -2638,7 +2647,7 @@ h1 em{ color:var(--znacka-svetla);
    Na mobilu se skládá: hledání → mapa → výsledky (ať je vyhledávání hned nahoře). */
 /* Jeden ucelený panel „aplikace" (jako velké realitní weby) — místo roztroušených
    boxů má vše společný rám, stín a oblé rohy; uvnitř dělí sekce jemné linky. */
-.map-app{display:grid; grid-template-columns:380px 1fr; grid-template-rows:auto 1fr; gap:0; height:min(76vh, 820px); height:min(76dvh, 820px); min-height:600px; background:var(--plocha-karta); border:1px solid var(--line-strong); border-radius:var(--r-obraz); overflow:hidden; box-shadow:var(--e3);}
+.map-app{display:grid; grid-template-columns:380px 1fr; grid-template-rows:auto 1fr; gap:0; height:min(76vh, 820px); height:min(76dvh, 820px); min-height:600px; background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--r-obraz); overflow:hidden; box-shadow:var(--e3);}
 /* =====================================================================
    HLEDÁNÍ JE SOUČÁST HLAVY, NE PRUH POD NÍ
    Úvodní stránka měla tři vodorovné pruhy za sebou: tmavou desku
@@ -4493,8 +4502,10 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    Odkaz na mapu je její spodní řádek, ne osiřelý text pod ní. */
 .opp-strany{list-style:none; display:flex; align-items:center; justify-content:space-between;
   gap:8px; flex-wrap:wrap; margin-top:16px;
-  padding:12px; background:var(--plocha-karta); border:0;
-  border-radius:var(--r-plocha);}
+/* 24. 12.: deska pod stránkováním je pryč úplně. Ovladač je tlačítko,
+   a to svůj obrys má; bílá plocha pod ním byla krabice kolem krabic
+   a ještě do ní spadl odkaz na mapu, který ovladač není. */
+  padding:12px 0 0; background:none;}
 /* 24. 12.: zpátky na --r-ovladani. Pilulkový tvar, který sem přišel
    s přestavbou lišty stránkování, shodila test-zaobleni: pravidlo webu
    je jedno zaoblení na všechno, čím se ovládá, a pilulka zůstává
@@ -4518,12 +4529,12 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Odkaz na mapu je spodní řádek téže desky: plná šířka, oddělený
    linkou, aby bylo poznat, že nepatří k tlačítkům, ale k nabídce
    „nechte listování a projděte si to na mapě". */
-.opp-strany + .opp-more{list-style:none; margin-top:-1px;
+/* 24. 12.: odkaz na mapu visel ve spodní polovině bílé desky, kterou
+   lišta stránkování měla kolem sebe. Deska je pryč (ovladač má svůj
+   vlastní obrys), takže odkaz stojí jako odkaz na ploše stránky. */
+.opp-strany + .opp-more{list-style:none; margin-top:0;
   padding:12px; text-align:center; font-size:14px; font-weight:600;
-  color:var(--znacka); background:var(--plocha-karta);
-  border:1px solid var(--line); border-top:0;
-  border-radius:0 0 var(--r-plocha) var(--r-plocha);}
-.opp-strany:has(+ .opp-more){border-radius:var(--r-plocha) var(--r-plocha) 0 0;}
+  color:var(--znacka); background:none; border:0;}
 
 /* Okraj musí být proti výplni vidět aspoň 3:1 (hlídá test-okraje) —
    s jemnou linkou vyšlo 1,9:1 a tlačítko na bílé kartě splývalo.
@@ -4912,12 +4923,14 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    Takhle: třináctka, tečky 10 px, klidná barva. Vysvětlivka se čte,
    když ji člověk hledá, a jinak nepřekáží. */
 .map-legend{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 16px;
-  padding:8px 12px; border-top:1px solid var(--line); background:var(--plocha-karta);
+  padding:8px 12px; border-top:1px solid var(--line); background:none;
   font-size:13px; font-weight:600; color:var(--muted);}
 .map-legend:empty{display:none;}
-/* Týž hlas, jakým mluví ostatní drobné popisky webu (viz --popisek-proklad). */
-.lg-nadpis{flex:1 1 100%; font-family:var(--font-popisek); font-size:11px; font-weight:600;
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek);}
+/* 24. 12.: popisek legendy obyčejnou větou. Verzálky s prokladem
+   („CO ZNAMENAJÍ ZNAČKY") jsou na webu, který jede ve stylu karty
+   nabídky, cizí hlas — jediný verzálkový text na kartě je odznak. */
+.lg-nadpis{flex:1 1 100%; font-family:var(--font-ui); font-size:13px; font-weight:600;
+  letter-spacing:0; text-transform:none; color:var(--text);}
 .lg-item{display:flex; align-items:center; gap:8px; white-space:nowrap;}
 .lg-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
 .lg-ring{position:relative; background:var(--c-drazba);}
@@ -5134,7 +5147,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    barevná plocha. Naměřeno 448 740 px² tmavé zeleně #12241A na úvodní
    stránce. Co oddíl odlišuje, zůstává: jemně šedá plocha a vlastní
    TVAR (dvousloupcové „Ozvěte se nám." proti mřížkám nad ním). */
-#realitky{background:var(--plocha-jemna); color:var(--text); padding:var(--oddil-y) 0; margin-top:24px;}
+#realitky{background:none; color:var(--text); padding:var(--oddil-y) 0; margin-top:0;}
 #realitky .realtor-contact{margin-top:0; background:none; border:0; padding:0;}
 #realitky .rct-copy h2{color:var(--text);}
 #realitky .rct-copy p{color:var(--muted);}
@@ -5146,12 +5159,12 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    jemně šedá neudělá: je to tatáž barva. Bílá deska s linkou, jako
    každá jiná karta na webu. */
 #realitky .kt-mail{background:var(--plocha-karta); border-color:var(--line);}
-#realitky .kt-mail:hover{background:var(--plocha-jemna-vic); border-color:var(--accent-warm-bright);}
+#realitky .kt-mail:hover{background:var(--plocha-jemna-vic); border-color:var(--znacka-svetla);}
 /* Tyhle čtyři řádky přebíjely světlou sadu kvůli tmavému pásu. Pás je
    od 28. 10. světlý, takže se přebíjet nemá co: adresa byla bílá na
    bílé kartě a nebyla vidět vůbec (naměřeno 1,0 : 1). Zůstává jedině
    odkaz — ten má na světlé ploše vzít tmavou hněď, ne jasnou. */
-#realitky .rules-note a{color:var(--accent-warm);}
+#realitky .rules-note a{color:var(--znacka-svetla);}
 .copy-btn{position:absolute; top:10px; right:10px; background:var(--znacka); color:var(--plocha-zapustena); border:0; border-radius:3px; font-family:var(--font-popisek); font-size:12px; font-weight:500; padding:4px 8px; cursor:pointer; transition:var(--prechod);}
 .copy-btn:hover{background:var(--znacka-svetla);}
 /* BÍLÁ NA JASNÉ ZELENÉ JE 3,24 : 1 — POD NORMOU. Stav „zkopírováno"
@@ -5938,7 +5951,11 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      základní .map-app{border:1px solid var(--line-strong)} je zapsané
      později a přebíjelo ho (naměřeno: border-top 1px rgba(16,21,19,.28)
      na y=105). */
-  .map-app{border-top:0;}
+  /* 24. 12.: a spodní taky. Deska mapy byla bílá, oddíl pod ní šedý
+     a mezi nimi ležela 24px mezera s linkou — šev, na který majitel
+     ukázal žlutou. Plocha desky je teď plocha stránky a dole ji nic
+     neuzavírá: výpis plynule přechází do oddílů pod sebou. */
+  .map-app, .hero-map .map-app{border-top:0; border-bottom:0; box-shadow:none;}
 
   /* ROZBALOVÁNÍ HLEDÁNÍ TU BYLO DO 10. 11.
      ------------------------------------------------------------------
@@ -7354,7 +7371,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .boost-txt b{color:var(--text); font-size:16px; display:flex; align-items:center; gap:8px;}
 .boost-price{font-size:12px; font-weight:700; color:#fff; background:var(--plocha-znacka); border-radius:var(--r-sm); padding:2px 8px; letter-spacing:0.02em;}
 .boost-desc{font-size:14px; color:var(--muted); line-height:1.5;}
-.boost-note{font-size:13px; color:var(--muted); margin:8px 0 0; padding-top:8px; border-top:1px dashed var(--line);}
+.boost-note{font-size:13px; color:var(--muted); margin:8px 0 0; padding-top:8px; border-top:1px solid var(--line);}
 .add-form .btn-primary{padding:12px; font-size:16px; text-align:center; margin-top:4px;}
 .add-msg{font-size:14px; min-height:16px; color:var(--muted); margin-top:2px;}
 .add-msg.ok{color:var(--c-ok-ink);}
@@ -7604,8 +7621,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .rule-list li{position:relative; padding-left:28px; font-size:16px;}
 .rule-list li b{color:var(--text);}
 .rule-list li::before{content:""; position:absolute; left:0; top:2px; width:19px; height:19px; border-radius:50%; border:0;
-  background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat;
-  box-shadow:var(--e1);}
+  background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat;}
 /* Číslované kroky: značka nese pořadí, ne fajfku. Fajfka na návodu tvrdí
    „hotovo" u něčeho, co člověk teprve bude dělat, a k tomu se u každé
    položky číslo psalo ještě jednou rukou do textu. */
@@ -7613,8 +7629,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .rule-list.kroky li::before{counter-increment:krok; content:counter(krok);
   background:var(--plocha-znacka); color:#fff; display:grid; place-items:center;
   font-family:var(--font-popisek); font-size:12px; font-weight:700; line-height:1;}
-.rule-list.no li::before{background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat;
-  box-shadow:var(--e1);}
+.rule-list.no li::before{background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat;}
 /* =====================================================================
    ČTECÍ SLOUPEC — kde se text láme, aby se dal číst
    ---------------------------------------------------------------------
@@ -8339,7 +8354,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
   border-color:var(--line-strong); border-style:solid; opacity:0.9;}
 .s-rohy::before{top:7px; left:7px; border-width:1.5px 0 0 1.5px; border-top-left-radius:3px;}
 .s-rohy::after{bottom:7px; right:7px; border-width:0 1.5px 1.5px 0; border-bottom-right-radius:3px;}
-.s-rohy-med::before, .s-rohy-med::after{border-color:var(--accent-warm); opacity:1;}
+.s-rohy-med::before, .s-rohy-med::after{border-color:var(--znacka-svetla); opacity:1;}
 
 /* Katastrální mřížka: dává ploše texturu, aniž by křičela. Je tak slabá,
    že si jí nikdo přímo nevšimne — všimne si jen toho, že plocha není mrtvá.
@@ -8387,7 +8402,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .opp-item::after, .okr-item::after{content:""; position:absolute; top:8px; right:8px; width:13px; height:13px;
   border:1.5px solid var(--line-strong); border-left:0; border-bottom:0; border-top-right-radius:3px;
   pointer-events:none; opacity:0.85; transition:var(--prechod);}
-.opp-item:hover::after, .okr-item:hover::after{border-color:var(--accent-warm); opacity:1;}/* =====================================================================
+.opp-item:hover::after, .okr-item:hover::after{border-color:var(--znacka-svetla); opacity:1;}/* =====================================================================
    TMAVÝ PÁS
    Web byl celý světlý — jedna dlouhá plocha bez nádechu. Tmavá sekce je
    to, čím velké weby dělají rytmus: oko si odpočine a pak se znovu chytne.
@@ -8562,7 +8577,7 @@ body{background:var(--bg);}
    sebou, ne vedle sebe. */
 .rea-cisla{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:24px;}
 .rea-cisla li{flex:1 1 80px; min-width:0; display:flex; flex-direction:column; gap:4px;}
-.rea-cisla b{font-size:28px; line-height:1.1; font-weight:700; color:var(--accent-warm);
+.rea-cisla b{font-size:28px; line-height:1.1; font-weight:700; color:var(--text);
   font-variant-numeric:tabular-nums;}
 .rea-cisla span{font-size:14px; line-height:1.4; color:var(--muted);}
 
@@ -8573,7 +8588,7 @@ body{background:var(--bg);}
 .rea-seznam li{position:relative; padding:0 0 0 20px; margin:0 0 12px;}
 .rea-seznam li:last-child{margin-bottom:0;}
 .rea-seznam li::before{content:""; position:absolute; left:0; top:8px;
-  width:8px; height:2px; background:var(--accent-warm);}
+  width:8px; height:2px; background:var(--plocha-znacka);}
 
 /* POSTUP MÁ ČÍSLA, PROTOŽE NA POŘADÍ ZÁLEŽÍ. Potvrzení e-mailu je
    krok dva a kdo ho přeskočí, narazí až u odeslání formuláře. */
@@ -8581,8 +8596,8 @@ body{background:var(--bg);}
 .rea-kroky li{counter-increment:rea; position:relative; padding:0 0 0 32px; margin:0 0 12px;}
 .rea-kroky li:last-child{margin-bottom:0;}
 .rea-kroky li::before{content:counter(rea); position:absolute; left:0; top:0;
-  width:24px; height:24px; border-radius:50%; background:var(--accent-warm-soft);
-  color:var(--accent-warm); font-size:13px; font-weight:700; line-height:24px; text-align:center;}
+  width:24px; height:24px; border-radius:50%; background:rgba(var(--plocha-znacka-svetla-rgb),0.12);
+  color:var(--plocha-znacka); font-size:13px; font-weight:700; line-height:24px; text-align:center;}
 
 .rea-zaver{background:var(--surface-2);}
 
@@ -8622,7 +8637,13 @@ body{background:var(--bg);}
    obří číslice přes celou šířku — ne barva. Plocha je proto jemně
    šedá (--plocha-jemna), aby se oddíl od bílého okolí pořád oddělil,
    a text je obyčejný tmavý inkoust. */
-.sources{background:var(--plocha-jemna); color:var(--text); padding:var(--oddil-y) 0;}
+/* JEDNA PLOCHA, ŽÁDNÉ ŠVY (24. 12. 2026).
+   Majitel poslal výřez úvodní stránky se žlutě přetaženým místem, kde
+   bílá deska mapy končí, pod ní je mezera a za ní začíná jinak šedý
+   oddíl: „ty mezery spoj jednou barvou, ať jsou hezky napojené, udělej
+   to všude." Oddíl tedy nemá vlastní odstín — stojí na téže ploše jako
+   stránka a od sousedního ho dělí vzduch a nadpis. */
+.sources{background:none; color:var(--text); padding:var(--oddil-y) 0;}
 .sources::before, .sources::after{display:none;}
 .sources .data-updated{color:var(--muted);}
 /* Odznak zdroje je na světlé ploše bílá dlaždice s linkou — tatáž
@@ -8642,7 +8663,7 @@ body{background:var(--bg);}
 .glossary{gap:0 40px;}
 .gl-item{background:none; background-image:none; border:0; border-top:1px solid var(--line);
   border-radius:0; padding:16px 0 20px;}
-.gl-item:hover{border-color:var(--accent-warm); transform:none; box-shadow:none;}
+.gl-item:hover{border-color:var(--znacka-svetla); transform:none; box-shadow:none;}
 .gl-item h4{color:var(--text); font-size:16px;}
 
 /* =====================================================================
@@ -8802,7 +8823,7 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
   display:block; position:relative;}
 .step .idx{display:block; font-family:var(--font-display); font-weight:700;
   font-size:56px; line-height:0.9; letter-spacing:-0.04em;
-  color:var(--accent-warm); opacity:0.3; margin:0 0 12px;}
+  color:var(--plocha-znacka); opacity:0.3; margin:0 0 12px;}
 /* ZKOUŠEL JSEM SEM DÁT ZNAČKOVÝ PŘECHOD OŘEZANÝ TEXTEM — nejde to a je
    dobře. Číslice mají o kus níž „background:var(--bg)", kterým prorážejí
    díru do vlásové linky, co drží tři kroky pohromadě. Ořezání přechodu
@@ -8890,7 +8911,7 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
 .faq-item{background:none; background-image:none; border:0; border-radius:0;
   border-top:1px solid var(--line);}
 .faq-item summary{padding:16px 2px;}
-.faq-item[open] summary{color:var(--accent-warm);}
+.faq-item[open] summary{color:var(--znacka);}
 
 /* =====================================================================
    POZEMKY PODLE KRAJE — rejstřík, ne patnáct dlaždic.
@@ -8903,13 +8924,13 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
 .kraj-item{flex-direction:row; align-items:baseline; justify-content:space-between;
   background:none; border:0; border-top:1px solid var(--line); border-radius:0;
   padding:12px 2px; gap:12px;}
-.kraj-item:hover{background:none; border-color:var(--accent-warm); transform:none;
-  box-shadow:none; color:var(--accent-warm);}
+.kraj-item:hover{background:none; border-color:var(--znacka-svetla); transform:none;
+  box-shadow:none; color:var(--znacka);}
 .kraj-item:hover .kj-n{color:inherit;}
 .kj-n{font-size:16px;}
 .kj-c{font-family:var(--font-popisek); font-size:12px;}
 .kraj-vse{background:none; border-style:none; border-top:1px solid var(--line-strong);}
-.kraj-vse .kj-n{color:var(--accent-warm);}
+.kraj-vse .kj-n{color:var(--plocha-znacka);}
 @media (max-width:880px){
   .kraj-grid{grid-template-columns:1fr 1fr; gap:0 20px;}
   .kraj-item{padding:8px 1px;}
@@ -9492,7 +9513,7 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
 .okr-index-grid{grid-template-columns:repeat(3,1fr); gap:0 40px; margin-top:8px;}
 .okr-index-grid a{background:none; border:0; border-top:1px solid var(--line);
   border-radius:0; padding:12px 2px; font-size:16px; align-items:baseline;}
-.okr-index-grid a:hover{border-color:var(--accent-warm); color:var(--accent-warm);}
+.okr-index-grid a:hover{border-color:var(--znacka-svetla); color:var(--znacka);}
 .okr-index-grid a span{font-family:var(--font-popisek); font-size:12px; white-space:nowrap;}
 @media (max-width:880px){ .okr-index-grid{grid-template-columns:1fr 1fr; gap:0 20px;} }
 @media (max-width:620px){ .okr-index-grid{grid-template-columns:1fr;} }
@@ -9832,10 +9853,14 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
    šířkou; tam je útvar jiný, a to je v pořádku.
    ------------------------------------------------------------------ */
 .rail-mark{display:flex; align-items:baseline; gap:8px; margin:0 0 12px;}
+/* 24. 12.: číslo zelené a popisek obyčejnou větou. „4 TIPY DNES"
+   měděnou čtyřkou a verzálkami byly dvě odlišnosti na čtyřech
+   slovech — na kartě nabídky je jediný verzálkový text odznak stavu
+   a jediná barva vedle inkoustu zelená. */
 .rail-mark .rm-n{font-family:var(--font-display); font-weight:700; font-size:16px;
-  letter-spacing:-0.01em; color:var(--accent-warm); font-variant-numeric:tabular-nums;}
-.rail-mark .rm-l{font-family:var(--font-popisek); font-size:12px; font-weight:600;
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek);}
+  letter-spacing:-0.01em; color:var(--plocha-znacka); font-variant-numeric:tabular-nums;}
+.rail-mark .rm-l{font-family:var(--font-ui); font-size:14px; font-weight:500;
+  letter-spacing:0; text-transform:none; color:var(--muted);}
 /* Měděná vlasovka nad nadpisem tu nemá co dělat — strukturu drží sloupec. */
 .rail .section-head::before{display:none;}
 
@@ -9987,7 +10012,7 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
   content:counter(pk-oddil, decimal-leading-zero);
   display:block; margin-bottom:8px;
   font-family:var(--font-display); font-weight:600; font-size:13px;
-  letter-spacing:0.04em; color:var(--accent-warm); font-variant-numeric:tabular-nums;}
+  letter-spacing:0.04em; color:var(--plocha-znacka); font-variant-numeric:tabular-nums;}
 .clanek .rules-sect h2{font-size:24px; line-height:1.2; letter-spacing:-0.02em;
   margin-bottom:12px;}
 .clanek .rules-sect > p{margin-bottom:12px;}
@@ -10046,8 +10071,10 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
   .section:has(.clanek) > .add-wrap > *:not(.obsah){grid-column:2; min-width:0;}
   .section:has(.clanek) > .add-wrap > .obsah{display:block; grid-column:1;
     grid-row:1 / span 99; position:sticky; top:109px; align-self:start;}
-  .obsah-nadpis{font-family:var(--font-popisek); font-size:12px; font-weight:600;
-    letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-warm);
+  /* 24. 12.: nadpis obsahu článku obyčejnou větou („Obsah"), ne
+     verzálkami s prokladem — jediný verzálkový text na webu je odznak. */
+  .obsah-nadpis{font-family:var(--font-ui); font-size:13px; font-weight:600;
+    letter-spacing:0; text-transform:none; color:var(--text);
     margin:24px 0 12px;}
   .obsah ol{list-style:none; margin:0; padding:0; counter-reset:pk-obsah;
     border-left:1px solid var(--line);}
@@ -10058,12 +10085,12 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
     text-decoration:none; transition:var(--prechod);}
   .obsah a::before{content:counter(pk-obsah, decimal-leading-zero) "  ";
     font-family:var(--font-display); font-variant-numeric:tabular-nums;
-    color:var(--accent-warm); font-size:12px;}
+    color:var(--plocha-znacka); font-size:12px;}
   .obsah a:hover{color:var(--text); border-left-color:var(--line-ui);}
   /* Kde zrovna jsem. Měděná linka vlevo je totéž znamení, jaké nese
      číslo oddílu v sazbě vedle — ať je poznat, že jde o tutéž věc. */
   .obsah a[aria-current="true"]{color:var(--text); font-weight:600;
-    border-left-color:var(--accent-warm);}
+    border-left-color:var(--plocha-znacka);}
 }
 
 /* =====================================================================
@@ -10289,12 +10316,12 @@ body > footer{flex:none;}
    Kdo prochází dvě stě nabídek, potřebuje vidět, co je nové, a odškrtnout
    si, co ho nezajímá. Všechno běží v prohlížeči, bez účtu.
    ------------------------------------------------------------------ */
-.opp-nove{color:var(--accent-warm);}
+.opp-nove{color:var(--znacka);}
 /* Odznak .opp-pozn (jen slovo „Poznámka") je od 29. 10. pryč i se
    svým pravidlem: na kartě stojí rovnou TEXT poznámky, hledej
    „MOJE POZNÁMKA NA KARTĚ VE VÝPISU" výš. Mrtvá pravidla hlídá
    scripts/test-mrtve-styly.mjs. */
-.mc-nove{margin-left:8px; color:var(--accent-warm); font-weight:700;}
+.mc-nove{margin-left:8px; color:var(--znacka); font-weight:700;}
 /* OVLÁDÁNÍ NAD VÝPISEM („Zobrazit skryté", „Stáhnout tabulku",
    „Rychlý výběr").
    PŘEDTÍM to byla podtržená slůvka pověšená na konec nadpisu: 12 px,
@@ -10817,7 +10844,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .gtk-otazky .gtk-k{display:block; margin-bottom:8px;}
 .gtk-ol{margin:0; padding-left:1.35em; display:flex; flex-direction:column; gap:4px;}
 .gtk-ol li{font-size:14px; line-height:1.6; color:var(--text);}
-.gtk-ol li::marker{font-family:var(--font-popisek); font-size:12px; color:var(--accent-warm);}
+.gtk-ol li::marker{font-family:var(--font-popisek); font-size:12px; color:var(--plocha-znacka);}
 
 /* „Cena k ověření" na kartě. Jantar, ne červená: je to upozornění, ať se
    člověk podívá, ne tvrzení, že je nabídka podvod. */

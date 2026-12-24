@@ -58,7 +58,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=0e8de2b1">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=1e888bef">
   <style>
     /* Karta profilu */
     /* Kotvu ani ořez karta nepotřebuje: position:relative a
@@ -187,7 +187,9 @@
        čtyři — řeč to je pořád. Je to tedy zavedená řeč tohohle
        webu, ne odchylka — a zrovna u „zatím tu nic nemáte" se hodí
        nejvíc. */
-    .pf-empty{text-align:center; padding:32px 20px; border-radius:var(--r-plocha); border:1px dashed var(--line); background:var(--plocha-karta);}
+    /* 24. 12.: čárkovaný rám pryč — výpis nabídek žádné rámy nemá
+       a prázdné místo se nemá obtahovat, aby bylo víc vidět. */
+    .pf-empty{text-align:center; padding:32px 20px; border-radius:var(--r-plocha); border:0; background:var(--plocha-karta);}
     /* ZNAČKOVÝ ODSTÍN NAHLAS, NE DEVĚT PROCENT (18. 12. 2026). Devět
        procent zelené proti bílé je 1,03 : 1 — destička tedy nebyla
        vidět vůbec a zbyl z ní černý obrys ikony uprostřed prázdna.

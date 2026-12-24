@@ -120,7 +120,9 @@
     /* Dlouhý nadpis se na telefonu lámal mezi číslo a jednotku. */
     .pz-place{text-wrap:balance;}
     .pz-okres{display:flex; align-items:center; gap:4px; font-size:14px; color:var(--muted); margin-top:4px;}
-    .pz-okres svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);}
+    /* Špendlík zelený, jako u místa na kartě nabídky a ve výpisu okresu. */
+    .pz-okres svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);
+      color:var(--znacka-svetla);}
     /* 8 px, ne 4: řádek „kde to je" je od 26. 10. na stránce VŽDYCKY
        (nadpis nese jen „co se prodává"), takže se tahle mezera stala
        skutečným odstupem mezi dvěma bloky — a čtyřka ve slovníku
