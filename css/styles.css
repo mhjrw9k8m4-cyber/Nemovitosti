@@ -2491,8 +2491,18 @@ button:disabled:hover, input:disabled:hover, select:disabled:hover,
 }
 
 /* Hero prvky (sdílené) */
-.eyebrow{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-popisek); font-size:12px; font-weight:600; letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--znacka-svetla); margin-bottom:20px;}
-.eyebrow::before{content:""; width:16px; height:1px; background:var(--znacka-svetla);}
+/* OBOČÍ NAD NADPISEM SE NEUKAZUJE (24. 12. 2026).
+   Byl to verzálkový nadtitul nad nadpisem — na nástrojových
+   a přehledových stránkách pilulka „CENY POZEMKŮ · CELÁ ČR" a na pár
+   místech holý řádek („Odkud to máme"). Neřekl nic, co by o řádek výš
+   neříkala drobečková cesta a o řádek níž sám nadpis, a je to přesně
+   ten druh výplně, kterou majitel nechal z webu odstranit („odstraň
+   ty přebytečné texty, které na webu nejsou potřeba a jen otravují").
+   Karta nabídky, podle které se od 24. 12. řídí celý web, začíná
+   rovnou tím, co se prodává.
+   Značka zůstává ve stránkách: kdyby se měl nadtitul vrátit, mění se
+   jedno pravidlo tady, ne sto jedenáct souborů. */
+.eyebrow{display:none;}
 h1{font-family:var(--font-nadpis); font-weight:700; font-size:var(--h1-stranka); line-height:1.1; letter-spacing:-0.01em; margin-bottom:20px;}
 /* Dřív tu byl modro-fialový přechod obtisknutý do písmen. Vypadalo to jako
    každá druhá technologická stránka a odstín uprostřed navíc vybledal.
@@ -2614,7 +2624,6 @@ h1 em{ color:var(--znacka-svetla);
    svému obsahu, tak se k němu přisune; mezi sekcemi zůstává, co bylo.
    Poměr je teď 5 : 1 a předěl je znát, aniž by stránka narostla. */
 .section-head{max-width:var(--m-sloupec); margin:0 0 28px; text-align:left;}
-.section-head .eyebrow{margin-bottom:16px;}
 .section-head h2{font-family:var(--font-nadpis); font-weight:700; font-size:32px; line-height:1.2; letter-spacing:-0.03em; color:var(--text);}/* Srdce značky — proč to děláme */
 /* Náš slib — čtyři lidské závazky, kompozice barev značky */
 /* Druhy pozemků */
@@ -4484,8 +4493,8 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    Odkaz na mapu je její spodní řádek, ne osiřelý text pod ní. */
 .opp-strany{list-style:none; display:flex; align-items:center; justify-content:space-between;
   gap:8px; flex-wrap:wrap; margin-top:16px;
-  padding:12px; background:var(--plocha-karta); border:1px solid var(--line);
-  border-radius:var(--r-plocha); box-shadow:var(--e1);}
+  padding:12px; background:var(--plocha-karta); border:0;
+  border-radius:var(--r-plocha);}
 /* 24. 12.: zpátky na --r-ovladani. Pilulkový tvar, který sem přišel
    s přestavbou lišty stránkování, shodila test-zaobleni: pravidlo webu
    je jedno zaoblení na všechno, čím se ovládá, a pilulka zůstává
@@ -4802,7 +4811,9 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 .odl-figs{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:2px; font-variant-numeric:tabular-nums;}
 .odl-figs b{font-size:16px; font-weight:700; color:var(--znacka-svetla);}
 .odl-figs span{font-size:13px; color:var(--muted);}
-.odl-empty{text-align:center; padding:32px 20px; border:1px dashed var(--line); border-radius:var(--r-plocha); background:var(--plocha-karta);}
+/* 24. 12.: čárkovaný rám pryč — výpis nabídek žádné rámy nemá a prázdné
+   místo se nemá obtahovat, aby bylo víc vidět. */
+.odl-empty{text-align:center; padding:32px 20px; border:0; border-radius:var(--r-plocha); background:var(--plocha-karta);}
 .odl-empty b{display:block; font-family:var(--font-ui); font-weight:600; font-size:20px; color:var(--text); margin-bottom:8px;}
 /* Text byl inline-block, tlačítko pod ním taky — takže se na širokém okně
    srovnaly vedle sebe a dotýkaly se (naměřeno: odstavec končil na 814 px,
@@ -5341,7 +5352,6 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
 .modal.open .modal-backdrop{opacity:1;}
 .modal-card{position:relative; z-index:1; width:100%; max-width:var(--m-karta); background:var(--plocha-karta); border:1px solid var(--line-strong); border-radius:var(--r-plocha); padding:32px; box-shadow:var(--shadow-lg); transform:translateY(18px) scale(.97); opacity:0; transition:transform var(--cas-pomaly) var(--ease), opacity var(--cas-pomaly) var(--ease);}
 .modal.open .modal-card{transform:none; opacity:1;}
-.modal-card .eyebrow{margin-bottom:12px;}
 .modal-card h3{font-family:var(--font-display); font-size:24px; font-weight:700; margin-bottom:8px;}
 
 .modal-close-bar{width:100%; margin-top:16px; background:none; border:0; border-top:1px solid var(--line); padding:12px 0 2px; color:var(--muted); font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:var(--prechod);}
@@ -6986,7 +6996,6 @@ html.pk-prihlasen .app-hero{padding-bottom:12px;}
    místě. */
 /* Odsazení nese pravidlo u „HLAVIČKA APLIKAČNÍCH STRÁNEK" níž (20/28 px
    na desce). Tady zůstává jen to, co se desky netýká. */
-.add-hero.app-hero .eyebrow{margin-bottom:12px;}
 .add-hero.app-hero h1{font-size:var(--h1-nastroj); font-weight:600; max-width:var(--m-ucet);}
 /* PODNADPIS JE PRÓZA, TAK MÁ ČTECÍ MÍRU, NE ŠÍŘKU SLOUPCE.
    Sloupec účtu je 720 px; věta přes celou jeho šířku měla na profilu
@@ -7541,10 +7550,30 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    něco, co by nad ní mělo plavat — a stín je oddělení navíc tam, kde
    plochu oddělí už její barva. Změřeno 12. 11.: 18 takových desek
    na šesti typech stránek. */
-.add-card{position:relative; background:var(--plocha-karta);
+/* OBSAH STOJÍ NA PLOŠE STRÁNKY, NE V BÍLÉ KRABICI (24. 12. 2026).
+   =====================================================================
+   Majitel: „předělat celou webovku do stylu, jaký máme u inzerátů na
+   hlavní ploše." Tak se tedy ten styl popíše přesně, protože podle něj
+   se teď řídí celý web:
+   karta nabídky NEMÁ desku. Je to fotka se zaoblením 14 px a pod ní
+   text přímo na ploše stránky — nadpis tučně, místo s tlumeným
+   doplňkem, cena velká, fakta drobně. Žádný rám, žádný stín, žádná
+   bílá krabice kolem.
+   Nástrojové stránky byly proti tomu sloupec bílých krabic a v každé
+   nadpis s měděnou ikonou. Dvě různé stavby na jednom webu.
+   Bílá deska tu zůstává jen tam, kde je PŘEDMĚT, se kterým se pracuje
+   — pole, formulář, přepínač: to je táž logika jako na úvodní stránce,
+   kde je bílé hledání a bílý přepínač, ale výpis nabídek ne.
+   Oddíly od sebe odděluje vzduch (28 px, jako mezi kartami ve výpisu)
+   a nadpis, ne obrys. */
+.add-card{position:relative; background:none;
+  border-radius:0; padding:0; margin-bottom:28px;}
+.add-card:has(input, textarea, select, .add-form, form){background:var(--plocha-karta);
   border-radius:var(--r-plocha); padding:16px;}
 .add-aside{display:flex; flex-direction:column; gap:16px; position:sticky; top:96px;}
-.aside-card{background:var(--plocha-karta); border:1px solid var(--line); border-radius:var(--r-md); padding:16px;}
+/* 24. 12.: bez rámu, jako každá deska na webu od přestavby do stylu
+   karty nabídky. */
+.aside-card{background:var(--plocha-karta); border:0; border-radius:var(--r-md); padding:16px;}
 .aside-card > h3{font-size:14px; margin-bottom:16px; letter-spacing:0.01em;}
 .benefit{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
 .benefit:last-child{margin-bottom:0;}
@@ -8445,8 +8474,9 @@ body{background:var(--bg);}
 .sources::before, .sources::after{content:""; position:absolute; left:0; right:0; height:1px; background:var(--line-strong);}
 .sources::before{top:0;} .sources::after{bottom:0;}
 
-/* 6. Měděná linka nad nadpisem sekce je taky přechod, ne placka. */
-.section-head::before{background:var(--accent-warm);}
+/* 6. Linka nad nadpisem sekce. Od 24. 12. zelená, ne měděná: značka
+   oddílu je součást stavby stránky a ta mluví barvou webu. */
+.section-head::before{background:var(--plocha-znacka);}
 
 /* 6b. ZNAČKA ODDÍLU DOJELA NA JEDNU STRÁNKU Z 2 207. Měděná vlasovka nad
       nadpisem je v předloze (§5) hlavní značka oddílu — a třídu
@@ -8463,7 +8493,7 @@ body{background:var(--bg);}
       a druhá značka by si s ním konkurovala. */
 .rules-sect > h2{position:relative;}
 .rules-sect > h2::before{content:""; display:block; width:52px; height:2px;
-  border-radius:2px; background:var(--accent-warm); opacity:0.85; margin-bottom:12px;}
+  border-radius:2px; background:var(--plocha-znacka); opacity:0.85; margin-bottom:12px;}
 .clanek .rules-sect > h2::before{display:none;}
 /* ODDÍL ZNAČÍ IKONA, NEBO VLASOVKA — NIKDY OBOJÍ.
    Majitel 7. 11.: „kde jsou naše ikonky?" Vlasovka nad nadpisem je
@@ -8474,8 +8504,13 @@ body{background:var(--bg);}
    míry jako u všech ostatních ikon — hlídá to scripts/test-tahy.mjs. */
 .rules-sect > h2.s-ik{display:flex; align-items:center; gap:8px;}
 .rules-sect > h2.s-ik::before{display:none;}
+/* 24. 12.: ikony u nadpisů ZŮSTÁVAJÍ — majitel si je 7. 11. výslovně
+   vyžádal („kde jsou naše ikonky?") — ale mají barvu webu. Měď byla
+   na stránce třetí barvou vedle zelené a inkoustu; karta nabídky,
+   podle které se teď řídí celý web, zná jen zelenou značku (špendlík,
+   odznak) a tlumený text. */
 .rules-sect > h2.s-ik .ik{width:var(--ik-m); height:var(--ik-m); flex:none; stroke-width:var(--ik-m-tah);
-  color:var(--accent-warm);}
+  color:var(--plocha-znacka);}
 
 /* ---- PRUH „POTVRĎTE E-MAIL" NA STRÁNCE PŘIDÁNÍ --------------------
    Varovná plocha, ne chybová: člověk nic neprovedl, jen ho čeká jeden
@@ -8620,10 +8655,15 @@ body{background:var(--bg);}
    uzavře — a spolu s tmavým pásem u hlídání drží web pohromadě, aby
    ta tmavá sekce uprostřed nepůsobila jako výjimka.
    ===================================================================== */
+/* 24. 12.: patička stojí na téže ploše jako zbytek stránky a drží ji
+   jen vlas nahoře. Zelenavá deska na dně byla poslední plocha, která
+   na webu mluvila jinou barvou než výpis nabídek — a protože v ní
+   jsou dva řádky, vypadala hlavně prázdně. Odstup nahoře se proto
+   z 48 px stahuje na 32 px. */
 footer{position:relative; isolation:isolate; overflow:hidden;
   border-top:1px solid var(--line);
-  background:var(--pas-plocha-paticka);
-  color:var(--pas-text-mute); padding:48px 0 24px; margin-top:8px;}
+  background:var(--bg);
+  color:var(--muted); padding:32px 0 24px; margin-top:8px;}
 /* Katastrální mřížka — stejný jazyk jako tmavý pás. (Světlo z rohů tu
    bývalo taky, ale po zploštění pásů kreslilo `none`: pseudoprvek, co
    nic nemaluje, je jen další vrstva k počítání.) */
@@ -8798,8 +8838,10 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
    test-jazyk to hned ohlásil: úvodní stránka má strop 22 různých odstupů
    a tenhle rozpis z ní udělal 23. Slovník mezer je společný majetek
    stránky, ne věc jedné kartičky. */
-.status-card{background:var(--plocha-plovouci-plna); border:1px solid var(--line);
-  border-radius:var(--r-md); box-shadow:var(--e1);
+/* 24. 12.: bez rámu a bez stínu, jako karta nabídky. Barevný pruh
+   vlevo zůstává — ten nese druh nemovitosti, to není ozdoba. */
+.status-card{background:var(--plocha-plovouci-plna); border:0;
+  border-radius:var(--r-md);
   border-left:3px solid var(--c-druh, var(--accent-warm)); padding:16px; margin-bottom:0;}
 /* LICHÝ POSLEDNÍ UŽ SE NEROZTAHUJE. Dokud byly karty barevné přechody
    bez hrany, nebylo poznat, že je pátá přes oba sloupce. Jako skutečná
@@ -8891,7 +8933,6 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
 /* Odstup pod tlačítkem zpět je vlastnost pásu, ne tlačítka — stejně
    jako na stránce pozemku (.pz-back v css/pozemek-vlozeny.css). */
 .okr-zpet{margin-bottom:16px;}
-.okr-hero .eyebrow{color:var(--pas-text);}
 .okr-hero h1{color:var(--pas-text); font-size:var(--h1-stranka); line-height:1.1;
   letter-spacing:-0.03em; margin:12px 0 12px;}
 .okr-hero .sub{color:var(--pas-text-mute); max-width:var(--m-text);}
@@ -9869,7 +9910,6 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
    (nechávalo tu inset:0 a elipsovou masku). */
 .add-hero:not(.app-hero)::after{content:none;}
 .add-hero:not(.app-hero) > .wrap{position:relative; z-index:1;}
-.add-hero:not(.app-hero) .eyebrow{color:var(--pas-text);}
 .add-hero:not(.app-hero) h1{color:var(--pas-text); font-size:var(--h1-stranka);
   line-height:1.1; letter-spacing:-0.03em; max-width:var(--m-nadpis);
   margin:12px 0 12px;}
@@ -10851,7 +10891,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 /* Karta pod mapou; údaj a akce jsou dvě skupiny, aby se lámaly jako
    celek (proč, viz sourHtml v js/pozemek.js). */
 .pz-sour{margin:8px 0 0; padding:16px;
-  border:1px solid var(--line); border-radius:var(--r-plocha); background:var(--plocha-karta);}
+  border:0; border-radius:var(--r-plocha); background:var(--plocha-karta);}
 .pz-sour-radek{display:flex; align-items:baseline; gap:8px; margin-right:auto;}
 .pz-sour-akce{display:flex; gap:8px;}
 .pz-sour-k{font-size:13px; color:var(--muted);}
@@ -11440,8 +11480,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 @media (max-width:480px){ .pz-vyvoj-karta{min-height:384px;} }
 @media (max-width:359px){ .pz-vyvoj-karta{min-height:444px;} }
 .pz-vyvoj.ma-graf > .pz-vyvoj-karta{padding:16px;
-  background:var(--plocha-karta); border-width:1px; border-color:var(--line);
-  box-shadow:var(--e1);}
+  background:var(--plocha-karta); border-width:0;}
 /* Nadpis karty je první věc v ní, takže si horní odstup nese karta. */
 .pz-vyvoj .gc{margin:0;}
 .pz-vyvoj-dal{margin:8px 0 0; font-size:13px; line-height:1.5; color:var(--muted);}
@@ -12037,9 +12076,7 @@ code, kbd, samp{font-family:var(--font-popisek);}
    v těch značkách stejně už je.
    Mimo pás (.section-head) zůstává obočí čárkou — tam je to nadtitul oddílu,
    ne odznak stránky, a pilulka uprostřed bílé karty by byla tlačítko. */
-.st-odznak,
-.okr-band .eyebrow,
-.add-hero .eyebrow{display:inline-flex; align-items:center; gap:8px; height:28px;
+.st-odznak{display:inline-flex; align-items:center; gap:8px; height:28px;
   padding:0 12px; border-radius:var(--r-pill);
   background:var(--pas-dlazdice); margin-bottom:0;
   font-size:12px; font-weight:600; letter-spacing:var(--odznak-proklad);
@@ -12051,13 +12088,6 @@ code, kbd, samp{font-family:var(--font-popisek);}
   justify-self:start; align-self:start; width:max-content; max-width:100%;}
 .st-odznak::before{content:""; width:6px; height:6px; border-radius:var(--r-pill);
   background:var(--pas-akcent);}
-/* Čárka patří nadtitulu oddílu, ne odznaku: v pilulce by to byla druhá
-   vodorovná čára hned vedle jejího vlastního obrysu. */
-.okr-band .eyebrow::before,
-.add-hero .eyebrow::before{content:none;}
-.okr-band .eyebrow .live-dot,
-.add-hero .eyebrow .live-dot{width:6px; height:6px; flex:none;
-  border-radius:var(--r-pill); background:var(--pas-akcent); animation:none;}
 /* Rodinu tu nenastavujeme: h1 ji má z `h1{font-family:var(--font-nadpis)}`
    a ten dnes míří na Inter. Kdyby se tu psala znovu, přebila by jediný
    zdroj pravdy — a přesně to hlídá scripts/test-pismo.mjs. */
@@ -12069,12 +12099,22 @@ code, kbd, samp{font-family:var(--font-popisek);}
 /* --- karta: jedna úroveň, jeden stín, jeden poloměr ----------------- */
 /* Bez stínu, ze stejného důvodu jako .add-card: je to plocha pod
    obsahem, ne plovoucí prvek. */
-.st-karta{background:var(--plocha-karta); border-radius:var(--r-plocha);
-  padding:16px; margin:0 0 var(--mezera-bloku);}
+/* 24. 12.: oddíl stojí na ploše stránky, ne v bílé krabici — táž
+   změna a týž důvod jako u .add-card výš. Bílou desku si nechává jen
+   oddíl, ve kterém se něco ovládá (pole, formulář, přepínač). */
+.st-karta{background:none; border-radius:0;
+  padding:0; margin:0 0 var(--mezera-bloku);}
+.st-karta:has(input, textarea, select, form){background:var(--plocha-karta);
+  border-radius:var(--r-plocha); padding:16px;}
 .st-karta > :last-child{margin-bottom:0;}
-.st-nadpis{font-family:var(--font-popisek); font-size:12px;
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase;
-  font-weight:600; color:var(--popisek); margin:0 0 16px;}
+/* 24. 12.: nadpis oddílu je čitelný tučný text, ne verzálkový
+   popisek. Karta nabídky, podle které se řídí celý web, má nadpis
+   v 17 px tučně a jediný verzálkový text na celé stránce je odznak
+   stavu — ne nadpis, pod kterým se čte. Proklad verzálek se k tomu
+   ještě četl pomalu („K O L I K  T O  S T O J Í"). */
+.st-nadpis{font-family:var(--font-nadpis); font-size:20px;
+  letter-spacing:-0.01em; text-transform:none;
+  font-weight:700; color:var(--text); margin:0 0 16px;}
 .st-text{font-size:16px; line-height:1.6; margin:0 0 16px; color:var(--text);}
 .st-pozn{font-size:13px; line-height:1.5; color:var(--muted); margin:0;}
 

@@ -105,7 +105,7 @@
        40 px nic neubrala (soustava odstupů má držet v číslech; hlídá
        scripts/test-parametry.mjs). */
     .pz-sect-h::before{content:""; position:absolute; left:0; top:-14px;
-      width:52px; height:2px; border-radius:2px; background:var(--accent-warm); opacity:.85;}
+      width:52px; height:2px; border-radius:2px; background:var(--plocha-znacka); opacity:.85;}
     .pz-head{margin:20px 0 0;}
     /* Nadpis i cena bezpatkově: patkové písmo s pastelovými deskami
        dávalo časopis o přírodě, ne inzerát. Rozdíl dělá velikost
@@ -157,7 +157,7 @@
        přebíjet text — a kontrast stoupl na nejvyšší možný. */
     .pz-verdict{--vc:var(--znacka-svetla); --vt:#fff;
       margin:20px 0 0; padding:16px; border-radius:var(--r-plocha);
-      background:#fff; border:1px solid var(--line); border-left:3px solid var(--vc); box-shadow:var(--e1);}
+      background:#fff; border:0; border-left:3px solid var(--vc);}
     /* VERDIKT O CENĚ NENÍ KATEGORIE: „Výhodná cena" nosila --c-sale,
        tedy modrou, která jinde znamená „na prodej". Zelená = v pořádku.
        Bílá na #13663E dává 7,01 : 1 (dřív 5,77 na modré). */
@@ -329,14 +329,15 @@
     .pz-feat-zdroj{margin:8px 0 0; font-size:13px; line-height:1.5; color:var(--muted);}
     /* Popis od majitele: jeho vlastní slova, takže dostanou karta a klid
        na čtení. Odstavce zůstávají odstavci — člověk je tak psal. */
-    .pz-popis{padding:16px; background:#fff; border:1px solid var(--line); border-radius:var(--r-plocha); box-shadow:var(--e1);}
+    /* 24. 12.: deska bez rámu a bez stínu — jazyk karty nabídky. */
+    .pz-popis{padding:16px; background:#fff; border:0; border-radius:var(--r-plocha);}
     .pz-popis p{margin:0 0 8px; font-size:16px; line-height:1.6; color:var(--text);}
     .pz-popis p:last-child{margin-bottom:0;}
 
     /* Blok o dražbě. Oranžová je barva dražeb všude na webu; do sedmi
        dnů se zesílí, po termínu zšedne. */
     .pz-drazba{margin:20px 0 2px; padding:16px; border-radius:var(--r-plocha);
-      background:#fff; border:1px solid var(--line); border-left:3px solid var(--c-drazba-ink); box-shadow:var(--e1);}
+      background:#fff; border:0; border-left:3px solid var(--c-drazba-ink);}
     /* Naléhavost nese tloušťka a barva proužku, ne vybarvení desky. */
     .pz-drazba.blizko{border-left-width:5px;}
     .pz-drazba.prosle{border-left-color:var(--line-ui); background:var(--plocha-tlumena); box-shadow:none;}
@@ -479,7 +480,7 @@
        Naměřeno: na stránce pozemku byly tyhle dvě desky (688×562
        a 688×450 px) největší placky na stránce. */
     /* Jeden podklad pro všechny oddíly, rozdíl dělá linka a odstup. */
-    .pz-gtk{background:#fff; border:1px solid var(--line); border-radius:var(--r-plocha); padding:16px;}
+    .pz-gtk{background:#fff; border:0; border-radius:var(--r-plocha); padding:16px;}
     .pz-gtk .g-row{display:flex; flex-direction:column; gap:2px; padding:8px 0; border-bottom:1px solid var(--line);}
     .pz-gtk .g-row:first-child{padding-top:0;} .pz-gtk .g-row:last-of-type{border-bottom:none;}
     .pz-gtk .g-k{font-size:12px; font-weight:700; letter-spacing:0.02em; text-transform:uppercase; color:var(--muted);}
@@ -497,7 +498,7 @@
     /* MAPA S VRSTVAMI. Rám drží mapu a ovládání pohromadě jako jednu věc:
        přepínače patří k té mapě, ne ke stránce. Ovládání je POD mapou, ne
        přes ni — přes mapu by zakrývalo právě to místo, o které jde. */
-    .pzm{position:relative; border:1px solid var(--line); border-radius:var(--r-obraz); overflow:hidden; background:var(--plocha-karta); box-shadow:var(--e1);}
+    .pzm{position:relative; border:0; border-radius:var(--r-obraz); overflow:hidden; background:var(--plocha-karta);}
     .pzm-mapa{height:390px; width:100%; background:var(--plocha-zapustena);}
     /* Na celou obrazovku. Mapa se roztáhne přes okno, panel s přepínači
        zůstane pod ní — ovládání musí být po ruce i tam, jinak je
@@ -723,8 +724,8 @@
        potvrzení, abych doopravdy věděl, že se to uložilo". Papír na
        stole tedy zůstává, ale s tlačítkem a se stavem POD políčkem,
        kde se píše — ne nad ním, kam na telefonu při psaní není vidět. */
-    .pz-pozn-box{margin-top:20px; padding:16px; border:1px solid var(--line);
-      border-radius:var(--r-plocha); background:var(--plocha-karta); box-shadow:var(--e1);}
+    .pz-pozn-box{margin-top:20px; padding:16px; border:0;
+      border-radius:var(--r-plocha); background:var(--plocha-karta);}
     .pz-pozn-hlava{display:flex; align-items:baseline; gap:8px; margin-bottom:8px;}
     .pz-pozn-hlava h2{font-size:16px; margin:0;}
     .pz-pozn-stav{font-size:13px; color:var(--muted);}
