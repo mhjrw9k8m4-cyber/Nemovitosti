@@ -234,6 +234,11 @@
    "prokazanych": 33,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-24": {
+   "prokazanych": 33,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1361,7 +1366,7 @@
    "poznamka": ""
   },
   "test-cenova-historie.mjs": {
-   "kdy": "2026-11-09",
+   "kdy": "2026-12-24",
    "hlidá": 3,
    "chytila": 0,
    "nechytila": 0,
@@ -1373,7 +1378,7 @@
    "pomucky": [
     "scripts/vzorek-pozemku.mjs"
    ],
-   "otisk": "834b27cb7114",
+   "otisk": "ed28b647d85e",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-hledej-zdroje.mjs": {
@@ -1734,7 +1739,7 @@
    "poznamka": ""
   },
   "test-line-dlazdice.mjs": {
-   "kdy": "2026-11-05",
+   "kdy": "2026-12-24",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -1744,7 +1749,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "a1cfc20ec7ec",
+   "otisk": "6c1ea3a10177",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-mapa-pozemku.mjs": {
@@ -3710,7 +3715,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
