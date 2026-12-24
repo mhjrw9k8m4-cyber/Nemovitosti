@@ -81,10 +81,19 @@ for (const [jmeno, cesta] of STRANKY) {
           okraje.add(parseFloat(getComputedStyle(e).paddingLeft) || 0);
         }
       });
+      /* ODSAZENÍ KARTY SE OD 24. 12. 2026 MĚŘÍ SPOLU S PLOCHOU.
+         Po přestavbě do stylu karty nabídky má obsah na stránce ležet
+         rovnou na ploše stránky (bez desky, a tedy bez odsazení) —
+         desku dostane jen to, do čeho se píše, tedy karta s polem
+         nebo formulářem. Obě podoby jsou správně, a tak by „jedna
+         hodnota" hlídala vzhled, který web schválně nemá. Hlídá se
+         proto PÁR: deska má 16/16, obsah bez desky 0/0. */
       hlavni.querySelectorAll('.add-card,.st-karta').forEach((e) => {
         if (e.classList.contains('clanek')) return;   // viz hlavička souboru
         const c = getComputedStyle(e);
-        karty.add((parseFloat(c.paddingTop) || 0) + '/' + (parseFloat(c.paddingLeft) || 0));
+        const maPlochu = c.backgroundColor !== 'rgba(0, 0, 0, 0)' && !/0\)$/.test(c.backgroundColor);
+        karty.add((maPlochu ? 'deska ' : 'bez desky ')
+          + (parseFloat(c.paddingTop) || 0) + '/' + (parseFloat(c.paddingLeft) || 0));
       });
       /* HLAVA STRÁNKY. Od 26. 10. začíná každá stránka s obsahem toutéž
          tmavou deskou — .st-hlava, .okr-band nebo .add-hero podle toho,
@@ -170,15 +179,23 @@ const UCET = [
            každý odstavec by začínal jinde podle své délky.
            Naměřeno hned při psaní téhle kontroly: `p.rules-note` na
            „Můj profil" měla vlevo 0 px a vpravo 261 px — a je to
-           správně. Deska se pozná podle rámu nebo stínu; odstavec
-           nemá ani jedno. */
+           správně.
+           JAK SE DESKA POZNÁ. Do 24. 12. 2026 podle rámu nebo stínu.
+           Po přestavbě do stylu karty nabídky nemá deska ani jedno —
+           je to jen plocha --plocha-karta na ploše stránky — takže
+           tenhle sběr našel nula desek a kontrola pod ním měřila
+           prázdno. Deska se proto pozná podle VLASTNÍ NEPRŮHLEDNÉ
+           PLOCHY (odstavec žádnou nemá), a rám se stínem platí dál
+           pro to, co je ještě nese (obal tabulky, plovoucí okno). */
         const vnitrni = [];
         const obal = document.querySelector(obsahSel);
         const kandidati = obal ? Array.from(obal.querySelectorAll(':scope > *, :scope > * > *')) : [];
         for (const e of kandidati) {
           const st = getComputedStyle(e);
           if (st.display === 'none' || st.position === 'absolute' || st.position === 'fixed') continue;
-          const jeDeska = parseFloat(st.borderTopWidth) > 0 || st.boxShadow !== 'none';
+          const vlastniPlocha = st.backgroundColor !== 'rgba(0, 0, 0, 0)'
+            && !/0\)$/.test(st.backgroundColor);
+          const jeDeska = vlastniPlocha || parseFloat(st.borderTopWidth) > 0 || st.boxShadow !== 'none';
           if (!jeDeska) continue;
           const r = e.getBoundingClientRect();
           if (r.width < 200 || r.height < 20) continue;
@@ -261,7 +278,19 @@ jednaHodnota('pozadí hlavy stránky', (m) => m.deska);
 jednaHodnota('barva nadpisu v hlavě', (m) => m.deskaText);
 jednaHodnota('vodorovný okraj obsahu', (m) => m.okraje);
 jednaHodnota('velikost nadpisu h1', (m) => m.h1);
-jednaHodnota('odsazení karty', (m) => m.karty);
+/* Místo jedné hodnoty se žádá jeden pár: deska 16/16, obsah bez desky
+   0/0. Cokoli jiného je rozchod. */
+{
+  const videno = new Map();
+  for (const [jmeno, m] of zive) for (const h of [].concat(m.karty || [])) {
+    if (!videno.has(h)) videno.set(h, []);
+    if (!videno.get(h).includes(jmeno)) videno.get(h).push(jmeno);
+  }
+  const dovolene = new Set(['deska 16/16', 'bez desky 0/0']);
+  const zle = [...videno.keys()].filter((k) => !dovolene.has(k));
+  pravda(`odsazení karty je na celém webu týž pár (${[...videno.keys()].join(', ') || '—'})`,
+    zle.length === 0, zle.map((k) => `${k} → ${videno.get(k).join(' ')}`).join('; '));
+}
 
 console.log('\nJednotný krok webu');
 console.log(zpravy.join('\n'));

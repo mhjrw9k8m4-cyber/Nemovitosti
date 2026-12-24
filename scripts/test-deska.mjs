@@ -78,6 +78,10 @@ const JINY_PAD = new Map([
   /* Pruh se záložkami: odsazení je lůžko pro zapnutou záložku, ne
      odsazení obsahu. */
   ['auth-tabs', '4px'],
+  /* Přepínač podkladu mapy na stránce pozemku je týž případ: 4 px je
+     lůžko, ve kterém sedí zapnutá volba, ne odsazení obsahu. Deska to
+     není — je to ovladač, jen z dálky vypadá jako malá deska. */
+  ['pzm-zaklad', '4px'],
 ]);
 const MIMO = new Set([
   /* Leafletové prvky kreslí knihovna, ne náš stylopis. */
@@ -115,6 +119,13 @@ const p = await ctx.newPage();
 const desky = new Map();
 const karty = new Map();
 const kartyNabidky = new Map();
+/* BÍLÉ DESKY. Od přestavby do stylu karty nabídky (prosinec 2026) nemá
+   deska rám ani stín — je to jen plocha --plocha-karta na ploše
+   stránky. Sběr nahoře se ptá na rám nebo stín, takže dnešní desku
+   nevidí: zbyly mu ovladače, obaly tabulek a plovoucí okna. Desku dnes
+   dělá deskou PLOCHA, a tak se sbírá zvlášť a měří se na ní, co ji
+   dělá jednou deskou: zaoblení a odsazení. */
+const bileDesky = new Map();
 /* ZELENÁ PLOCHA MÁ PŘELIV ZNAČKY — sbírá se při témž průchodu.
    Majitel 1. 11.: „všechny zelené věci jako má naše ikonka ten přechod,
    udělej to na všech tlačítkách." Naměřeno tehdy 17 druhů zelených
@@ -185,6 +196,42 @@ for (const s of STRANKY) {
     return out;
   }).catch(() => []);
   for (const x of nalez) if (!desky.has(x.jm)) desky.set(x.jm, { ...x, kde: s });
+  for (const x of await p.evaluate(() => {
+    /* Barva se nebere ze zápisu, ale tak, jak ji vykreslí prohlížeč:
+       token se nechá spočítat na pomocném prvku a porovnávají se
+       složky r,g,b. */
+    const karta = getComputedStyle(document.documentElement).getPropertyValue('--plocha-karta').trim();
+    const slozky = (c) => { const m = String(c).match(/\d+(\.\d+)?/g); return m ? m.slice(0, 3).map(Number).join(',') : ''; };
+    const sonda = document.createElement('div');
+    sonda.style.color = karta; document.body.appendChild(sonda);
+    const cil = slozky(getComputedStyle(sonda).color); sonda.remove();
+    const out = [];
+    for (const e of document.querySelectorAll('div,section,article,aside,li,form,details,table')) {
+      if (e.offsetParent === null) continue;
+      const rc = e.getBoundingClientRect();
+      if (rc.width < 60 || rc.height < 24) continue;
+      /* Plocha přes celou šířku okna je pruh (hlavička, mapa), ne
+         deska: deska je vsazená do stránky a vidět jí rohy. */
+      if (rc.width >= innerWidth - 2) continue;
+      const cs = getComputedStyle(e);
+      if (/0\)$/.test(cs.backgroundColor)) continue;
+      if (slozky(cs.backgroundColor) !== cil) continue;
+      const tridy = (e.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+      /* PRUH UVNITŘ DESKY (panel pod mapou, legenda): vlastní zaoblení
+         by na něm nebylo vidět, protože ho ořízne zaoblený rodič přes
+         celou jeho šířku. Pozná se právě podle toho. */
+      const rod = e.parentElement;
+      const rr = rod ? rod.getBoundingClientRect() : null;
+      const rz = rod ? Math.round(parseFloat(getComputedStyle(rod).borderTopLeftRadius) || 0) : 0;
+      const pruh = !!rr && rz > 0 && Math.abs(rc.width - rr.width) <= 1;
+      out.push({ jm: tridy.length ? tridy[0] : e.tagName.toLowerCase(), tridy, pruh,
+        z: Math.round(parseFloat(cs.borderTopLeftRadius) || 0),
+        v: Math.round(rc.height),
+        padT: Math.round(parseFloat(cs.paddingTop) || 0),
+        padL: Math.round(parseFloat(cs.paddingLeft) || 0) });
+    }
+    return out;
+  }).catch(() => [])) if (!bileDesky.has(x.jm)) bileDesky.set(x.jm, { ...x, kde: s });
   /* DRUHÝ SBĚR: KARTY. Sada výš schválně nesahá na <button> a <a> —
      ovladače mají vlastní pravidla a hlídá je „Jeden ovladač". Jenže
      karta tipu JE <button> (klikne se celá), takže do sady výš nikdy
@@ -258,8 +305,13 @@ const nejcastejsiRam = [...sily].sort((a, b) => b[1] - a[1])[0];
       + ' — pozor na shorthand `background:`, ten přeliv shodí');
 }
 
+/* Práh byl do 24. 12. 2026 třicet desek na sběr s rámem nebo stínem.
+   Po přestavbě do stylu karty nabídky rám ani stín skoro nikde není,
+   takže tomu sběru zbyly ovladače a obaly tabulek — desky se počítají
+   z obou sad dohromady. */
 pravda('je co měřit — desky na všech typech stránek',
-  desky.size >= 30, `naměřeno jen ${desky.size} desek`);
+  desky.size + bileDesky.size >= 30,
+  `naměřeno jen ${desky.size} s rámem nebo stínem a ${bileDesky.size} bílých`);
 
 /* 1) ZAOBLENÍ */
 const zleZaobleni = [];
@@ -306,6 +358,34 @@ for (const [jm, d] of desky) {
 }
 pravda(`odsazení uvnitř desky je ${PAD_DESKA} px (nebo nula u kontejneru)`,
   zlePad.length === 0, zlePad.join('\n      '));
+
+/* 3b) BÍLÁ DESKA MÁ JEDEN RECEPT.
+   ------------------------------------------------------------------
+   Dnešní deska je plocha bez rámu a bez stínu, takže ji oddíly 1–3
+   nevidí. Měří se na ní totéž, co tam: zaoblení --r-plocha a odsazení
+   16 px (nebo nula u kontejneru, jehož děti si odsazení nesou samy —
+   obal tabulky, karta s fotkou). Výjimky jsou tytéž (JINY_PAD), aby
+   se prázdný stav a přihlašovací karta nepsaly dvakrát. */
+{
+  const zleZ = [], zlePad = [];
+  for (const [jm, d] of bileDesky) {
+    if (MIMO.has(jm)) continue;
+    if (d.z === 999 || d.z >= d.v / 2) continue;                 // pilulka
+    if (d.pruh && d.z === 0) continue;                           // pruh uvnitř desky
+    if (d.z !== R_PLOCHA) zleZ.push(`${jm} ${d.z} px (${d.kde})`);
+    if (d.padT === 0 && d.padL === 0) continue;                  // kontejner
+    if (d.v <= DROBNOST_V) continue;                             // proužek
+    if (d.tridy.map((t) => JINY_PAD.get(t)).find(Boolean)) continue;
+    if (d.padT === PAD_DESKA && d.padL === PAD_DESKA) continue;
+    zlePad.push(`${jm} má ${d.padT}/${d.padL} px (${d.kde})`);
+  }
+  pravda(`je co měřit — bílých desek: ${bileDesky.size}`,
+    bileDesky.size >= 12, 'bílých desek se našlo málo, kontroly pod tím nic nedokazují');
+  pravda(`každá bílá deska má zaoblení ${R_PLOCHA} px`, zleZ.length === 0,
+    zleZ.join('\n      '));
+  pravda(`odsazení uvnitř bílé desky je ${PAD_DESKA} px (nebo nula u kontejneru)`,
+    zlePad.length === 0, zlePad.join('\n      '));
+}
 
 /* 4) STÍN. Měří se jen to, že se nemíchají DVA klidové stíny: na
    stránce jeden, nad obsahem druhý. Který je který, se pozná podle

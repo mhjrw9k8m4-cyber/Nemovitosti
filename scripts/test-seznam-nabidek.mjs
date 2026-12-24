@@ -170,8 +170,19 @@ try {
         if (!l) return null;
         const radky = (e) => Math.round(e.getBoundingClientRect().height
           / parseFloat(getComputedStyle(e).lineHeight));
+        /* MĚŘÍ SE FAKTA, NE NADPIS. Do 24. 12. 2026 nesl `.okr-meta`
+           jen čísla a nic jiného. Od přestavby výpisu do podoby karty
+           nabídky je v něm i nadpis (druh nemovitosti) a ten se
+           zalomit SMÍ — na kartě na úvodní stránce se láme taky.
+           Čísla za ním se lámat nesmějí: „2 201" a „m²" na dvou
+           řádcích je drť. Fakta proto mají vlastní obal `.okr-fakta`
+           a měří se na něm; na starších stránkách, kde obal není,
+           se měří celý `.okr-meta` jako dřív. */
         let zlomene = 0, vsech = 0;
-        l.querySelectorAll('.okr-meta').forEach((e) => { vsech++; if (radky(e) > 1) zlomene++; });
+        l.querySelectorAll('.okr-meta').forEach((e) => {
+          const m = e.querySelector('.okr-fakta') || e;
+          vsech++; if (radky(m) > 1) zlomene++;
+        });
         const cs = getComputedStyle(l);
         return { sloupcu: cs.display === 'grid'
           ? cs.gridTemplateColumns.split(' ').filter(Boolean).length : 1, zlomene, vsech };

@@ -620,7 +620,7 @@
     /* Jen v přepínači podkladu se obě poloviny dělí o řádek rovným dílem.
        `pzm-z` nosí i drobné „Zkusit znovu" u spadlé vrstvy — to se roztáhnout nesmí. */
     .pzm-zaklad > .pzm-z{flex:1 1 0;}
-    .pzm-z.on{background:var(--plocha-znacka); color:var(--text-ondeep); box-shadow:var(--e1);}
+    .pzm-z.on{background:var(--preliv-znacka); color:var(--text-ondeep); box-shadow:var(--e1);}
     /* ZALAMOVANÁ ŘADA, NE MŘÍŽKA — a proč to tu nejdřív bylo špatně.
        Mřížka `repeat(auto-fit,minmax(150px,1fr))` měla prázdné sloupce
        srazit, jenže ve stejné mřížce bydlí i hláška o spadlých službách

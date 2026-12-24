@@ -1541,14 +1541,33 @@ const stavVybiraku = (p) => p.evaluate(() => {
       nadVypisem: nad.replace(/\s+/g, ' ').trim().slice(0, 300),
     };
   });
-  pravda('po návratu na web se vzdálenosti na kartách počítají', v.pocet > 0,
-    `${v.pocet} karet se vzdáleností`);
+  /* SAMO ULOŽENÉ MÍSTO VZDÁLENOST NEDĚLÁ. Majitel: „když mám
+     vyplněnou polohu, nemá to ukazovat, jak daleko to je ode mě, bez
+     smyslu." Uložené místo seznam neomezuje ani neřadí, takže „107 km
+     od vás" u bytu v Mostě je číslo bez otázky. Smysl dostane, až je
+     podle vzdálenosti seřazeno nebo je zapnuté okolí — a právě to se
+     měří o kus níž, na témž stavu, jen s okolím zapnutým. */
+  pravda('po návratu na web samo uložené místo vzdálenosti nedělá', v.pocet === 0,
+    `${v.pocet} karet se vzdáleností, např. „${v.texty[0] || ''}"`);
   /* Bez tohohle by hlídač níž hlídal jiný stav, než o který jde:
      se zapnutým okolím je jméno místa v odznaku nad výpisem. */
   pravda('a okolí přitom zapnuté NENÍ (odznak s místem nad výpisem chybí)',
     v.okoliZap === false && !/Liberec/.test(v.nadVypisem),
     `odznak: ${v.okoliZap}, nad výpisem: „${v.nadVypisem}"`);
-  if (v.pocet > 0) {
+  /* A TEĎ TÝŽ STAV S OKOLÍM: číslo se objeví a musí říct, od čeho se
+     měří. Tohle je ta část, kvůli které oddíl vznikl — majitel poslal
+     snímek karty s „39 km" a z obrazovky se nedalo poznat, co to je. */
+  await zapniOkoli(p);
+  const vz = await p.evaluate(() => {
+    const kmy = Array.from(document.querySelectorAll('#opp-list .opp-km'));
+    return { pocet: kmy.length,
+      texty: kmy.map((x) => (x.textContent || '').trim()),
+      titulky: kmy.map((x) => x.getAttribute('title') || '') };
+  });
+  pravda('se zapnutým okolím se vzdálenosti na kartách počítají', vz.pocet > 0,
+    `${vz.pocet} karet se vzdáleností`);
+  if (vz.pocet > 0) {
+    const v = vz;
     const bezUkotveni = v.texty.filter((t) => !/od vás/.test(t));
     pravda('každá vzdálenost na kartě říká, od čeho se měří', bezUkotveni.length === 0,
       bezUkotveni.length ? `${bezUkotveni.length}× holé číslo, např. „${bezUkotveni[0]}"` : v.texty[0]);

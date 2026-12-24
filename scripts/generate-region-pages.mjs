@@ -1143,12 +1143,19 @@ function itemRow(o, skryjOkres, navic, skryjTyp, jedenDruh){
      řádek „Prodej ostatní plochy · 2 201 m²" lámal za tečkou a na
      prvním řádku zůstala viset samotná tečka. Mezera před tečkou je
      proto obyčejná (tam se lámat smí) a za tečkou pevná; pevná je
-     i mezera před „m²". */
+     i mezera před „m²".
+     FAKTA MAJÍ VLASTNÍ OBAL. Nadpis (druh) se zalomit smí — je to
+     nadpis a na kartě nabídky se láme taky. Čísla za ním se lámat
+     nesmějí, protože z „2 201" a „m²" na dvou řádcích je nečitelná
+     drť. Obal `.okr-fakta` je drží pohromadě a měří se na něm
+     (scripts/test-seznam-nabidek.mjs). */
   return `      <div class="okr-item">
         ${foto}
         ${misto}
         ${cena}
-        <span class="okr-meta">${bits.join(' \u00b7\u00a0')}</span>
+        <span class="okr-meta">${bits.length > 1
+          ? bits[0] + ' <span class="okr-fakta">\u00b7\u00a0' + bits.slice(1).join(' \u00b7\u00a0') + '</span>'
+          : bits.join('')}</span>
         ${extra.length ? `<span class="okr-extra">${extra.join(' · ')}</span>` : ''}
         ${src}
       </div>`;

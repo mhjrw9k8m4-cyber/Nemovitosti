@@ -58,17 +58,32 @@ function hotovo(spadlo) {
    tři různé (.auth-card, .zp-auth, .hl-ukazka) a čtvrtá bude mít čtvrtou. */
 async function hlavniBlok(p) {
   return p.evaluate(() => {
-    let nej = null, plocha = 0;
-    for (const e of document.querySelectorAll('main div, main section, main form')) {
-      const r = e.getBoundingClientRect(); const st = getComputedStyle(e);
-      if (r.top + window.scrollY > 1400 || r.height < 80 || r.width < 120 || r.width > 1100) continue;
-      if (st.visibility === 'hidden' || st.display === 'none') continue;
-      const ramecek = st.borderTopWidth !== '0px' || st.boxShadow !== 'none'
-        || st.backgroundColor !== 'rgba(0, 0, 0, 0)';
-      if (!ramecek) continue;
-      const pl = r.width * Math.min(r.height, 900);
-      if (pl > plocha) { plocha = pl; nej = e; }
-    }
+    /* NEJDŘÍV SE HLEDÁ BLOK S VLASTNÍ PLOCHOU (rám, stín nebo výplň).
+       Když žádný není, hledá se znovu BEZ TÉHLE PODMÍNKY.
+       Proč dvakrát: po přestavbě do stylu karty nabídky (24. 12. 2026)
+       leží obsah na ploše stránky a vlastní desku dostává jen to, do
+       čeho se píše. Na inzerce.html tím zmizela poslední deska a sběr
+       nenašel nic — ne proto, že by se stránka rozešla, ale proto, že
+       měřítko zestárlo s ní. Vystředění se dá měřit i na sloupci
+       obsahu, jen se k němu musí sáhnout až napodruhé: kdyby se
+       podmínka zahodila rovnou, na „Přidat pozemek" by se místo karty
+       našel sloupec s kartou i panelem tipů dohromady — a ten je
+       vystředěný, takže by past na nesprávné vystředění zmizela. */
+    const najdi = (zadatPlochu) => {
+      let nej = null, plocha = 0;
+      for (const e of document.querySelectorAll('main div, main section, main form')) {
+        const r = e.getBoundingClientRect(); const st = getComputedStyle(e);
+        if (r.top + window.scrollY > 1400 || r.height < 80 || r.width < 120 || r.width > 1100) continue;
+        if (st.visibility === 'hidden' || st.display === 'none') continue;
+        const ramecek = st.borderTopWidth !== '0px' || st.boxShadow !== 'none'
+          || st.backgroundColor !== 'rgba(0, 0, 0, 0)';
+        if (zadatPlochu && !ramecek) continue;
+        const pl = r.width * Math.min(r.height, 900);
+        if (pl > plocha) { plocha = pl; nej = e; }
+      }
+      return nej;
+    };
+    const nej = najdi(true) || najdi(false);
     if (!nej) return null;
     const r = nej.getBoundingClientRect();
     return { l: Math.round(r.left), r: Math.round(r.right), tridy: String(nej.className).slice(0, 30),

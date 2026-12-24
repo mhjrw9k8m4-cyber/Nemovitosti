@@ -165,7 +165,14 @@ for (const [w, h, jm] of [[390, 844, 'telefon'], [1280, 900, 'monitor']]) {
     if (s === 'index.html') await pripravenoVypis(p).catch(() => {});
     await domUtichlo(p, 700);
     const v = await p.evaluate(([a, b2]) => [eval(a), eval(b2)],
-      [RECEPT('.opp-item .opp-druh, .okr-item .okr-place'),
+      /* NADPISEM KARTY JE DRUH NEMOVITOSTI, i ve výpisech krajů
+         a okresů. Do 24. 12. 2026 se tu u výpisů měřilo `.okr-place`,
+         protože nadpisem bývalo jméno obce — jenže karta nabídky na
+         úvodu má nahoře druh („Prodej stavebního pozemku") a obec až
+         pod ním, a majitel zadal, že takhle má mluvit celý web. Pořadí
+         se tedy srovnalo a s ním i tahle míra: porovnává se nadpis
+         s nadpisem, ne nadpis s podřádkem (ten je menší schválně). */
+      [RECEPT('.opp-item .opp-druh, .okr-item .okr-druh'),
        RECEPT('.opp-item .opp-price, .okr-item .okr-cena b')]);
     const klic = jm + ' · ' + s;
     if (v[0]) (naLezeno.nadpis[v[0]] = naLezeno.nadpis[v[0]] || []).push(klic);

@@ -2404,7 +2404,7 @@
     return krajUzka() ? Math.round(z * 0.82) : z;
   }
 
-  var KRAJ_POSUN_MAX = 26;
+  var KRAJ_POSUN_MAX = 30;
 
   function krajChytaciR(n) { return Math.max(48, krajVelikost(n)) / 2 + 2; }
   function rozestrcKraje(zn) {
@@ -2417,6 +2417,7 @@
       var hnulo = false;
       for (var i = 0; i < b.length; i++) {
         for (var j = i + 1; j < b.length; j++) {
+
           var dx = b[j].x - b[i].x, dy = b[j].y - b[i].y;
           var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           var min = b[i].r + b[j].r;

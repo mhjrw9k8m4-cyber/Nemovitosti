@@ -523,14 +523,23 @@ try {
        nepřebije dřívější `background-image` — měří pro celý stylopis
        test-mrtve-styly, a to na všech pravidlech, ne jen na tomhle
        jednom. */
+    /* PÁS S HLEDÁNÍM JE TÁŽ PLOCHA JAKO STRÁNKA.
+       Do 24. 12. 2026 se tu žádala bílá. Majitel pak poslal snímek
+       s vyznačeným švem mezi bílou deskou a šedým oddílem pod ní:
+       „ty mezery spoj jednou barvou, až jsou hezky napojené, udělej
+       to všude." Bílý pás byl přesně takový šev — končil uprostřed
+       obrazovky a pod ním začínala jiná barva. Žádá se proto plocha
+       STRÁNKY (a pořád jedna jediná, bez přelivu): kdyby pás dostal
+       vlastní barvu, šev se vrátí. */
     const pasBily = await p.evaluate(() => {
       const e = document.querySelector('.map-controls-panel'); if (!e) return null;
       const s = getComputedStyle(e);
-      return { barva: s.backgroundColor, obraz: s.backgroundImage || 'none' };
+      return { barva: s.backgroundColor, obraz: s.backgroundImage || 'none',
+        stranka: getComputedStyle(document.body).backgroundColor };
     });
-    pravda(`${sirka} px: pás s hledáním je celý bílý`,
-      !!pasBily && pasBily.barva === 'rgb(255, 255, 255)' && pasBily.obraz === 'none',
-      pasBily ? `barva ${pasBily.barva}, obrázek ${pasBily.obraz.slice(0, 60)}` : 'pás se nenašel');
+    pravda(`${sirka} px: pás s hledáním je táž plocha jako stránka`,
+      !!pasBily && pasBily.barva === pasBily.stranka && pasBily.obraz === 'none',
+      pasBily ? `pás ${pasBily.barva}, stránka ${pasBily.stranka}, obrázek ${pasBily.obraz.slice(0, 60)}` : 'pás se nenašel');
 
     /* 3b1. PÁS S HLEDÁNÍM NENÍ KRABICE V KRABICI (§278).
        Majitel 31. 10. s fotkou vršku stránky: „to vyhledávání má být

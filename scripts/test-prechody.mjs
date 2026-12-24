@@ -186,6 +186,11 @@ const VYJIMKY_STISK = new Map([
   /* Záložka „Uložit" nedělá stisk, ale POTVRZENÍ: poskočí, aby bylo
      vidět, že se rozhodnutí zapsalo. */
   ['.opp-fav:active', 'scale(1.2)'],
+  /* Oko u hesla stojí ve svislém středu pole, a tam ho drží
+     translateY(-50 %). Stisk je i tady posun o pixel dolů — jen se
+     k tomu vystředění musí připočítat, jinak by tlačítko při stisku
+     skočilo do horního okraje pole. */
+  ['.auth-eye:active', 'translateY(calc(-50% + 1px))'],
 ]);
 const jinyStisk = [];
 for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {

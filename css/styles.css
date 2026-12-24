@@ -6120,8 +6120,14 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
   /* Dráha přepínače nese tutéž plochu jako nářadí v pásu pod ním
      (23. 12.): dokud byla deska bílá, byl bílý i přepínač a rozdíl
      nebyl vidět. Na ploše stránky by z bílé byl třetí odstín. */
+  /* TÝŽ MATERIÁL JAKO POLE HLEDÁNÍ. Dráha přepínače byla tlumená
+     (--plocha-naradi) a pole vedle ní bílé: dva ovladače vedle sebe,
+     každý z jiné hmoty — přesně to, na co majitel ukázal slovy „to
+     vyhledávání má být úplně na jiném levelu". Od sjednocení plochy
+     stránky je to vidět tím víc, protože obojí leží rovnou na ploše.
+     Hlídá scripts/test-ovladani-vypisu.mjs. */
   .mv-toggle{display:flex; position:relative; flex:1 1 100%; gap:0; margin-top:0;
-    background:var(--plocha-naradi);
+    background:var(--plocha-plovouci-plna);
     border:0; box-shadow:inset 0 0 0 1px var(--line-ui), var(--e1);
     border-radius:var(--r-ovladani); padding:0; overflow:visible;}
 
@@ -8134,7 +8140,11 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    a čísla vedle něj na kartě ve výpisu. */
 .okr-item .okr-meta{color:var(--muted,#9db0a4); font-size:14px; line-height:1.3;}
 .okr-item .okr-meta b{color:var(--text, #12241A); font-weight:600;}
-.okr-item .okr-druh{font-size:18px; font-weight:600; letter-spacing:-0.01em;
+/* 16 px na telefonu, jako nadpis karty na úvodní stránce; na monitoru
+   se zvětší (pravidlo od 1041 px níž). Do 24. 12. 2026 tu stálo 18 px
+   a karta ve výpisu tím mluvila o stupeň hlasitěji než tatáž karta na
+   úvodu — hlídá scripts/test-karta-nabidky.mjs. */
+.okr-item .okr-druh{font-size:16px; font-weight:600; letter-spacing:-0.01em;
   color:var(--text, #12241A);}
 .okr-item .okr-src{font-size:13px; font-weight:600; color:var(--znacka-svetla); text-decoration:none; white-space:nowrap;}
 .okr-item .okr-src:hover{text-decoration:underline;}
@@ -9485,8 +9495,18 @@ a.rz-okres:hover{color:var(--znacka-svetla);}
   .okr-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:stretch;}
   /* Popiska zdroje snímků je věta pod výpisem, ne třetí karta. */
   .okr-list::after{grid-column:1 / -1;}
-  .okr-item{grid-template-areas:"foto meta cena" "foto misto misto"
-    "foto extra extra" "foto zdroj zdroj";}
+  /* DVA SLOUPCE = ÚZKÁ KARTA, TAKŽE POŘADÍ JAKO NA TELEFONU.
+     Karta je při dvou sloupcích široká 554 px a textu z ní zbývá 241.
+     Nadpis s fakty a cena vedle sebe se do toho nevejdou: naměřeno
+     24. 12. 2026 na 1 200 px, 46 řádků ze šedesáti se zalomilo
+     („Prodej · 66 m² · okres Plzeň-jih"). Cena jde proto pod místo,
+     přesně jako na kartě nabídky na telefonu — druh, obec, cena,
+     fakta — a text dostane celou šířku karty. */
+  .okr-item{grid-template-areas:"foto meta" "foto misto" "foto cena"
+    "foto extra" "foto zdroj";}
+  /* A když je cena pod místem, čte se zleva jako na kartě — vpravo by
+     stála sama u hrany karty, daleko od toho, k čemu patří. */
+  .okr-item .okr-cena{justify-self:start; text-align:left;}
   .okr-item .okr-src{justify-self:start;}
 }
 /* Kdy se zdroje naposledy procházely — slib z častých dotazů, který na

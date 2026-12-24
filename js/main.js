@@ -4249,7 +4249,14 @@
      omezený, aby kolečko zůstalo u svého kraje. Dvě kolečka o tři pixely
      vedle sebe jsou lepší než jedno přes druhé — ale kolečko Ústeckého
      kraje nad Prahou by byla lež. */
-  var KRAJ_POSUN_MAX = 26;
+  /* 26 → 30 PX (24. 12. 2026). Praha a Středočeský kraj mají obě
+     kolečka na stropu velikosti (62 px) a těžiště Prahy leží uvnitř
+     Středočeského, takže se musí rozejít o 66 px. Naměřeno na 1 280 px:
+     rozešly se o 60 a překrývaly se o 2 px — a bylo to přesně o tenhle
+     strop: obě kolečka na něm stála (8 px mezi těžišti + 2 × 26). Se
+     třiceti vyjde 68 px a překryv je nula. Výš to nejde: kolečko má
+     zůstat nad svým krajem. */
+  var KRAJ_POSUN_MAX = 30;
   /* ROZESTRKUJE SE CHYTACÍ PLOCHA, NE KOLEČKO.
      Tohle počítalo s poloměrem VIDITELNÉHO kolečka (krajVelikost/2),
      jenže klepá se do značky, a ta má vždycky aspoň 48 px
@@ -4271,6 +4278,14 @@
       var hnulo = false;
       for (var i = 0; i < b.length; i++) {
         for (var j = i + 1; j < b.length; j++) {
+          /* ROZESTRKUJÍ SE KOLEČKA, radiálně — nejkratší cestou od
+             sebe. Zkusil jsem 24. 12. 2026 odstrkávat i chytací
+             ČTVERCE (jejich rohy se u Prahy a Středočeského kraje
+             překrývají z 9 %), ale posun je shora omezený, aby
+             kolečko zůstalo nad svým krajem, a odstrčení kvůli rohům
+             to místo sebralo kolečkům: ta se pak překrývala o 1–3 px,
+             tedy viditelně. Kolečka mají přednost; o rozích čtverců
+             a o tom, proč jsou v mezi, je psáno v scripts/test-mapa. */
           var dx = b[j].x - b[i].x, dy = b[j].y - b[i].y;
           var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           var min = b[i].r + b[j].r;

@@ -96,9 +96,20 @@ const nabidky = data.opportunities || [];
   pravda(`každý čip má u sebe počet (${cipyCisla.length} z ${cipu})`,
     cipyCisla.length === cipu,
     `${cipu - cipyCisla.length} čipů je bez čísla — pak není poznát, který zdroj zrovna nic nemá`);
-  pravda('počet zdrojů v úvodu sedí s čipy, které dodávají',
-    !!napsano && Number(napsano[1]) === dodavajici,
-    `napsáno ${napsano ? napsano[1] : '?'}, čipů s nenulovým počtem ${dodavajici} (vypsaných zdrojů ${cipu})`);
+  /* ÚVODNÍ ČÍSLO UŽ NA ÚVODNÍ STRÁNCE NENÍ. Stálo v pásu „Proč
+     Parcelka" („7 zdrojů na jedné mapě") a ten pás majitel 23. 12.
+     nechal odstranit celý. Porovnání se proto dělá jen tehdy, když
+     číslo na stránce JE — kdyby se někam vrátilo, hlídá se dál, že
+     sedí s čipy. Co zůstává bezpodmínečně: každý čip má u sebe svůj
+     počet (kontrola nad tímhle) a aspoň jeden zdroj dodává, takže se
+     neměří prázdno. */
+  if (napsano) {
+    pravda('počet zdrojů v úvodu sedí s čipy, které dodávají',
+      Number(napsano[1]) === dodavajici,
+      `napsáno ${napsano[1]}, čipů s nenulovým počtem ${dodavajici} (vypsaných zdrojů ${cipu})`);
+  }
+  pravda(`a aspoň jeden zdroj dodává (${dodavajici} z ${cipu})`,
+    dodavajici > 0, 'žádný čip nemá nenulový počet — pak se měří prázdno');
 
   /* Počet sám o sobě nestačí: dal se nafouknout tím, co zdroj NENÍ. Mezi
      šesti zdroji stál katastr nemovitostí — jenže z něj nepřichází ani
