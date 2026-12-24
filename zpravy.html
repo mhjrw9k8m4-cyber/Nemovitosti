@@ -212,7 +212,14 @@
        zůstávají dvě jména. */
     .zp-okres{font-weight:400; color:var(--muted);}
     .zp-empty-vic{margin-top:4px;}
-    .zp-empty-akce{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+    /* 24. 12.: na monitoru se tlačítka neroztahují přes celou desku.
+       Na telefonu je široké tlačítko správně (palec míří kamkoli),
+       na šestiseté desce z toho ale byly dva pruhy přes celou šířku,
+       jaké web nikde jinde nemá. Text pod nadpisem dostává čtecí
+       šířku, aby se středové řádky daly přečíst. */
+    .zp-empty-akce{margin-top:12px; display:flex; flex-direction:column; gap:8px;
+      max-width:360px; margin-left:auto; margin-right:auto;}
+    .zp-empty-vic{max-width:var(--m-popisek); margin-left:auto; margin-right:auto;}
     .zp-btn.jako-odkaz{display:flex; align-items:center; justify-content:center; text-decoration:none;}
     .zp-empty.zp-prazdno-rozhovor{padding:20px 8px;}
     .zp-empty.zp-prazdno-chyba{padding:16px 8px;}
