@@ -205,12 +205,13 @@ pravda('a titulek stránky se nepřepíše na hlášku',
 
 // ---- 3) hláška se objeví tam, kam patří --------------------------
 /* Stránka pozemek.html s klíčem, který v datech není, žádný statický
-   obsah nemá — tam je „Pozemek nenalezen" ta správná odpověď, a taky
-   noindex, aby si ji vyhledávač neukládal. */
+   obsah nemá — tam je „Nabídka nenalezena" ta správná odpověď, a taky
+   noindex, aby si ji vyhledávač neukládal. (Do 24. 12. se hláška
+   jmenovala „Pozemek nenalezen"; pod tím odkazem bývá i dům nebo chata.) */
 {
   const v = await otevri('pozemek.html?p=' + encodeURIComponent('Nikde|—|Nikde|0|0'));
-  pravda('neznámý pozemek na pozemek.html pořád hlásí „Pozemek nenalezen"',
-    /Pozemek nenalezen/.test(v.text), v.text.slice(0, 120).replace(/\n/g, ' / '));
+  pravda('neznámá nabídka na pozemek.html pořád hlásí „Nabídka nenalezena"',
+    /Nabídka nenalezena/.test(v.text), v.text.slice(0, 120).replace(/\n/g, ' / '));
   pravda('a taková stránka se neindexuje', /noindex/.test(v.robots), `robots: „${v.robots}"`);
 }
 
