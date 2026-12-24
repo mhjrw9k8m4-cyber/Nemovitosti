@@ -69,6 +69,7 @@ const VYJIMKY = {
      Deklaraci dopsat jen kvůli téhle kontrole by bylo podvádění, stejně
      jako u .mc-popis níž. */ 
   'os-t': 'úchyt pro skript: js/main.js (řádek 8101) si jím po klepnutí přepisuje slovo v tlačítku karty mezi „Uložit" a „Uloženo"',
+  'okr-fakta': 'úchyt pro zkoušku: scripts/test-seznam-nabidek.mjs jím odděluje ČÍSLA na řádku karty od NADPISU před nimi — nadpis se zalomit smí, čísla ne. Deklaraci nemá schválně: čísla mají být přesně to, co je kolem nich (velikost, barva i řez dědí z .okr-meta), a dopsat jí jednu jen kvůli téhle kontrole by bylo podvádění.',
   'pk-maska': 'úchyt pro zkoušky: scripts/test-maska.mjs a scripts/test-obrys.mjs si jím hledají závoj nad mapou',
   'leaflet-dots-pane': 'jméno vlastní vrstvy, kterou si web v Leafletu zakládá na tečky pozemků; hledají si ji scripts/test-pohyb.mjs, test-obec.mjs a test-tvary.mjs',
   'leaflet-control-container': 'skládá si ho Leaflet sám (prefix + „-container") a svůj stylopis na něj nemá',
