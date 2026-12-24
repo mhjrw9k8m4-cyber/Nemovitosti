@@ -171,8 +171,13 @@ const mrizky = bloky.filter((b) =>
    byl .hero-band::before, tedy pás pod uvítacím blokem titulní
    strany; ten blok je pryč a .hero-band nezůstalo v žádném HTML ani
    skriptu. Obě odebrány záměrně. */
-pravda('test našel všech pět pravidel s mřížkovou texturou', mrizky.length === 5,
-  `nalezeno ${mrizky.length}, čekám 5 — pokud texturu dostalo další pravidlo, `
+/* 24. 12. 2026 odešly tři další: footer::after, .okr-band::before
+   a .add-hero:not(.app-hero)::before. Majitel dal za vzor pro celý web
+   kartu nabídky — fotka, nadpis, cena, fakta, žádná dekorace — a mřížka
+   přes hlavy stránek a patičku byla právě dekorace; na snímku z telefonu
+   vypadala patička jako milimetrový papír. */
+pravda('test našel všechna pravidla s mřížkovou texturou', mrizky.length === 2,
+  `nalezeno ${mrizky.length}, čekám 2 — pokud texturu dostalo další pravidlo, `
   + 'zvedni číslo v testu:\n      '
   + mrizky.map((b) => b.sel.trim().slice(0, 34)).join(' | '));
 
