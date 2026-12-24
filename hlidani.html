@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=0ea57441">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=300f262f">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -471,11 +471,17 @@
        týdne — u dražby je termín to jediné, co nutí jednat, a karta
        hlídání o něm mlčela. Barvy jsou tytéž jako u odpočtu na kartě
        nabídky (.opp-cd), ať to po webu neznamená pokaždé něco jiného. */
-    .hl-termin{display:inline-block; margin-left:8px; padding:1px 4px; border-radius:var(--r-pill);
-      border:1px solid var(--line); background:var(--plocha-jemna); color:var(--muted);
-      font-size:12px; font-weight:600; white-space:nowrap; text-decoration:none;}
-    .hl-termin.soon{color:var(--c-drazba-ink); background:rgba(var(--c-drazba-rgb),0.10); border-color:rgba(var(--c-drazba-rgb),0.3);}
-    .hl-termin.urg{color:var(--c-exekuce-ink); background:rgba(var(--c-nalehave-rgb),0.10); border-color:rgba(var(--c-nalehave-rgb),0.3);}
+    /* TERMÍN JE TEXT, NE PILULKA (24. 12. 2026). Karta nabídky má
+       pravidlo napsané u .opp-chips: „odznaky pod cenou jsou text,
+       ne pilulky" — a termín dražby je na úvodní stránce i ve
+       výpisu okresu právě takový text (.opp-cd). Tady zůstával
+       obtažený obdélníček, takže táž informace na téže kartě
+       vypadala jinak podle toho, na které stránce karta stojí.
+       Barva podle naléhavosti zůstává, je to teď jediný nosič. */
+    .hl-termin{display:inline-block; margin-left:8px; padding:0; border:0; background:none;
+      color:var(--muted); font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none;}
+    .hl-termin.soon{color:var(--c-drazba-ink);}
+    .hl-termin.urg{color:var(--c-exekuce-ink);}
     /* Termín má na kartě vlastní řádek pod cenou — vedle ní by na
        úzkém displeji vytlačil cenu za metr. */
     .hl-termin-rad{margin-top:8px;}
