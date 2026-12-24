@@ -435,7 +435,7 @@ to{opacity:1;transform:none}
 .mf-panel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:45;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--plocha-karta);color:var(--text);border:1px solid var(--line);border-radius:var(--r-plocha);box-shadow:var(--e3)}
 @media (max-width:1040px){.mf-panel{max-height:min(44vh,520px)}
 }
-.mcf-akce{display:flex;gap:8px;align-items:stretch;margin-top:12px;padding:12px 0 2px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,0) 0,var(--plocha-karta) 12px)}
+.mcf-akce{display:flex;gap:8px;align-items:stretch;margin-top:12px;padding:12px 0 2px;border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(255,255,255,0) 0,var(--bg) 12px)}
 .map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mcf-akce{position:fixed;left:0;right:0;bottom:0;z-index:46;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--plocha-karta);box-shadow:var(--e3)}
 body:has(.map-controls-panel details.mf[open],.map-controls-panel details.ms-filters[open]) .to-top{opacity:0;pointer-events:none}
 @media (max-width:1040px){.map-controls-panel:has(details.mf[open],details.ms-filters[open]) .mf-panel{padding-bottom:calc(128px + 32px);scroll-padding-bottom:calc(128px + 32px)}
@@ -1064,7 +1064,7 @@ to{opacity:1;transform:none}
 .map-controls-panel>.map-search{grid-area:hledani}
 .map-controls-panel .map-okoli{grid-area:okoli}
 .map-controls-panel .mc-rada{grid-area:filtry}
-.map-controls-panel .mcf-akce{grid-area:akce;margin-top:8px;padding:0;border-top:0;justify-content:flex-start}
+.map-controls-panel .mcf-akce{grid-area:akce;margin-top:8px;padding:0;border-top:0;justify-content:flex-start;background:none}
 .map-controls-panel .mcf-hotovo{flex:0 0 auto;min-width:220px}
 .map-controls-panel .ms-chipy{grid-column:1 / -1}
 .map-app:has(.map-controls-panel .ms-chipy:not([hidden])){min-height:660px}
@@ -1184,7 +1184,7 @@ to{opacity:1}
 .nav-sk{display:flex;flex-direction:column;min-width:0}
 .nav-sk-panel,.nav-sk:not([open])>.nav-sk-panel{display:flex;flex-direction:column;position:static;min-width:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 .nav-sk::details-content{content-visibility:visible;block-size:auto}
-.nav-sk>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:default;pointer-events:none;padding:20px 20px 8px;font-family:var(--font-popisek);font-size:12px;font-weight:600;letter-spacing:var(--popisek-proklad);text-transform:uppercase;color:var(--muted)}
+.nav-sk>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:default;pointer-events:none;padding:20px 20px 8px;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
 .nav-sk>summary::after{content:none}
 .nav-sk>summary::-webkit-details-marker{display:none}
 .nav-sk>summary::before{content:"";flex:none;width:22px;height:22px;background-repeat:no-repeat;background-position:center;background-size:22px 22px;opacity:0.8}
@@ -1230,7 +1230,7 @@ to{opacity:1;transform:none}
 .kt-mail .kt-ico{flex:none;width:44px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;background:var(--plocha-znacka)}
 .kt-mail .kt-ico svg{width:var(--ik-m);height:var(--ik-m);stroke-width:var(--ik-m-tah);color:#0b1510}
 .kt-mail .kt-txt{min-width:0}
-.kt-mail .kt-txt small{display:block;font-family:var(--font-popisek);font-size:12px;letter-spacing:var(--popisek-proklad);text-transform:uppercase;color:var(--popisek);font-weight:600}
+.kt-mail .kt-txt small{display:block;font-family:var(--font-ui);font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500}
 .kt-mail .kt-txt b{font-size:16px;color:var(--text);word-break:break-word}
 .kt-mail:hover{border-color:var(--znacka-svetla);background:rgba(var(--plocha-znacka-svetla-rgb),0.12)}
 @media (max-width:640px){.faq{grid-template-columns:1fr}

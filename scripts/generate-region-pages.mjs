@@ -1008,7 +1008,7 @@ function itemRow(o, skryjOkres, navic, skryjTyp, jedenDruh){
   /* 24. 12.: výměra už není tučná. Na kartě ve výpisu stojí čísla za
      druhem tlumeně na jeho účaří; tučné by byly druhá váha v jednom
      řádku a nadpis by přestal být poznat. */
-  if(o.area) bits.push(fmt(o.area)+' m²');
+  if(o.area) bits.push(fmt(o.area)+'\u00a0m²');
   if(!skryjOkres && o.okres) bits.push('okres '+esc(o.okres));
   /* „inzerát – Bezrealitky" stálo v 29 řádcích z 30 na stránce, kde má
      každý řádek i odkaz „Zdroj ↗" vedoucí na tentýž portál. Jméno
@@ -1139,11 +1139,16 @@ function itemRow(o, skryjOkres, navic, skryjTyp, jedenDruh){
         + `<i class="okr-pin" aria-hidden="true" style="left:${(n.ox / 256 * 100).toFixed(1)}%;top:${(n.oy / 256 * 100).toFixed(1)}%"></i>`
         + `${badge}</span>`
       : `<span class="okr-foto okr-foto-bez">${badge}</span>`);
+  /* ODDĚLOVAČ DRŽÍ S TÍM, CO PO NĚM NÁSLEDUJE. Na širokém displeji se
+     řádek „Prodej ostatní plochy · 2 201 m²" lámal za tečkou a na
+     prvním řádku zůstala viset samotná tečka. Mezera před tečkou je
+     proto obyčejná (tam se lámat smí) a za tečkou pevná; pevná je
+     i mezera před „m²". */
   return `      <div class="okr-item">
         ${foto}
         ${misto}
         ${cena}
-        <span class="okr-meta">${bits.join(' · ')}</span>
+        <span class="okr-meta">${bits.join(' \u00b7\u00a0')}</span>
         ${extra.length ? `<span class="okr-extra">${extra.join(' · ')}</span>` : ''}
         ${src}
       </div>`;

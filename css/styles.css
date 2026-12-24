@@ -3073,7 +3073,10 @@ h1 em{ color:var(--znacka-svetla);
    kolik mu filtrování nechalo. Teď jede s ním. */
 .mcf-akce{display:flex; gap:8px; align-items:stretch; margin-top:12px; padding:12px 0 2px;
   border-top:1px solid var(--line); position:sticky; bottom:0; z-index:5;
-  background:linear-gradient(180deg, rgba(255,255,255,0) 0, var(--plocha-karta) 12px);}
+  /* 24. 12.: přeliv končí plochou STRÁNKY, ne bílou. Panel hledání je
+     od sjednocení na jedné ploše a bílý konec přelivu pod tlačítkem
+     kreslil bílý obdélník vedle něj (naměřeno na 1 280 px). */
+  background:linear-gradient(180deg, rgba(255,255,255,0) 0, var(--bg) 12px);}
 /* OTEVŘENÝ PANEL LEŽEL PŘES HLAVNÍ TLAČÍTKO WEBU.
    ====================================================================
    Panely skupin jsou absolutně umístěné pod řádkem otvíračů (z-index
@@ -5750,7 +5753,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
   .map-controls-panel .map-okoli{grid-area:okoli;}
   .map-controls-panel .mc-rada{grid-area:filtry;}
   .map-controls-panel .mcf-akce{grid-area:akce; margin-top:8px; padding:0;
-    border-top:0; justify-content:flex-start;}
+    border-top:0; justify-content:flex-start; background:none;}
   /* Na široké liště se hlavní akce neroztahuje přes celou šířku:
      tlačítko přes 1 400 px by vypadalo jako pás, ne jako ovladač. */
   .map-controls-panel .mcf-hotovo{flex:0 0 auto; min-width:220px;}
@@ -6695,9 +6698,9 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
        je tedy připravená pro oddíl, který v menu zatím není; srovnaná
        je proto, aby se při jeho přidání nezaložil další recept, ne
        proto, že by na obrazovce něco měnila. */
-    font-family:var(--font-popisek); font-size:12px; font-weight:600;
-    letter-spacing:var(--popisek-proklad);
-    text-transform:uppercase; color:var(--muted);}
+    font-family:var(--font-ui); font-size:13px; font-weight:600;
+    letter-spacing:0;
+    text-transform:none; color:var(--muted);}
   .nav-sk > summary::after{content:none;}
   .nav-sk > summary::-webkit-details-marker{display:none;}
   .nav-sk > summary::before{content:""; flex:none; width:22px; height:22px;
@@ -7488,8 +7491,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .kt-mail .kt-ico{flex:none; width:44px; height:44px; border-radius:var(--r-md); display:flex; align-items:center; justify-content:center; background:var(--plocha-znacka);}
 .kt-mail .kt-ico svg{width:var(--ik-m); height:var(--ik-m); stroke-width:var(--ik-m-tah); color:#0b1510;}
 .kt-mail .kt-txt{min-width:0;}
-.kt-mail .kt-txt small{display:block; font-family:var(--font-popisek); font-size:12px;
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek); font-weight:600;}
+.kt-mail .kt-txt small{display:block; font-family:var(--font-ui); font-size:13px;
+  letter-spacing:0; text-transform:none; color:var(--muted); font-weight:500;}
 .kt-mail .kt-txt b{font-size:16px; color:var(--text); word-break:break-word;}
 .kt-mail:hover{border-color:var(--znacka-svetla); background:rgba(var(--plocha-znacka-svetla-rgb),0.12);}
 .add-check.err input{outline:2px solid var(--c-exekuce); outline-offset:1px;}
@@ -7841,7 +7844,12 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .tips-list{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
 .tips-list li{position:relative; padding-left:20px; font-size:13px; color:var(--muted); line-height:1.5;}
 .tips-list li b{color:var(--text);}
-.tips-list li::before{content:""; position:absolute; left:0; top:5px; width:9px; height:9px; border-radius:50%; border:2px solid var(--znacka-svetla);}
+/* 24. 12.: jedna odrážka na celém webu. Tady to byl zelený kroužek,
+   v pruhu pro realitky zelená čárka a v článcích fajfka v kolečku —
+   tři tvary pro tutéž věc. Fajfka zůstává tam, kde opravdu znamená
+   „tohle ANO" (seznam ano/ne); obyčejný výčet má čárku. */
+.tips-list li::before{content:""; position:absolute; left:0; top:9px;
+  width:8px; height:2px; background:var(--plocha-znacka);}
 
 /* Oslavné potvrzení po odeslání */
 .add-success{background:var(--plocha-karta); border:1px solid rgba(95,176,126,0.4); border-radius:var(--r-plocha); padding:40px 28px; text-align:center; box-shadow:var(--e3); animation:addfade var(--cas-pomaly) var(--ease) both;}
@@ -12041,8 +12049,9 @@ code, kbd, samp{font-family:var(--font-popisek);}
      jediný řádek. */
   #pz-detail > .pz-bok{display:block; grid-column:2; grid-row:1 / span 99;
     position:sticky; top:calc(var(--vyska-hlavicky, 85px) + 20px);
-    background:var(--plocha-plovouci-plna); border:1px solid var(--line);
-    border-radius:var(--r-md); box-shadow:var(--e1); padding:16px;}
+    /* 24. 12.: bez rámu a bez stínu, jako každá deska na webu. */
+    background:var(--plocha-plovouci-plna); border:0;
+    border-radius:var(--r-md); padding:16px;}
 
   /* ROZHODOVACÍ SADA V PRUHU: CENA → PARAMETRY → AKCE.
      ------------------------------------------------------------------
@@ -12060,10 +12069,12 @@ code, kbd, samp{font-family:var(--font-popisek);}
      vloženém stylu stránky, takže by se tady psaly podruhé. Třídu
      nasazuje js/pozemek.js při přesunu; dvě třídy v selektoru navíc
      přebijí vložený styl, který stojí v souboru až za stylopisem. */
+  /* 24. 12.: nadpis v pruhu obyčejnou větou („Parametry nemovitosti"),
+     ne verzálkami — jediný verzálkový text na webu je odznak stavu. */
   .pz-bok-sada .pz-bok-nadpis{margin:16px 0 0; padding-top:12px;
-    border-top:1px solid var(--line); font-family:var(--font-popisek); font-size:12px;
-    font-weight:600; letter-spacing:var(--popisek-proklad); text-transform:uppercase;
-    color:var(--popisek);}
+    border-top:1px solid var(--line); font-family:var(--font-ui); font-size:14px;
+    font-weight:600; letter-spacing:0; text-transform:none;
+    color:var(--text);}
   .pz-bok-sada .pz-bok-nadpis::before{content:none;}
   .pz-bok-sada .pz-klice{display:block; margin:4px 0 0; max-width:none;}
   .pz-bok-sada .pz-klic{display:grid; grid-template-columns:minmax(0,1fr) auto;
@@ -12126,8 +12137,11 @@ code, kbd, samp{font-family:var(--font-popisek);}
 .st-odznak{display:inline-flex; align-items:center; gap:8px; height:28px;
   padding:0 12px; border-radius:var(--r-pill);
   background:var(--pas-dlazdice); margin-bottom:0;
-  font-size:12px; font-weight:600; letter-spacing:var(--odznak-proklad);
-  text-transform:uppercase; color:var(--pas-text);
+  /* 24. 12.: bez verzálek. Odznak na kartě nabídky („Na prodej",
+     „Exekuce") je psaný obyčejně a je to týž odznak — jen na stránce
+     místo na fotce. */
+  font-size:13px; font-weight:600; letter-spacing:0;
+  text-transform:none; color:var(--pas-text);
   /* Hlavička okresu je na širokém mřížka o dvou sloupcích (text | čísla).
      Obočí je tím pádem POLOŽKA MŘÍŽKY a inline-flex ji neuchrání: bez
      tohohle se pilulka roztáhla na celý sloupec, naměřeno 565 px místo
