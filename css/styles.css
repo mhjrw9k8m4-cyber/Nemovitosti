@@ -12244,6 +12244,13 @@ code, kbd, samp{font-family:var(--font-popisek);}
 .st-nadpis{font-family:var(--font-nadpis); font-size:20px;
   letter-spacing:-0.01em; text-transform:none;
   font-weight:700; color:var(--text); margin:0 0 16px;}
+/* 24. 12.: začátek oddílu značí táž zelená čárka jako všude jinde na
+   webu (.section-head::before) — týž token, táž míra. Na rádci,
+   v kontaktu a v pravidlech inzerce začínal oddíl do dneška jen
+   nadpisem, takže tyhle tři stránky měly vlastní řeč. */
+.st-nadpis::before{content:""; display:block; width:52px; height:2px;
+  border-radius:2px; opacity:0.85; margin-bottom:16px;
+  background:var(--plocha-znacka);}
 .st-text{font-size:16px; line-height:1.6; margin:0 0 16px; color:var(--text);}
 .st-pozn{font-size:13px; line-height:1.5; color:var(--muted); margin:0;}
 
