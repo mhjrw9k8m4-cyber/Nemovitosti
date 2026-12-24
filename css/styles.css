@@ -8190,8 +8190,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
   border:1px solid var(--obrys-tlacitka); background:var(--plocha-karta);
   color:var(--znacka); font-weight:700;
   font-variant-numeric:tabular-nums;}
-.okr-kraj-h{margin:24px 0 4px; font-family:var(--font-popisek); font-size:12px; font-weight:600;
-  text-transform:uppercase; letter-spacing:var(--popisek-proklad); color:var(--znacka-svetla,#8CC3A4);}
+.okr-kraj-h{margin:24px 0 4px; font-family:var(--font-ui); font-size:14px; font-weight:600;
+  text-transform:none; letter-spacing:0; color:var(--text);}
 
 /* ---------- Drobečková navigace na regionálních/rádcových stránkách ---------- */
 /* ŠÍŘKA I ODSAZENÍ JAKO .wrap. Stálo tu max-width:var(--maxw,1120px),
@@ -11115,8 +11115,11 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
   border:1px solid var(--line); border-radius:var(--r-plocha); background:var(--plocha-karta);}
 .por-tab{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; min-width:640px;}
 .por-tab th, .por-tab td{padding:12px 12px; text-align:right; white-space:nowrap; font-size:14px;}
-.por-tab thead th{text-align:right; font-family:var(--font-popisek); font-size:12px; font-weight:600;
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--popisek);
+/* 24. 12.: hlavička tabulky obyčejnou větou. Verzálky jsou na webu
+   pryč všude a tabulka není výjimka — hlavičku odlišuje tučný řez
+   a linka pod ní. */
+.por-tab thead th{text-align:right; font-family:var(--font-ui); font-size:13px; font-weight:600;
+  letter-spacing:0; text-transform:none; color:var(--muted);
   border-bottom:1px solid var(--line-strong);}
 .por-tab thead th:first-child, .por-tab tbody th{text-align:left;}
 /* Úřední cena (§ 12) v porovnávací tabulce. Stejný tón jako odznak
