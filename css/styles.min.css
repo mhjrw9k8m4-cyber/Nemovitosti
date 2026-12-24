@@ -1326,7 +1326,7 @@ body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,bod
 .add-form{display:flex;flex-direction:column;gap:16px}
 .add-sekce{display:flex;flex-direction:column;gap:12px;min-width:0}
 .add-sekce + .add-sekce,.add-sekce + .add-more,.add-more + .add-sekce{padding-top:20px;border-top:1px solid var(--line)}
-.add-sekce-cap{margin:0;font-family:var(--font-popisek);font-size:12px;font-weight:600;color:var(--popisek);letter-spacing:var(--popisek-proklad);text-transform:uppercase}
+.add-sekce-cap{margin:0;font-family:var(--font-ui);font-size:14px;font-weight:600;color:var(--text);letter-spacing:0}
 .add-sekce-hint{font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12px}
 .add-more{border:1px solid var(--line);border-radius:var(--r-plocha);background:var(--plocha-jemna)}
 .add-more>summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:14px;font-weight:600;color:var(--znacka-svetla);display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1470,7 +1470,7 @@ to{opacity:1;transform:none}
 .rules-note a{color:var(--znacka-svetla)}
 .ul-card{background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:4px;transition:var(--prechod)}
 .ul-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.ul-badge{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);text-transform:uppercase;letter-spacing:0.02em;color:#fff}
+.ul-badge{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);letter-spacing:0.02em;color:#fff}
 .ul-card h3{font-size:16px}
 .ul-meta{font-size:13px;color:var(--muted)}
 .ul-price{font-family:var(--font-ui);font-size:20px;color:var(--znacka-svetla)}
@@ -1523,7 +1523,7 @@ to{opacity:1;transform:none}
 to{opacity:1;transform:none}
 }
 .preview-card{position:relative}
-.pc-eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--font-popisek);font-size:12px;font-weight:600;letter-spacing:var(--popisek-proklad);text-transform:uppercase;color:var(--znacka-svetla)}
+.pc-eyebrow{display:flex;align-items:center;gap:8px;font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:0;color:var(--znacka)}
 .pc-eyebrow{margin-bottom:8px}
 .pc-eyebrow .live-dot{margin:0}
 .pc-explain{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 12px}

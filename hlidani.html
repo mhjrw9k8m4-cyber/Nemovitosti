@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=ed34cf87">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=41bd434a">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -95,13 +95,23 @@
        zkontrolovat, co hlídá, viděl formulář a odešel.
        Dvě záložky to postaví vedle sebe. Když uložené hlídání není ani
        jedno, přepínač se nenabízí — nebylo by mezi čím přepínat. */
-    .hl-prepin{display:flex; gap:4px; margin-bottom:12px; padding:4px;
-      background:var(--plocha-zapustena); border:1px solid var(--line-ui); border-radius:var(--r-md);}
-    .hl-tab{flex:1; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:4px;
-      font:inherit; font-size:14px; font-weight:700; cursor:pointer; padding:0 8px;
-      border:0; border-radius:var(--r-sm); background:none; color:var(--muted);
-      transition:background var(--cas-zakladni) var(--ease), color var(--cas-zakladni) var(--ease);}
-    .hl-tab:hover{color:var(--text);}
+    /* JEDEN JAZYK ZÁLOŽEK NA CELÉ STRÁNCE (24. 12. 2026). Do dneška tu
+       stály dvě řady přepínačů nad sebou, každá z jiného světa: nahoře
+       pilulky účtu (Zprávy / Hlídání / Můj profil) a hned pod nimi
+       segmentovaná dráha se zapuštěným pozadím a zvednutým jezdcem.
+       Dva různé tvary pro jednu a tutéž věc — „vyber jednu ze dvou,
+       tří" — je přesně to roztříštění, které měla přestavba odstranit.
+       Záložky hlídání proto dostaly tentýž recept jako .uc-taby:
+       pilulka s obrysem, zapnutá tlumenou značkovou plochou a
+       dvojitým prstencem (tvar, ne jen barva). Sytou značkovou plochu
+       pořád nenesou, takže hierarchie stránky popsaná níž platí dál. */
+    .hl-prepin{display:flex; gap:4px; margin-bottom:12px;}
+    .hl-tab{flex:1; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      font:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:8px 16px;
+      background:var(--plocha-karta); border:1.5px solid var(--line-strong);
+      border-radius:var(--r-pill); color:var(--muted);
+      transition:var(--prechod);}
+    .hl-tab:hover{color:var(--text); background:var(--surface-2); border-color:var(--znacka-svetla);}
     /* Vybraná záložka je plná značková plocha, ne jen jiný odstín textu:
        přebarvený text sám o sobě nestačí tomu, kdo barvy nerozezná. */
     /* ZAPNUTÁ ZÁLOŽKA NENESE SYTOU ZNAČKOVOU PLOCHU — tak jako o řádek výš.
@@ -115,8 +125,10 @@
        dráha (--plocha-zapustena) a na ní zvednutý světlý jezdec (--plocha-karta) se
        značkovým textem. Rozeznatelné na první pohled, a nic to
        nepřekřikuje. */
-    .hl-tab.je{background:var(--plocha-karta); color:var(--znacka); box-shadow:var(--e1);}
-    .hl-tab-n{min-width:21px; height:21px; padding:0 4px; border-radius:var(--r-sm);
+    .hl-tab.je{color:var(--znacka); background:rgba(var(--znacka-hluboka-rgb),0.12);
+      border-color:var(--znacka-svetla); font-weight:700;
+      box-shadow:inset 0 0 0 1px rgba(var(--znacka-hluboka-rgb),0.22);}
+    .hl-tab-n{min-width:20px; height:20px; padding:0 4px; border-radius:var(--r-pill);
       background:var(--plocha-znacka); color:#fff; font-size:12px; font-weight:700;
       display:inline-flex; align-items:center; justify-content:center;}
     /* Odznak s počtem zůstává značkový i na zapnuté záložce — jezdec je
@@ -468,9 +480,12 @@
        i proklad z tokenů. Napsat si proklad vlastním číslem by
        znamenalo dvanáctou velikost prokladu na webu, který jich má
        jedenáct — hlídá to scripts/test-typografie.mjs. */
-    .hl-nove-cap{margin:16px 0 0; font-family:var(--font-popisek);
-      font-size:12px; font-weight:600; color:var(--popisek);
-      letter-spacing:var(--popisek-proklad); text-transform:uppercase;}
+    /* 24. 12.: bez verzálek. Je to mezinadpis uvnitř karty hlídání
+       („Nově nalezené"), a mezinadpisy na webu po přestavbě verzálky
+       nenosí — stály v řadě s desítkami řádků, které je zrušily. */
+    .hl-nove-cap{margin:16px 0 0; font-family:var(--font-ui);
+      font-size:14px; font-weight:600; color:var(--text);
+      letter-spacing:0;}
     .hl-nove-vic{margin:8px 0 0; font-size:13px; color:var(--muted);}
     .hl-kam{font-size:13px; color:var(--muted); margin:8px 0 0; line-height:1.5;}
     .hl-kam a{color:var(--znacka-svetla); text-decoration:underline; text-underline-offset:2px;}

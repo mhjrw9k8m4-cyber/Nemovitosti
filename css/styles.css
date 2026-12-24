@@ -7322,8 +7322,11 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .add-sekce{display:flex; flex-direction:column; gap:12px; min-width:0;}
 .add-sekce + .add-sekce, .add-sekce + .add-more, .add-more + .add-sekce{
   padding-top:20px; border-top:1px solid var(--line);}
-.add-sekce-cap{margin:0; font-family:var(--font-popisek); font-size:12px; font-weight:600; color:var(--popisek);
-  letter-spacing:var(--popisek-proklad); text-transform:uppercase;}
+/* 24. 12.: bez verzálek, jako všechny ostatní popisky na webu. Řádek
+   nad oddílem formuláře je název oddílu („Co prodáváte"), ne razítko —
+   a psaný velkými písmeny se četl nejhůř ze všech řádků na stránce. */
+.add-sekce-cap{margin:0; font-family:var(--font-ui); font-size:14px; font-weight:600; color:var(--text);
+  letter-spacing:0;}
 /* Upřesnění u názvu oddílu („nepovinné · max 8"). Není to nadpis, tak
    není ani verzálkami — jinak by se z názvu stala dlouhá kapitálková
    věta, kterou nikdo nečte. */
@@ -7670,7 +7673,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 
 .ul-card{background:var(--plocha-karta); border:1px solid var(--line); border-radius:var(--r-md); padding:16px; display:flex; flex-direction:column; gap:4px; transition:var(--prechod);}
 .ul-card:hover{border-color:var(--line-strong); transform:translateY(-2px);}
-.ul-badge{align-self:flex-start; font-size:12px; font-weight:600; padding:2px 8px; border-radius:var(--r-pill); text-transform:uppercase; letter-spacing:0.02em; color:#fff;}
+/* 24. 12.: bez verzálek, stejně jako odznak na kartě nabídky. */
+.ul-badge{align-self:flex-start; font-size:12px; font-weight:600; padding:2px 8px; border-radius:var(--r-pill); letter-spacing:0.02em; color:#fff;}
 .ul-card h3{font-size:16px;}
 .ul-meta{font-size:13px; color:var(--muted);}
 .ul-price{font-family:var(--font-ui); font-size:20px; color:var(--znacka-svetla);}
@@ -7778,8 +7782,9 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 @keyframes addfade{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
 /* Karta živého náhledu */
 .preview-card{position:relative;}
-.pc-eyebrow{display:flex; align-items:center; gap:8px; font-family:var(--font-popisek); font-size:12px;
-  font-weight:600; letter-spacing:var(--popisek-proklad); text-transform:uppercase; color:var(--znacka-svetla);}
+/* 24. 12.: bez verzálek — viz .add-sekce-cap výš. */
+.pc-eyebrow{display:flex; align-items:center; gap:8px; font-family:var(--font-ui); font-size:13px;
+  font-weight:600; letter-spacing:0; color:var(--znacka);}
 .pc-eyebrow{margin-bottom:8px;}
 .pc-eyebrow .live-dot{margin:0;}
 .pc-explain{font-size:13px; line-height:1.5; color:var(--muted); margin:0 0 12px;}

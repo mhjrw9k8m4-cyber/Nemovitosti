@@ -58,7 +58,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=ed34cf87">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=41bd434a">
   <style>
     /* Karta profilu */
     /* Kotvu ani ořez karta nepotřebuje: position:relative a
@@ -66,9 +66,13 @@
        nic jiného uvnitř není ani absolutně umístěné, ani přetékající.
        Změřeno snímkem ve dvou šířkách: po jejich vypnutí se liší
        59 pixelů z 657 336 (vyhlazení rohů), nic víc. */
-    .pf-card{border-radius:var(--r-plocha); padding:24px 20px 20px;
-      background:var(--plocha-karta);
-      border:1px solid var(--line); box-shadow:var(--e3);
+    /* BEZ RÁMU A BEZ STÍNU (24. 12. 2026). Deska je na webu od
+       přestavby do stylu karty nabídky jen plocha na ploše stránky;
+       tahle karta byla poslední, která si držela rám i stín „nad
+       obsahem" — a přitom nikde neplave, leží ve sloupci jako
+       kterákoli jiná. Odsazení je 16 px jako na ostatních deskách. */
+    .pf-card{border-radius:var(--r-plocha); padding:16px;
+      background:var(--plocha-karta); border:0;
       animation:authFade var(--cas-pomaly) var(--ease) both;}
     .pf-head{display:flex; align-items:center; gap:12px;}
     .pf-avatar{flex:none; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
@@ -116,7 +120,10 @@
        to plocha, kterou web už používá (čipy, najetí myší). Žádná
        barva nepřibyla, jen se přestala míchat neutrální šeď do karty,
        která je jinak celá značková. */
-    .pf-stat{background:var(--surface-2); border:1px solid rgba(var(--znacka-hluboka-rgb),0.12); border-radius:var(--r-md); padding:12px 12px 12px; min-width:0; text-align:center; transition:border-color var(--cas-zakladni), transform var(--cas-zakladni);}
+    /* 24. 12.: bez rámu. Dlaždice má vlastní plochu a ta ji od karty
+       oddělí sama; rám kolem pěti dlaždic uvnitř desky byl přesně to
+       „všude extrémně moc oddělení a orámování" z majitelova snímku. */
+    .pf-stat{background:var(--surface-2); border:0; border-radius:var(--r-md); padding:12px 12px 12px; min-width:0; text-align:center; transition:background-color var(--cas-zakladni), transform var(--cas-zakladni);}
     /* ZDVIH JEN TAM, KDE SE NĚCO STANE. Pravidlo platilo pro všechny
        tři dlaždice, ale obsluhu klepnutí měla jen „Uložené pozemky".
        Dvě dlaždice se tedy pod myší zvedly a slíbily klepnutí, které
@@ -124,7 +131,7 @@
        zároveň dává role="button" a tabindex — kdo se hýbe, musí být
        ovládání i pro klávesnici a čtečku. */
     .pf-stat--jde{cursor:pointer;}
-    .pf-stat--jde:hover{border-color:var(--znacka-svetla); transform:translateY(-2px);}
+    .pf-stat--jde:hover{background:rgba(var(--plocha-znacka-svetla-rgb),0.12); transform:translateY(-2px);}
     /* PODTRŽENÍ POPISKU JE PRYČ. Mělo říct „klepni na mě" i tam, kde
        není myš — jenže popisky jsou psané verzálkami a lámaly se na
        dva řádky, takže z nich byly dva podtržené pahýly („NEPŘEČTENÉ /
@@ -207,8 +214,11 @@
     .pf-empty .pf-add{width:auto; padding-left:20px; padding-right:20px;}
     /* Uložené pozemky — čisté karty */
     #mi-saved{display:flex; flex-direction:column; gap:8px;}
-    .sv-item{background:var(--plocha-karta); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 12px; transition:border-color var(--cas-zakladni) var(--ease);}
-    .sv-item:hover{border-color:var(--line-strong);}
+    /* 24. 12.: bez rámu, jako každá deska na webu. Najetí myší se
+       pozná z plochy, ne z obtažení — rám by byl další čára navíc
+       v seznamu, který je sám sloupcem desek. */
+    .sv-item{background:var(--plocha-karta); border:0; border-radius:var(--r-md); padding:12px 12px; transition:background-color var(--cas-zakladni) var(--ease);}
+    .sv-item:hover{background:rgba(var(--plocha-znacka-svetla-rgb),0.12);}
     .sv-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
     .sv-place{font-weight:700; font-size:14px; color:var(--text); line-height:1.2;}
     .sv-meta{margin-top:4px; font-size:13px; line-height:1.5; color:var(--muted);}
