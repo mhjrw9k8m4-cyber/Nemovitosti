@@ -1268,7 +1268,7 @@ to{opacity:1;transform:none}
 .add-hero,.hero-map{position:relative;isolation:isolate}
 .section.band{isolation:isolate}
 .section-head{position:relative}
-.section-head::before{content:"";display:block;width:52px;height:2px;border-radius:2px;opacity:0.85;margin-bottom:16px}
+.section-head::before,.dt-sekce h2::before,.por-ukazka h3::before{content:"";display:block;width:52px;height:2px;border-radius:2px;opacity:0.85;margin-bottom:16px}
 .section-head[style*="center"]::before,.section-head.stred::before{margin-left:auto;margin-right:auto}
 .opp-item,.okr-item{position:relative}
 .opp-item::after,.okr-item::after{content:"";position:absolute;top:8px;right:8px;width:13px;height:13px;border:1.5px solid var(--line-strong);border-left:0;border-bottom:0;border-top-right-radius:3px;pointer-events:none;opacity:0.85;transition:var(--prechod)}
@@ -1282,7 +1282,7 @@ body{background:var(--bg)}
 .sources::before,.sources::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line-strong)}
 .sources::before{top:0}
 .sources::after{bottom:0}
-.section-head::before{background:var(--plocha-znacka)}
+.section-head::before,.dt-sekce h2::before,.por-ukazka h3::before{background:var(--plocha-znacka)}
 
 
 .sources{background:none;color:var(--text);padding:var(--oddil-y) 0}

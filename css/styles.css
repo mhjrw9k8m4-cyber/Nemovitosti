@@ -7112,7 +7112,12 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    248 px. Proto `body:not(:has(.clanek))`. */
 body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside)) > .add-wrap,
 body:not(:has(.clanek)) .section.tesne-nahore:not(:has(.add-aside)) > .add-wrap,
-body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore) > .add-wrap,
+/* 24. 12.: úvod se zužuje jen tehdy, když se zužuje i tělo pod ním.
+   Porovnání má pod úvodem širokou tabulku (.okr-wrap, 1 200 px),
+   ale úvod si bral užší míru účtu — nadpis začínal na 280 px a text
+   pod ním na 72, tedy skok o 208 px uprostřed stránky. Podmínka teď
+   žádá, aby následující oddíl měl týž obal .add-wrap. */
+body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore > .add-wrap) > .add-wrap,
 .app-hero > .add-wrap{max-width:calc(var(--m-ucet) + 2 * var(--okraj-stranky));}
 /* Pás záložek se středí jako CELEK, ne každá záložka zvlášť. S
    `margin-inline:auto` na potomcích se tři záložky rozlezly po celé
@@ -8449,7 +8454,11 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* Nadpis sekce dostává měděnou vlasovou linku. Jeden akcent, ne ozdoba —
    oko podle ní pozná, kde sekce začíná, bez dalšího rámečku. */
 .section-head{position:relative;}
-.section-head::before{content:""; display:block; width:52px; height:2px; border-radius:2px; opacity:0.85; margin-bottom:16px;}
+/* Jeden recept, víc nadpisů: kromě .section-head nosí značku oddílu
+   i nadpis na stránce dat (.dt-sekce h2) a ukázka v porovnání
+   (.por-ukazka h3). Obojí začíná nový oddíl, jen jinak hluboko
+   v osnově, a bez čárky si každá ze dvou stránek říkala po svém. */
+.section-head::before, .dt-sekce h2::before, .por-ukazka h3::before{content:""; display:block; width:52px; height:2px; border-radius:2px; opacity:0.85; margin-bottom:16px;}
 .section-head[style*="center"]::before, .section-head.stred::before{margin-left:auto; margin-right:auto;}
 
 /* Rohová značka na kartě s příležitostí — náš tvar. Jen na kartě, ne na
@@ -8568,7 +8577,7 @@ body{background:var(--bg);}
 
 /* 6. Linka nad nadpisem sekce. Od 24. 12. zelená, ne měděná: značka
    oddílu je součást stavby stránky a ta mluví barvou webu. */
-.section-head::before{background:var(--plocha-znacka);}
+.section-head::before, .dt-sekce h2::before, .por-ukazka h3::before{background:var(--plocha-znacka);}
 
 /* 6b. ZNAČKA ODDÍLU DOJELA NA JEDNU STRÁNKU Z 2 207. Měděná vlasovka nad
       nadpisem je v předloze (§5) hlavní značka oddílu — a třídu
@@ -11292,7 +11301,9 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .por-nacitam{font-size:14px; color:var(--muted);}
 /* Ukázka pod vysvětlením, dokud není co porovnávat. Oddělená linkou,
    ať si ji nikdo nesplete se svými uloženými pozemky. */
-.por-ukazka{margin-top:28px; padding-top:24px; border-top:1px solid var(--line);}
+/* Vlasovku nad ukázkou nahradila zelená čárka nad nadpisem — oddíl
+   začíná na celém webu jedním znamením, ne dvěma. */
+.por-ukazka{margin-top:28px; padding-top:24px;}
 .por-ukazka h3{font-family:var(--font-display); font-size:20px; margin:0 0 4px;}
 .por-ukazka .por-pozn:first-of-type{margin-bottom:12px;}
 .por-prazdno{max-width:var(--m-sloupec);}
@@ -11773,6 +11784,11 @@ code, kbd, samp{font-family:var(--font-popisek);}
     grid-template-columns:var(--obsah-s) minmax(0, 1fr);
     column-gap:var(--obsah-mezera);}
   body:has(.dt-telo) .st-hlava .st-wrap > *{grid-column:2; min-width:0;}
+  /* Tlačítko zpět se v té mřížce roztahovalo přes celou šířku
+     sloupce (916 px), protože položka mřížky se standardně natažne.
+     Jinde na webu je to úvazek podle obsahu — týž lék jako u
+     výpisu okresu o kus výš (.okr-hero .okr-wrap > .zpet-btn). */
+  body:has(.dt-telo) .st-hlava .st-wrap > .zpet-btn{justify-self:start;}
 }
 .dt-sekce h2{font-size:20px; margin:0 0 8px;}
 .dt-seznam{max-width:var(--m-text); margin:8px 0 0; padding-left:20px; line-height:1.6;}

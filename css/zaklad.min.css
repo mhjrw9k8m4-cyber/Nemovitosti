@@ -502,7 +502,7 @@ html.pk-prihlasen .app-hero{padding-bottom:12px}
 .add-hero.app-hero .sub{font-size:16px;margin-top:8px;max-width:min(var(--m-ucet),var(--m-text))}
 .section.app-section{padding:16px 0 48px}
 .section.app-section:not(:has(.add-aside))>.add-wrap>*,.section.tesne-nahore:not(:has(.add-aside))>.add-wrap>*,body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore)>.add-wrap>*,.app-hero>.add-wrap>*{margin-inline:0}
-body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .section.tesne-nahore:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore)>.add-wrap,.app-hero>.add-wrap{max-width:calc(var(--m-ucet) + 2 * var(--okraj-stranky))}
+body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .section.tesne-nahore:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore>.add-wrap)>.add-wrap,.app-hero>.add-wrap{max-width:calc(var(--m-ucet) + 2 * var(--okraj-stranky))}
 .uc-taby .wrap{justify-content:safe center}
 @media (max-width:600px){.add-hero.app-hero{padding:20px 0 2px}
 }
@@ -836,7 +836,7 @@ to{opacity:1;transform:none}
 .add-hero::after,.section.band::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(to right,var(--mrizka-cara-svetla) 1px,transparent 1px),linear-gradient(to bottom,var(--mrizka-cara-svetla) 1px,transparent 1px);background-size:var(--mrizka-bunka) var(--mrizka-bunka);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%)}
 .section.band{isolation:isolate}
 .section-head{position:relative}
-.section-head::before{content:"";display:block;width:52px;height:2px;border-radius:2px;opacity:0.85;margin-bottom:16px}
+.section-head::before,.dt-sekce h2::before,.por-ukazka h3::before{content:"";display:block;width:52px;height:2px;border-radius:2px;opacity:0.85;margin-bottom:16px}
 .section-head[style*="center"]::before,.section-head.stred::before{margin-left:auto;margin-right:auto}
 .opp-item,.okr-item{position:relative}
 .opp-item::after,.okr-item::after{content:"";position:absolute;top:8px;right:8px;width:13px;height:13px;border:1.5px solid var(--line-strong);border-left:0;border-bottom:0;border-top-right-radius:3px;pointer-events:none;opacity:0.85;transition:var(--prechod)}
@@ -852,7 +852,7 @@ body{background:var(--bg)}
 .sources::before,.sources::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line-strong)}
 .sources::before{top:0}
 .sources::after{bottom:0}
-.section-head::before{background:var(--plocha-znacka)}
+.section-head::before,.dt-sekce h2::before,.por-ukazka h3::before{background:var(--plocha-znacka)}
 .rules-sect>h2{position:relative}
 .rules-sect>h2::before{content:"";display:block;width:52px;height:2px;border-radius:2px;background:var(--plocha-znacka);opacity:0.85;margin-bottom:12px}
 .clanek .rules-sect>h2::before{display:none}
@@ -1156,7 +1156,7 @@ to{opacity:1;transform:none}
 .sml-pozn-overit{display:block;margin-top:4px;font-size:13px;font-weight:400;line-height:1.5;color:#7C5105}
 .por-pozn{font-size:13px;line-height:1.6;color:var(--muted);margin:12px 0 0;max-width:var(--m-text)}
 .por-nacitam{font-size:14px;color:var(--muted)}
-.por-ukazka{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.por-ukazka{margin-top:28px;padding-top:24px}
 .por-ukazka h3{font-family:var(--font-display);font-size:20px;margin:0 0 4px}
 .por-ukazka .por-pozn:first-of-type{margin-bottom:12px}
 .por-prazdno{max-width:var(--m-sloupec)}
@@ -1326,6 +1326,7 @@ code,kbd,samp{font-family:var(--font-popisek)}
 .dt-telo>.dt-sekce:first-of-type{margin-top:0}
 body:has(.dt-telo) .st-hlava .st-wrap{display:grid;grid-template-columns:var(--obsah-s) minmax(0,1fr);column-gap:var(--obsah-mezera)}
 body:has(.dt-telo) .st-hlava .st-wrap>*{grid-column:2;min-width:0}
+body:has(.dt-telo) .st-hlava .st-wrap>.zpet-btn{justify-self:start}
 }
 .dt-sekce h2{font-size:20px;margin:0 0 8px}
 .dt-seznam{max-width:var(--m-text);margin:8px 0 0;padding-left:20px;line-height:1.6}
