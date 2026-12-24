@@ -416,3 +416,46 @@
 {"k":"Boletice nad Labem-Děčín|266/1|Děčín|50.740|14.193#qjaf8l","m":"vč. garáže a","o":"Děčín","dr":"zahrada","t":"sale","v":1162,"c":3479000,"od":"2026-12-18","do":"2026-12-22","proc":"zmizela"}
 {"k":"Mělník|1811|Mělník|50.347|14.480#qghog7","m":"zahrada","o":"Mělník","dr":"zahrada","t":"sale","v":745,"c":5700000,"od":"2026-12-21","do":"2026-12-22","proc":"zmizela"}
 {"k":"Králův Dvůr|—|Beroun|49.945|14.045#qk4ljc","m":"budova č.p","o":"Beroun","dr":"orná půda","t":"sale","v":1080,"c":13500000,"od":"2026-12-18","do":"2026-12-22","proc":"zmizela"}
+{"k":"Klimkovice|—|Ostrava-město|49.791|18.123#1bfb8","m":"Klimkovice","o":"Ostrava-město","dr":"ostatní plocha","t":"sale","v":3979,"c":139000,"od":"2026-11-10","do":"2026-12-23","proc":"cena"}
+{"k":"Ostrava|—|Ostrava-město|49.787|18.264#20l9zg","m":"Ostrava","o":"Ostrava-město","dr":"byt","t":"sale","v":38,"c":2920000,"od":"2026-12-21","do":"2026-12-23","proc":"cena"}
+{"k":"Mělník|—|Mělník|50.346|14.492#91bl6","m":"Mělník","o":"Mělník","dr":"byt","t":"sale","v":48,"c":4490000,"od":"2026-12-18","do":"2026-12-23","proc":"cena"}
+{"k":"Brno|—|Brno-město|49.207|16.659#9t2it","m":"Brno","o":"Brno-město","dr":"byt","t":"sale","v":82,"c":8090000,"od":"2026-11-19","do":"2026-12-23","proc":"cena"}
+{"k":"Praha|—|Praha|50.112|14.472#20l091","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":60,"c":6490000,"od":"2026-12-23","do":"2026-12-23","proc":"cena"}
+{"k":"Praha|—|Praha|50.113|14.654#9m63l","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":96,"c":11950000,"od":"2026-11-10","do":"2026-12-23","proc":"cena"}
+{"k":"Praha|—|Praha|50.107|14.648#hxz8ah","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":147,"c":20000000,"od":"2026-12-22","do":"2026-12-23","proc":"cena"}
+{"k":"Praha|—|Praha|50.092|14.480#93q03","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":50,"c":7990000,"od":"2026-12-18","do":"2026-12-23","proc":"cena"}
+{"k":"Nové Dvory|—|Žďár nad Sázavou|49.567|15.811#3gade","m":"Nové Dvory","o":"Žďár nad Sázavou","dr":"lesní pozemek","t":"sale","v":3723,"c":95000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Trstěnice|—|Znojmo|48.986|16.204#4qo4s","m":"Trstěnice","o":"Znojmo","dr":"trvalý travní porost","t":"sale","v":2670,"c":92700,"od":"2026-09-14","do":"2026-12-23","proc":"zmizela"}
+{"k":"Lipová|—|Přerov|49.412|17.612#9pcww","m":"Lipová","o":"Přerov","dr":"lesní pozemek","t":"sale","v":9770,"c":399000,"od":"2026-10-22","do":"2026-12-23","proc":"zmizela"}
+{"k":"Vrbová Lhota|—|Nymburk|50.117|15.059#9lgp0","m":"Vrbová Lhota","o":"Nymburk","dr":"orná půda","t":"sale","v":9065,"c":463500,"od":"2026-11-14","do":"2026-12-23","proc":"zmizela"}
+{"k":"Senice na Hané|—|Olomouc|49.624|17.091#231ev","m":"Senice na Hané","o":"Olomouc","dr":"orná půda","t":"sale","v":2184,"c":130000,"od":"2026-10-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Kyselovice|—|Kroměříž|49.372|17.408#92v9k","m":"Kyselovice","o":"Kroměříž","dr":"orná půda","t":"sale","v":3473,"c":210000,"od":"2026-11-25","do":"2026-12-23","proc":"zmizela"}
+{"k":"Mikulčice|—|Hodonín|48.819|17.056#9m622","m":"Mikulčice","o":"Hodonín","dr":"orná půda","t":"sale","v":1445,"c":160000,"od":"2026-11-02","do":"2026-12-23","proc":"zmizela"}
+{"k":"Náměšť na Hané|—|Olomouc|49.606|17.070#92vaf","m":"Náměšť na Hané","o":"Olomouc","dr":"orná půda","t":"sale","v":3201,"c":390370,"od":"2026-11-25","do":"2026-12-23","proc":"zmizela"}
+{"k":"Libochovice|—|Litoměřice|50.410|14.045#9rmoe","m":"Libochovice","o":"Litoměřice","dr":"ovocný sad","t":"sale","v":5326,"c":1599999,"od":"2026-10-22","do":"2026-12-23","proc":"zmizela"}
+{"k":"Plzeň|—|Plzeň-město|49.753|13.383#9rfxf","m":"Plzeň","o":"Plzeň-město","dr":"zahrada","t":"sale","v":378,"c":1600000,"od":"2026-10-24","do":"2026-12-23","proc":"zmizela"}
+{"k":"Velké Svatoňovice|—|Trutnov|50.535|16.030#4oef9","m":"Velké Svatoňovice","o":"Trutnov","dr":"chata","t":"sale","v":352,"c":2900000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Velké Popovice|—|Praha-východ|49.919|14.637#22d61","m":"Velké Popovice","o":"Praha-východ","dr":"stavební pozemek","t":"sale","v":659,"c":5500000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Karviná|—|Karviná|49.859|18.563#9q3ah","m":"Karviná","o":"Karviná","dr":"byt","t":"sale","v":57,"c":1800000,"od":"2026-12-18","do":"2026-12-23","proc":"zmizela"}
+{"k":"Tábor|—|Tábor|49.419|14.655#9rmmj","m":"Tábor","o":"Tábor","dr":"dům","t":"sale","v":355,"c":12500000,"od":"2026-11-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Beřovice|—|Kladno|50.269|14.130#5myo5","m":"Beřovice","o":"Kladno","dr":"dům","t":"sale","v":176,"c":7250000,"od":"2026-11-11","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.050|14.304#od2c","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":58,"c":3098000,"od":"2026-11-25","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.143|14.374#9rfz8","m":"Praha","o":"Praha","dr":"chata","t":"sale","v":25,"c":1450000,"od":"2026-11-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Nechanice|—|Hradec Králové|50.240|15.634#9rmks","m":"Nechanice","o":"Hradec Králové","dr":"dům","t":"sale","v":114,"c":7690000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.110|14.654#93slg","m":"Praha","o":"Praha","dr":"garáž","t":"sale","v":12,"c":820000,"od":"2026-11-26","do":"2026-12-23","proc":"zmizela"}
+{"k":"Vlašim|—|Benešov|49.707|14.899#9rilr","m":"Vlašim","o":"Benešov","dr":"dům","t":"sale","v":140,"c":12500000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Plzeň|—|Plzeň-město|49.780|13.372#9rmlm","m":"Plzeň","o":"Plzeň-město","dr":"byt","t":"sale","v":34,"c":3299000,"od":"2026-12-18","do":"2026-12-23","proc":"zmizela"}
+{"k":"Benešov|—|Benešov|49.833|14.564#9riit","m":"Benešov","o":"Benešov","dr":"byt","t":"sale","v":48,"c":5350000,"od":"2026-11-18","do":"2026-12-23","proc":"zmizela"}
+{"k":"Kladno|—|Kladno|50.129|14.119#9rij2","m":"Kladno","o":"Kladno","dr":"byt","t":"sale","v":40,"c":4499999,"od":"2026-11-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.051|14.333#2vf2g","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":96,"c":12490000,"od":"2026-11-21","do":"2026-12-23","proc":"zmizela"}
+{"k":"Zlín|—|Zlín|49.202|17.598#9rfzb","m":"Zlín","o":"Zlín","dr":"byt","t":"sale","v":32,"c":4200000,"od":"2026-11-27","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.055|14.457#3b8ow","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":123,"c":16380000,"od":"2026-12-23","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.093|14.483#93mmb","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":51,"c":7750000,"od":"2026-12-18","do":"2026-12-23","proc":"zmizela"}
+{"k":"Brno|—|Brno-město|49.203|16.625#90pt7","m":"Brno","o":"Brno-město","dr":"byt","t":"sale","v":35,"c":5500000,"od":"2026-12-18","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.057|14.308#brcjpx","m":"Praha","o":"Praha","dr":"dům","t":"sale","v":135,"c":22500000,"od":"2026-11-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.096|14.353#93p8q","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":52,"c":9490000,"od":"2026-11-08","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.113|14.651#9rmp7","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":40,"c":7490000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
+{"k":"Praha|—|Praha|50.021|14.403#9ntt9","m":"Praha","o":"Praha","dr":"byt","t":"sale","v":53,"c":10690000,"od":"2026-11-07","do":"2026-12-23","proc":"zmizela"}
+{"k":"Hodonín|—|Hodonín|48.925|17.375#1rrleca","m":"Hodonín","o":"Hodonín","dr":"zahrada","t":"exekuce","v":7304,"c":42000,"od":"2026-12-23","do":"2026-12-23","proc":"zmizela"}
+{"k":"Račiněves|649/207|Litoměřice|50.386|14.223#1rrj5p4","m":"Račiněves","o":"Litoměřice","dr":"orná půda","t":"exekuce","v":0,"c":236667,"od":"2026-11-02","do":"2026-12-23","proc":"zmizela"}
+{"k":"Nerudova|—|Praha|50.086|14.418#9rfxi","m":"Nerudova","o":"Praha","dr":"byt","t":"sale","v":61,"c":1769000,"od":"2026-11-10","do":"2026-12-23","proc":"zmizela"}
