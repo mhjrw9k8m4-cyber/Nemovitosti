@@ -2466,10 +2466,12 @@ to{opacity:1;transform:none}
 main>.md-uvod{max-width:62ch;margin:20px auto 0;padding:0 20px}
 .md-obsah{padding-bottom:40px}
 .md-skup{margin-top:24px}
-.md-skup-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.md-skup-h{display:block}
 .md-skup-h h2{font-size:20px;margin:0}
+.md-skup-h h2::before{content:"";display:block;width:52px;height:2px;border-radius:2px;opacity:0.85;margin-bottom:16px;background:var(--plocha-znacka)}
 .md-skup-p{margin:4px 0 8px;max-width:var(--m-text);font-size:14px;color:var(--muted)}
-.md-smaz-skup{margin-left:auto;min-height:44px;padding:0 12px;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:var(--prechod)}
+.md-skup-akce{margin:0 0 12px}
+.md-smaz-skup{min-height:44px;padding:0 12px;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:var(--prechod)}
 .md-smaz-skup:hover{border-color:var(--c-exekuce);color:var(--c-exekuce)}
 .md-radek{display:flex;align-items:center;gap:12px;padding:16px;border:0;border-radius:var(--r-plocha);background:var(--plocha-karta);margin-top:8px}
 .md-r-text{min-width:0;flex:1 1 auto}
@@ -2488,7 +2490,6 @@ main>.md-uvod{max-width:62ch;margin:20px auto 0;padding:0 20px}
 .md-nacitam{color:var(--muted)}
 @media (max-width:560px){.md-radek{flex-wrap:wrap}
 .md-smaz{width:100%}
-.md-smaz-skup{margin-left:0}
 }
 .dt-uvod{max-width:var(--m-text);margin-top:8px;line-height:1.6;font-size:16px}
 .dt-adresa{margin:12px 0 0}
@@ -2515,7 +2516,7 @@ body:has(.dt-telo) .st-hlava .st-wrap>.zpet-btn{justify-self:start}
 .dt-tab tbody tr:last-child td{border-bottom:0}
 .dt-tab code{font-size:13px;white-space:nowrap}
 .dt-pozn{max-width:var(--m-text);margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
-.om-uvod{max-width:var(--m-text);margin-top:8px;line-height:1.6;font-size:16px}
+.om-uvod{max-width:var(--m-text);margin-top:8px;line-height:1.6;font-size:16px;padding:16px;border-radius:var(--r-plocha);background:var(--plocha-karta)}
 .om-uvod.om-hotovo{font-weight:600;color:var(--c-ok-ink)}
 .om-uvod.om-chyba{font-weight:600;color:var(--c-exekuce-ink)}
 .om-pozn{max-width:var(--m-text);margin:12px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}

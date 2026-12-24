@@ -27,12 +27,13 @@
     U.SKUPINY.forEach(function (sk) {
       var moje = stav.filter(function (x) { return x.def.skupina === sk.id; });
       if (!moje.length) return;
+
       html += '<section class="md-skup">' +
-        '<div class="md-skup-h"><h2>' + esc(sk.nazev) + '</h2>' +
-          (sk.id === 'ucet' ? '' :
-            '<button type="button" class="md-smaz-skup" data-skup="' + esc(sk.id) + '">Smazat vše z této části</button>') +
-        '</div>' +
-        (sk.popis ? '<p class="md-skup-p">' + esc(sk.popis) + '</p>' : '');
+        '<div class="md-skup-h"><h2>' + esc(sk.nazev) + '</h2></div>' +
+        (sk.popis ? '<p class="md-skup-p">' + esc(sk.popis) + '</p>' : '') +
+        (sk.id === 'ucet' ? '' :
+          '<p class="md-skup-akce"><button type="button" class="md-smaz-skup" data-skup="'
+            + esc(sk.id) + '">Smazat vše z této části</button></p>');
       moje.forEach(function (x) {
         var pocet = (x.pocet != null && x.def.jednotka)
           ? '<b>' + x.pocet + '</b> ' + esc(U.tvar(x.pocet, x.def.jednotka)) : '';

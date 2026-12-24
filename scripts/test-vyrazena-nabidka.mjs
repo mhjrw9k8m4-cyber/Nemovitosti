@@ -108,8 +108,9 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
       return { poradi: Math.round(rk.top) < Math.round(rz.top),
         konecPlocha: plocha(konec), zaznamPlocha: plocha(zaznam),
         tabulkaPlocha: plocha(zaznam.querySelector('dl') || zaznam),
-        prusvitny: [konec, zaznam, zaznam.querySelector('dl')].filter(Boolean)
+        prusvitny: [konec, zaznam.querySelector('dl')].filter(Boolean)
           .filter((e) => prusvitna(plocha(e))).length,
+        zaznamPrusvitny: prusvitna(plocha(zaznam)),
         nejmensiOdkaz: odkazy.length ? Math.min(...odkazy) : null, odkazu: odkazy.length,
         dvojic: dvojice.length,
         prekryvy: dvojice.filter((d) => d.prekryv).map((d) => d.popisek),
@@ -133,8 +134,16 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
       'překrývá se: ' + v.prekryvy.join(', '));
     pravda(`${W}px ${s}: a žádná hodnota nepřetekla`, v.pretekly.length === 0,
       'přeteklo: ' + v.pretekly.join(', '));
-    pravda(`${W}px ${s}: pruh, záznam i tabulka mají vlastní plochu`, v.prusvitny === 0,
-      `průhledných ${v.prusvitny} ze tří (${v.konecPlocha} | ${v.zaznamPlocha} | ${v.tabulkaPlocha})`);
+    /* DVĚ PLOCHY, NE TŘI (24. 12.). Do dneška se tu žádalo, ať má
+       vlastní plochu i obal záznamu — jenže pruh, obal a tabulka
+       v něm daly tři skoro stejné odstíny na sobě (242 / 248 / 255),
+       každý s vlastním rámem. Deska je od té doby jedna: tabulka
+       údajů. Obal nad ní nese nadpis a nadpisek „Archiv záznamu",
+       plochu mít nemá a nesmí. */
+    pravda(`${W}px ${s}: pruh i tabulka mají vlastní plochu`, v.prusvitny === 0,
+      `průhledných ${v.prusvitny} ze dvou (${v.konecPlocha} | ${v.tabulkaPlocha})`);
+    pravda(`${W}px ${s}: a obal záznamu mezi nimi plochu nemá`, v.zaznamPrusvitny === true,
+      `obal záznamu má ${v.zaznamPlocha} — tři odstíny na sobě`);
     /* Na telefonu pod sebou, na monitoru vedle sebe — to je celý rozdíl
        mezi tabulkou a sloupcem textu a je to jediné, co se o rozvržení
        dá tvrdit bez hádání o estetice. */

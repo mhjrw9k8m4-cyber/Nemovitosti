@@ -11683,17 +11683,21 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 .md-obsah{padding-bottom:40px;}
 .md-skup{margin-top:24px;}
-.md-skup-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px;}
+.md-skup-h{display:block;}
 .md-skup-h h2{font-size:20px; margin:0;}
+/* Značka oddílu je táž zelená čárka jako na zbytku webu. */
+.md-skup-h h2::before{content:""; display:block; width:52px; height:2px;
+  border-radius:2px; opacity:0.85; margin-bottom:16px; background:var(--plocha-znacka);}
 .md-skup-p{margin:4px 0 8px; max-width:var(--m-text); font-size:14px;
   color:var(--muted);}
+.md-skup-akce{margin:0 0 12px;}
 /* STRÁNKA „MOJE DATA" NIKDY NEPROŠLA REVIZÍ VZHLEDU — a nebylo to
    vidět, protože tři hlídači vzhledu měli v seznamu `profil.html`,
    stránku, která na webu není. Jakmile se jméno opravilo na
    moje-data.html, našly se tu čtyři odchylky naráz. Tahle je první:
    pilulka na tlačítku, které není odznak. Pravidlo zní jedno zaoblení
    (--r-ovladani) na všechno, čím se ovládá; pilulka patří odznakům. */
-.md-smaz-skup{margin-left:auto; min-height:44px; padding:0 12px;
+.md-smaz-skup{min-height:44px; padding:0 12px;
   border:1px solid var(--line-ui); border-radius:var(--r-ovladani); background:none;
   font:inherit; font-size:13px; font-weight:600; color:var(--muted);
   cursor:pointer; transition:var(--prechod);}
@@ -11733,7 +11737,6 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 @media (max-width:560px){
   .md-radek{flex-wrap:wrap;}
   .md-smaz{width:100%;}
-  .md-smaz-skup{margin-left:0;}
 }
 
 /* STRÁNKA S POPISEM DAT (data.html). Je to dokumentace, ne marketing:
@@ -11808,7 +11811,13 @@ code, kbd, samp{font-family:var(--font-popisek);}
    otevře z e-mailu a po pěti sekundách zavře — proto jen text, žádné
    ovládání. */
 
-.om-uvod{max-width:var(--m-text); margin-top:8px; line-height:1.6; font-size:16px;}
+/* Výsledek odhlášení stojí na desce, ne nahý na ploše (24. 12.).
+   Červená věta přes celou šířku vypadala jako chyba vysypaná do
+   stránky; stav se na zbytku webu hlásí na ploše (prázdný detail,
+   prázdné zprávy). Tvar je jeden ať to dopadne jakkoli, barva textu
+   říká, jak to dopadlo. */
+.om-uvod{max-width:var(--m-text); margin-top:8px; line-height:1.6; font-size:16px;
+  padding:16px; border-radius:var(--r-plocha); background:var(--plocha-karta);}
 .om-uvod.om-hotovo{font-weight:600; color:var(--c-ok-ink);}
 .om-uvod.om-chyba{font-weight:600; color:var(--c-exekuce-ink);}
 .om-pozn{max-width:var(--m-text); margin:12px 0 0; font-size:14px; line-height:1.6;

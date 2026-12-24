@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=c8170660">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=a798596b">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -108,9 +108,15 @@
     .hl-prepin{display:flex; gap:4px; margin-bottom:12px;}
     .hl-tab{flex:1; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
       font:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:8px 16px;
-      background:var(--plocha-karta); border:1.5px solid var(--line-strong);
+      background:var(--plocha-karta); border:1.5px solid var(--line-ui);
       border-radius:var(--r-pill); color:var(--muted);
       transition:var(--prechod);}
+    /* OKRAJ --line-ui, NE --line-strong. Záložky účtu stojí na ploše
+       stránky, takže je proti ní vidět už podle výplně; tyhle stojí na
+       bílé desce, kde je výplň táž jako pozadí (1,00 : 1) a nese je
+       jenom obtažení. Slabší linka dávala 1,88 : 1 a hlídač okrajů
+       (scripts/test-okraje.mjs, WCAG 1.4.11, práh 3 : 1) ji právem
+       shodil — na bílém je to sotva vidět. */
     .hl-tab:hover{color:var(--text); background:var(--surface-2); border-color:var(--znacka-svetla);}
     /* Vybraná záložka je plná značková plocha, ne jen jiný odstín textu:
        přebarvený text sám o sobě nestačí tomu, kdo barvy nerozezná. */
