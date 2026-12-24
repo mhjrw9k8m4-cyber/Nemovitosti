@@ -8006,9 +8006,15 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* Cena je to, kvůli čemu se seznam otevírá — má vlastní sloupec, ne
    místo uprostřed věty. Nezalomí se: „249 000" na dvou řádcích je
    dvě čísla. */
-.okr-item .okr-cena{display:block; white-space:nowrap; line-height:1.2;}
-.okr-item .okr-cena b{ font-weight:700; color:var(--text, #12241A);}
-.okr-item .okr-zametr{display:block; font-size:12px; font-weight:600; color:var(--muted);}
+/* 24. 12.: cena za metr stojí V ŘÁDKU s cenou a na jejím účaří, jako
+   na kartě nabídky (.opp-cenarad .opp-perm2) — ne pod ní jako druhý
+   údaj. Velké číslo vlevo, drobné za ním. Samo číslo ceny se dál
+   nezlomí („249 000" na dvou řádcích jsou dvě čísla), zlomit se smí
+   jen mezi cenou a cenou za metr. */
+.okr-item .okr-cena{display:inline-flex; align-items:baseline; flex-wrap:wrap;
+  gap:0 8px; line-height:1.2;}
+.okr-item .okr-cena b{font-weight:700; color:var(--text, #12241A); white-space:nowrap;}
+.okr-item .okr-zametr{font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap;}
 /* „úřední cena (§ 12)" v řádku výpisu. Fakt o tom, za co se prodává —
    ne varování (jantar) ani sleva (zelená). Proto jen zvýrazněný text
    v téže barvě jako ostatní podrobnosti řádku. */
