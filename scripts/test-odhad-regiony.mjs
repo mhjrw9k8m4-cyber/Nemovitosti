@@ -121,7 +121,11 @@ for (const f of stranky) {
     const place = (/class="okr-place"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)/.exec(r) || [, ''])[1].trim();
     const meta = (/class="okr-meta"[^>]*>([\s\S]*?)<\/span>/.exec(r) || [, ''])[1];
     const druh = meta.split('·')[0].replace(/<[^>]*>/g, '').trim();
-    const area = cislo((/<b>([\d\s\u00a0]+)\s*m²<\/b>/.exec(r) || [, ''])[1]);
+    /* Výměra se čte z řádku „co se prodává", ne z tučného textu:
+       od 24. 12. je tučný jen druh (nadpis řádku, .okr-druh) a čísla
+       za ním stojí tlumeně, jako na kartě ve výpisu. Hledá se proto
+       uvnitř `meta`, ne v celém řádku — v tom je ještě „Kč/m²". */
+    const area = cislo((/([\d\s\u00a0]+)\s*m²/.exec(meta) || [, ''])[1]);
     /* Vzor musí snést ATRIBUTY na `.okr-cena`. U dražby a exekuce k ní
        přibyl popisek, co to číslo vlastně je („vyvolávací cena"), a vzor
        bez `[^>]*` o ty řádky tiše přišel — 122 ze 2 111. Mlčky, protože

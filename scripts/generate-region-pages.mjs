@@ -997,15 +997,18 @@ function itemRow(o, skryjOkres, navic, skryjTyp, jedenDruh){
   const coJe = KATEGORIE.nadpisKategorie(o);
   if (coJe) {
     const jmeno = CISTENI.hlavaNabidky(coJe, o.type);
-    if (jmeno) bits.push(esc(jmeno));
+    if (jmeno) bits.push('<b class="okr-druh">' + esc(jmeno) + '</b>');
   } else if(o.druh && o.druh!=='—'){
     const druhVelky = o.druh.charAt(0).toUpperCase() + o.druh.slice(1);
     const jmeno = jedenDruh
       ? CISTENI.akceNabidky(o.type)
       : CISTENI.hlavaNabidky(druhVelky, o.type);
-    if (jmeno) bits.push(esc(jmeno));
+    if (jmeno) bits.push('<b class="okr-druh">' + esc(jmeno) + '</b>');
   }
-  if(o.area) bits.push('<b>'+fmt(o.area)+' m²</b>');
+  /* 24. 12.: výměra už není tučná. Na kartě ve výpisu stojí čísla za
+     druhem tlumeně na jeho účaří; tučné by byly druhá váha v jednom
+     řádku a nadpis by přestal být poznat. */
+  if(o.area) bits.push(fmt(o.area)+' m²');
   if(!skryjOkres && o.okres) bits.push('okres '+esc(o.okres));
   /* „inzerát – Bezrealitky" stálo v 29 řádcích z 30 na stránce, kde má
      každý řádek i odkaz „Zdroj ↗" vedoucí na tentýž portál. Jméno

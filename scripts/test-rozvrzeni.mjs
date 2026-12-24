@@ -2027,12 +2027,16 @@ for (const [w, h] of [[1440, 900], [1280, 900], [390, 844]]) {
     await ctx.close();
   }
 
-  /* A OBEC JE PRVNÍ, NA KAŽDÉ ŠÍŘCE.
-     Do 27. 10. telefonní rozvrh řádku začínal druhem: pětadvacet řádků
-     pod sebou, všechny uvozené „ostatní plocha · …", a jméno obce —
-     jediné, čím se řádek od řádku liší — až pod tím. Na monitoru přitom
-     byla obec první, a na kartě na úvodní stránce taky. Rozcházel se
-     jen tenhle jeden rozvrh.
+  /* A DRUH JE PRVNÍ, NA KAŽDÉ ŠÍŘCE.
+     Od 24. 12. jede celý web ve stylu karty nabídky (majitel: „předělat
+     celou webovku do stylu, jaký máme u inzerátů na hlavní ploše").
+     Karta čte shora: co se prodává a kolik to má metrů, pak místo se
+     špendlíkem, pak cena. Výpis okresu a kraje to měl obráceně.
+     Zdejší důvod z 27. 10. — „pětadvacet řádků začínajících ostatní
+     plocha se očima neprojíždí" — platil pro holý textový rejstřík
+     a opíral se o to, že „na kartě na úvodní stránce je obec první".
+     Ani jedno už neplatí: každý řádek má od listopadu snímek a karta
+     na úvodu má odjakživa první DRUH (.opp-druh nad .opp-place).
      Měří se POLOHA, ne mřížka: `grid-template-areas` se dá přepsat
      i jinde a vyjde z toho týž rozpor. Rozhoduje, co je na obrazovce
      výš. */
@@ -2047,9 +2051,9 @@ for (const [w, h] of [[1440, 900], [1280, 900], [390, 844]]) {
       return { obec: Math.round(pl.getBoundingClientRect().top),
         druh: Math.round(me.getBoundingClientRect().top) };
     });
-    pravda(`${sirka} px: jméno obce stojí nad druhem pozemku`,
-      !!v && v.obec < v.druh,
-      v ? `obec na ${v.obec} px, druh na ${v.druh} px` : 'řádek výpisu se nenašel');
+    pravda(`${sirka} px: druh pozemku stojí nad jménem obce`,
+      !!v && v.druh < v.obec,
+      v ? `druh na ${v.druh} px, obec na ${v.obec} px` : 'řádek výpisu se nenašel');
     await ctx.close();
   }
 }

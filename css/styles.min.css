@@ -1586,7 +1586,7 @@ to{opacity:1;transform:none}
 .okr-vic>summary:hover{color:var(--znacka-svetla)}
 .okr-vic>summary:focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px}
 .okr-vic-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}
-.okr-item{display:grid;grid-template-columns:128px minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;grid-template-areas:"foto misto cena" "foto meta zdroj" "foto extra extra" "foto . .";column-gap:12px;row-gap:4px;align-items:baseline;align-content:start}
+.okr-item{display:grid;grid-template-columns:128px minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;grid-template-areas:"foto meta cena" "foto misto zdroj" "foto extra extra" "foto . .";column-gap:12px;row-gap:4px;align-items:baseline;align-content:start}
 .okr-item .okr-foto{grid-area:foto;align-self:start;position:relative;display:block;width:128px;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-sm);background:var(--plocha-tmava);background-image:linear-gradient(rgba(var(--text-ondeep-mute-rgb),0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--text-ondeep-mute-rgb),0.07) 1px,transparent 1px);background-size:32px 32px,32px 32px}
 .okr-item .okr-foto img{width:100%;height:100%;object-fit:cover;display:block;border:0;background:none;color:transparent;position:relative}
 .okr-item .okr-foto img::after{content:"";position:absolute;inset:0;background:var(--plocha-tmava)}
@@ -1612,6 +1612,7 @@ to{opacity:1;transform:none}
 .okr-item .okr-urad{font-weight:600;color:var(--muted)}
 .okr-item .okr-bezceny{font-size:13px;color:var(--muted);font-style:italic}
 .okr-item .okr-place{color:var(--text,#12241A)}
+.okr-item .okr-place .ik{color:var(--znacka-svetla)}
 .okr-item a.okr-place{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line-ui)}
 .okr-item a.okr-place:hover{text-decoration-color:currentColor}
 .okr-item{position:relative}
@@ -1629,8 +1630,9 @@ to{opacity:1;transform:none}
 .okr-badge.t-exekuce{color:var(--c-exekuce-ink)}
 .okr-badge.t-obec{color:var(--c-obec-ink)}
 .okr-badge.t-majitel{color:var(--c-majitel-ink)}
-.okr-item .okr-meta{color:var(--muted,#9db0a4);font-size:14px}
+.okr-item .okr-meta{color:var(--muted,#9db0a4);font-size:14px;line-height:1.3}
 .okr-item .okr-meta b{color:var(--text,#12241A);font-weight:600}
+.okr-item .okr-druh{font-size:18px;font-weight:600;letter-spacing:-0.01em;color:var(--text,#12241A)}
 .okr-item .okr-src{font-size:13px;font-weight:600;color:var(--znacka-svetla);text-decoration:none;white-space:nowrap}
 .okr-item .okr-src:hover{text-decoration:underline}
 .okr-more{color:var(--muted,#9db0a4);font-size:14px;margin:12px 0 0}
@@ -1659,12 +1661,12 @@ to{opacity:1;transform:none}
 .add-card .rules-note,.rules-sect .rules-note{color:var(--muted)}
 .rule-list li{color:var(--text);line-height:1.6}
 .add-hero .sub{color:var(--pas-text-mute)}
-@media (max-width:760px){.okr-item{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"foto misto" "foto cena" "foto meta" "foto extra" "foto zdroj" "foto .";column-gap:12px;row-gap:4px}
+@media (max-width:760px){.okr-item{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;grid-template-areas:"foto meta" "foto misto" "foto cena" "foto extra" "foto zdroj" "foto .";column-gap:12px;row-gap:4px}
 .okr-item .okr-foto{width:96px}
 .okr-item .okr-cena{align-self:baseline;justify-self:start;text-align:left}
 .okr-item .okr-src{justify-self:start}
 }
-@media (max-width:560px){.okr-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto;grid-template-areas:"foto" "misto" "meta" "cena" "extra" "zdroj";column-gap:0;row-gap:2px}
+@media (max-width:560px){.okr-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto;grid-template-areas:"foto" "meta" "misto" "cena" "extra" "zdroj";column-gap:0;row-gap:2px}
 .okr-item .okr-foto{width:100%;aspect-ratio:16/10;margin-bottom:8px;border-radius:var(--r-plocha)}
 .okr-item .okr-cena{justify-self:start;text-align:left;padding-top:4px}
 .okr-item .okr-src{justify-self:start;padding-top:8px}
@@ -1937,14 +1939,14 @@ a.rz-okres:hover{color:var(--znacka-svetla)}
 .okr-item{padding:0}
 .okr-item .okr-place,.okr-item .okr-cena{padding-top:8px}
 .okr-item a.okr-place{text-decoration:none}
-.okr-item .okr-place{font-size:16px;font-weight:600;letter-spacing:-0.01em}
+.okr-item .okr-place{font-size:14px;font-weight:600;letter-spacing:0}
 .okr-item .okr-cena b{font-size:24px;letter-spacing:-0.02em;line-height:1.1}
-@media (min-width:1041px){.okr-item .okr-place{font-size:18px}
+@media (min-width:1041px){.okr-item .okr-druh{font-size:18px}
 }
 .okr-item::after{content:none}
 @media (min-width:1200px){.okr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .okr-list::after{grid-column:1 / -1}
-.okr-item{grid-template-areas:"foto misto cena" "foto meta meta" "foto extra extra" "foto zdroj zdroj"}
+.okr-item{grid-template-areas:"foto meta cena" "foto misto misto" "foto extra extra" "foto zdroj zdroj"}
 .okr-item .okr-src{justify-self:start}
 }
 .okr-cerstvost{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:0.01em}

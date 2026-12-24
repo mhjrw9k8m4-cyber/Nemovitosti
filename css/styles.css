@@ -7896,9 +7896,17 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    jméno obce pak zůstane nahoře a podrobnosti spadnou až ke dnu
    snímku, s dírou uprostřed. Naměřeno: mezi nimi bylo 72 px prázdna.
    Zbytek výšky proto sbírá třetí řádka (`1fr`) a text se srovná nahoru. */
+/* POŘADÍ ŘÁDKU JE POŘADÍ KARTY NABÍDKY (24. 12. 2026).
+   Karta ve výpisu na úvodní stránce čte shora: co se prodává a kolik
+   to má metrů, pak místo se špendlíkem, pak cena, pak drobná fakta.
+   Výpis okresu a kraje to měl obráceně — nejdřív obec, pak druh.
+   Důvod z 27. 10. („pětadvacet řádků začínajících ostatní plocha se
+   očima neprojíždí") platil pro holý textový rejstřík; od té doby má
+   každý řádek snímek a majitel 24. 12. určil jedno: celý web jede ve
+   stylu karty nabídky. Tak je to teď i tady — na všech šířkách. */
 .okr-item{display:grid; grid-template-columns:128px minmax(0,1fr) auto;
   grid-template-rows:auto auto auto 1fr;
-  grid-template-areas:"foto misto cena" "foto meta zdroj" "foto extra extra" "foto . .";
+  grid-template-areas:"foto meta cena" "foto misto zdroj" "foto extra extra" "foto . .";
   /* `align-content:start`, protože snímek je vyšší než ty dva řádky
      textu vedle něj: bez toho se řádky roztáhly přes celých 128 px
      a mezi jménem obce a podrobnostmi zela mezera přes půl snímku. */
@@ -8052,6 +8060,11 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    zůstane, jen v něm stojí, že cena není. */
 .okr-item .okr-bezceny{font-size:13px; color:var(--muted); font-style:italic;}
 .okr-item .okr-place{ color:var(--text, #12241A);}
+/* Špendlík u místa je zelený, jako na kartě ve výpisu (.opp-place::before
+   kreslí maskou v --znacka-svetla). Dřív kreslil inkoustem, takže řádek
+   s místem byl na okresní stránce o odstín tmavší než tentýž řádek na
+   úvodní. */
+.okr-item .okr-place .ik{color:var(--znacka-svetla);}
 /* Název obce vede na vlastní stránku pozemku. Musí to být poznat i BEZ
    kurzoru — na dotyku žádný není — ale nesmí to překřičet cenu a výměru
    vedle: tlumené podtržení, plné až pod kurzorem. */
@@ -8093,8 +8106,13 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* Štítek nese text i rámeček v jedné barvě (currentColor), takže se na něj
    vztahuje mez pro text. Sytá varianta měla 4,15 : 1 — pod normou. */
 .okr-badge.t-sale{color:var(--c-sale-ink);} .okr-badge.t-drazba{color:var(--c-drazba-ink);} .okr-badge.t-exekuce{color:var(--c-exekuce-ink);} .okr-badge.t-obec{color:var(--c-obec-ink);} .okr-badge.t-majitel{color:var(--c-majitel-ink);}
-.okr-item .okr-meta{color:var(--muted,#9db0a4); font-size:14px;}
+/* Řádek „co se prodává" je nadpis karty: druh v 18/600 inkoustem,
+   čísla za ním tlumeně na jeho účaří — přesně jako .opp-druh
+   a čísla vedle něj na kartě ve výpisu. */
+.okr-item .okr-meta{color:var(--muted,#9db0a4); font-size:14px; line-height:1.3;}
 .okr-item .okr-meta b{color:var(--text, #12241A); font-weight:600;}
+.okr-item .okr-druh{font-size:18px; font-weight:600; letter-spacing:-0.01em;
+  color:var(--text, #12241A);}
 .okr-item .okr-src{font-size:13px; font-weight:600; color:var(--znacka-svetla); text-decoration:none; white-space:nowrap;}
 .okr-item .okr-src:hover{text-decoration:underline;}
 .okr-more{color:var(--muted,#9db0a4); font-size:14px; margin:12px 0 0;}
@@ -8214,7 +8232,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
      snímku, takže by zůstala prázdná řádka.) */
   .okr-item{grid-template-columns:96px minmax(0,1fr);
     grid-template-rows:auto auto auto auto auto 1fr;
-    grid-template-areas:"foto misto" "foto cena" "foto meta" "foto extra" "foto zdroj" "foto .";
+    grid-template-areas:"foto meta" "foto misto" "foto cena" "foto extra" "foto zdroj" "foto .";
     column-gap:12px; row-gap:4px;}
   .okr-item .okr-foto{width:96px;}
   .okr-item .okr-cena{align-self:baseline; justify-self:start; text-align:left;}
@@ -8254,7 +8272,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
      iPhone 14 Pro Max (430) dostal řádkovou podobu pro monitory. */
   .okr-item{grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto auto auto auto auto auto;
-    grid-template-areas:"foto" "misto" "meta" "cena" "extra" "zdroj";
+    grid-template-areas:"foto" "meta" "misto" "cena" "extra" "zdroj";
     column-gap:0; row-gap:2px;}
   /* ZAOBLENÍ NESE SNÍMEK, ne deska. Stála tu nula, protože roh kreslila
      karta (overflow:hidden) — a ta od 12. 11. není. Čtrnáctka je táž
@@ -9386,16 +9404,18 @@ a.rz-okres:hover{color:var(--znacka-svetla);}
    různou velikost, druh textu, celé to musíš sjednotit"), jen o dvě
    vrstvy hlouběji. Obojí se tedy srovnává na recept z úvodu — tam je
    karta nejpoužívanější a podle ní se celá rodina stavěla.
-   Co se tím NEsjednocuje a je to vědomé: nadpisem je tu OBEC, kdežto
-   na úvodu DRUH. Výpis obce je seznam míst, úvodní výpis je seznam
-   nabídek; to je rozdíl obsahu, ne vzhledu. */
-.okr-item .okr-place{font-size:16px; font-weight:600; letter-spacing:-0.01em;}
+   24. 12.: a sjednocuje se i to poslední, co zůstávalo jinak —
+   nadpisem řádku je teď DRUH, jako na kartě, a obec je pod ním
+   řádek s místem. Majitel: „předělat celou webovku do stylu, jaký
+   máme u inzerátů na hlavní ploše." Míry jsou proto rovnou ty
+   z karty: nadpis 18/600 (.opp-druh), místo 14/600 (.opp-place). */
+.okr-item .okr-place{font-size:14px; font-weight:600; letter-spacing:0;}
 .okr-item .okr-cena b{font-size:24px; letter-spacing:-0.02em; line-height:1.1;}
 /* A roste stejně: nadpis karty na úvodu má na širokém displeji 18 px
    (viz .opp-druh v bloku max-width:1040px), protože je na něj místo.
    Tady je karta na širokém displeji dokonce řádková se snímkem vlevo,
    takže místa je ještě víc. */
-@media (min-width:1041px){ .okr-item .okr-place{font-size:18px;} }
+@media (min-width:1041px){ .okr-item .okr-druh{font-size:18px;} }
 /* Rohová značka patří ke KARTĚ a karta je zpátky — ale `overflow:hidden`
    by jí uřízl roh, a hlavně: v kartě výpisu na úvodní stránce žádná
    není. Jedna karta znamená jedna, i v detailech. */
@@ -9436,7 +9456,7 @@ a.rz-okres:hover{color:var(--znacka-svetla);}
   .okr-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:stretch;}
   /* Popiska zdroje snímků je věta pod výpisem, ne třetí karta. */
   .okr-list::after{grid-column:1 / -1;}
-  .okr-item{grid-template-areas:"foto misto cena" "foto meta meta"
+  .okr-item{grid-template-areas:"foto meta cena" "foto misto misto"
     "foto extra extra" "foto zdroj zdroj";}
   .okr-item .okr-src{justify-self:start;}
 }
