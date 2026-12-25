@@ -12417,16 +12417,36 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    `.pz-konec{…}` stojí v dokumentu NÍŽ než <link> a při stejné váze
    by vyhrála ona.
    ------------------------------------------------------------------ */
-#pz-detail:has(> .pz-staticky){display:flex; flex-direction:column;
+/* `align-items:stretch` schválně: mřížka živé stránky výš má
+   `align-items:start` a ta vlastnost přežila i změnu na sloupec,
+   takže deska rozcestí byla široká jen podle obsahu (537 px) a pod ní
+   ležela mapa přes celých 720 — dvě pravé hrany ve sloupci, kde má
+   být jedna. */
+#pz-detail:has(> .pz-staticky){display:flex; flex-direction:column; align-items:stretch;
   max-width:var(--m-sloupec); margin:0 auto; padding:0 var(--okraj-stranky) 48px;}
+/* A TLAČÍTKO ZPĚT S TÍM SLOUPCEM (25. 12.). Záznam archivu stojí
+   na monitoru vystředěný, ale tlačítko nad ním zůstávalo na levém
+   okraji stránky: naměřeno 72 px proti 312 px, skok o 240 px
+   uprostřed stránky. Obal se na těchhle stránkách zúží na tutéž
+   míru, takže obě věci začínají na jedné svislici; vnitřní
+   odsazení sloupce pak už není potřeba, nese ho obal. */
+.pz-wrap:has(> #pz-detail > .pz-staticky) > #pz-detail{padding-left:0; padding-right:0;}
+/* Posune se tlačítko, ne obal: `max-width` u .pz-wrap stojí ve
+   vloženém stylu stránky a táž vlastnost na dvou místech se rozejde
+   (hlídá scripts/test-vlozeny-styl.mjs). Okraj je přesně tím,
+   o kolik sloupec uhnul při vystřeďování; na telefonu vyjde nula. */
+.pz-wrap:has(> #pz-detail > .pz-staticky) > .pz-back{
+  margin-left:max(0px, calc((100% - var(--m-sloupec)) / 2));}
 
 /* ROZCESTÍ NAHOŘE, ZÁZNAM POD NÍM. Kdo sem přijde z uloženého odkazu,
    má jedinou užitečnou otázku: co místo toho. Odpověď na ni (tři
    pozemky z téhož okresu a mapa) ležela pod drobným odstavcem jako
    odrážkový seznam; teď je to první, co na stránce je. */
+/* 25. 12.: bez rámu. Deska se na webu pozná podle plochy, obtažení
+   si nechávají ovládací prvky — tři odkazy uvnitř si ho drží dál. */
 #pz-detail > .pz-konec{order:1; margin:20px 0 0; padding:24px 20px 20px;
   background:var(--plocha-karta); color:var(--text);
-  border:1px solid var(--line); border-radius:var(--r-plocha);}
+  border:0; border-radius:var(--r-plocha);}
 #pz-detail > .pz-konec b{display:block; margin:0 0 8px;
   font-size:20px; line-height:1.3; letter-spacing:0; color:var(--text);}
 #pz-detail > .pz-konec span{display:block; max-width:var(--m-text);
