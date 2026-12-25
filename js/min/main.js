@@ -5224,6 +5224,8 @@
     });
     return { presne: presne, hrube: hrube };
   }
+
+  var odeslyVse = false;
   function renderOdesly() {
     var box = document.getElementById('odesly');
     if (!box) return;
@@ -5241,7 +5243,7 @@
       });
       if (!nalez.length) { box.hidden = true; box.innerHTML = ''; return; }
 
-      var ukazat = nalez.slice(0, 10);
+      var ukazat = odeslyVse ? nalez : nalez.slice(0, 10);
 
       var html = '<h3 class="odesly-h">Odešlo z\u00a0nabídky: ' + nalez.length + '\u00a0'
         + plPozemek(nalez.length) + ' z\u00a0vašich uložených</h3>'
@@ -5263,13 +5265,17 @@
       });
       html += '</ul>';
       if (nalez.length > ukazat.length) {
-        html += '<p class="odesly-vic">a ' + (nalez.length - ukazat.length) + ' další</p>';
+        html += '<p class="odesly-vic vic-pocet">a ' + (nalez.length - ukazat.length) + ' další</p>'
+          + '<p class="vic-akce"><button type="button" class="vic-btn" id="odesly-vse">'
+          + 'Zobrazit všech ' + nalez.length + '</button></p>';
       }
 
       html += '<p class="odesly-pozn">Stránka u\u00a0každé zůstává, takže si ji můžete otevřít. '
         + 'Dál než ' + (z.dni || 90) + '\u00a0dní dozadu ale historie nejde — starší stránky se mažou.</p>';
       box.innerHTML = html;
       box.hidden = false;
+      var vse = box.querySelector('#odesly-vse');
+      if (vse) vse.addEventListener('click', function () { odeslyVse = true; renderOdesly(); });
     });
   }
 

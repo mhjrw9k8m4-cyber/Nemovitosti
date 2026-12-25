@@ -27,7 +27,17 @@ import { PORT } from './port-zkousky.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
-const SVETLA = '#FFFFFF';
+/* BARVA SE ČTE ZE STYLOPISU, NE Z PAMĚTI (25. 12.).
+   Stálo tu napevno #FFFFFF, protože hlavička bývala bílá deska přes
+   celou šířku. Teď je plochou stránky s kartou uvnitř, a číslo
+   v zkoušce i v 16 982 stránkách zůstalo staré. Zdroj je jeden:
+   --bg v css/styles.css, odkud si ji bere i scripts/hlavicka.mjs. */
+const SVETLA = (() => {
+  const css = readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8');
+  const m = css.match(/--bg:\s*(#[0-9A-Fa-f]{3,8})/);
+  if (!m) throw new Error('v css/styles.css nenalezena proměnná --bg');
+  return m[1].toUpperCase();
+})();
 let ok = 0, chyb = 0; const zpravy = [];
 /* A KDYŽ TO SPADNE, AŤ TO TAKY NĚCO ŘEKNE — viz scripts/zkouska-pad.mjs.
    Bez tohohle se při výjimce (chybějící prvek, timeout klepnutí) zahodí
@@ -115,7 +125,14 @@ async function zmer(popis, dotyk, odrolovat) {
     return { hlasi: m ? m.getAttribute('content') : null, h: Math.max(1, Math.round(r.height)),
       podleStylopisu: getComputedStyle(h).backgroundColor };
   });
-  const png = (await p.screenshot({ clip: { x: 0, y: 0, width: 390, height: stav.h } })).toString('base64');
+  /* MĚŘÍ SE HORNÍCH OSM PIXELŮ, NE CELÁ HLAVIČKA (25. 12.).
+     Lišta prohlížeče sedí NAD stránkou, takže šev je vidět tam, kde
+     se dotýká úplně prvního řádku pixelů — na tom záleží, ne na tom,
+     jaká barva v hlavičce převládá. Dokud byla hlavička jednolitá
+     deska, vyšlo obojí stejně. Od chvíle, kdy je z ní plocha stránky
+     s bílou kartou uvnitř, převládá karta (43 % pixelů) — jenže ta
+     se lišty prohlížeče nikde nedotýká. */
+  const png = (await p.screenshot({ clip: { x: 0, y: 0, width: 390, height: 8 } })).toString('base64');
   const mereni = await p.evaluate(async (b64) => {
     const im = new Image();
     await new Promise((r) => { im.onload = r; im.src = 'data:image/png;base64,' + b64; });
@@ -148,9 +165,11 @@ const odchylka = (a, b) => Math.max(...a.map((x, i) => Math.abs(x - b[i])));
 
 /* Zase předpoklady první: hlavička musí mít co měřit a převládající
    barva musí opravdu převládat. */
-pravda(`hlavička má co měřit (${mereni.pixelu} pixelů)`, mereni.pixelu >= 20000, 'jen ' + mereni.pixelu);
-pravda(`převládající barva opravdu převládá (${(100 * mereni.podil).toFixed(1)} %)`,
-  mereni.podil >= 0.10, 'jen ' + (100 * mereni.podil).toFixed(1) + ' %');
+pravda(`horní pruh má co měřit (${mereni.pixelu} pixelů)`, mereni.pixelu >= 2000, 'jen ' + mereni.pixelu);
+/* U horního pruhu už „převládá" nestačí: má být JEDNOLITÝ. Kdyby se
+   do něj dostal okraj karty nebo stín, nesečte se to na tři čtvrtiny. */
+pravda(`a je jednolitý (${(100 * mereni.podil).toFixed(1)} %)`,
+  mereni.podil >= 0.75, 'jen ' + (100 * mereni.podil).toFixed(1) + ' %');
 /* ODROLOVANOU HLAVIČKU TU NEMĚŘÍM, A MÁ TO DŮVOD. Při rolování
    schválně zhasíná (js/hlavicka.js, nápad od Airbnb) a v tu chvíli pod
    ní prosvítá mapa — naměřeno #0F1F16. Není to vada: lišta prohlížeče
@@ -161,7 +180,7 @@ pravda(`převládající barva opravdu převládá (${(100 * mereni.podil).toFix
    nezachytí. */
 const naRgb = (s) => (String(s).match(/\d+/g) || []).slice(0, 3).map(Number);
 for (const m of mereni2) {
-  pravda(`${m.popis}: lišta hlásí ${m.stav.hlasi}, hlavička je ${hex(m.mereni.barva)}`,
+  pravda(`${m.popis}: lišta hlásí ${m.stav.hlasi}, horní pruh stránky je ${hex(m.mereni.barva)}`,
     m.stav.hlasi && odchylka(naHex(m.stav.hlasi), m.mereni.barva) <= 3,
     'odchylka ' + (m.stav.hlasi ? odchylka(naHex(m.stav.hlasi), m.mereni.barva) : '—') + ' jednotek na kanál');
   /* A totéž na úrovni stylopisu, ne jen namalovaných pixelů: průsvitnou

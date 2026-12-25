@@ -821,7 +821,7 @@ function head(title, desc, canonicalPath, ld, crumbs, ogSoubor, kanal, kanalNaze
   <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${attr(desc)}">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F2F4F3">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.parcelaka.cz/${canonicalPath}">
 <link rel="alternate" type="application/rss+xml" title="${attr(kanalNazev || 'Parcelka — nové pozemky')}" href="${kanal || 'novinky.xml'}">

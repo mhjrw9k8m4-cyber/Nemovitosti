@@ -1262,8 +1262,11 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
     }));
     return { mezery, uvnitr, sirka, bezPopisku, prepinace,
       capBarva: cap ? getComputedStyle(cap).color : null,
-      capVerzalky: cap ? getComputedStyle(cap).textTransform : null,
+      capVaha: cap ? Number(getComputedStyle(cap).fontWeight) : null,
+      capVelikost: cap ? parseFloat(getComputedStyle(cap).fontSize) : null,
       textBarva: getComputedStyle(ov).color,
+      textVaha: Number(getComputedStyle(ov).fontWeight),
+      textVelikost: parseFloat(getComputedStyle(ov).fontSize),
       prazdnoUSouhrnu: prazdnoVpravo('.mc-hodnoty'),
       prazdnoUAkci: prazdnoVpravo('.mcf-akce') };
   });
@@ -1290,7 +1293,16 @@ if (await tlacitko.count() && await tlacitko.isVisible()) {
        další řádek. */
     pravda('popisek skupiny není stejný jako běžný text', v.capBarva !== v.textBarva,
       `popisek i text mají ${v.capBarva}`);
-    pravda('a je psaný verzálkami', v.capVerzalky === 'uppercase', `text-transform: ${v.capVerzalky}`);
+    /* VERZÁLKY TU STÁLY DO 24. 12. a zkouška je vyžadovala. Pak šly
+       z celého webu pryč — „CENA (KČ)“ a „VÝMĚRA (M²)“ je chybný zápis
+       jednotky a přepisování textu velkými písmeny webu ubíralo na klidu.
+       Návěští se tedy od běžného textu neliší verzálkami, ale tím, čím
+       se liší teď: menší stupeň a vyšší váha (a barva, kterou měří
+       kontrola nad tímhle řádkem). To, co se hlídá, zůstává: není to
+       jen další řádek textu. */
+    pravda(`a liší se i sazbou (${v.capVelikost} px / ${v.capVaha} proti ${v.textVelikost} px / ${v.textVaha})`,
+      v.capVelikost < v.textVelikost && v.capVaha >= v.textVaha,
+      'návěští skupiny má totéž písmo jako běžný text');
     pravda('každá skupina v panelu má svůj název', v.bezPopisku.length === 0,
       `bez popisku: ${v.bezPopisku.join(', ')}`);
     /* MRTVÉ MÍSTO. Souhrny i hlavní tlačítko se držely v jednom sloupci

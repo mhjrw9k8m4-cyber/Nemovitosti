@@ -159,10 +159,17 @@ pravda('a žádná výjimka neukazuje na soubor, který neexistuje',
      (scripts/zkousky.mjs) — jinak by hlídač hlídal něco jiného, než
      podle čeho se zkoušky pouští. */
   const { rychleZkousky, portZkousky } = await import('./zkousky.mjs');
+  /* SDÍLENÝ PORT SE SEM NEPOČÍTÁ (25. 12.). Od té doby, co běžec rozdává
+     každému vláknu vlastní číslo (PK_PORT = 8310, 8311, …), není na čem
+     se prát: zkoušky, které si berou port z scripts/port-zkousky.mjs,
+     ho dostanou různý. Hlídá se dál to, co zůstává nebezpečné — dvě
+     zkoušky s týmž číslem napsaným natvrdo u sebe (např. 8413), protože
+     ty PK_PORT nečtou. */
+  const { PORT: SDILENY } = await import('./port-zkousky.mjs');
   const porty = new Map();
   for (const f of rychleZkousky()) {
     const p2 = portZkousky(f);
-    if (!p2) continue;
+    if (!p2 || Number(p2) === SDILENY) continue;
     if (!porty.has(p2)) porty.set(p2, []);
     porty.get(p2).push(f.replace('scripts/', ''));
   }

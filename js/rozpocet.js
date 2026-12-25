@@ -17,7 +17,8 @@
 (function () {
   'use strict';
 
-  var MAX_OKRESU = 12;          // víc nikdo nečte, zbytek se shrne číslem
+  var MAX_OKRESU = 12;          // víc nikdo nečte, zbytek je za tlačítkem
+  var vseOkresy = false;        // rozbaleno na požádání (tlačítko pod seznamem)
   var data = null;
 
   function esc(s) {
@@ -145,17 +146,34 @@
     }
 
     var okresy = poOkresech(data, del.do);
-    var vypsat = okresy.slice(0, MAX_OKRESU);
+    /* VŠECHNY SE DAJÍ DOOPRAVDY UKÁZAT (25. 12.).
+       Stála tu věta „a dalších 14 okresů s menším počtem“ a žádná
+       cesta k nim — přitom je ten zbytek dávno načtený v paměti,
+       jen se neukazoval. Majitel zakroužkoval přesně takovou větu
+       v hlídání („nejde vidět, musí to být viditelné“) a řekl, že to
+       platí na celém webu. Tlačítko je .vic-btn, tedy téhož tvaru jako
+       tam. Rozbalení si pamatuje jen do příští změny zadání: nový
+       rozpočet je nová odpověď a začíná se zase dvanácti. */
+    var vypsat = vseOkresy ? okresy : okresy.slice(0, MAX_OKRESU);
     var zbytek = okresy.length - vypsat.length;
     var html = '<p class="rz-shrnuti">Do <b>' + fmt(z.rozpocet) + ' Kč</b> se vejde <b>'
       + fmt(del.do.length) + ' ' + tvarNabidka(del.do.length) + '</b> v '
       + fmt(okresy.length) + ' ' + tvarOkres(okresy.length) + '.</p>'
       + '<ol class="rz-seznam">' + vypsat.map(function (x) { return radekOkresu(data, x); }).join('') + '</ol>';
     if (zbytek > 0) {
-      html += '<p class="rz-pozn">a dalších ' + fmt(zbytek) + ' '
-        + (zbytek === 1 ? 'okres' : tvarOkres(zbytek)) + ' s menším počtem.</p>';
+      html += '<p class="vic-pocet">a dalších ' + fmt(zbytek) + ' '
+        + (zbytek === 1 ? 'okres' : tvarOkres(zbytek)) + ' s menším počtem.</p>'
+        + '<p class="vic-akce"><button type="button" class="vic-btn" id="rz-vse">'
+        + 'Zobrazit všechny okresy</button></p>';
+    } else if (vseOkresy && okresy.length > MAX_OKRESU) {
+      html += '<p class="vic-akce"><button type="button" class="vic-btn" id="rz-min">'
+        + 'Ukázat jen prvních ' + MAX_OKRESU + '</button></p>';
     }
     cil.innerHTML = html;
+    var vse = document.getElementById('rz-vse');
+    if (vse) vse.addEventListener('click', function () { vseOkresy = true; vykresli(); });
+    var min = document.getElementById('rz-min');
+    if (min) min.addEventListener('click', function () { vseOkresy = false; vykresli(); });
   }
 
   function nacti() {
@@ -210,7 +228,14 @@
     var pole = ['rz-rozpocet', 'rz-od', 'rz-do', 'rz-druh'];
     for (var i = 0; i < pole.length; i++) {
       var el = document.getElementById(pole[i]);
-      if (el) { el.addEventListener('input', vykresli); el.addEventListener('change', vykresli); }
+      /* Změna zadání je nová otázka, takže se seznam zase sbalí na
+         prvních dvanáct — jinak by rozbalení z jiného rozpočtu
+         přetrvalávalo a odpověď by pokaždé začínala již šedesáti řádky. */
+      if (el) {
+        var znovu = function () { vseOkresy = false; vykresli(); };
+        el.addEventListener('input', znovu);
+        el.addEventListener('change', znovu);
+      }
     }
     nacti();
   }

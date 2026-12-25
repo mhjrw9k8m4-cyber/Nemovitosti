@@ -17,7 +17,7 @@
        Stránky, kde klepnutí mění účet nebo uložená data, tuhle pojistku
        mají všechny; hlídá to scripts/test-ramovani.mjs. -->
   <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-I00c0dMXZGBXulCByYMYDSed51EcjNhomvi1uE+Qjv0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-+B/F+FcTxYL+8Ucv3cXdavykaiLpsrbeo+CpYAmi/7U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
   <script data-pk="hlasic-chyb">window.PK_CHYBY=[];(function(){var q=window.PK_CHYBY;function u(z,s,r,c){try{if(q.length<20)q.push([z,s,r,c]);}catch(e){}}window.addEventListener('error',function(e){u(e&&e.message,e&&e.filename,e&&e.lineno,e&&e.colno);});window.addEventListener('unhandledrejection',function(e){var d=e&&e.reason;u((d&&d.message)||String(d||''),(d&&d.stack)||'',0,0);});}());</script>
   <script src="js/min/neosobni.js?v=313551cc" defer></script>
   <script src="js/min/chyby.js?v=8c582bb3" defer></script>
@@ -50,7 +50,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F2F4F3">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=af25378c">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=08577b61">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -514,15 +514,9 @@
        jako poznámka pod čarou, přitom je to jediná cesta ke zbytku
        nálezu. Počet zůstává větou, ale čte se (14 px, barva textu),
        a odkaz je ovladač jako každý jiný: terč 44 px, plocha, obtažení. */
-    .hl-nove-vic{margin:12px 0 0; font-size:14px; color:var(--text);}
-    .hl-nove-akce{margin:8px 0 0;}
-    .hl-nove-vse{display:inline-flex; align-items:center; justify-content:center;
-      min-height:44px; padding:0 16px; border:1px solid var(--line-ui);
-      border-radius:var(--r-ovladani); background:var(--plocha-karta);
-      color:var(--znacka); font-size:16px; font-weight:700; text-decoration:none;
-      transition:var(--prechod);}
-    .hl-nove-vse:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
-    .hl-nove-vse:active{transform:translateY(1px);}
+    /* Podoba stojí v css/styles.css pod .vic-btn — totéž tlačítko má
+       i „na co mám“ a bude mít každé další místo, kde se říká
+       „a dalších N“. Zdejší kopie pravidel odsud odešla. */
     .hl-kam{font-size:13px; color:var(--muted); margin:8px 0 0; line-height:1.5;}
     .hl-kam a{color:var(--znacka-svetla); text-decoration:underline; text-underline-offset:2px;}
     /* Tlačítka jsou u hlídání s novými pozemky tři („Ukázat nové",
@@ -586,7 +580,7 @@
 <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
 <header id="header">
-  <div class="wrap">
+  <div class="wrap hdr-deska">
     <a class="logo" href="index.html" aria-label="Parcelka — domů"><span class="logo-mark" aria-hidden="true"></span><span class="logo-jm">Parcelka</span></a>
     
         <nav id="nav" aria-label="Hlavní navigace">
@@ -1721,10 +1715,10 @@
       return '<p class="hl-nove-cap">Nově nalezené</p>'
         + '<ul class="hl-nove">' + karty + '</ul>'
           + (zbyva > 0
-            ? '<p class="hl-nove-vic">a ' + zbyva + ' '
+            ? '<p class="vic-pocet">a ' + zbyva + ' '
               + ((window.PKFeed && window.PKFeed.mnozne)
                   ? window.PKFeed.mnozne(zbyva, ['další', 'další', 'dalších']) : 'dalších')
-              + '</p><p class="hl-nove-akce"><a class="hl-nove-vse" href="'
+              + '</p><p class="vic-akce"><a class="vic-btn" href="'
               + odkazNaVypis(s) + '">Zobrazit všechny</a></p>'
             : '');
       }

@@ -82,6 +82,10 @@ const JINY_PAD = new Map([
      lůžko, ve kterém sedí zapnutá volba, ne odsazení obsahu. Deska to
      není — je to ovladač, jen z dálky vypadá jako malá deska. */
   ['pzm-zaklad', '4px'],
+  /* Vnitřek horní lišty je týž případ: bílá deska, ale obsah jsou tři
+     ovladače po 44 px, ne text. Odsazení je lůžko kolem nich — 16 px
+     by z lišty udělalo pruh přes 90 px. */
+  ['hdr-deska', '4px 8px'],
 ]);
 const MIMO = new Set([
   /* Leafletové prvky kreslí knihovna, ne náš stylopis. */

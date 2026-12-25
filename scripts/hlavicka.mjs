@@ -231,7 +231,39 @@ const VZOR = /<nav id="nav"[\s\S]*?<\/nav>(?:\s*<a class="hdr-ucet"[\s\S]*?<\/a>
 const CTA_PRYC = /[ \t]*<a href="pridat\.html" class="btn-primary header-cta">[\s\S]*?<\/a>\n?/;
 
 /** Vepíše kánon do jedné stránky. Vrací ji beze změny, když lištu nemá. */
+/* BARVA LIŠTY PROHLÍŽEČE SE BERE ZE STYLOPISU, NE Z PAMĚTI (25. 12.).
+   Mobilní prohlížeč si obarví svou vlastní lištu podle
+   <meta name="theme-color">, a když se ta barva rozejde s tím, co je
+   hned pod ní, je nad hlavičkou webu cizí proužek. Přesně to se stalo:
+   hlavička přestala být bílá deska přes celou šířku a stála se plochou
+   stránky s kartou uvnitř (--bg), ale ve všech 16 982 stránkách dál
+   stálo napsané #FFFFFF. Chytila to až zkouška scripts/test-barva-listy.mjs
+   na CI.
+   Barva se proto nepíše ručně: čte se --bg z css/styles.css, tedy z téhož
+   místa, odkud ji bere hlavička. Příští změna pozadí se tak propíše
+   do lišty prohlížeče sama. */
+const BARVA_LISTY = (() => {
+  const koren = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const css = readFileSync(path.join(koren, 'css', 'styles.css'), 'utf8');
+  const m = css.match(/--bg:\s*(#[0-9A-Fa-f]{3,8})/);
+  if (!m) throw new Error('hlavicka: v css/styles.css nenalezena proměnná --bg');
+  return m[1].toUpperCase();
+})();
+const VZOR_BARVY = /(<meta name="theme-color" content=")([^"]*)(">)/g;
+
 export function sjednotHlavicku(html, soubor) {
+  html = html.replace(VZOR_BARVY, '$1' + BARVA_LISTY + '$3');
+  /* DESKA V LIŠTĚ MÁ VLASTNÍ JMÉNO (25. 12.).
+     Vnitřek hlavičky je od přestavby bílá deska ležící v krémovém
+     pruhu stránky — ale ve stránkách se jmenoval prostě `wrap`, což je
+     obyčejný obal obsahu, kterých jsou na webu tisíce. Pravidla se na
+     něj proto psala přes `header .wrap` a zkouška desek (test-deska)
+     ho měřila jako kartu, která má mít uvnitř 16 px — jenže tohle není
+     karta s obsahem, nýbrž lůžko pro tři ovladače, jako přepínač
+     podkladu mapy nebo pruh se záložkami. Dostane tedy jméno.
+     Je to idempotentní: po přejmenování už `class="wrap"` hned za
+     hlavičkou nestojí, takže druhý průchod nenajde nic. */
+  html = html.replace(/(<header id="header"[^>]*>\s*<div class="wrap)(")/, '$1 hdr-deska$2');
   if (!VZOR.test(html)) return html;
   /* Na úvodní stránce vede mapa na kotvu, odjinud na index.html —
      relativní „#mapa" by jinde skočil na místo, které tam není. */

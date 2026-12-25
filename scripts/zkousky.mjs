@@ -81,7 +81,16 @@ export function prohlizecoveZkousky() { return zeWorkflow((k) => /^v-prohlizeci/
    v souboru zkoušky — a zkoušky, které port dědí z
    `falesna-supabase-chat.mjs` (ten si port bere z `port-zkousky.mjs`), padaly
    dál. Proto se nahlíží i do MÍSTNÍCH importů, jednu úroveň. */
-const VZOR_PORTU = /(?:listen\(|127\.0\.0\.1:|localhost:|PORT\s*=\s*)(\d{4})/;
+/* A ČTVRTÁ PODOBA, KTEROU JSEM NAŠEL AŽ 25. 12.:
+     · `Number(process.env.PK_PORT) || 8310`
+   Od chvíle, kdy port-zkousky.mjs umí přepínat port proměnnou, už
+   za `PORT =` nestojí číslo, ale `Number(`. Hledání proto vracelo
+   null ŭPLNĚ U VŠECH prohlížečových zkoušek, plánovač je měl za
+   zkoušky bez serveru a pouštěl čtyři naráz na týž port. Navíc to
+   bylo neviditelné: co spadlo na EADDRINUSE, běžec pustil ještě jednou
+   samo, podruhé prošlo a ohlásilo se to jako „kolize nad společným
+   stromem“. Sada tedy prozelená, jen třikrát dél. */
+const VZOR_PORTU = /(?:listen\(|127\.0\.0\.1:|localhost:|PORT\s*=\s*|PK_PORT\)\s*\|\|\s*)(\d{4})/;
 /* KOMENTÁŘE SE NEPOČÍTAJÍ. Potřetí v tomhle repozitáři: hlídač si
    přečetl text po svém. Zrovna tahle hlavička má v sobě příklad
    „listen(8412)" — a detekce ho vzala jako port téhle zkoušky, takže
@@ -146,21 +155,27 @@ async function portJeVolny(port) {
     s.listen(port, '127.0.0.1');
   });
 }
+/* Čtyři naráz v obou sadách; o to, aby se dvě zkoušky nepraly o týž
+   port, se stará plánovač níž. Kdo chce jinak, řekne --vlaken. */
+const VLAKEN = Math.max(1, Math.min(hodnota('--vlaken', 4), 8));
+/* A PORTY MUSÍ BÝT VOLNÉ — TOLIK, KOLIK JE VLÁKEN.
+   Běžec rozdá každému vláknu jeden (PK_PORT), takže se nekontroluje
+   jen ten výchozí. Zapomenutý proces z přerušeného běhu jinak shodí
+   celou směnu na EADDRINUSE a vypadá to jako vada webu. */
 if (V_PROHLIZECI) {
   const { PORT } = await import('./port-zkousky.mjs');
-  if (!(await portJeVolny(PORT))) {
-    console.log(`::error::Na portu ${PORT} už něco naslouchá, takže by na EADDRINUSE`
-      + ' spadly všechny prohlížečové zkoušky naráz a vypadalo by to jako vada webu.'
-      + ' Nejčastěji je to zapomenutý proces z přerušeného běhu —'
+  const zabrane = [];
+  for (let i = 0; i < VLAKEN; i++) if (!(await portJeVolny(PORT + i))) zabrane.push(PORT + i);
+  if (zabrane.length) {
+    console.log(`::error::Na portech ${zabrane.join(', ')} už něco naslouchá; běžec je rozdává`
+      + ` vláknům (${PORT}–${PORT + VLAKEN - 1}), takže by zkoušky spadly na EADDRINUSE`
+      + ' a vypadalo by to jako vada webu. Nejčastěji je to zapomenutý proces z přerušeného běhu —'
       + ' najdete ho příkazem `ps aux | grep "node scripts/"` a ukončíte `kill <PID>`.'
-      + ' Jinou cestou je `PK_PORT=8400 node scripts/zkousky.mjs --v-prohlizeci`.');
+      + ' Jinou cestou je `PK_PORT=8400 node scripts/zkousky.mjs --v-prohlizeci` nebo `--vlaken 1`.');
     process.exit(1);
   }
 }
 
-/* Čtyři naráz v obou sadách; o to, aby se dvě zkoušky nepraly o týž
-   port, se stará plánovač níž. Kdo chce jinak, řekne --vlaken. */
-const VLAKEN = Math.max(1, Math.min(hodnota('--vlaken', 4), 8));
 /* Strop na jednu zkoušku. Nejdelší naměřená poctivě běžící zkouška má
    ~105 s (test-naseptavac v prohlížeči), takže 900 s je rezerva pro
    pomalejší stroj, ne cíl. */
@@ -237,10 +252,11 @@ const vysledky = [];
    se to jen tím, že výpis přestane rostoucí, což není hlášení, ale
    hádanka. Naměřeno na vlastním běhu: po `test-naseptavac` (104 s)
    přestal výpis přibývat a běžela jedna zkouška tři minuty. */
-function pust(soubor) {
+function pust(soubor, vlastniPort) {
   return new Promise((hotovo) => {
     const t0 = Date.now();
-    const p = spawn('node', [soubor], { cwd: KOREN, env });
+    const p = spawn('node', [soubor], { cwd: KOREN,
+      env: vlastniPort ? { ...env, PK_PORT: String(vlastniPort) } : env });
     let out = '';
     let utnuto = false;
     const hlidac = setTimeout(() => {
@@ -276,16 +292,36 @@ function pust(soubor) {
    paralelně se nikdy nepustí dvě, které by se o týž port praly.
    Zkouška bez serveru nebrání nikomu. */
 
-const porty = new Map(seznam.map((f) => [f, portZkousky(f)]));
+/* ČÍSLO, NE ŘETĚZEC. portZkousky() vrací port tak, jak ho našel ve
+   zdroji, tedy jako text — a porovnání '8310' === 8310 je nepravda.
+   Stálo to jeden běh: všech 170 prohlížečových zkoušek vyšlo jako
+   „bez sdíleného portu“, pustily se čtyři naráz na témže portu
+   a 150 jich spadlo na EADDRINUSE. */
+const porty = new Map(seznam.map((f) => [f, Number(portZkousky(f)) || 0]));
 const cekajici = seznam.slice();
 const obsazene = new Set();
 
-async function vlakno() {
+/* SDÍLENÝ PORT SE ROZDÁ PO VLÁKNECH (25. 12.).
+   117 prohlížečových zkoušek si bere týž port z scripts/port-zkousky.mjs,
+   takže je plánovač musel pouštět jednu po druhé — celá sada přes
+   pět hodin, a proto se před pushem pouštěla jen rychlá. Co pak padlo
+   v CI, se dozvěděl až robot: 25. 12. dvakrát po sobě (barva lišty
+   a jedna deska).
+   Ten modul už umí PK_PORT, jen to nikdo nepoužíval. Každé vlákno
+   běžce tedy dostane své číslo a zkoušky na sdíleném portu si už
+   nepřekážejí. Zkouška s VLASTNÍM pevným portem (např. 8399) zůstává
+   výhradní, protože ta si PK_PORT nečte. */
+const SDILENY = (() => { try { return Number(portZkousky('scripts/port-zkousky.mjs')) || 8310; } catch (e) { return 8310; } })();
+
+async function vlakno(cislo) {
+  /* Číslo vlákna 0 nechává výchozí port, ostatní dostanou svůj:
+     8310, 8311, … — řada, kterou si zkoušky nikde nedrží natvrdo. */
+  const mujPort = SDILENY + cislo;
   for (;;) {
     let i = -1;
     for (let k = 0; k < cekajici.length; k++) {
       const pt = porty.get(cekajici[k]);
-      if (!pt || !obsazene.has(pt)) { i = k; break; }
+      if (!pt || pt === SDILENY || !obsazene.has(pt)) { i = k; break; }
     }
     if (i < 0) {
       if (!cekajici.length) return;                   /* nic nezbývá */
@@ -294,11 +330,13 @@ async function vlakno() {
     }
     const soubor = cekajici.splice(i, 1)[0];
     const pt = porty.get(soubor);
-    if (pt) obsazene.add(pt);
-    try { await pust(soubor); } finally { if (pt) obsazene.delete(pt); }
+    const sdileny = pt === SDILENY;
+    if (pt && !sdileny) obsazene.add(pt);
+    try { await pust(soubor, sdileny ? mujPort : 0); }
+    finally { if (pt && !sdileny) obsazene.delete(pt); }
   }
 }
-await Promise.all(Array.from({ length: VLAKEN }, vlakno));
+await Promise.all(Array.from({ length: VLAKEN }, (_, i) => vlakno(i)));
 
 /* Druhé kolo: padlé zkoušky samy, jedna po druhé. */
 const prvniPadlo = vysledky.filter((v) => v.kod !== 0);

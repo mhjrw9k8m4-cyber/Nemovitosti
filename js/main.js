@@ -9042,6 +9042,9 @@
     });
     return { presne: presne, hrube: hrube };
   }
+  /* Rozbaleno na požádání (tlačítko pod seznamem). Drží se mimo
+     funkci, protože ta se překresluje při každé změně uložených. */
+  var odeslyVse = false;
   function renderOdesly() {
     var box = document.getElementById('odesly');
     if (!box) return;
@@ -9061,7 +9064,10 @@
       if (!nalez.length) { box.hidden = true; box.innerHTML = ''; return; }
       /* Nejvýš deset: kdo si uložil padesát pozemků před čtvrt rokem,
          by jinak dostal pod výpis druhý výpis. */
-      var ukazat = nalez.slice(0, 10);
+      /* Deset je první dávka, ne strop — zbytek je za tlačítkem níž.
+         Majitel 25. 12.: „nejde vidět, musí to být viditelné“, a platí
+         to na celém webu, ne jen na hlídání, kde to zakroužkoval. */
+      var ukazat = odeslyVse ? nalez : nalez.slice(0, 10);
       /* BEZ SLOVESA a BEZ PKFeed. Dvě pasti v jedné větě:
          „už v nabídce není/nejsou" se mění podle počtu, a tvar
          podstatného jména tady NESMÍ dělat PKFeed.mnozne — ten modul se
@@ -9089,7 +9095,9 @@
       });
       html += '</ul>';
       if (nalez.length > ukazat.length) {
-        html += '<p class="odesly-vic">a ' + (nalez.length - ukazat.length) + ' další</p>';
+        html += '<p class="odesly-vic vic-pocet">a ' + (nalez.length - ukazat.length) + ' další</p>'
+          + '<p class="vic-akce"><button type="button" class="vic-btn" id="odesly-vse">'
+          + 'Zobrazit všech ' + nalez.length + '</button></p>';
       }
       /* Přiznání na konci, ne drobným písmem: seznam nemůže být delší,
          než jak dlouho stránky ukončených nabídek na webu zůstávají. */
@@ -9097,6 +9105,8 @@
         + 'Dál než ' + (z.dni || 90) + '\u00a0dní dozadu ale historie nejde — starší stránky se mažou.</p>';
       box.innerHTML = html;
       box.hidden = false;
+      var vse = box.querySelector('#odesly-vse');
+      if (vse) vse.addEventListener('click', function () { odeslyVse = true; renderOdesly(); });
     });
   }
   /* „1. 11." místo „2026-11-01". Datum je ze sestavení, tedy vždy

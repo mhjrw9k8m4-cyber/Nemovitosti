@@ -100,7 +100,7 @@ body{padding-top:var(--vyska-hlavicky,85px)}
 @media (min-width:1041px){:root{--vyska-hlavicky:88px}
 }
 @media (min-width:1041px){header,header.shrink{background:var(--bg);border-bottom:0;padding:8px 0}
-header>.wrap{min-height:72px;padding-left:16px;padding-right:16px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
+header>.hdr-deska{min-height:72px;padding-left:16px;padding-right:16px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
 }
 
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -369,6 +369,11 @@ to{opacity:1;transform:none}
 .faq-item p{padding:0 20px 20px;font-size:16px;color:var(--muted);max-width:var(--m-text)}
 .dv{border-bottom:1px solid var(--line)}
 .dv:last-child{border-bottom:0}
+.vic-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:var(--plocha-karta);color:var(--znacka);font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;transition:var(--prechod)}
+.vic-btn:hover{border-color:var(--znacka-svetla);background:var(--plocha-zapustena)}
+.vic-btn:active{transform:translateY(1px)}
+.vic-pocet{margin:12px 0 0;font-size:14px;color:var(--text)}
+.vic-akce{margin:8px 0 0}
 
 footer .wrap:not(.foot-bottom){display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:16px}
 .foot-pravni{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px}
@@ -376,7 +381,7 @@ footer .wrap:not(.foot-bottom){display:flex;justify-content:space-between;align-
 .foot-pravni a:hover{color:var(--znacka);text-decoration-color:var(--znacka)}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:12px;flex-wrap:wrap;gap:8px 16px;padding-bottom:80px}
 .section-head h2{position:relative}
-.to-top{position:fixed;bottom:24px;right:24px;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 16px 0 12px;border-radius:var(--r-pill);background:var(--plocha-znacka-svetla);color:var(--znacka);border:1.5px solid var(--znacka);font-size:16px;font-weight:700;letter-spacing:0.01em;cursor:pointer;box-shadow:var(--e2);opacity:0;pointer-events:none;transform:translateY(12px) scale(.96);transition:var(--prechod);z-index:900}
+.to-top{position:fixed;bottom:24px;right:24px;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 16px 0 12px;border-radius:var(--r-pill);background:var(--plocha-znacka-svetla);color:var(--znacka);border:1.5px solid var(--znacka);font-size:16px;font-weight:700;letter-spacing:0.01em;cursor:pointer;box-shadow:var(--e2);opacity:0;pointer-events:none;transform:translateY(12px);transition:var(--prechod);z-index:900}
 .to-top svg{width:var(--ik-s);height:var(--ik-s);stroke-width:var(--ik-s-tah);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .to-top span{line-height:1}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
@@ -426,8 +431,8 @@ to{opacity:1;transform:none}
 }
 @media (max-width:1040px){header .wrap{justify-content:flex-start}
 :root{--vyska-hlavicky:80px}
-header,header.shrink{padding:8px 12px;min-height:var(--vyska-hlavicky);box-sizing:border-box;background:var(--bg);border-bottom:0}
-header .wrap{padding:4px 8px;min-height:64px;gap:8px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
+header,header.shrink{padding:8px var(--okraj-stranky);min-height:var(--vyska-hlavicky);box-sizing:border-box;background:var(--bg);border-bottom:0}
+header .hdr-deska{padding:4px 8px;min-height:64px;gap:8px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
 .nav-burger{order:0;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:4px;padding:0;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:var(--plocha-zapustena);color:var(--text);cursor:pointer;transition:var(--prechod)}
 .nav-burger svg{width:var(--ik-m);height:var(--ik-m);stroke-width:var(--ik-m-tah)}
 .nav-burger:hover{border-color:var(--znacka-svetla);color:var(--znacka)}
