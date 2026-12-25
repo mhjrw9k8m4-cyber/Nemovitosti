@@ -239,6 +239,11 @@
    "prokazanych": 33,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-25": {
+   "prokazanych": 33,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1412,7 +1417,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-jednotnost.mjs": {
-   "kdy": "2026-11-10",
+   "kdy": "2026-12-25",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -1422,7 +1427,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "b65cdb0a69d6",
+   "otisk": "4e38753265cb",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-json-ve-strance.mjs": {
@@ -1753,7 +1758,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-mapa-pozemku.mjs": {
-   "kdy": "2026-11-10",
+   "kdy": "2026-12-25",
    "hlidá": 3,
    "chytila": 0,
    "nechytila": 0,
@@ -1763,7 +1768,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "44d5163e135d",
+   "otisk": "f33fcae32353",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-filtry-telefon.mjs": {
@@ -3715,7 +3720,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
