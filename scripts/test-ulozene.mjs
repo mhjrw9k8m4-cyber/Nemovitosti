@@ -122,7 +122,10 @@ const prohlizec = await chromium.launch({ executablePath: process.env.PW_CHROMIU
   const p = await ctx.newPage();
   const chybyJs = [];
   p.on('pageerror', (e) => chybyJs.push(String(e)));
-  p.on('dialog', (d) => d.accept());
+  /* Otázky před smazáním se schovávají, ale napřed se zapíší: text té
+     otázky je to jediné, co člověk před nevratným krokem čte. */
+  const otazky = [];
+  p.on('dialog', (d) => { otazky.push(d.message()); d.accept(); });
   await p.goto(`${BASE}/moje-data.html`, { waitUntil: 'load' });
   await p.waitForTimeout(1400);
 
@@ -169,6 +172,16 @@ const prohlizec = await chromium.launch({ executablePath: process.env.PW_CHROMIU
   pravda('smazání jednoho úložiště ho opravdu smaže', po1.fav === null,
     `pk_fav_v1 po smazání: ${po1.fav}`);
   pravda('a řekne, co zmizelo', /Smazáno/.test(po1.hlaska), po1.hlaska);
+  /* CO SE PTÁ PŘED NEVRATNÝM KROKEM.
+     Vzor: co se smaže (jmenovitě) + že to nejde vrátit. Do 25. 12. se
+     u celé části ptalo jen „Smazat celou část „Uložené pozemky"? Zpátky
+     to nejde." — otázka, na kterou se nedá odpovědět, protože nebylo
+     poznat, jestli jde o jeden pozemek, nebo o padesát. Počty stránka
+     zná, vypisuje je o kus výš, tak je teď má i otázka. */
+  pravda('otázka před smazáním jmenuje, co zmizí', otazky.length > 0 && /Smazat/.test(otazky[0]),
+    'otázky: ' + JSON.stringify(otazky));
+  pravda('a říká, že to nejde vrátit', otazky.every((o) => /nejde|nepůjde/.test(o)),
+    'otázky: ' + JSON.stringify(otazky));
 
   // smazání všeho
   await p.click('#md-smaz-vse');
@@ -177,9 +190,16 @@ const prohlizec = await chromium.launch({ executablePath: process.env.PW_CHROMIU
     prazdno: !!document.querySelector('.md-prazdno'),
     zbylo: Object.keys(localStorage).filter((k) => /^pk_/.test(k)).length
       + Object.keys(sessionStorage).filter((k) => /^pk_/.test(k)).length,
+    prazdnoOdkaz: (document.querySelector('.md-prazdno a[href]') || {}).getAttribute
+      ? document.querySelector('.md-prazdno a[href]').getAttribute('href') : '',
   }));
   pravda('„smazat všechno" nenechá nic', po2.zbylo === 0, `zbylo klíčů: ${po2.zbylo}`);
   pravda('a stránka pak řekne, že už tu nic není', po2.prazdno);
+  pravda('a z prázdné stránky vede cesta zpátky na nabídky',
+    po2.prazdnoOdkaz === 'index.html#mapa', 'odkaz: ' + po2.prazdnoOdkaz);
+  const otazkaVse = otazky[otazky.length - 1] || '';
+  pravda('otázka „smazat všechno" spočítá, o kolik položek jde',
+    /\b\d+ položk/.test(otazkaVse), otazkaVse);
   pravda('nic se u toho nerozbilo', chybyJs.length === 0, chybyJs.join(' | '));
   await ctx.close();
 }

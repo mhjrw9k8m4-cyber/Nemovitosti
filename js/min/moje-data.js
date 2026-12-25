@@ -74,6 +74,20 @@
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
   }
 
+  function kolik(filtr) {
+    var polozek = 0, znamo = 0, klicu = 0;
+    U.stav().forEach(function (x) {
+      if (!filtr(x)) return;
+      klicu++;
+      if (x.pocet != null) { polozek += x.pocet; znamo++; }
+    });
+    return { klicu: klicu, polozek: polozek, vseZnamo: klicu > 0 && znamo === klicu };
+  }
+  function kolikVeta(k) {
+    if (!k.vseZnamo || !k.polozek) return '';
+    return 'Je v ní ' + k.polozek + ' ' + U.tvar(k.polozek, ['položka', 'položky', 'položek']) + '. ';
+  }
+
   host.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
@@ -87,13 +101,20 @@
     } else if (b.classList.contains('md-smaz-skup')) {
       var id = b.getAttribute('data-skup');
       var sk = U.SKUPINY.filter(function (x) { return x.id === id; })[0];
-      if (!confirm('Smazat celou část „' + (sk ? sk.nazev : id) + '"? Zpátky to nejde.')) return;
+      if (!confirm('Smazat celou část „' + (sk ? sk.nazev : id) + '"? '
+        + kolikVeta(kolik(function (x) { return x.def.skupina === id; }))
+        + 'Zpátky to nejde.')) return;
       var n = U.smazSkupinu(id);
       vykresli();
       hlaska('Smazáno položek: ' + n);
     } else if (b.id === 'md-smaz-vse') {
+      var vse = kolik(function () { return true; });
       if (!confirm('Smazat opravdu všechno, co si web v tomhle prohlížeči pamatuje? '
-        + 'Včetně uložených pozemků a poznámek. Zpátky to nejde.')) return;
+        + (vse.vseZnamo && vse.polozek
+          ? 'Je to ' + vse.polozek + ' ' + U.tvar(vse.polozek, ['položka', 'položky', 'položek'])
+            + ' včetně uložených pozemků a poznámek. '
+          : 'Včetně uložených pozemků a poznámek. ')
+        + 'Zpátky to nejde.')) return;
       var celkem = 0;
       U.SKUPINY.forEach(function (s) { celkem += U.smazSkupinu(s.id); });
       vykresli();
