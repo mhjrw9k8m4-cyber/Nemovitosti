@@ -2078,32 +2078,6 @@
      MĚŘÍ SE ZNOVU PŘI ZMĚNĚ ŠÍŘKY MŘÍŽKY, ne okna: sloupce jsou jeden,
      dva, nebo čtyři (viz .pz-klice), takže o tom, co se vejde,
      nerozhoduje jen šířka displeje. Hlídá to scripts/test-parametry.mjs. */
-  function pzPresahujeHodnota(b) {
-    var vpravo = parseFloat(global.getComputedStyle(b).paddingRight) || 0;
-    /* clientWidth je včetně výplně, vlevo žádná není. */
-    var misto = b.clientWidth - vpravo;
-    var r = document.createRange();
-    r.selectNodeContents(b);
-    /* Půl pixelu tolerance: šířky vycházejí ze zlomků a rovnost na
-       hranici by zmenšovala i hodnotu, která se přesně vejde. */
-    return r.getBoundingClientRect().width > misto + 0.5;
-  }
-
-  function pzVelikostHodnot(host) {
-    var dl = host.querySelectorAll('.pz-klic');
-    for (var i = 0; i < dl.length; i++) {
-      var b = dl[i].querySelector('b');
-      if (!b) continue;
-      /* Napřed zpátky na plnou velikost: po zvětšení okna se musí dát
-         zmenšení i vzít zpátky, jinak by na tabletu zůstalo 16px číslo
-         z telefonu. */
-      dl[i].classList.remove('pz-dlouha', 'pz-velmi-dlouha');
-      if (!pzPresahujeHodnota(b)) continue;
-      dl[i].classList.add('pz-dlouha');
-      if (pzPresahujeHodnota(b)) dl[i].classList.add('pz-velmi-dlouha');
-    }
-  }
-
   /* KŘIVKU VÝVOJE CENY MU MUSÍME PODAT SAMI.
      js/graf-cen.js si svá místa hledá JEDNOU při startu stránky
      (querySelectorAll nad hotovým dokumentem) — jenže detail nabídky
@@ -2151,27 +2125,7 @@
     ted();
   }
 
-  function pzHlidejVelikostHodnot(host) {
-    pzVelikostHodnot(host);
-    var mrizka = host.querySelector('.pz-klice');
-    if (!mrizka) return;
-    /* PAMATUJE SI ŠÍŘKU, NE JEN TO, ŽE SE ROZMĚR ZMĚNIL. Zmenšení čísla
-       umí změnit VÝŠKU mřížky (hodnota se přestane lámat na dva řádky),
-       a to je zase změna rozměru: bez téhle podmínky se ResizeObserver
-       budí sám od sebe a v konzoli se objeví „loop completed with
-       undelivered notifications". */
-    var posledni = Math.round(mrizka.getBoundingClientRect().width);
-    function znovu() {
-      var w = Math.round(mrizka.getBoundingClientRect().width);
-      if (w === posledni) return;
-      posledni = w;
-      pzVelikostHodnot(host);
-    }
-    if (global.ResizeObserver) {
-      try { new global.ResizeObserver(znovu).observe(mrizka); return; } catch (e) {}
-    }
-    global.addEventListener('resize', znovu);
-  }
+
 
   function render(d) {
     if (strankaUkoncena()) return;
@@ -2878,7 +2832,6 @@
     /* AŽ ZA PŘIPNUTÍM: pripniAkce na monitoru PŘESOUVÁ blok s cenou do
        pravého pruhu, takže se napřed musí ustálit rozvržení a teprve
        pak měřit, co se do dlaždice vejde. */
-    try { pzHlidejVelikostHodnot(host); } catch (e) {}
     try { zapisNaposledy(d); } catch (e) {}
     try { zapocitejZhlednuti(d); } catch (e) {}
 

@@ -5425,6 +5425,14 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
 .info-body b{color:var(--text);}
 .info-body a{color:var(--znacka-svetla);}
 
+/* (25. 12.: ZKOUŠEL JSEM TU LEPIVOU LIŠTU S CENOU A TLAČÍTKEM
+   — stránka nabídky měří na telefonu přes čtyři tisíce pixelů a cena
+   i cesta na inzerát odjedou hned na začátku. Zahodil jsem ji:
+   majitel přesně tohle už jednou zrušil 30. 10. slovy „pořád tam dole
+   bliká ta kravina ‚K dražbě'“ a scripts/test-nahoru.mjs od té doby
+   měří, že u spodní hrany nečučí nic přes půl šířky. Co z toho
+   kola zbývá, je řádkový list parametrů výš.) */
+
 /* Back to top */
 /* KNOFLÍK NAHORU JE PLNÝ, NE PRÁZDNÝ (25. 12.). Bílý kolečko
    s tenkým obtažením leželo na bílé kartě i na bílé stránce jako
@@ -12006,14 +12014,20 @@ code, kbd, samp{font-family:var(--font-popisek);}
    dvě na telefonu, čtyři od 680 px. A `:has` dorovná případy, kdy
    dlaždice nejsou čtyři (u nabídky bez ceny nebo bez výměry chybí
    „Cena za m²"), aby ani tam nezbyl prázdný sloupec. */
-.pz-klice{display:grid; grid-template-columns:minmax(0, 1fr);
-  gap:8px; margin:0 0 8px;}
-@media (min-width:360px){ .pz-klice{grid-template-columns:repeat(2, minmax(0, 1fr));} }
-@media (min-width:680px){
-  .pz-klice{grid-template-columns:repeat(4, minmax(0, 1fr));}
-  .pz-klice:has(> .pz-klic:nth-child(3):last-child){grid-template-columns:repeat(3, minmax(0, 1fr));}
-  .pz-klice:has(> .pz-klic:nth-child(2):last-child){grid-template-columns:repeat(2, minmax(0, 1fr));}
-}
+/* 25. 12.: KLÍČOVÉ ÚDAJE JSOU LIST, NE MOŘE DLAŽDIC.
+   ===================================================================
+   Dlaždice v mřížce se nikdy nerozdělí beze zbytku: tři údaje na
+   telefonu znamenaly dvě vedle sebe a třetí přes celou šířku, pět
+   údajů na monitoru čtyři a jeden. Celá historie pravidel nad tímhle
+   místem (auto-fit, pevné stupně, :has pro tři a dvě dlaždice,
+   roztahování liché poslední) byla jen práce s tím zbytkem.
+   Údaje o nemovitosti jsou dvojice popisek–hodnota, a ty se sází pod
+   sebe: popisek vlevo, hodnota vpravo, mezi řádky vlasovka. Žádný
+   zbytek, žádná díra, a přibyde-li šestý údaj, jen přibude řádek.
+   Je to týž předmět jako tabulka údajů pod tím (.pz-specs), takže
+   parametry čtou jako jeden list, ne jako dvě různé věci. */
+.pz-klice{display:block; margin:0 0 8px; padding:0 16px;
+  background:var(--plocha-karta); border-radius:var(--r-plocha);}
 /* OSAMĚLÁ DLAŽDICE SE ROZTÁHNE. Na telefonu se vejdou dvě vedle sebe,
    takže tři údaje nechávaly třetí samotný a vedle něj díru — naměřeno
    184 px prázdna z 358, tedy přes polovinu řádku. Právě tohle dělalo
@@ -12024,15 +12038,21 @@ code, kbd, samp{font-family:var(--font-popisek);}
    Dřív tu stálo 560 px — číslo z doby, kdy počet sloupců určoval
    auto-fit, a mezi 560 a 680 px tím pravidlo přestalo platit, i když
    sloupce byly pořád dva. */
-@media (max-width:679px){
-  .pz-klice > .pz-klic:last-child:nth-child(odd){grid-column:1 / -1;}
-}
+
 /* DLAŽDICE BEZ RÁMU A BEZ STÍNU. Čtyři klíčové údaje stály každý ve
    vlastním orámovaném poli se stínem — na stránce, kde už žádná jiná
    deska rám nemá. Oddělí je plocha a mezera; rám byl třetí oddělení
    na tutéž práci. (Úklid 12. 11., viz .opp-item.) */
-.pz-klic{position:relative; display:flex; flex-direction:column; gap:4px; padding:12px 16px;
-  background:var(--plocha-karta); border-radius:var(--r-plocha);}
+.pz-klic{position:relative; display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:4px 16px; padding:12px 0;
+  border-top:1px solid var(--line); background:none; border-radius:0;}
+.pz-klice > .pz-klic:first-child{border-top:0;}
+/* Popisek vlevo, hodnota vpravo — ve značce stojí hodnota první
+   (čtečka má říct údaj, ne škatálku), takže pořadí srovná `order`. */
+.pz-klic > span{order:1;}
+.pz-klic > b{order:2; margin-left:auto; text-align:right; font-size:18px;
+  font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums;}
+.pz-klic > i{order:3; flex-basis:100%; text-align:right;}
 /* ZNAČKA V ROHU, NE PŘED ČÍSLEM. Dlaždice se čte odshora: velké číslo,
    pod ním co to je. Ikona před číslem by se do té cesty postavila a
    ještě by ukrojila z místa, kde stojí „1 630 m²". V rohu dělá to, co
@@ -12096,22 +12116,25 @@ code, kbd, samp{font-family:var(--font-popisek);}
    z toho u 19px ikony vyjde 1,43 px a u 22px 1,65 px. Rozdíl 0,22 px už
    oko pozná a scripts/test-ikony.mjs ho hlídá (strop 0,2); 20 px dává
    1,50 px, tedy sadu, která vypadá jako jedna. */
-.pz-klic > .pz-klic-ic{position:absolute; top:12px; right:12px; width:20px; height:20px;
-  padding:0; color:var(--znacka-svetla); opacity:0.45; pointer-events:none;}
+/* 25. 12.: ZNAČKA JE PŘED POPISKEM, ne v rohu dlaždice — dlaždice
+   už žádná není. V řádku stojí téměř čitelněji: označuje, o čem
+   řádek je, a nepřekáží hodnotě na druhém konci. */
+.pz-klic > .pz-klic-ic{order:0; flex:none; width:20px; height:20px;
+  margin-right:4px; padding:0; color:var(--znacka-svetla); opacity:0.55;
+  pointer-events:none;}
 .pz-klic > .pz-klic-ic > svg{display:block; width:var(--ik-s); height:var(--ik-s); fill:none; stroke:currentColor;
   stroke-width:var(--ik-s-tah); stroke-linecap:round; stroke-linejoin:round;}
-/* Číslo se smí roztáhnout jen k ikoně, ne pod ni. */
-.pz-klic b, .pz-klic > span:not(.pz-klic-ic){padding-right:28px;}
-.pz-klic b{font-size:24px; line-height:1.2; color:var(--text);
+.pz-klic b{font-size:18px; line-height:1.2; color:var(--text);
   font-variant-numeric:tabular-nums;}
 /* DVA STUPNĚ DOLŮ PRO HODNOTU, KTERÁ SE NEVEJDE. Třídy přidává podle
    NAMĚŘENÉ šířky pzVelikostHodnot v js/pozemek.js — proč se nedají
    počítat znaky a odkud jsou ta čísla, stojí tam. Značka u prvního
    stupně mizí: je to ozdoba s aria-hidden, kdežto uříznuté číslo je
    údaj. 20 a 16 px jsou stupně téže stupnice jako 24 px. */
-.pz-klic.pz-dlouha > .pz-klic-ic{display:none;}
-.pz-klic.pz-dlouha b{font-size:20px; padding-right:0;}
-.pz-klic.pz-velmi-dlouha b{font-size:16px;}
+/* (Zmenšování hodnoty o stupeň tu bývalo i se skriptem, který měřil,
+   jestli se číslo vejde vedle značky v rohu dlaždice. S řádkem
+   není co měřit: hodnota se zalomí na vlastní řádek a sází se
+   pořád z 18 px. Odešlo s tím přes šedesát řádků z js/pozemek.js.) */
 /* POPISEK DLAŽDICE JE ÚDAJ, NE POZNÁMKA POD ČAROU: 14 px a váha 500,
    stejně jako doplňková čísla na kartě ve výpisu (.opp-figures .m).
    Odstín zůstává tlumený schválně — viz níž, proč se nezvedal. */
@@ -12128,9 +12151,11 @@ code, kbd, samp{font-family:var(--font-popisek);}
    `--line` používaly, takže si ten panel odporoval sám se sebou.
    `--line-strong` má na webu svou práci (ovladače a vstupy, 61 míst),
    jen to není rám desky. */
+/* 25. 12.: bez rámu a bez stínu — jako klíčové údaje nad tím
+   a jako každá jiná deska na webu. */
 .pz-specs{display:grid; grid-template-columns:max-content 1fr; align-items:start;
-  border:1px solid var(--line); border-radius:var(--r-plocha); overflow:hidden;
-  background:var(--plocha-karta); box-shadow:var(--e1);}
+  border:0; border-radius:var(--r-plocha); overflow:hidden;
+  background:var(--plocha-karta);}
 .pz-spec{display:contents;}
 .pz-spec .k, .pz-spec .v{padding:12px 0; border-bottom:1px solid var(--line);}
 .pz-spec .k{padding-left:12px; padding-right:20px;}

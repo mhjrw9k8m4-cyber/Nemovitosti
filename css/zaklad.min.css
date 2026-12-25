@@ -1353,9 +1353,6 @@ body:has(.dt-telo) .st-hlava .st-wrap>.zpet-btn{justify-self:start}
 
 
 
-
-
-
 .st-hlava{background:var(--bg);border-bottom:1px solid var(--line);padding:20px 0 28px}
 main>.st-hlava + *{padding-top:20px}
 main>.st-hlava + *>:first-child{margin-top:0}
