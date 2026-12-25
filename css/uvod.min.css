@@ -183,7 +183,7 @@ body.vm-otevreno{overflow:hidden}
 @keyframes dotpulse{0%{box-shadow:var(--e1)}
 100%{box-shadow:var(--e1)}
 }
-.data-updated{margin:-4px 0 12px;font-size:12px;color:var(--znacka-svetla);opacity:0.85}
+.data-updated{margin:-4px 0 12px;font-size:12px;color:var(--znacka-svetla)}
 .data-updated:empty{display:none}
 .data-updated.is-stale{color:#E0A33A;opacity:1;font-weight:600}
 .leaflet-tooltip.kraj-tip{width:max-content;max-width:min(260px,78vw);white-space:normal;background:var(--plocha-plovouci);border:1px solid rgba(var(--znacka-hluboka-rgb),0.3);color:var(--text);font-family:var(--font-ui);font-weight:500;font-size:12px;line-height:1.6;padding:8px 12px;border-radius:var(--r-plocha);box-shadow:var(--e2)}

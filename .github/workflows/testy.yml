@@ -1533,7 +1533,9 @@ jobs:
           # čte instalaci balíčků po řádcích a zalomení zpětným lomítkem
           # mu ten řádek rozpůlí — hlásil pak „balíček \ bez verze".
           for pokus in 1 2 3; do
-            if npm install --no-audit --no-fund --ignore-scripts playwright-core@1.64.1 playwright@1.64.1 && npx playwright install --with-deps chromium; then break; fi
+            # axe-core je tu navíc proti ostatním směnám: v téhle běží
+            # zkouška přístupnosti a ta měří jejími pravidly, ne mými.
+            if npm install --no-audit --no-fund --ignore-scripts playwright-core@1.64.1 playwright@1.64.1 axe-core@4.14.1 && npx playwright install --with-deps chromium; then break; fi
             if [ "$pokus" = 3 ]; then
               # ZÁLOŽNÍ CESTA: bez systémových závislostí. `--with-deps`
               # volá apt, a ten jde na zrcadla Ubuntu — ta byla 11. 11.
@@ -1557,6 +1559,10 @@ jobs:
           # Verze zůstává v logu: hádat se o příčině červené CI se nemá
           # podle dojmu, ale podle čísla, které je vidět na první pohled.
           node -e "console.log('playwright-core', require('playwright-core/package.json').version)" 
+      - name: Přístupnost (axe-core, WCAG 2.1 AA) — venku i přihlášený
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-pristupnost.mjs
+
       - name: Kontrola fotek (že běží a odkud se bere)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-kontrola-fotek.mjs

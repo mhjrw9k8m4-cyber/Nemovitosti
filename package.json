@@ -11,6 +11,7 @@
     "testy-v-prohlizeci": "node scripts/zkousky.mjs --v-prohlizeci"
   },
   "dependencies": {
+    "axe-core": "^4.14.1",
     "jpeg-js": "^0.4.4",
     "stripe": "^17.5.0"
   }

@@ -1773,7 +1773,12 @@ body.vm-otevreno{overflow:hidden;}
 @media (prefers-reduced-motion:reduce){ .pk-me::after{animation:none; box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.3);} }
 .opp-km{color:var(--muted); font-weight:600;}
 @keyframes dotpulse{0%{box-shadow:var(--e1);} 100%{box-shadow:var(--e1);}}
-.data-updated{margin:-4px 0 12px; font-size:12px; color:var(--znacka-svetla); opacity:0.85;}
+/* OPACITA PRYČ (25. 12.). Dvanáctibodový text ve značce ztlumený na
+   0,85 vycházel na ploše stránky v poměru 4,25 : 1, a norma chce u
+   běžného písma 4,5 (WCAG 1.4.3). Ztlumení nic nepřidávalo — řádek je
+   malý a sám o sobě tichý, takže plná sytost značky dává 5,9 : 1 a
+   vypadá stejně. (axe-core, pravidlo color-contrast.) */
+.data-updated{margin:-4px 0 12px; font-size:12px; color:var(--znacka-svetla);}
 .data-updated:empty{display:none;}
 .data-updated.is-stale{color:#E0A33A; opacity:1; font-weight:600;}
 /* Popisek kraje se musí vejít do mapy — bez omezení šířky utekl dlouhý

@@ -17,7 +17,7 @@
        Stránky, kde klepnutí mění účet nebo uložená data, tuhle pojistku
        mají všechny; hlídá to scripts/test-ramovani.mjs. -->
   <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-mWtK4+pqdndbekDbJ2KzbX8HVfeCTV4u5alR7Bt01sQ=' 'sha256-E8rqf78jae+oqc2Z5nTMDred9T433YKWJK4qeBOQpIk=' 'sha256-aLHOtRCFIBsqIZFaJHWiYD16bN3mG4PUV1TPo+EFm00='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-mWtK4+pqdndbekDbJ2KzbX8HVfeCTV4u5alR7Bt01sQ=' 'sha256-mNlqwPSuDDAXlRwRl6JHg4DcRB1XaemqnI4mHYBvRrs=' 'sha256-aLHOtRCFIBsqIZFaJHWiYD16bN3mG4PUV1TPo+EFm00='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
   <script data-pk="hlasic-chyb">window.PK_CHYBY=[];(function(){var q=window.PK_CHYBY;function u(z,s,r,c){try{if(q.length<20)q.push([z,s,r,c]);}catch(e){}}window.addEventListener('error',function(e){u(e&&e.message,e&&e.filename,e&&e.lineno,e&&e.colno);});window.addEventListener('unhandledrejection',function(e){var d=e&&e.reason;u((d&&d.message)||String(d||''),(d&&d.stack)||'',0,0);});}());</script>
   <script src="js/min/neosobni.js?v=313551cc" defer></script>
   <script src="js/min/chyby.js?v=8c582bb3" defer></script>
@@ -547,13 +547,13 @@
                rozejít. Dlaždice stojí ve značce od začátku s pomlčkou,
                ať se nic neposune, až čísla dojdou. -->
           <div class="pf-stats pf-stats--2">
-            <a class="pf-stat je-nula je-ceka pf-stat--jde" href="zpravy.html" aria-label="Nepřečtené zprávy">
+            <a class="pf-stat je-nula je-ceka pf-stat--jde" href="zpravy.html">
               <svg class="ik pf-stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bublina"/></svg>
-              <b id="pf-zpravy">—</b> <span>Zprávy</span>
+              <b id="pf-zpravy">—</b> <span>Zprávy</span><span class="visually-hidden"> — nepřečtené zprávy</span>
             </a>
-            <a class="pf-stat je-nula je-ceka pf-stat--jde" href="hlidani.html" aria-label="Moje hlídání">
+            <a class="pf-stat je-nula je-ceka pf-stat--jde" href="hlidani.html">
               <svg class="ik pf-stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zvonek"/></svg>
-              <b id="pf-hlidani">—</b> <span>Hlídání</span>
+              <b id="pf-hlidani">—</b> <span>Hlídání</span><span class="visually-hidden"> — moje hlídání</span>
             </a>
           </div>
           <div class="pf-actions">
@@ -1194,12 +1194,22 @@
       st.classList.add('pf-stat--jde');
       st.setAttribute('role','button');
       st.setAttribute('tabindex','0');
-      st.setAttribute('aria-label', popis);
+      /* POPIS SE PŘIDÁVÁ, NEPŘEPISUJE. Dřív tu stálo
+         st.setAttribute('aria-label', popis), jenže aria-label jméno
+         prvku PŘEPÍŠE: čtečka pak četla „Přejít na uložené pozemky",
+         zatímco na dlaždici stálo „0 Uložené". Kdo ovládá web hlasem,
+         řekne, co vidí — a na „Uložené" by se nic nestalo. Skrytý
+         dovětek jméno naopak prodlouží: „0 Uložené — přejít na uložené
+         pozemky". (axe-core, pravidlo label-content-name-mismatch.) */
+      var dovetek = document.createElement('span');
+      dovetek.className = 'visually-hidden';
+      dovetek.textContent = ' — ' + popis;
+      st.appendChild(dovetek);
       st.addEventListener('click', skoc);
       st.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); skoc(); } });
     };
-    naviguj('pf-count', 'mi-moje-wrap', 'Přejít na moje inzeráty');
-    naviguj('pf-fav', 'mi-saved-wrap', 'Přejít na uložené pozemky');
+    naviguj('pf-count', 'mi-moje-wrap', 'přejít na moje inzeráty');
+    naviguj('pf-fav', 'mi-saved-wrap', 'přejít na uložené pozemky');
     // „Načíst znovu" v prázdném stavu (kdyby se inzeráty nenačetly napoprvé)
     var reloadBtn = q('mi-reload'); if (reloadBtn) reloadBtn.addEventListener('click', function(){ emptyEl.hidden = true; load(); });
     var znovuBtn = q('mi-znovu'); if (znovuBtn) znovuBtn.addEventListener('click', function(){ if (chybaEl) chybaEl.hidden = true; load(); });

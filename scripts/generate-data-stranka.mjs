@@ -212,9 +212,17 @@ export function spust() {
     </ul>
   </section>
 
+  <!-- TABULKA SE POSOUVÁ DO STRAN, TAKŽE SE DO NÍ MUSÍ DÁT DOSTAT
+       KLÁVESNICÍ (25. 12.). Obal má overflow-x:auto a na telefonu se
+       v něm sedm sloupců nevejde. Myší se posune tahem, prstem taky —
+       klávesnicí nijak, protože uvnitř není nic, na co by se dalo
+       zaostřit (samý text a <code>). tabindex="0" z obalu udělá
+       zastávku, kde šipky posouvají; role a popis řeknou čtečce, co to
+       je, aby to nebyla bezejmenná zastávka navíc. (axe-core, pravidlo
+       scrollable-region-focusable.) -->
   <section class="dt-sekce">
     <h2>Hlavička souboru</h2>
-    <div class="dt-tab-obal"><table class="dt-tab">
+    <div class="dt-tab-obal" tabindex="0" role="group" aria-label="Tabulka — posuňte šipkami"><table class="dt-tab">
       <thead><tr><th>Pole</th><th>Typ</th><th></th><th>Co to je</th></tr></thead>
       <tbody>
 ${hlava}
@@ -224,7 +232,7 @@ ${hlava}
 
   <section class="dt-sekce">
     <h2>Jedna nabídka</h2>
-    <div class="dt-tab-obal"><table class="dt-tab">
+    <div class="dt-tab-obal" tabindex="0" role="group" aria-label="Tabulka — posuňte šipkami"><table class="dt-tab">
       <thead><tr><th>Pole</th><th>Typ</th><th>Přítomnost</th><th>Co to je</th></tr></thead>
       <tbody>
 ${pole}
