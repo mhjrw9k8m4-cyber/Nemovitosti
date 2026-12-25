@@ -19,6 +19,7 @@
 
   var MAX_OKRESU = 12;          // víc nikdo nečte, zbytek je za tlačítkem
   var vseOkresy = false;        // rozbaleno na požádání (tlačítko pod seznamem)
+  var posledniZadani = null;    // ať se seznam sbalí jen při skutečné změně zadání
   var data = null;
 
   function esc(s) {
@@ -114,6 +115,7 @@
   function vykresli() {
     var cil = document.getElementById('rz-vysledek');
     if (!cil) return;
+    posledniZadani = JSON.stringify(zadani());
     if (!data) { cil.innerHTML = '<p class="rz-pozn">Načítám nabídky…</p>'; return; }
     var z = zadani();
     if (z.rozpocet == null) {
@@ -170,10 +172,22 @@
         + 'Ukázat jen prvních ' + MAX_OKRESU + '</button></p>';
     }
     cil.innerHTML = html;
-    var vse = document.getElementById('rz-vse');
-    if (vse) vse.addEventListener('click', function () { vseOkresy = true; vykresli(); });
-    var min = document.getElementById('rz-min');
-    if (min) min.addEventListener('click', function () { vseOkresy = false; vykresli(); });
+    /* POSLUCHAČ SEDÍ NA OBALU, NE NA TLAČÍTKU — a stálo to hodinu.
+       Tlačítko žije uvnitř #rz-vysledek, který se celý přepisuje; kliknutí
+       na ně nejdřív odešle zaostření z pole s rozpočtem, to vyvolá
+       'change', ten překreslí výsledek — a tlačítko, na kterém začal
+       stisk, už v dokumentu není, takže se klik nikam nedonese.
+       (Naměřeno: `element.click()` z konzole fungoval, prst ani myš ne.)
+       Posluchač na obalu přežije každé překreslení. */
+    if (!cil.dataset.vicZapojeno) {
+      cil.dataset.vicZapojeno = '1';
+      cil.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('#rz-vse, #rz-min') : null;
+        if (!t) return;
+        vseOkresy = t.id === 'rz-vse';
+        vykresli();
+      });
+    }
   }
 
   function nacti() {
@@ -232,7 +246,23 @@
          prvních dvanáct — jinak by rozbalení z jiného rozpočtu
          přetrvalávalo a odpověď by pokaždé začínala již šedesáti řádky. */
       if (el) {
-        var znovu = function () { vseOkresy = false; vykresli(); };
+        /* A SBALUJE SE JEN PŘI SKUTEČNÉ ZMĚNĚ. 'change' přijde i tehdy,
+           když pole jen ztratí zaostření se stejnou hodnotou — a to by
+           člověku sbalilo seznam pod rukama pokaždé, když se jinam
+           podívá. Nový rozpočet je nová otázka, totéž číslo ne. */
+        var znovu = function () {
+          /* A KDYŽ SE NIC NEZMĚNILO, NEPŘEKRESLUJE SE VŪBEC. 'change'
+             přijde i při pouhé ztrátě zaostření — například když člověk
+             klepne na tlačítko „Zobrazit všechny okresy". Překreslení
+             v tu chvíli vymění obsah #rz-vysledek mezi stiskem a puštěním,
+             takže se klik už nemá na čem dokončit a tlačítko nejde
+             stisknout (naměřeno: z konzole .click() fungoval, prst ne). */
+          var ted = JSON.stringify(zadani());
+          if (ted === posledniZadani) return;
+          posledniZadani = ted;
+          vseOkresy = false;
+          vykresli();
+        };
         el.addEventListener('input', znovu);
         el.addEventListener('change', znovu);
       }

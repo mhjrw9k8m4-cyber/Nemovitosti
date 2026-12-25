@@ -3,6 +3,7 @@
 
   var MAX_OKRESU = 12;
   var vseOkresy = false;
+  var posledniZadani = null;
   var data = null;
 
   function esc(s) {
@@ -91,6 +92,7 @@
   function vykresli() {
     var cil = document.getElementById('rz-vysledek');
     if (!cil) return;
+    posledniZadani = JSON.stringify(zadani());
     if (!data) { cil.innerHTML = '<p class="rz-pozn">Načítám nabídky…</p>'; return; }
     var z = zadani();
     if (z.rozpocet == null) {
@@ -138,10 +140,16 @@
         + 'Ukázat jen prvních ' + MAX_OKRESU + '</button></p>';
     }
     cil.innerHTML = html;
-    var vse = document.getElementById('rz-vse');
-    if (vse) vse.addEventListener('click', function () { vseOkresy = true; vykresli(); });
-    var min = document.getElementById('rz-min');
-    if (min) min.addEventListener('click', function () { vseOkresy = false; vykresli(); });
+
+    if (!cil.dataset.vicZapojeno) {
+      cil.dataset.vicZapojeno = '1';
+      cil.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('#rz-vse, #rz-min') : null;
+        if (!t) return;
+        vseOkresy = t.id === 'rz-vse';
+        vykresli();
+      });
+    }
   }
 
   function nacti() {
@@ -191,7 +199,15 @@
       var el = document.getElementById(pole[i]);
 
       if (el) {
-        var znovu = function () { vseOkresy = false; vykresli(); };
+
+        var znovu = function () {
+
+          var ted = JSON.stringify(zadani());
+          if (ted === posledniZadani) return;
+          posledniZadani = ted;
+          vseOkresy = false;
+          vykresli();
+        };
         el.addEventListener('input', znovu);
         el.addEventListener('change', znovu);
       }
