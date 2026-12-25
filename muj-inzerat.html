@@ -58,7 +58,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=1ee0e7b3">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=a69e0d9e">
   <style>
     /* Karta profilu */
     /* Kotvu ani ořez karta nepotřebuje: position:relative a
@@ -112,7 +112,15 @@
     .pf-logout svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);}
     .pf-logout:hover{color:var(--text); border-color:var(--znacka-svetla);}
     .pf-logout span{display:none;}
-    .pf-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:20px;}
+    /* 25. 12.: PĚT DLAŽDIC BYLO TŘI A DVĚ ROZTAŽENÉ — majitel poslal
+       snímek: „toto chce předělat“. Pět se do tří sloupců nerozdělí,
+       takže druhý řádek měl dvě dlaždice o polovinu širší než první
+       — ještě k tomu s týmž vzhledem, ačkoli první tři jsou ÚDAJE
+       a další dvě ODKAZY. Teď to jsou dvě různé věci i na pohled:
+       tři čísla v jednom zapuštěném pásu dělená vlasovkami, a pod nimi
+       dva řádky, které vypadají jako to, čím jsou — cesty jinam. */
+    .pf-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:20px;
+      background:var(--surface-2); border-radius:var(--r-md); padding:16px 4px;}
     /* DLAŽDICE NESE ZNAČKOVÝ ODSTÍN, NE NEUTRÁLNÍ ŠEĎ (18. 12. 2026).
        --plocha-zapustena je čistě šedá a pět šedých obdélníků uvnitř
        bílé karty vypadalo jako místo, kam teprve něco přijde.
@@ -123,15 +131,17 @@
     /* 24. 12.: bez rámu. Dlaždice má vlastní plochu a ta ji od karty
        oddělí sama; rám kolem pěti dlaždic uvnitř desky byl přesně to
        „všude extrémně moc oddělení a orámování" z majitelova snímku. */
-    .pf-stat{background:var(--surface-2); border:0; border-radius:var(--r-md); padding:12px 12px 12px; min-width:0; text-align:center; transition:background-color var(--cas-zakladni), transform var(--cas-zakladni);}
+    .pf-stat{background:none; border:0; border-radius:0; padding:0 8px; min-width:0; text-align:center; position:relative; transition:background-color var(--cas-zakladni), transform var(--cas-zakladni);}
     /* ZDVIH JEN TAM, KDE SE NĚCO STANE. Pravidlo platilo pro všechny
        tři dlaždice, ale obsluhu klepnutí měla jen „Uložené pozemky".
        Dvě dlaždice se tedy pod myší zvedly a slíbily klepnutí, které
        nic neudělá. Třídu pf-stat--jde přidává skript těm, kterým
        zároveň dává role="button" a tabindex — kdo se hýbe, musí být
        ovládání i pro klávesnici a čtečku. */
+    .pf-stat + .pf-stat::before{content:""; position:absolute; left:0; top:2px; bottom:2px;
+      width:1px; background:rgba(var(--text-rgb),0.10);}
     .pf-stat--jde{cursor:pointer;}
-    .pf-stat--jde:hover{background:rgba(var(--plocha-znacka-svetla-rgb),0.12); transform:translateY(-2px);}
+    .pf-stat--jde:hover{background:rgba(var(--plocha-znacka-svetla-rgb),0.12);}
     /* PODTRŽENÍ POPISKU JE PRYČ. Mělo říct „klepni na mě" i tam, kde
        není myš — jenže popisky jsou psané verzálkami a lámaly se na
        dva řádky, takže z nich byly dva podtržené pahýly („NEPŘEČTENÉ /
@@ -145,11 +155,14 @@
        plochu a značková barva z ní udělá znak kategorie. Je to týž
        vzor, jakým na webu vypadá ikona v prázdném stavu (.pf-empty-ico
        o kus níž) — jen menší. */
-    .pf-stat-ico{width:32px; height:32px; padding:8px; box-sizing:border-box;
-      display:block; margin:0 auto 8px; border-radius:var(--r-sm);
-      background:var(--plocha-karta); color:var(--znacka-svetla);
-      box-shadow:0 1px 2px rgba(var(--text-rgb),0.06);}
-    .pf-stat b{display:block; font-size:28px; line-height:1; color:var(--znacka-svetla); font-variant-numeric:tabular-nums;}
+    /* 25. 12.: BEZ BÍLÉ DESTIČKY. Tři plochy na sobě (karta → dlaždice
+       → destička pod ikonou) byly přesně to „přehlcení“, které jinde na
+       webu už zmizelo. Ikona teď stojí přímo v pásu a je znakem řádku,
+       ne dalším předmětem. */
+    .pf-stat-ico{width:20px; height:20px; padding:0; box-sizing:border-box;
+      display:block; margin:0 auto 8px; border-radius:0;
+      background:none; color:var(--znacka-svetla); box-shadow:none;}
+    .pf-stat b{display:block; font-size:24px; line-height:1; color:var(--znacka-svetla); font-variant-numeric:tabular-nums;}
     /* NULA SE NEKŘIČÍ ZELENĚ. Nový účet má pět dlaždic a v nich pět
        nul — a protože číslo bylo 28px značkovou zelení, bylo pět nul
        to nejvýraznější na celé stránce. Přitom neříkají nic.
@@ -174,7 +187,22 @@
        (.pf-stat), mění se jen počet sloupců. A jsou to <a>, ne <div>
        s role="button": odkaz na jinou stránku umí klávesnice i čtečka
        bez jediného řádku skriptu. */
-    .pf-stats--2{grid-template-columns:repeat(2,minmax(0,1fr));}
+    /* DRUHÝ PÁS JSOU ŘÁDKY, NE DLAŽDICE. Zprávy a Hlídání jsou místa,
+       kam se odsud jde — tak vypadají jako ovladač: plocha, obtažení,
+       terč 52 px, popisek vlevo, počet vpravo a šipka na konci. */
+    .pf-stats--2{grid-template-columns:1fr; gap:8px; margin-top:8px;
+      background:none; padding:0;}
+    .pf-stats--2 .pf-stat{display:flex; align-items:center; gap:12px;
+      min-height:52px; padding:0 16px; text-align:left;
+      background:var(--plocha-karta); border:1px solid var(--line-ui);
+      border-radius:var(--r-ovladani);}
+    .pf-stats--2 .pf-stat::before{display:none;}
+    .pf-stats--2 .pf-stat-ico{margin:0; flex:none;}
+    .pf-stats--2 .pf-stat span{order:2; margin:0; font-size:16px; color:var(--text);}
+    .pf-stats--2 .pf-stat b{order:3; margin-left:auto; font-size:18px;}
+    .pf-stats--2 .pf-stat::after{content:"→"; order:4; color:var(--muted); font-weight:700;}
+    .pf-stats--2 .pf-stat--jde:hover{border-color:var(--znacka-svetla);
+      background:var(--plocha-zapustena);}
     a.pf-stat{text-decoration:none; display:block;}
     .pf-actions{position:relative; display:flex; margin-top:16px;}
     .pf-add{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;}
@@ -383,10 +411,11 @@
   <!-- Kde jsem a kam odsud. Bez tohohle pruhu vedla cesta mezi čtyřmi
        stránkami jednoho účtu jen přes rozbalovací nabídku v hlavičce. -->
   <nav class="uc-taby" aria-label="Můj účet">
-    <div class="wrap">
+    <div class="wrap"><div class="uc-pas">
       <a href="zpravy.html">Zprávy</a>
       <a href="hlidani.html">Hlídání</a>
       <a href="muj-inzerat.html" aria-current="page">Můj profil</a>
+    </div>
     </div>
   </nav>
 

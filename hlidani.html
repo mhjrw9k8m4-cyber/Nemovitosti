@@ -17,7 +17,7 @@
        Stránky, kde klepnutí mění účet nebo uložená data, tuhle pojistku
        mají všechny; hlídá to scripts/test-ramovani.mjs. -->
   <script>try{if(window.top!==window.self){document.documentElement.style.display='none';window.top.location=window.self.location;}}catch(e){document.documentElement.style.display='none';}</script>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-6HhAYtOI8aGs9sHtqUfhph6n9H7YZx40eGBhB9u+maQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q40zyZg2tYDlKJ4cBS3ZpWQi2E2d7Sc5jhVFMTgdX7c=' 'sha256-/MWrJqkExOQdqQCRs0dXTGqjDDN7qqJS81qqZw1pKk0=' 'sha256-KQRHzlrU4J7pA2zdcbkCs5KXsZc10AVDF0qnmw0f9Nw=' 'sha256-I00c0dMXZGBXulCByYMYDSed51EcjNhomvi1uE+Qjv0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://server.arcgisonline.com https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://geoportal.gov.cz https://geoportal.uur.cz https://gis.nature.cz https://heis.vuv.cz https://mapy.spucr.cz https://services.cuzk.cz https://services.cuzk.gov.cz https://tcinuzftgmkvjjgvadky.supabase.co https://api.bezrealitky.cz https://d1ws838f4e5d65.cloudfront.net https://www.farmy.cz https://www.verejnedrazby.cz https://exdrazby.cz; font-src 'self'; connect-src 'self' https://tcinuzftgmkvjjgvadky.supabase.co https://nominatim.openstreetmap.org; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
   <script data-pk="hlasic-chyb">window.PK_CHYBY=[];(function(){var q=window.PK_CHYBY;function u(z,s,r,c){try{if(q.length<20)q.push([z,s,r,c]);}catch(e){}}window.addEventListener('error',function(e){u(e&&e.message,e&&e.filename,e&&e.lineno,e&&e.colno);});window.addEventListener('unhandledrejection',function(e){var d=e&&e.reason;u((d&&d.message)||String(d||''),(d&&d.stack)||'',0,0);});}());</script>
   <script src="js/min/neosobni.js?v=313551cc" defer></script>
   <script src="js/min/chyby.js?v=8c582bb3" defer></script>
@@ -62,7 +62,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=1ee0e7b3">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=a69e0d9e">
   <style>
     /* Kompaktní hero pro appkovou stránku — ať nepůsobí jako marketingový landing. */
     /* Vlevo, ne na střed: vystředěný sloupec 560 px začínal na 440 px,
@@ -105,10 +105,16 @@
        pilulka s obrysem, zapnutá tlumenou značkovou plochou a
        dvojitým prstencem (tvar, ne jen barva). Sytou značkovou plochu
        pořád nenesou, takže hierarchie stránky popsaná níž platí dál. */
-    .hl-prepin{display:flex; gap:4px; margin-bottom:12px;}
+    /* 25. 12.: JEDEN PŘEPÍNAČ, NE DVĚ PILULKY — a zároveň s pásem
+       účtu nad ním, který dostal tentýž tvar. Dráha je tady zapuštěná,
+       protože leží na bílé desce; u pásu účtu je bílá, protože leží na
+       krémovém pruhu stránky. Zapnutá poloha je vždy světlý jezdec se
+       zeleným prstencem. */
+    .hl-prepin{display:flex; gap:4px; margin-bottom:12px; padding:4px;
+      background:var(--plocha-zapustena); border-radius:var(--r-pill);}
     .hl-tab{flex:1; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
       font:inherit; font-size:14px; font-weight:600; cursor:pointer; padding:8px 16px;
-      background:var(--plocha-karta); border:1.5px solid var(--line-ui);
+      background:none; border:0;
       border-radius:var(--r-pill); color:var(--muted);
       transition:var(--prechod);}
     /* OKRAJ --line-ui, NE --line-strong. Záložky účtu stojí na ploše
@@ -117,7 +123,7 @@
        jenom obtažení. Slabší linka dávala 1,88 : 1 a hlídač okrajů
        (scripts/test-okraje.mjs, WCAG 1.4.11, práh 3 : 1) ji právem
        shodil — na bílém je to sotva vidět. */
-    .hl-tab:hover{color:var(--text); background:var(--surface-2); border-color:var(--znacka-svetla);}
+    .hl-tab:hover{color:var(--text); background:rgba(var(--text-rgb),0.05);}
     /* Vybraná záložka je plná značková plocha, ne jen jiný odstín textu:
        přebarvený text sám o sobě nestačí tomu, kdo barvy nerozezná. */
     /* ZAPNUTÁ ZÁLOŽKA NENESE SYTOU ZNAČKOVOU PLOCHU — tak jako o řádek výš.
@@ -131,9 +137,8 @@
        dráha (--plocha-zapustena) a na ní zvednutý světlý jezdec (--plocha-karta) se
        značkovým textem. Rozeznatelné na první pohled, a nic to
        nepřekřikuje. */
-    .hl-tab.je{color:var(--znacka); background:rgba(var(--znacka-hluboka-rgb),0.12);
-      border-color:var(--znacka-svetla); font-weight:700;
-      box-shadow:inset 0 0 0 1px rgba(var(--znacka-hluboka-rgb),0.22);}
+    .hl-tab.je{color:var(--znacka); background:var(--plocha-karta); font-weight:700;
+      box-shadow:inset 0 0 0 1.5px var(--znacka-svetla);}
     .hl-tab-n{min-width:20px; height:20px; padding:0 4px; border-radius:var(--r-pill);
       background:var(--plocha-znacka); color:#fff; font-size:12px; font-weight:700;
       display:inline-flex; align-items:center; justify-content:center;}
@@ -503,7 +508,21 @@
     .hl-nove-cap{margin:16px 0 0; font-family:var(--font-ui);
       font-size:14px; font-weight:600; color:var(--text);
       letter-spacing:0;}
-    .hl-nove-vic{margin:8px 0 0; font-size:13px; color:var(--muted);}
+    /* 25. 12.: „A 23 DALŠÍCH — ZOBRAZIT VŠECHNY“ BYLO K NEPřEHLÉDNUTÍ
+       — majitel to zakroužkoval: „nejde vidět, musí to být viditelné“.
+       Třináctka v --muted s podtrženým slovem uprostřed věty vypadala
+       jako poznámka pod čarou, přitom je to jediná cesta ke zbytku
+       nálezu. Počet zůstává větou, ale čte se (14 px, barva textu),
+       a odkaz je ovladač jako každý jiný: terč 44 px, plocha, obtažení. */
+    .hl-nove-vic{margin:12px 0 0; font-size:14px; color:var(--text);}
+    .hl-nove-akce{margin:8px 0 0;}
+    .hl-nove-vse{display:inline-flex; align-items:center; justify-content:center;
+      min-height:44px; padding:0 16px; border:1px solid var(--line-ui);
+      border-radius:var(--r-ovladani); background:var(--plocha-karta);
+      color:var(--znacka); font-size:16px; font-weight:700; text-decoration:none;
+      transition:var(--prechod);}
+    .hl-nove-vse:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
+    .hl-nove-vse:active{transform:translateY(1px);}
     .hl-kam{font-size:13px; color:var(--muted); margin:8px 0 0; line-height:1.5;}
     .hl-kam a{color:var(--znacka-svetla); text-decoration:underline; text-underline-offset:2px;}
     /* Tlačítka jsou u hlídání s novými pozemky tři („Ukázat nové",
@@ -616,10 +635,11 @@
   <!-- Kde jsem a kam odsud. Bez tohohle pruhu vedla cesta mezi čtyřmi
        stránkami jednoho účtu jen přes rozbalovací nabídku v hlavičce. -->
   <nav class="uc-taby" aria-label="Můj účet">
-    <div class="wrap">
+    <div class="wrap"><div class="uc-pas">
       <a href="zpravy.html">Zprávy</a>
       <a href="hlidani.html" aria-current="page">Hlídání</a>
       <a href="muj-inzerat.html">Můj profil</a>
+    </div>
     </div>
   </nav>
 
@@ -1704,7 +1724,8 @@
             ? '<p class="hl-nove-vic">a ' + zbyva + ' '
               + ((window.PKFeed && window.PKFeed.mnozne)
                   ? window.PKFeed.mnozne(zbyva, ['další', 'další', 'dalších']) : 'dalších')
-              + ' — <a href="' + odkazNaVypis(s) + '">zobrazit všechny</a></p>'
+              + '</p><p class="hl-nove-akce"><a class="hl-nove-vse" href="'
+              + odkazNaVypis(s) + '">Zobrazit všechny</a></p>'
             : '');
       }
 

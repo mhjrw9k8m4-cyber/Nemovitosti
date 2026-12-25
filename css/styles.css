@@ -1865,7 +1865,18 @@ header.shrink{padding:12px 0;}
    89 px a jeden řádek. Číslo je pevné schválně: odsazení musí platit
    ještě než se stránka vykreslí, takže se nedá spočítat z obsahu —
    a proto je na ně zkouška (scripts/test-hlavicka.mjs, oddíl 3b). */
-@media (min-width:1041px){ :root{ --vyska-hlavicky:89px; } }
+/* 25. 12.: 88 px — lišta je teď deska v krémovém pruhu (8 + 72 + 8). */
+@media (min-width:1041px){ :root{ --vyska-hlavicky:88px; } }
+/* LIŠTA JE PŘEDMĚT, NE PRUŽEK (25. 12.). Majitel: „chce to něco víc
+   tvarovaného, pevnějšího“. Bílý pás přes celou šířku s vlasovkou dole
+   žádný tvar neměl — končil čarou. Teď je to bílá deska se zaoblením,
+   ležící v krémovém pruhu stránky: týž jazyk, jakým na webu mluví
+   karta nabídky. Vlasovka pod lištou tím odpadá, hranici dělá tvar. */
+@media (min-width:1041px){
+  header, header.shrink{background:var(--bg); border-bottom:0; padding:8px 0;}
+  header > .wrap{min-height:72px; padding-left:16px; padding-right:16px;
+    background:var(--plocha-karta); border-radius:var(--r-plocha);}
+}
 /* ŽÁDNÉ ROZMAZÁNÍ POZADÍ — NIKDE NA WEBU.
    Lepivá hlavička ho mívala na monitoru a na dotykových zařízeních
    byla vypnutá, protože na iPhonu byla hlavní příčinou toho, že
@@ -1942,7 +1953,16 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
    Odchází SLOVO, ne značka: kreslený mark je 56×56 px, pořád vede
    domů a je to on, co si člověk pamatuje. Na 481 px a výš je slovo
    zpátky. */
-@media (max-width:480px){
+/* 25. 12.: JMÉNO JE ZPĚT UŽ OD 430 px. Měření výš je z doby,
+   kdy v liště na telefonu stálo ještě tlačítko hledání; to už tam
+   není. Na 390 px teď řádek měří 350 px a ovladače s terčem zaberou
+   183 — bez jména zůstalo uprostřed lišty prázdno a lišta se rozpadla
+   na tři kusy. Mez je 430 px a je dopočítaná, ne od oka: ve výpisu
+   přibude po odrolování ještě tlačítko hledání a všechno dohromady
+   měří 418 px (20 + 44 + 4 + 56 + 8 + jméno 109 + 8 + profil 97 + 8
+   + hledání 44 + 20). Na 390 px by tedy jméno vytlačilo hledání ze
+   stránky — naměřeno 410 v okně 390 a shodil to test-hlavicka. */
+@media (max-width:429px){
   .logo-jm{display:none;}
 }
 
@@ -2079,7 +2099,9 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
 .hdr-hledat{flex:none; margin-left:auto; display:inline-flex; align-items:center;
   justify-content:center; gap:8px; min-height:44px; padding:0 12px;
   border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
-  background:var(--plocha-karta); color:var(--text); font-family:inherit;
+  /* 25. 12.: zapuštěná plocha jako hamburger a profil — tři ovladače
+     na jedné desce lišty mluví jedním jazykem. */
+  background:var(--plocha-zapustena); color:var(--text); font-family:inherit;
   font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer;
   transition:var(--prechod);}
 .hdr-hledat .ik{flex:none; width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
@@ -2118,7 +2140,7 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
   .hdr-ucet{flex:none; margin-left:auto; display:inline-flex; align-items:center;
     justify-content:center; gap:8px; min-height:44px; padding:0 8px;
     border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
-    background:var(--plocha-karta); color:var(--text); text-decoration:none;
+    background:var(--plocha-zapustena); color:var(--text); text-decoration:none;
     font-family:inherit; font-size:13px; font-weight:600; white-space:nowrap;
     transition:var(--prechod);}
   /* 18 px a k tomu dopočítaná tloušťka (36/18 = 2), ať stopa vyjde na
@@ -5270,7 +5292,10 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    takže stojí na vlastním konci a nezalomí se uprostřed. */
 .odesly-d{flex:none; font-family:var(--font-popisek); font-size:12px; font-weight:600;
   color:var(--muted); white-space:nowrap;}
-.odesly-vic{margin:8px 0 0; font-size:13px; color:var(--muted);}
+/* „A N DALŠÍCH“ SE MUSÍ DÁT PŘEČÍST (25. 12.). Třináctka v --muted
+   pod výpisem byla šedivá čárka; je to údaj o tom, kolik toho člověk
+   nevidí, takže patří do barvy textu. */
+.odesly-vic{margin:12px 0 0; font-size:14px; color:var(--text);}
 .odesly-pozn{margin:12px 0 0; font-size:13px; line-height:1.5; color:var(--muted);
   max-width:var(--m-text);}
 /* Vnitřek si nese vlastní mřížky (.status-grid, .steps, .glossary, .faq);
@@ -5401,7 +5426,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
 .info-body a{color:var(--znacka-svetla);}
 
 /* Back to top */
-.to-top{position:fixed; bottom:24px; right:24px; display:inline-flex; align-items:center; gap:4px; height:46px; padding:0 16px 0 12px; border-radius:var(--r-pill); background:#fff; color:var(--znacka-svetla); border:1.5px solid var(--obrys-tlacitka); font-size:16px; font-weight:700; letter-spacing:0.01em; cursor:pointer; box-shadow:var(--e2); opacity:0; pointer-events:none; transform:translateY(12px) scale(.96); transition:var(--prechod); z-index:900;}
+/* KNOFLÍK NAHORU JE PLNÝ, NE PRÁZDNÝ (25. 12.). Bílý kolečko
+   s tenkým obtažením leželo na bílé kartě i na bílé stránce jako
+   díra — majitel ho zakroužkoval: „přidej mu živost a plnost“.
+   Má teď mentolovou plochu značky a tmavě zelenou šipku i obtažení.
+   Sytou zelenou (--plocha-znacka) mít NESMÍ: odrolování nahoru není
+   hlavní akce stránky a hlídá to scripts/test-hierarchie.mjs. */
+.to-top{position:fixed; bottom:24px; right:24px; display:inline-flex; align-items:center; gap:4px; height:44px; padding:0 16px 0 12px; border-radius:var(--r-pill); background:var(--plocha-znacka-svetla); color:var(--znacka); border:1.5px solid var(--znacka); font-size:16px; font-weight:700; letter-spacing:0.01em; cursor:pointer; box-shadow:var(--e2); opacity:0; pointer-events:none; transform:translateY(12px) scale(.96); transition:var(--prechod); z-index:900;}
 .to-top svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah); fill:none; stroke:currentColor;  stroke-linecap:round; stroke-linejoin:round;}
 .to-top span{line-height:1;}
 .to-top.show{opacity:1; pointer-events:auto; transform:none;}
@@ -5446,7 +5477,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
        + 4 px rezervy = `50% − 618px`; mezi 1236 a 1276 px tím
        kolečko sedávalo na kartě. Nejvýš 24 px, nejmíň 4. */
 @media (max-width:1439px){
-  .to-top{right:clamp(4px, calc(50% - 618px), 24px); height:46px; width:46px; padding:0;
+  .to-top{right:clamp(4px, calc(50% - 616px), 24px); height:44px; width:44px; padding:0;
     justify-content:center; gap:0; border-radius:50%;}
   .to-top span{position:absolute; width:1px; height:1px; overflow:hidden;
     clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;}
@@ -5549,7 +5580,9 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      odsazeními tedy nerozlišuje a vybrat podle něj nejde; že knoflík
      nekrade dotek ovladačům karty, hlídá test-nahoru.mjs po celém
      sloupci poloh. */
-  .to-top{bottom:12px; right:112px; left:auto; width:48px; height:48px; margin-left:0;}
+  /* 44, ne 48: majitel chtěl, ať zabírá míně místa. Níž už ne —
+     44 px je nejmenší terč pro prst a hlídá ho scripts/test-nahoru.mjs. */
+  .to-top{bottom:12px; right:112px; left:auto; width:44px; height:44px; margin-left:0;}
 }
 
 /* Obrazovka „Zapněte polohu" (modal při selhání geolokace) */
@@ -6463,17 +6496,19 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      drží sama přes min-height, takže nevisí na aritmetice odsazení.
      Proměnná a skutečná výška se musí shodovat — hlídá to
      test-hlavicka. */
-  :root{ --vyska-hlavicky:73px; }
-  /* Pod 360 px je značka o stupeň menší (terč 44), takže je nižší
-     i hlavička — a číslo pod ní se musí srovnat s ní. */
-  @media (max-width:359px){ :root{ --vyska-hlavicky:64px; } }
+  :root{ --vyska-hlavicky:80px; }
+  /* Pod 360 px je značka o stupeň menší (terč 44), ale lišta
+     zůstává stejně vysoká: výšku dává deska, ne obsah v ní. */
   /* A `header.shrink` TADY NESMÍ ZVĚTŠOVAT. Je to pravidlo pro
      zmenšení při rolování (20 → 12 px) a na počítači dává smysl.
      Na telefonu je ale základ 10 px, takže hlavičku o 4 px naopak
      nafouklo: naměřeno 119 px nahoře a 123 px po odrolování, a těmi
      čtyřmi pixely se obsah schoval pod ni. Na úzkém displeji se tedy
      nezmenšuje — hlavička je tu nízká od začátku. */
-  header, header.shrink{padding:8px 0; min-height:var(--vyska-hlavicky); box-sizing:border-box;}
+  header, header.shrink{padding:8px 12px; min-height:var(--vyska-hlavicky); box-sizing:border-box;
+    background:var(--bg); border-bottom:0;}
+  header .wrap{padding:4px 8px; min-height:64px; gap:8px;
+    background:var(--plocha-karta); border-radius:var(--r-plocha);}
   /* NABÍDKA JE VYSOUVACÍ PANEL, NE PÁS NAHOŘE.
      ------------------------------------------------------------------
      Předchozí podoba byl vodorovný pás pilulek v hlavičce, který se
@@ -6495,10 +6530,15 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      souměrná — vlevo ovladač, uprostřed značka, vpravo ovladač.
      (Stálo tu, že „hamburger nemá vlastní plochu" a proto pilulka.
      To pravidlo padlo s tím, že plochu dostal.) */
+  /* 25. 12.: PLOCHA K TOMU RÁMU. Na bílé desce lišty byl bílý
+     ovladač s vlasovkou díra, ne předmět — majitel chtěl lištu
+     „pevnější“. Zapuštěná plocha ho z desky vykrojí; rám zůstává,
+     protože odlišení ovladače od pozadí stojí na něm (WCAG 1.4.11,
+     hlídá scripts/test-okraje.mjs — sama plocha má proti bílé 1,08). */
   .nav-burger{order:0; flex:none; display:inline-flex; align-items:center; justify-content:center;
     width:44px; height:44px; margin-right:4px; padding:0;
     border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
-    background:var(--plocha-karta); color:var(--text); cursor:pointer;
+    background:var(--plocha-zapustena); color:var(--text); cursor:pointer;
     transition:var(--prechod);}
   .nav-burger svg{width:var(--ik-m); height:var(--ik-m); stroke-width:var(--ik-m-tah);}
   .nav-burger:hover{border-color:var(--znacka-svetla); color:var(--znacka);}
@@ -7131,7 +7171,12 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    `justify-content` se nasazuje jen tam, kde se pás vejde: při
    přetečení (`overflow-x:auto`) by vystředěný obsah ukrojil začátek
    seznamu a první záložka by byla mimo dosah posuvníku. */
-.uc-taby .wrap{justify-content:safe center;}
+/* 25. 12.: PÁS ZAČÍNÁ TAM, KDE NADPIS. Středění je z doby, kdy byly
+   záložky tři volné pilulky; teď je to jeden předmět a na 430 px
+   začínal na 180 px, kdežto nadpis nad ním na 40 — dva začátky
+   v jednom bloku. Svislice je jedna: levý okraj sloupce účtu. */
+.uc-taby .wrap{justify-content:flex-start;
+  max-width:calc(var(--m-ucet) + 2 * var(--okraj-stranky));}
 /* Nadpis, úvod i pás záložek se středí SPOLU s kartou, ne každý jinak.
    Zkoušel jsem napřed vystředit jen kartu v `.app-section` a vypadalo
    to hůř než původní stav: nadpis „Můj profil", úvodní věta a záložky
@@ -7232,8 +7277,22 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    ne jiné rozvržení. */
 .uc-taby{padding:0 0 16px; background:var(--bg);
   border-bottom:1px solid var(--line); margin-bottom:24px;}
-.uc-taby .wrap{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none;}
-.uc-taby .wrap::-webkit-scrollbar{display:none;}
+/* 25. 12.: TŘI PŘEPÍNAČE, NE TŘI PLOVOUCÍ PILULKY.
+   Majitel poslal snímek pruhu účtu: „to chce předělat“. Tři samostatné
+   obtažené oválky vedle sebe vypadaly jako tři nesouvisející tlačítka,
+   přitom je to JEDEN přepínač se třemi polohami. Teď mají společnou
+   dráhu — bílý pás s jedním obtažením — a uvnitř ní se zvýrazní ta
+   zapnutá. Je to týž tvar jako přepínač Seznam/Mapa na úvodu, jen
+   menší: web už ten předmět má, není proč vymýšlet další.
+   VYPNUTÁ ZÁLOŽKA NEMÁ ANI PLOCHU ANI RÁM a je to v pořádku:
+   tvar jí dělá dráha kolem a zapnutá poloha vedle, přesně jako
+   u vypnuté poloviny přepínače (viz poznámka v scripts/test-okraje.mjs). */
+.uc-taby .wrap{display:flex;}
+.uc-pas{display:inline-flex; gap:4px; padding:4px; max-width:100%;
+  overflow-x:auto; scrollbar-width:none;
+  background:var(--plocha-karta); border:1px solid var(--line);
+  border-radius:var(--r-pill);}
+.uc-pas::-webkit-scrollbar{display:none;}
 /* ZÁLOŽKY ÚČTU MUSÍ VYPADAT JAKO OVLÁDÁNÍ, NE JAKO NADPIS.
  *
  * Byl to holý text: pozadí rgba(0,0,0,0), žádný okraj, jen šedá barva —
@@ -7260,12 +7319,13 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    předmět, dá se na mě klepnout". Okraj zůstává, protože bílá sama
    proti pásu #EDF3EF nese kontrast 1,2 : 1 (změřeno u původního
    zdůvodnění níž) a nést afordanci by sama neuměla. */
-.uc-taby a{flex:none; padding:8px 16px; font-size:14px; font-weight:600;
+.uc-taby a{flex:none; justify-content:center;
+  padding:0 16px; font-size:14px; font-weight:600;
   color:var(--muted); text-decoration:none; white-space:nowrap;
-  background:var(--plocha-karta); border:1.5px solid var(--line-strong);
+  background:none; border:0;
   border-radius:var(--r-pill); min-height:44px;
   transition:var(--prechod);}
-.uc-taby a:hover{color:var(--text); background:var(--surface-2); border-color:var(--znacka-svetla);}
+.uc-taby a:hover{color:var(--text); background:var(--plocha-zapustena);}
 /* ZAPNUTÁ ZÁLOŽKA NESMÍ NÉST SYTOU ZNAČKOVOU PLOCHU.
    Napoprvé jsem jí dal plnou zelenou — a shodilo to hlídač hierarchie
    (scripts/test-hierarchie.mjs): na hlidani.html smí sytou značkovou
@@ -7277,14 +7337,14 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    (.hl-chip.on): tlumená plocha, značkový okraj a text. Rozeznatelné
    na první pohled, ale hlavní akci nepřebíjí. */
 .uc-taby a[aria-current="page"]{color:var(--znacka); background:rgba(var(--znacka-hluboka-rgb),0.12);
-  border-color:var(--znacka-svetla); font-weight:700;
+  font-weight:700;
   /* Druhá linka uvnitř okraje. Tlumená plocha se od bílé liší málo
      (dvanáct procent zelené), takže zapnutý stav nesl skoro jen jiná
      barva písma — a to je přesně to, co nepozná, kdo barvy nerozezná.
      Dvojitý prstenec je tvar, ne barva: pozná se i na černobílém
      snímku. Sytou značkovou plochu to pořád nenese, takže hierarchie
      stránky zůstává, jak je popsaná výš. */
-  box-shadow:inset 0 0 0 1px rgba(var(--znacka-hluboka-rgb),0.22);}
+  box-shadow:inset 0 0 0 1.5px var(--znacka-svetla);}
 .uc-taby a:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:-2px; border-radius:var(--r-xs);}
 @media (max-width:600px){ .uc-taby a{padding:8px 12px; font-size:14px;} }
 /* POČET NEPŘEČTENÝCH NA ZÁLOŽCE ZPRÁV (js/ucet-taby.js).
