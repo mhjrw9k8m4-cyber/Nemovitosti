@@ -1386,9 +1386,30 @@ function nahradPrvek(html, zacatek, cim) {
   return html;
 }
 
+/* OČIŠTĚNÝ STYL SE POČÍTÁ JEDNOU, NE DVA TISÍCEKRÁT (25. 12.).
+   Všech 2 100 stránek pozemků vznikne z téže předlohy, takže ten
+   vložený <style> je pořád tentýž řetězec — a minifikátor ho čistil
+   znovu pro každou z nich. V profilu kroku to byla nejdražší položka
+   vůbec: 6,3 s z 37. Paměť síť nic nestojí (jeden klíč na předlohu)
+   a výsledek je totožný — ocisti() je čistá funkce řetězce. */
+const cacheStylu = new Map();
 function bezKomentaruVeStylu(html) {
   return html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g,
-    (cele, zacatek, telo, konec) => zacatek + ocistiCss(telo) + konec);
+    (cele, zacatek, telo, konec) => {
+      let c = cacheStylu.get(telo);
+      if (c === undefined) { c = ocistiCss(telo); cacheStylu.set(telo, c); }
+      return zacatek + c + konec;
+    });
+}
+
+/* NEPSAT, CO SE NEZMĚNILO. Data se obnovují čtyřikrát denně a většina
+   stránek vyjde bajt na bajt stejně jako minule; přesto se všechny
+   přepisovaly (5,6 s z 37 v profilu). Čtení je levnější než zápis,
+   a navíc se tím nemění čas souboru u stránek, které zůstaly stejné. */
+function zapisPokudJine(cesta, obsah) {
+  try { if (fs.readFileSync(cesta, 'utf8') === obsah) return false; } catch (e) { /* není — napíše se */ }
+  fs.writeFileSync(cesta, obsah);
+  return true;
 }
 
 
@@ -2151,7 +2172,7 @@ export function generuj() {
      schválně — jména souborů se tím nesmějí po dražbě měnit. */
   for (const { d, soubor } of mapa.values()) {
     if (poTerminu(d)) continue;
-    fs.writeFileSync(path.join(ROOT, soubor), stranka(sablona, d, soubor));
+    zapisPokudJine(path.join(ROOT, soubor), stranka(sablona, d, soubor));
     hotove.push(soubor);
     datumy.set(soubor, naposledZmeneno(d));
   }

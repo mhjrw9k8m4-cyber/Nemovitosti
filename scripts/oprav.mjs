@@ -16,6 +16,8 @@
 // Nic tu nerozhoduje podle odhadu — každý krok je přepočet ze zdroje.
 // Co přepočítat nejde (text, který napsal člověk), se tu neřeší.
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -87,9 +89,24 @@ const KROKY = [
   ['generate-roadmap-cisla.mjs', 'přepočítaná tabulka stavu v docs/roadmap.md'],
 ];
 
+/* SESTAVENÍ ŘÍKÁ, CO HO STÁLO ČAS A PAMĚŤ (25. 12.).
+   Do dneška vypisovalo jen jména kroků, takže „trvá to dlouho“ byla
+   věta bez čísla a o paměti se vědělo jen to, že jednou došla.
+   Teď má každý krok u sebe svůj čas a špičku paměti a na konci se
+   seřadí podle času — v logu robota update-data to stojí u každého
+   běhu, takže se zhoršení poznají dřív, než něco spadne.
+   Měří to předsazený scripts/_merak.cjs (VmHWM z /proc), ne odhad. */
+const MERENI = path.join(os.tmpdir(), `oprav-mereni-${process.pid}.tsv`);
+/* STROP, NA KTERÝ SE KOUKÁ. Runner GitHubu dává Nodu kolem 4 GB
+   a přesně na něj 29. 11. najel rozdel-styly.mjs. Tři gigabajty jsou
+   varování s rezervou: ještě to běží, ale už je na čase to řešit. */
+const MEZ_MB = 3000;
+const casy = [];
+
 let selhalo = 0;
 for (const [skript, co] of KROKY) {
   process.stdout.write(`• ${co}\n`);
+  const zacatek = Date.now();
   try {
     /* STROP HALDY, PROTOŽE JEDEN KROK SE DO VÝCHOZÍHO NEVEJDE (17. 12.).
        Naměřeno: `rozdel-styly.mjs` má na dnešním webu (15 226 stránek)
@@ -97,13 +114,20 @@ for (const [skript, co] of KROKY) {
        4 GB, takže tam V8 umřel na haldě — v logu po něm zbylo jen
        „<--- Last few GCs --->". Od 29. 11. 2026 tím padal každý běh
        robota update-data a web osmnáct dní nedostal nová data.
-       Šest gigabajtů je strop, ne spotřeba: runner má 7 GB a skript
-       si vezme svoje čtyři. Je to podpěra, ne oprava — skript drží
-       celý web v paměti naráz a patří přepsat na proud; dokud se to
-       nestane, ať aspoň nebere data jako rukojmí. */
-    const vystup = execFileSync('node', ['--max-old-space-size=6144', path.join(KOREN, 'scripts', skript)], {
-      cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
-    });
+       Šest gigabajtů je strop, ne spotřeba: runner má 7 GB.
+       A UKAZUJE SE, ŽE SPOTŘEBA UŽ DÁVNO TAKOVÁ NENÍ. Od 25. 12. si
+       sestavení měří špičku paměti každého kroku (scripts/_merak.cjs)
+       a rozdel-styly.mjs má při 16 982 stránkách 258 MB — šestnáctinu
+       toho, co tu stálo. Spravilo to 22. 12. průběžné slévání sítek
+       (dřív se držela čtyři za každou stránku zvlášť), jen to tady
+       nikdo nepřepsal. Strop zůstává jako levelná pojistka: nic nestojí
+       a příští takový skluz zachytí varování o špičce o kus níž. */
+    const vystup = execFileSync('node',
+      ['--max-old-space-size=6144', '-r', path.join(KOREN, 'scripts', '_merak.cjs'),
+        path.join(KOREN, 'scripts', skript)], {
+        cwd: KOREN, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, OPRAV_MERENI: MERENI },
+      });
     for (const r of vystup.split('\n')) if (r.trim()) console.log('    ' + r.trim());
   } catch (e) {
     selhalo++;
@@ -127,6 +151,35 @@ for (const [skript, co] of KROKY) {
     for (const r of radky.slice(0, 40)) console.log('      ' + r.trim());
     if (radky.length > 40) console.log(`      … a dalších ${radky.length - 40} řádků`);
   }
+  casy.push({ skript, co, s: (Date.now() - zacatek) / 1000 });
+}
+
+/* Špičky si kroky zapsaly samy; přiřadí se ke svým řádkům podle jména.
+   Když soubor není (není /proc, nebo měřič mlčí), vypíšou se samy časy. */
+const spicky = new Map();
+try {
+  for (const r of fs.readFileSync(MERENI, 'utf8').split('\n')) {
+    const [jm, kb] = r.split('\t');
+    if (!jm || !kb) continue;
+    const mb = Math.round(Number(kb) / 1024);
+    if (!(spicky.get(jm) >= mb)) spicky.set(jm, mb);
+  }
+  fs.unlinkSync(MERENI);
+} catch (e) { /* bez měření se jen nevypíše špička */ }
+
+const celkem = casy.reduce((a, b) => a + b.s, 0);
+const nejdel = [...casy].sort((a, b) => b.s - a.s).slice(0, 5);
+console.log(`\nTrvalo ${celkem.toFixed(0)} s. Nejdél z ${casy.length} kroků:`);
+for (const k of nejdel) {
+  const mb = spicky.get(k.skript);
+  console.log(`    ${k.s.toFixed(1).padStart(6)} s  ${mb ? String(mb).padStart(5) + ' MB  ' : ''}${k.skript}`);
+}
+const hladovi = [...spicky.entries()].filter(([, mb]) => mb >= MEZ_MB)
+  .sort((a, b) => b[1] - a[1]);
+if (hladovi.length) {
+  console.log(`\n⚠ Paměť u stropu runneru (4 GB) — ${hladovi.length} kroků přes ${MEZ_MB} MB:`);
+  for (const [jm, mb] of hladovi) console.log(`    ${String(mb).padStart(5)} MB  ${jm}`);
+  console.log('    Tohle padalo 29. 11. a web osmnáct dní nedostal data. Patří přepsat na proud.');
 }
 
 if (selhalo) {

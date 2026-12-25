@@ -54,6 +54,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import { Worker, isMainThread, workerData, receiveMessageOnPort, MessageChannel } from 'node:worker_threads';
 import { ocisti } from './minifikace.mjs';
 import { bezKomentaru } from './bez-komentaru.mjs';
 
@@ -284,6 +286,131 @@ function nactiStranky() {
   return fs.readdirSync(KOREN).filter((f) => f.endsWith('.html'));
 }
 
+/* ČTENÍ STRÁNEK BĚŽÍ NA VŠECH JÁDRECH (25. 12.).
+   Naměřeno měřičem v oprav.mjs: z celkových 116 s sestavení si tenhle
+   krok bral 42,8 s, a skoro celé to bylo čtení a tokenizace 16 982
+   stránek — jedna za druhou, na jednom jádře, zaťímco ostatní tři
+   stály. Práce je přitom dělitelná beze zbytku: každá stránka se čte
+   sama pro sebe a výsledky se jen slévají do čtyř sítek na balík.
+   Slévání je asociativní, takže na pořadí nezáleží a výsledek je bajt
+   na bajt týž jako při čtení v řadě — hlídá to scripts/test-rozdel-styly.mjs.
+
+   POSTARÁ SE O SEBE, KDYŽ VLÁKNA NEJSOU. Při jednom jádře, při málo
+   stránkách (režie vlákna by se nevrátila) a když vlákno spadne, čte se
+   v řadě jako dřív. Je to zrychlení, ne nová závislost. */
+const JADER = Math.max(1, Math.min(8, (os.availableParallelism ? os.availableParallelism() : os.cpus().length) || 1));
+const MEZ_VLAKEN = 500;
+
+export function tokenyVRade(seznam) {
+  const out = new Map();
+  for (const f of seznam) {
+    const kam = balikPro(f).soubor;
+    if (!out.has(kam)) out.set(kam, sloucTokeny([]));
+    const cil = out.get(kam);
+    const t = tokenyStranky(fs.readFileSync(path.join(KOREN, f), 'utf8'));
+    for (const k of Object.keys(cil)) for (const x of t[k]) cil[k].add(x);
+  }
+  return out;
+}
+
+/* Sítka přes hranici vlákna neprojdou, pole ano. */
+function naPole(m) {
+  const out = {};
+  for (const [kam, t] of m) {
+    out[kam] = {};
+    for (const k of Object.keys(t)) out[kam][k] = [...t[k]];
+  }
+  return out;
+}
+
+export function hotoveTokeny(stranky) {
+  /* ROZDEL_BEZ_VLAKEN=1 vypne vlákna — tak zkouška dokáže, že obě cesty
+     dají bajt na bajt týž výsledek (scripts/test-rozdel-styly.mjs). */
+  if (!isMainThread || JADER < 2 || stranky.length < MEZ_VLAKEN
+    || process.env.ROZDEL_BEZ_VLAKEN === '1') return tokenyVRade(stranky);
+  const dil = Math.ceil(stranky.length / JADER);
+  const kusy = [];
+  for (let i = 0; i < stranky.length; i += dil) kusy.push(stranky.slice(i, i + dil));
+  let vysledky;
+  try {
+    vysledky = cekejNaVlakna(kusy);
+  } catch (e) {
+    /* Vlákna jsou zrychlení, ne podmínka: když selhou, dopočítá se to v řadě. */
+    console.log(`    (vlákna selhala, čtu v řadě: ${String(e && e.message || e).split('\n')[0]})`);
+    return tokenyVRade(stranky);
+  }
+  const out = new Map();
+  for (const v of vysledky) {
+    for (const kam of Object.keys(v)) {
+      if (!out.has(kam)) out.set(kam, sloucTokeny([]));
+      const cil = out.get(kam);
+      for (const k of Object.keys(cil)) for (const x of v[kam][k]) cil[k].add(x);
+    }
+  }
+  return out;
+}
+
+/* ČEKÁ SE NA MÍSTĚ, A PROTO TO JDE PŘES MessageChannel.
+   Zbytek skriptu je synchronní a `postav()` si volají i zkoušky,
+   takže se nesmí stát async. Hlídat dělníky obvyklými událostmi
+   ('message', 'exit') tu nejde: Atomics.wait uspí HLAVNÍ vlákno i s jeho
+   smyčkou událostí, takže by zprávy nikdo nevyzvedl a sestavení by
+   stálo navždy (vyzkoušeno — krok neskončil ani za deset minut).
+   Používá se proto dvojice, která smyčku událostí nepotřebuje:
+   dělník pošle výsledek do portů MessageChannelu a přičte si
+   do sdíleného čítadla, hlavní vlákno čeká na čítadle a zprávy
+   vyzvedne receiveMessageOnPort, který čte rovnou z fronty portu. */
+function cekejNaVlakna(kusy) {
+  const stav = new Int32Array(new SharedArrayBuffer(8));   // [0] hotovo, [1] spadlo
+  const porty = [];
+  const delnici = [];
+  const zde = fileURLToPath(import.meta.url);
+  for (let i = 0; i < kusy.length; i++) {
+    const kanal = new MessageChannel();
+    porty.push(kanal.port1);
+    const w = new Worker(zde, {
+      workerData: { soubory: kusy[i], poradi: i, port: kanal.port2, stav },
+      transferList: [kanal.port2],
+    });
+    w.unref();
+    delnici.push(w);
+  }
+  const cekamDo = Date.now() + 10 * 60 * 1000;
+  for (;;) {
+    const hotovo = Atomics.load(stav, 0), spadlo = Atomics.load(stav, 1);
+    if (hotovo + spadlo >= kusy.length) break;
+    if (Date.now() > cekamDo) throw new Error('vlákna nedočtená do deseti minut');
+    Atomics.wait(stav, 0, hotovo, 100);
+  }
+  const vysledky = new Array(kusy.length);
+  for (const port of porty) {
+    for (;;) {
+      const z = receiveMessageOnPort(port);
+      if (!z) break;
+      vysledky[z.message.poradi] = z.message.tokeny;
+    }
+    port.close();
+  }
+  for (const w of delnici) w.terminate();
+  for (let i = 0; i < kusy.length; i++) if (!vysledky[i]) throw new Error('výsledek vlákna ' + i + ' chybí');
+  return vysledky;
+}
+
+/* Běh uvnitř vlákna: přečti svůj díl, pošli tokeny a přičti se.
+   Přičtení je POSLEDNÍ krok — hlavní vlákno se jím budí, takže zpráva
+   už musí být ve frontě portu. Když díl spadne, přičte se do druhého
+   čítadla, aby hlavní vlákno nečekalo na něco, co nepřijde. */
+if (!isMainThread && workerData && workerData.soubory) {
+  try {
+    workerData.port.postMessage({ poradi: workerData.poradi, tokeny: naPole(tokenyVRade(workerData.soubory)) });
+    Atomics.add(workerData.stav, 0, 1);
+  } catch (e) {
+    Atomics.add(workerData.stav, 1, 1);
+    console.error(e && e.stack || String(e));
+  }
+  Atomics.notify(workerData.stav, 0);
+}
+
 export function postav() {
   const zdroj = fs.readFileSync(ZDROJ, 'utf8');
   const stranky = nactiStranky();
@@ -305,12 +432,8 @@ export function postav() {
   const pridej = (cil, t) => {
     for (const k of Object.keys(cil)) for (const x of t[k]) cil[k].add(x);
   };
-  for (const f of stranky) {
-    const t = tokenyStranky(fs.readFileSync(path.join(KOREN, f), 'utf8'));
-    const kam = balikPro(f).soubor;
-    dleBaliku.get(kam).push(f);
-    pridej(tokenyBaliku.get(kam), t);
-  }
+  for (const f of stranky) dleBaliku.get(balikPro(f).soubor).push(f);
+  for (const [kam, t] of hotoveTokeny(stranky)) pridej(tokenyBaliku.get(kam), t);
   if (!dleBaliku.get('css/uvod.min.css').length) throw new Error('rozdel-styly: index.html nenalezen');
   const baliky = [];
   for (const b of BALIKY) {

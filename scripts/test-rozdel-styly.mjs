@@ -31,7 +31,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { castiSelektoru, muzeZabrat, tokenyStranky, sloucTokeny, rozparsuj, rozdel, PLNY_STYLOPIS, BALIKY, balikPro } from './rozdel-styly.mjs';
+import { castiSelektoru, muzeZabrat, tokenyStranky, sloucTokeny, rozparsuj, rozdel, PLNY_STYLOPIS, BALIKY, balikPro, hotoveTokeny, tokenyVRade } from './rozdel-styly.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import { bezKomentaru } from './bez-komentaru.mjs';
 
@@ -199,6 +199,36 @@ for (const [soubor, kolik] of pocty) {
 pravda(`bez stylopisu jsou jen soběstačné stránky (${zadny.length})`,
   zadny.every((f) => /<style/.test(fs.readFileSync(path.join(KOREN, f), 'utf8'))),
   'stránka bez stylopisu a bez vlastního <style>: ' + zadny.slice(0, 5).join(', '));
+
+/* ---- ČTENÍ NA VÍC JÁDRECH DÁVÁ TÓTEŽ CO ČTENÍ V ŘADĚ -------
+   Od 25. 12. čte krok stránky na všech jádrech (42,8 s → 13,2 s).
+   Slévání sítek je asociativní, takže na pořadí nezáleží — ale
+   „mělo by“ není důkaz. Tohle vezme řez skutečných stránek, spočte
+   ho oběma cestami a porovná KAŽDÉ sítko každého balíku. */
+{
+  const vsechny = fs.readdirSync(KOREN).filter((f) => f.endsWith('.html'));
+  /* Řez, ne všech 17 000: musí v něm být od každého balíku něco
+     (index, stránka pozemku, krajská, obyčejná), proto se bere každá
+     dvacátá plus index.html napevno. */
+  const rez = [...new Set(['index.html'].concat(vsechny.filter((_, i) => i % 20 === 0)))].slice(0, 900);
+  const vlakna = hotoveTokeny(rez);
+  const rada = tokenyVRade(rez);
+  let rozdily = [];
+  const klice = new Set([...vlakna.keys(), ...rada.keys()]);
+  for (const kam of klice) {
+    const a = vlakna.get(kam), b = rada.get(kam);
+    if (!a || !b) { rozdily.push(`${kam} chybí v jedné z cest`); continue; }
+    for (const k of Object.keys(b)) {
+      if (a[k].size !== b[k].size) { rozdily.push(`${kam}/${k}: ${a[k].size} proti ${b[k].size}`); continue; }
+      for (const x of b[k]) if (!a[k].has(x)) { rozdily.push(`${kam}/${k}: chybí „${x}“`); break; }
+    }
+  }
+  // PŘEDPOKLAD: na prázdném řezu by se porovnávalo nic
+  pravda(`řez má z čeho měřit (${rez.length} stránek, ${klice.size} balíků)`,
+    rez.length >= 100 && klice.size >= 2, `stránek ${rez.length}, balíků ${klice.size}`);
+  pravda('čtení na víc jádrech dá táž sítka jako čtení v řadě',
+    rozdily.length === 0, rozdily.slice(0, 3).join(' | '));
+}
 
 console.log('\nRozdělení stylopisu');
 console.log(zpravy.join('\n'));
