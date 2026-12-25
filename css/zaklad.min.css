@@ -547,6 +547,7 @@ body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,bod
 @media (max-width:520px){.odj-radek .btn-ghost{width:100%}
 }
 .section.tesne-nahore{padding-top:20px}
+.add-hero + .section.tesne-nahore{padding-top:16px}
 .add-field>p.hint{margin:4px 0 0}
 .ul-tags + .ul-topline{margin-top:4px}
 .add-lead{font-size:16px;color:var(--muted);margin:0 0 20px;padding:12px 16px;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);line-height:1.6}
@@ -1407,5 +1408,4 @@ main>.st-hlava + *>:first-child{margin-top:0}
 .st-hlaska{font-size:14px;line-height:1.5;margin:12px 0 0;min-height:20px}
 .st-hlaska.je-ok{color:var(--c-ok)}
 .st-hlaska.je-chyba{color:var(--c-nalehave)}
-
 .btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.vyv-ok,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
