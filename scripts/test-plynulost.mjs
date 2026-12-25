@@ -142,6 +142,20 @@ try {
     await p.addInitScript(() => {
       window.__ramce = [];
       window.__umi = false;
+      /* NEJVĚTŠÍ VYKRESLENÝ PRVEK. Měří se při témž načtení, takže to
+         nestojí ani vteřinu navíc. */
+      window.__lcp = 0; window.__lcpKdo = ''; window.__fcp = 0;
+      try {
+        new PerformanceObserver((l) => {
+          const e = l.getEntries(); const x = e[e.length - 1];
+          window.__lcp = x.startTime;
+          window.__lcpKdo = x.element
+            ? (x.element.tagName + '.' + String(x.element.className || '').split(' ')[0]) : '';
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+        new PerformanceObserver((l) => {
+          for (const x of l.getEntries()) if (x.name === 'first-contentful-paint') window.__fcp = x.startTime;
+        }).observe({ type: 'paint', buffered: true });
+      } catch (e) {}
       try {
         new PerformanceObserver((l) => {
           for (const e of l.getEntries()) {
@@ -168,6 +182,8 @@ try {
       const dl = r.filter((x) => x.d >= 50).map((x) => x.d).sort((a, b) => a - b);
       const med = dl.length ? dl[Math.floor(dl.length / 2)] : 0;
       return { umi: window.__umi, ramcu: r.length, blok: Math.round(blok),
+        lcp: Math.round(window.__lcp || 0), lcpKdo: window.__lcpKdo || '',
+        fcp: Math.round(window.__fcp || 0),
         nej: Math.round(nej), nejBlok: Math.round(nejBlok), med: Math.round(med),
         dlouhych: r.filter((x) => x.d >= 50).length,
         souctD: Math.round(r.reduce((a, x) => a + x.d, 0)),
@@ -223,6 +239,31 @@ try {
   const vsechnyNasobky = mereni.map((m) => (m.med ? m.nej / m.med : 0).toFixed(1)).join(', ');
   console.log(`  (měření: nejdelší ${v.nej} ms, medián dlouhého rámce ${v.med} ms,`
     + ` násobek ${nasobek.toFixed(1)}; všech ${POKUSU}: ${vsechnyNasobky})`);
+  /* NA CO ČLOVĚK DOOPRAVDY ČEKÁ: NEŽ UVIDÍ PRVNÍ NABÍDKU.
+     --------------------------------------------------------------------
+     Poměr výš hlídá, že se start nesline do jedné úlohy. Neříká ale nic
+     o tom, za jak dlouho je na obrazovce to, kvůli čemu sem člověk
+     přišel. Tím je cena v první kartě výpisu — prohlížeč ji sám hlásí
+     jako „největší vykreslený prvek" (LCP).
+     Naměřeno 25. 12. na čtyřikrát zpomaleném procesoru: 1 420 ms, a
+     z toho skoro tisíc po prvním vykreslení (432 ms) — čekalo se na
+     výběr tipů přes všech 3 281 nabídek a na rozprostření výpisu, které
+     se počítalo kvadraticky. Po opravě obojího 830 ms.
+     MEZ JE 2 500 ms, a není moje: tak zní veřejná hranice „dobrého"
+     LCP (75. percentil terénních dat). Na sdíleném běžci se čísla
+     rozhoupou, proto se bere prostřední z pěti měření a mez je trojnásobek
+     naměřené hodnoty — spadne to, až když se start zhorší o víc než
+     dvojnásobek, ne když je běžec líný. */
+  const lcpy = mereni.map((m) => m.lcp).filter((x) => x > 0).sort((a2, b2) => a2 - b2);
+  const lcp = lcpy.length ? lcpy[Math.floor(lcpy.length / 2)] : 0;
+  pravda(`prohlížeč hlásí největší vykreslený prvek (${v.lcpKdo || '?'})`, lcp > 0,
+    'bez LCP se nedá tvrdit, za jak dlouho je vidět první nabídka');
+  if (lcp > 0) {
+    pravda(`a první nabídka je vidět do 2,5 s (${lcp} ms, první vykreslení ${v.fcp} ms;`
+      + ` všech pět: ${mereni.map((m) => m.lcp).join(', ')})`,
+      lcp <= 2500,
+      `${lcp} ms — něco se počítá dřív, než se stihne vykreslit výpis`);
+  }
   pravda('a nic se u toho nerozbilo', chybyJs.length === 0, chybyJs.slice(0, 2).join(' | '));
   await ctx.close();
 

@@ -7384,18 +7384,73 @@
   // za sebou. Zachová pořadí podle skóre, jen bere vždy nejlepší kousek, který
   // není stejného typu ani ze stejné obce jako ten předchozí. Výsledek = pestrá,
   // reprezentativní ukázka (prodej i dražba) místo jednotvárného shluku.
+  /* FRONTY PODLE TYPU, NE JEDNA HROMADA. Pořadí i výběr zůstávají do
+     písmene stejné — mění se jen to, jak se hledá další kousek.
+     Dřív se z hromádky 3 281 nabídek pokaždé hledalo odpředu a vybraná
+     se vysplicovala; čím víc jich ubylo, tím delší byly zbytečné
+     průchody přes nabídky téhož typu. V profilu startu to dělalo
+     192 ms (telefon, procesor ×4) a padalo to do rámce, v němž
+     prohlížeč teprve kreslil první kartu výpisu.
+     Typy jsou jen tři až pět (prodej, dražba, exekuce, od obce, od
+     majitele), takže stačí držet jednu frontu na typ a brát z nich
+     nejmenší vhodný index: místo průchodu celou hromadou se kouká na
+     pět začátků. Výsledek je TÝŽ — hledá se pořád nejmenší index,
+     který se liší typem i obcí, pak aspoň obcí, pak cokoli.
+     Že se obě cesty na ostrých datech shodují položku po položce,
+     přeměřuje scripts/test-poradi-pozemku.mjs. */
   function declump(arr){
-    if (arr.length < 4) return;
-    var pool = arr.slice(), out = [], lastType = null, lastPlace = null, pick;
-    while (pool.length){
-      pick = -1;
-      for (var i = 0; i < pool.length; i++){ if (pool[i].type !== lastType && pool[i].place !== lastPlace){ pick = i; break; } }
-      if (pick === -1) for (var j = 0; j < pool.length; j++){ if (pool[j].place !== lastPlace){ pick = j; break; } }
-      if (pick === -1) pick = 0;
-      var d = pool.splice(pick, 1)[0];
-      out.push(d); lastType = d.type; lastPlace = d.place;
+    var n = arr.length;
+    if (n < 4) return;
+    var typy = [], fronty = [], kam = Object.create(null), i, f;
+    for (i = 0; i < n; i++) {
+      var t = arr[i].type;
+      f = kam[t];
+      if (f === undefined) { f = kam[t] = typy.length; typy.push(t); fronty.push([]); }
+      fronty[f].push(i);
     }
-    for (var k = 0; k < out.length; k++) arr[k] = out[k];
+    var pocet = typy.length;
+    var zac = new Int32Array(pocet), vybrano = new Uint8Array(n);
+    var out = new Array(n), m = 0, lastType = null, lastPlace = null;
+    /* Začátek fronty se posune za to, co už je vybrané. Dělá se to až
+       při pohledu do fronty, takže každá položka se přeskočí jednou. */
+    function posun(q, fi) { while (zac[fi] < q.length && vybrano[q[zac[fi]]]) zac[fi]++; }
+    /* Nejmenší index v téhle frontě, který není z obce `lastPlace`. */
+    function prvniJinaObec(fi) {
+      var q = fronty[fi];
+      posun(q, fi);
+      for (var j = zac[fi]; j < q.length; j++) {
+        var ix = q[j];
+        if (vybrano[ix]) continue;
+        if (arr[ix].place !== lastPlace) return ix;
+      }
+      return -1;
+    }
+    for (var kolo = 0; kolo < n; kolo++) {
+      var vyb = -1, ix2;
+      for (f = 0; f < pocet; f++) {
+        if (typy[f] === lastType) continue;
+        ix2 = prvniJinaObec(f);
+        if (ix2 >= 0 && (vyb === -1 || ix2 < vyb)) vyb = ix2;
+      }
+      if (vyb === -1) {
+        for (f = 0; f < pocet; f++) {
+          ix2 = prvniJinaObec(f);
+          if (ix2 >= 0 && (vyb === -1 || ix2 < vyb)) vyb = ix2;
+        }
+      }
+      if (vyb === -1) {
+        for (f = 0; f < pocet; f++) {
+          var q3 = fronty[f];
+          posun(q3, f);
+          if (zac[f] < q3.length && (vyb === -1 || q3[zac[f]] < vyb)) vyb = q3[zac[f]];
+        }
+      }
+      if (vyb === -1) break;
+      vybrano[vyb] = 1;
+      var d = arr[vyb];
+      out[m++] = d; lastType = d.type; lastPlace = d.place;
+    }
+    for (var z = 0; z < n; z++) arr[z] = out[z];
   }
   function sortVis(arr){
     if (sortMode === 'price_asc') arr.sort(function (a, b) { return a.price - b.price; });
@@ -7914,7 +7969,7 @@
        Našla to zkouška test-rozvrzeni („Cannot read properties of null
        (reading 'hidden')"), ne já — ruční kontrola po PRVNÍM vykreslení
        je v pořádku a vada se ukáže až napodruhé. */
-    nastrojeDoHlavicky();
+    nastrojeDoHlavicky(false);
     listEl.innerHTML = '';
     var vis = [], visIds = [];
     DATA.forEach(function (d) {
@@ -9137,7 +9192,19 @@
      podoby stránky našlo uvnitř #opp-list, `innerHTML = ''` by ho
      smazalo nadobro (prvky, ne jen text) a getElementById by pak
      vracel null. */
-  function nastrojeDoHlavicky() {
+  /* MĚŘENÍ AŽ V DALŠÍM RÁMCI (25. 12.). Řádek nářadí si sahá na
+     scrollWidth a clientWidth, aby věděl, jestli má za pravou hranou
+     nakreslit stín „pokračuje to". Čtení těchhle dvou čísel ale nutí
+     prohlížeč spočítat rozvržení CELÉ stránky hned teď — a tahle
+     funkce se volá dvakrát při každém vykreslení výpisu, jednou
+     dokonce těsně před tím, než se seznam vysype a postaví znovu.
+     V profilu startu z toho bylo 189 ms, a je to čistá režie: to
+     rozvržení se za okamžik stejně zahodí.
+     Přesun prvku do hlavičky (to podstatné) se dělá hned, měření se
+     odloží o rámec. Kdo rámce nemá, měří rovnou jako dřív.
+     `zmerit === false` měření vynechá úplně — pro volání na začátku
+     vykreslení, kde se měří ještě starý seznam. */
+  function nastrojeDoHlavicky(zmerit) {
     var a = document.getElementById('mc-akce');
     /* VLASTNÍ ŘÁDEK, ALE JEN JEDEN — A POSOUVÁ SE DO STRANY.
        Zkusil jsem pilulky přidat rovnou k „Uloženým" a řazení, do
@@ -9154,8 +9221,13 @@
     if (!a || !hlavicka) return;
     a.classList.remove('mc-akce-vlozka');
     if (a.parentNode !== hlavicka) hlavicka.appendChild(a);
-    if (!a.getAttribute('data-stin')) { a.setAttribute('data-stin', 'ano'); rsStin(a); }
-    else { a.classList.toggle('je-dal', a.scrollWidth - a.clientWidth - a.scrollLeft > 8); }
+    if (!a.getAttribute('data-stin')) { a.setAttribute('data-stin', 'ano'); rsStin(a); return; }
+    if (zmerit === false) return;
+    var prepni = function () {
+      a.classList.toggle('je-dal', a.scrollWidth - a.clientWidth - a.scrollLeft > 8);
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(prepni);
+    else prepni();
   }
 
   function resetFilters() {
@@ -10290,7 +10362,19 @@
   }
   // „Nejvýhodnější právě teď" — přidaná hodnota ukázaná čísly: pozemky, které
   // vyšly nejlevněji oproti podobným nabídkám. Reálná data, žádné sliby.
-  function renderDeals() {
+  /* A POČÍTÁ SE PO DÁVKÁCH, NE NAJEDNOU (25. 12.).
+     Verdikt o ceně je pro jednu nabídku zadarmo (24 karet výpisu = 1 ms),
+     jenže tipy se vybírají ze VŠECH: 3 281 nabídek, 344 ms na čtyřikrát
+     zpomaleném procesoru — změřeno obalením MODEL.percentil. A padalo
+     to do rámce, v němž prohlížeč teprve kreslil první kartu výpisu,
+     takže největší vykreslený prvek (cena v první kartě) čekal
+     na dopočítání tipů, které jsou na telefonu hluboko pod ohybem:
+     LCP 1 420 ms proti prvnímu vykreslení ve 432.
+     Dávka je 400 nabídek a mezi nimi se vlákno pustí ke slovu
+     (dechni()), takže ze souvislých 344 ms je osm kousků po zhruba
+     čtyřiceti. Výsledek je TÝŽ — pořadí ani výběr se nemění, jen se
+     počítá v pauzách. Oddíl je do té doby hidden, jako byl vždycky. */
+  async function renderDeals() {
     var grid = document.getElementById('deals-grid');
     var sec = document.getElementById('vyhodne');
     if (!grid || !sec) return;
@@ -10311,16 +10395,22 @@
        doporučení, a doporučovat se nemá to, o čem víme, že se to
        neporovnalo s trhem. */
     var mezInz = (window.PK_CENY && window.PK_CENY.MEZ_PRIZNAT_INZERENTA) || 0.5;
-    DATA.forEach(function (d) {
-      var di = dealInfo(d);
-      if (!di || di.cheaper < 65) return;
-      if (di.podilInz > mezInz) return;
-      var g = druhGroup(d.druh);
-      var cur = byGroup[g];
-      if (!cur || di.cheaper > cur.di.cheaper || (di.cheaper === cur.di.cheaper && perM2Val(d) < perM2Val(cur.d))) {
-        byGroup[g] = { d: d, di: di };
+    var DAVKA = 400;
+    for (var zac = 0; zac < DATA.length; zac += DAVKA) {
+      var konec = Math.min(zac + DAVKA, DATA.length);
+      for (var i = zac; i < konec; i++) {
+        var d = DATA[i];
+        var di = dealInfo(d);
+        if (!di || di.cheaper < 65) continue;
+        if (di.podilInz > mezInz) continue;
+        var g = druhGroup(d.druh);
+        var cur = byGroup[g];
+        if (!cur || di.cheaper > cur.di.cheaper || (di.cheaper === cur.di.cheaper && perM2Val(d) < perM2Val(cur.d))) {
+          byGroup[g] = { d: d, di: di };
+        }
       }
-    });
+      if (konec < DATA.length) await dechni();
+    }
     var scored = Object.keys(byGroup).map(function (g) { return byGroup[g]; });
     scored.sort(function (a, b) { return b.di.cheaper - a.di.cheaper || perM2Val(a.d) - perM2Val(b.d); });
     var top = scored.slice(0, 4);
