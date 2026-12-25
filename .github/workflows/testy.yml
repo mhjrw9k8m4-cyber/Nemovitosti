@@ -542,6 +542,10 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-sazba.mjs
 
+      - name: Jazyk webu (vykání, jeden název, chyba říká co dál)
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-texty.mjs
+
       - name: Vizuální jazyk (hloubka a tvary z předlohy)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-predloha.mjs

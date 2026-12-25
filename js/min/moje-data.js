@@ -17,9 +17,12 @@
   function vykresli() {
     var stav = U.stav();
     if (!stav.length) {
-      host.innerHTML = '<div class="md-prazdno"><h2>Zatím tu nic není</h2>' +
-        '<p>Parcelka si o vás v tomhle prohlížeči nic nepamatuje. ' +
-        'Jakmile si uložíte pozemek nebo něco nastavíte, objeví se to tady.</p></div>';
+
+      host.innerHTML = '<div class="md-prazdno"><h2>Web si o vás zatím nic neuložil</h2>' +
+        '<p>V tomhle prohlížeči po vás Parcelka nemá ani řádek. ' +
+        'Jakmile si uložíte pozemek nebo něco nastavíte, objeví se to tady — ' +
+        'i s tím, kolik to zabírá a jak to smazat.</p>' +
+        '<p class="md-prazdno-akce"><a class="btn-primary" href="index.html#mapa">Projít nabídky na mapě</a></p></div>';
       return;
     }
     var celkem = stav.reduce(function (s, x) { return s + x.bajtu; }, 0);

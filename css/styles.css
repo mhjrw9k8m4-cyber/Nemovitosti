@@ -11849,6 +11849,10 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 .md-prazdno{margin-top:24px; padding:16px;
   border-radius:var(--r-plocha); background:var(--plocha-karta);}
 .md-prazdno h2{font-size:20px; margin:0 0 4px;}
+/* Cesta ven z prázdné stránky: odstup ze soustavy (16), tlačítko si nese
+   svou výšku samo. */
+.md-prazdno-akce{margin:16px 0 0;}
+.md-prazdno-akce .btn-primary{display:inline-flex;}
 .md-hotovo{margin:0 0 12px; padding:8px 12px; border-radius:var(--r-sm);
   border:1px solid var(--znacka); background:var(--plocha-karta); font-size:14px;
   font-weight:600;}

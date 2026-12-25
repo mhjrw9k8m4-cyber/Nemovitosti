@@ -516,7 +516,7 @@
      kterou by odečítač viděl, a odkrytí prvku, který už text má, se
      jako aktualizace `aria-live` nehlásí spolehlivě (NVDA a JAWS to
      běžně minou). Nese to přitom věty, které jinak člověk nemá odkud
-     zjistit: „Nepovedlo se uložit — plná paměť prohlížeče",
+     zjistit: „Nepovedlo se uložit — paměť prohlížeče je plná",
      „Nepodařilo se stáhnout…", „Uloženo mezi oblíbené".
      Teď se oblast odkryje PRÁZDNÁ a text se do ní vloží až v dalším
      snímku — tedy jako skutečná změna uvnitř viditelné živé oblasti.
@@ -2261,7 +2261,8 @@
       /* Vrátit zpět: schovaný pozemek, který se neuložil, by se po
          načtení stránky objevil znovu a člověk by nevěděl proč. */
       if (stary !== null) skryte.push(stary); else skryte.pop();
-      showToast('Nepovedlo se uložit — plná paměť prohlížeče');
+      showToast('Nepovedlo se uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.', { text: 'Moje data',
+        fn: function () { location.href = 'moje-data.html'; } });
       return;
     }
   }
@@ -2310,7 +2311,8 @@
       if (pridano) { var i = favs.indexOf(klic); if (i >= 0) favs.splice(i, 1); }
       else { favs.push(klic); }
       refreshFavBtn();
-      showToast('Nepovedlo se uložit — plná paměť prohlížeče');
+      showToast('Nepovedlo se uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.', { text: 'Moje data',
+        fn: function () { location.href = 'moje-data.html'; } });
       return;
     }
     refreshFavBtn();
@@ -4675,7 +4677,7 @@
       if (!window.PK_VRSTVY) {
         vrstvyPanel.textContent = 'Zkouším, které vrstvy odpovídají…';
         dotahniModul('vrstvy', 'PK_VRSTVY').then(nactiVrstvy, function () {
-          vrstvyPanel.textContent = 'Vrstvy se nepodařilo načíst.';
+          vrstvyPanel.textContent = 'Vrstvy se nepodařilo načíst. Zkuste panel zavřít a otevřít znovu.';
         });
         return;
       }
@@ -8971,7 +8973,7 @@
       var opravaNav = (anyFilter && searchTerm && HL.mysleliJste) ? HL.mysleliJste(DATA, searchTerm) : null;
       var vinik = anyFilter ? nejvicOmezuje() : null;
       if (favOnly && !favCount()) {
-        emptyMsg = 'Zatím nemáte uložené žádné pozemky. U každé nabídky klepněte na záložku a najdete je tady pohromadě.';
+        emptyMsg = 'Zatím nemáte uložený žádný pozemek. Klepněte u nabídky na záložku a najdete ho tady.';
       } else if (anyFilter) {
         emptyMsg = 'Nic neodpovídá vybraným filtrům. Zkuste je zmírnit — třeba zvýšit cenu, zvětšit rozsah výměry nebo vybrat „Vše".';
         /* „Zmírněte filtry" je rada, která neřekne KTERÝ. Když jich je

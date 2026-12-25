@@ -87,7 +87,7 @@
         if (sess && !setSession(sess)) return { ok: false, data: NEULOZENO, session: false };
         return { ok: r.ok, data: j, session: loggedIn() };
       });
-    }).catch(function () { return { ok: false, data: { msg: 'Připojení selhalo.' } }; });
+    }).catch(function () { return { ok: false, data: { msg: 'Připojení selhalo. Zkontrolujte prosím síť a zkuste to znovu.' } }; });
   }
 
   function login(mail, pw) {
@@ -99,7 +99,7 @@
         if (r.ok && j.access_token && !setSession(j)) return { ok: false, data: NEULOZENO };
         return { ok: r.ok && !!j.access_token, data: j };
       });
-    }).catch(function () { return { ok: false, data: { msg: 'Připojení selhalo.' } }; });
+    }).catch(function () { return { ok: false, data: { msg: 'Připojení selhalo. Zkontrolujte prosím síť a zkuste to znovu.' } }; });
   }
 
   function ctiJson(klic) {

@@ -1479,7 +1479,7 @@
       var sluzby = (zapis.def && zapis.def.sluzby) || [];
       var i = 0;
       function dal() {
-        if (i >= sluzby.length) { dopis('Bonitu se u tohohle bodu nepodařilo zjistit.'); return; }
+        if (i >= sluzby.length) { dopis('Bonitu se u tohohle bodu nepodařilo zjistit — buď tu BPEJ vedená není, nebo služba zrovna neodpovídá.'); return; }
         var u = global.PKBpej.dotazUrl(sluzby[i++], d.lat, d.lng);
         if (!u) { dal(); return; }
         /* NEUKLÁDAT. Odpověď je údaj o JEDNOM konkrétním bodu, který si
@@ -2865,7 +2865,7 @@
       /* null = schránka to nevzala. Tlačítko se tedy NEPŘEPÍNÁ: to, co
          na něm stojí, dál platí — a hláška řekne proč. Táž věta jako
          na mapě, protože je to táž příhoda. */
-      if (on === null) { toast('Nepovedlo se uložit — plná paměť prohlížeče'); return; }
+      if (on === null) { toast('Nepovedlo se uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.'); return; }
       favBtn.classList.toggle('on', on);
       favBtn.querySelector('span').textContent = on ? 'Uloženo' : 'Uložit';
       toast(on ? 'Uloženo mezi oblíbené' : 'Odebráno z oblíbených');
@@ -3033,11 +3033,11 @@
            pozemek zároveň uložila, musí to být vidět: tiché uložení by
            byla změna za zády. */
         rekni(ok ? (t.trim() ? (kdy() + (pridano ? ' · pozemek přidán k uloženým' : '')) : 'smazáno')
-          : 'nepovedlo se uložit — plná paměť prohlížeče', !ok, ok);
+          : 'nepovedlo se uložit — paměť prohlížeče je plná', !ok, ok);
         /* Hláška jen po klepnutí na tlačítko. Při psaní by vyskakovala
            každých šest set milisekund a překryla by půlku stránky. */
         if (rucne === true) {
-          toast(!ok ? 'Poznámku se nepodařilo uložit — plná paměť prohlížeče'
+          toast(!ok ? 'Poznámku se nepovedlo uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.'
             : (t.trim() ? (pridano ? 'Poznámka uložena · pozemek přidán k uloženým' : 'Poznámka uložena')
               : 'Poznámka smazána'));
         }
