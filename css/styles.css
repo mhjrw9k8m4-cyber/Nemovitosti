@@ -7040,7 +7040,7 @@ html.pk-prihlasen .app-hero{padding-bottom:12px;}
    místě. */
 /* Odsazení nese pravidlo u „HLAVIČKA APLIKAČNÍCH STRÁNEK" níž (20/28 px
    na desce). Tady zůstává jen to, co se desky netýká. */
-.add-hero.app-hero h1{font-size:var(--h1-nastroj); font-weight:600; max-width:var(--m-ucet);}
+.add-hero.app-hero h1{font-size:var(--h1-nastroj); font-weight:700; max-width:var(--m-ucet);}
 /* PODNADPIS JE PRÓZA, TAK MÁ ČTECÍ MÍRU, NE ŠÍŘKU SLOUPCE.
    Sloupec účtu je 720 px; věta přes celou jeho šířku měla na profilu
    97 znaků na řádek, a strop webu je 90 (hlídá scripts/test-mira.mjs —
@@ -10148,6 +10148,11 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
      začínal nadpis na 312 px a článek na 438 — skok o 126 px uprostřed
      stránky, který vypadá jako chyba sazby, protože to chyba sazby je. */
   body:has(.clanek) .add-hero > .add-wrap > *{grid-column:2; min-width:0;}
+  /* Tlačítko zpět se v té mřížce natahovalo přes celý sloupec
+     (720 px), protože položka mřížky se standardně natáhne. Jinde
+     na webu je to úvazek podle obsahu — týž lék jako na stránce
+     dat a ve výpisu okresu. */
+  body:has(.clanek) .add-hero > .add-wrap > .zpet-btn{justify-self:start;}
   /* Pozor na váhu pravidel: `> *` váží tři třídy (`:has(.clanek)` se
      počítá podle svého argumentu), takže samotné `.obsah{grid-column:1}`
      by prohrálo a obsah by se vykreslil PŘES text. Stalo se. */
@@ -12255,8 +12260,13 @@ main > .st-hlava + * > :first-child{margin-top:0;}
 /* Rodinu tu nenastavujeme: h1 ji má z `h1{font-family:var(--font-nadpis)}`
    a ten dnes míří na Inter. Kdyby se tu psala znovu, přebila by jediný
    zdroj pravdy — a přesně to hlídá scripts/test-pismo.mjs. */
+/* NADPIS STRÁNKY MÁ JEDNU VÁHU (25. 12.). Na všech stránkách je h1
+   na telefonu 28 px, jenže na stránkách-nástrojích (rádce, data,
+   moje data, účet) byl ve váze 600 a s těsnějším prokladem, kdežto
+   všude jinde 700. Táž role, týž stupeň, dvě sazby — a žádný
+   důvod zapsaný u tokenu, který řídí jen velikost. */
 .st-hlava h1,.st-h1{font-size:var(--h1-nastroj); line-height:1.2;
-  letter-spacing:-0.03em; font-weight:600; margin:12px 0 4px; color:var(--pas-text);}
+  letter-spacing:-0.01em; font-weight:700; margin:12px 0 4px; color:var(--pas-text);}
 .st-meta{font-size:14px; line-height:1.5; color:var(--pas-text-mute);
   margin:0; max-width:var(--m-text);}
 
