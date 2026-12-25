@@ -10492,7 +10492,7 @@
       /* Slovníkové slovo se k větě PŘIDÁ, nenahradí ji: kdo píše
          „beroun stav…", chce „beroun stavební", ne jen „stavební". */
       var slova = searchEl.value.trim().split(/\s+/);
-      slova.pop();
+      for (var u = 0; u < (n.slov || 1); u++) slova.pop();
       searchEl.value = (slova.join(' ') + ' ' + n.slovo).trim() + ' ';
       nastavHledani(searchEl.value);
       zavriNavrhy();
@@ -10523,15 +10523,27 @@
     if (!window.PKDotaz) return [];
     var n = window.PKDotaz.norm(text);
     if (n.length < 2) return [];
-    var posledni = n.split(' ').pop();
-    if (posledni.length < 2) return [];
     var ven = [];
+    /* NEJEN POSLEDNÍ SLOVO, ALE CELÝ KONEC VĚTY (25. 12.). Nabídka se
+       hledala podle posledního slova, takže kdo napsal přesně to, co
+       mu našeptávač sám nabídl — „Orná půda" — nedostal nic: „puda"
+       není začátek žádného tvaru. Totéž „ostatní plocha", „trvalý
+       travní porost", „stavební pozemek". Zkouší se proto konec věty
+       o třech, dvou a jednom slově, a bere se nejdelší, co se trefí;
+       delší shoda je vždycky přesnější („orna puda" > „puda").
+       Kolik slov shoda zabrala, se musí pamatovat: výběr z nabídky je
+       z věty nahrazuje a jedno uklizené slovo z dvojice by nechalo
+       na řádku půlku dotazu. */
+    var slova = n.split(' ');
+    var slovVeFrazi = 1;
     function pridej(skupina, popis, slovo, test) {
       if (ven.length >= 4) return;
       var pocet = 0;
       for (var i = 0; i < DATA.length; i++) if (test(DATA[i])) pocet++;
-      if (pocet) ven.push({ text: popis, skupina: skupina, pocet: pocet, slovo: slovo, slovnik: true });
+      if (pocet) ven.push({ text: popis, skupina: skupina, pocet: pocet, slovo: slovo,
+        slov: slovVeFrazi, slovnik: true });
     }
+    function zkusKonec(posledni) {
     window.PKDotaz.DRUHY.forEach(function (d) {
       if (!d[2].some(function (f) { return f.indexOf(posledni) === 0; })) return;
       /* POČÍTAT SE MUSÍ TÍM, ČÍM SE FILTRUJE. Tady stálo
@@ -10570,6 +10582,17 @@
       pridej('kraj', k[0] === 'Praha' ? 'Praha' : k[0] + ' kraj', k[1],
         function (x) { return (x._gkraj || krajOf(x)) === k[0]; });
     });
+    }
+    /* Pět slov: nejdelší tvar ve slovníku má čtyři („na stavbu
+       rodinneho domu") a katastrální název pět („zastavena plocha
+       a nadvori"). Levné to je: delší konce se jen porovnávají
+       s tvary, přes nabídky jde až shoda. */
+    for (var dl = Math.min(5, slova.length); dl >= 1 && !ven.length; dl--) {
+      var fraze = slova.slice(slova.length - dl).join(' ');
+      if (fraze.length < 2) continue;
+      slovVeFrazi = dl;
+      zkusKonec(fraze);
+    }
     return ven;
   }
   function ukazNavrhy() {

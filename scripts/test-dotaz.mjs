@@ -747,6 +747,51 @@ function pravda(popis, vyslo, proc) {
     `plocha ${spojka.plochaOd}–${spojka.plochaDo}, druh ${spojka.druh}`);
 }
 
+/* --- 9) A TOTÉŽ V SOUBORU, KTERÝ SE OPRAVDU POSÍLÁ --------------------
+ *
+ * Všechno výš se ptá js/dotaz.js — zdroje. Prohlížeč ale dostane
+ * js/min/dotaz.js, a mezi nimi stojí sestavení. To do řetězců sází
+ * nezlomitelné mezery, aby jednopísmenná předložka nezůstala na konci
+ * řádku. Jenže tyhle řetězce nejsou věty ke čtení: jsou to TVARY,
+ * proti kterým se poměřuje, co člověk napsal. Sazba je spojila, člověk
+ * píše obyčejnou mezeru, shoda se dělá přes indexOf — a pět tvarů
+ * („k výstavbě domu", „k výstavbě", „zastavěná plocha a nádvoří" a
+ * další) se od té chvíle nedalo trefit vůbec. Zdroj byl přitom celou
+ * dobu v pořádku, takže osm oddílů výš svítilo zeleně.
+ *
+ * Proto se tady všechno ptá SESTAVENÉHO souboru, a ptá se na to
+ * jediné, co u slovníku dává smysl: že každý tvar, který v něm stojí,
+ * se dá napsat do políčka a web ho pozná. */
+{
+  /* Soubor je UMD: bez `module` se zapíše do toho, co mu přijde jako
+     `self`. Proto se mu `self` podstrčí, ať nespadne do globálu. */
+  const okno = {};
+  new Function('self', readFileSync(path.join(ROOT, 'js', 'min', 'dotaz.js'), 'utf8'))(okno);
+  const M = okno.PKDotaz;
+  pravda('sestavený slovník se dá načíst (js/min/dotaz.js)', !!(M && M.rozeber),
+    'bez něj by oddíl nic netvrdil');
+  if (M && M.rozeber) {
+    const tvary = [];
+    for (const d of M.DRUHY) for (const f of d[2]) tvary.push([f, (r) => r.druh === d[0]]);
+    for (const t of M.TYPY) for (const f of t[3]) tvary.push([f, (r) => r.typ === t[0]]);
+    for (const t of M.SITE) for (const f of t[3]) tvary.push([f, (r) => (r.site || []).indexOf(t[0]) >= 0]);
+    for (const k of M.KRAJE) for (const f of k[2]) tvary.push([f, (r) => r.kraj === k[0]]);
+    pravda(`a je z čeho brát: tvarů ve slovníku je ${tvary.length}`, tvary.length >= 60,
+      'málo tvarů — buď se slovník nenačetl, nebo se seznam rozpadl');
+    const sMezerou = tvary.filter(([f]) => /\u00a0/.test(f));
+    pravda('žádný tvar nemá nezlomitelnou mezeru — ta se z klávesnice nenapíše',
+      sMezerou.length === 0, sMezerou.map(([f]) => JSON.stringify(f)).join(', '));
+    const mrtve = [];
+    for (const [f, sedi] of tvary) {
+      let r = null;
+      try { r = M.rozeber(f); } catch (e) { r = null; }
+      if (!r || !sedi(r)) mrtve.push(f + (r ? ' → zbylo „' + r.text + '"' : ' → spadlo'));
+    }
+    pravda('a každý tvar ze slovníku web pozná, když ho člověk napíše',
+      mrtve.length === 0, mrtve.join('\n      '));
+  }
+}
+
 console.log('\nJedno políčko, které rozumí celé větě');
 console.log(zpravy.join('\n'));
 console.log(`\n${ok} v pořádku, ${chyb} chyb\n`);

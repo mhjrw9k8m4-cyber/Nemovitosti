@@ -61,7 +61,8 @@
     ['Stavební / zastavěná', 'stavební', ['stavebni pozemek', 'stavebni parcela',
       'na stavbu domu', 'pod stavbu domu', 'k vystavbe domu', 'na stavbu rodinneho domu',
       'na stavbu', 'pod stavbu', 'k vystavbe', 'pro stavbu', 'pod dum', 'na dum',
-      'stavebni', 'stavebak', 'zastavena', 'stavbu', 'vystavbe', 'vystavba']],
+      'stavebni', 'stavebak', 'zastavena plocha', 'zastavena plocha a nadvori',
+      'zastavena', 'stavbu', 'vystavbe', 'vystavba']],
     ['Lesní pozemek', 'lesní', ['lesni pozemek', 'lesni', 'les', 'lesy', 'lesa']],
     ['Orná půda', 'orná', ['orna puda', 'orna', 'pole', 'poli']],
     /* Zahrádka je zahrada. Bez toho se „zahrádka Praha" hledala jako

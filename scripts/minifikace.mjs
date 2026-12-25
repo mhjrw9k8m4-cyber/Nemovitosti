@@ -286,7 +286,19 @@ function jeVeta(t) {
    Nalezeno vlastní zkouškou, která četla názvy ze staženého souboru.
    Že ten soubor sazbu nechce, říkala už zkouška sazby (JS_VYJIMKY
    v test-sazba.mjs) — sestavení to jen nevědělo. */
-export const BEZ_SAZBY_SOUBORY = new Set(['vyvoz.js']);
+/* A DOTAZ.JS Z TÉHOŽ DŮVODU (25. 12.). Jeho řetězce nejsou věty ke
+   čtení, ale TVARY, proti kterým se poměřuje, co člověk napsal do
+   políčka: 'k vystavbe domu', 'zastavena plocha a nadvori', 'na
+   stavbu rodinneho domu'. Sazba v nich jednopísmenné slovo spojila
+   nezlomitelnou mezerou, jenže člověk píše obyčejnou — a shoda se
+   dělá přes indexOf, takže se od té chvíle nedala trefit vůbec.
+   Změřeno: pět tvarů ze slovníku bylo mrtvých („k výstavbě domu",
+   „k výstavbě", „zastavěná plocha a nádvoří" a dva další); napsat je
+   do hledání nevrátilo nic, zatímco „stavební" fungovalo. Navenek
+   přitom nic rozbitého vidět nebylo. Nezlomitelné mezery, které do
+   výpisů patří, jsou v tomhle souboru napsané rukou (např. „do 5 km"),
+   takže se vynecháním sazby nic neztratí. */
+export const BEZ_SAZBY_SOUBORY = new Set(['vyvoz.js', 'dotaz.js']);
 
 export const BEZ_SAZBY = [
   'a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli',
