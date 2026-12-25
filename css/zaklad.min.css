@@ -102,6 +102,7 @@ body{padding-top:var(--vyska-hlavicky,85px)}
 @media (min-width:1041px){header,header.shrink{background:var(--bg);border-bottom:0;padding:8px 0}
 header>.hdr-deska{min-height:72px;padding-left:16px;padding-right:16px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
 }
+header .hdr-deska{box-shadow:0 0 0 1px var(--line),var(--e1);transition:box-shadow var(--cas-zakladni) var(--ease)}
 
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-family:var(--font-ui);font-weight:700;letter-spacing:-0.04em;font-size:28px;line-height:1;color:var(--znacka);display:flex;align-items:center;gap:12px;text-decoration:none;transition:var(--prechod)}
@@ -121,6 +122,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 #nav a:not(.btn-primary)>.ik{display:none}
 }
 .hdr-ucet{display:none}
+
 
 
 @media (max-width:1040px){.hdr-ucet{flex:none;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 8px;border:1px solid var(--line-ui);border-radius:var(--r-ovladani);background:var(--plocha-zapustena);color:var(--text);text-decoration:none;font-family:inherit;font-size:13px;font-weight:600;white-space:nowrap;transition:var(--prechod)}
@@ -176,8 +178,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media (min-width:1041px){#nav .nav-ucet-sk.prihlasen>summary{position:relative}
 #nav .nav-ucet-sk.prihlasen>summary::before{content:"";position:absolute;left:-11px;top:50%;width:6px;height:6px;transform:translateY(-50%);border-radius:50%;background:var(--znacka-svetla);background-image:none}
 }
-@media (min-width:1041px){#nav a:not(.btn-primary).active{color:var(--text)}
-#nav a:not(.btn-primary).active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--znacka-svetla);border-radius:2px}
+@media (min-width:1041px){#nav>a:not(.btn-primary),#nav .nav-sk>summary{padding:8px 12px;border-radius:var(--r-ovladani);transition:var(--prechod)}
+#nav>a:not(.btn-primary):hover,#nav .nav-sk>summary:hover{background:var(--plocha-zapustena);color:var(--text)}
+#nav a:not(.btn-primary).active{color:var(--znacka);background:rgba(var(--znacka-hluboka-rgb),0.12)}
+#nav a:not(.btn-primary).active::after{content:none}
 }
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:4000;max-width:calc(100% - 32px);background:var(--plocha-tlumena);border:1px solid var(--znacka);color:var(--text);font-size:14px;font-weight:500;padding:12px 20px;border-radius:var(--r-plocha);box-shadow:var(--e2);opacity:0;transition:opacity var(--cas-pomaly) var(--ease),transform var(--cas-pomaly) var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}

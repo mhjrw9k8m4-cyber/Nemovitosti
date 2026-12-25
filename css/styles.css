@@ -1897,6 +1897,21 @@ header.shrink{padding:12px 0;}
   header > .hdr-deska{min-height:72px; padding-left:16px; padding-right:16px;
     background:var(--plocha-karta); border-radius:var(--r-plocha);}
 }
+/* A DESKA MÁ MÍT HRANU A VÁHU (25. 12., druhý krok).
+   ===================================================================
+   Bílá deska na krémovém pruhu tvar dostala, ale neměla okraj ani stín:
+   proti stránce (#F2F4F3 proti bílé) je to rozdíl 1,06 : 1, takže se
+   okraj lišty dal spíš tušit než vidět — a „pevné" to nebylo. Karta
+   nabídky pod ní přitom stojí na světle s vlasovkou kolem; lišta teď
+   mluví stejně.
+   Obrys je VNITŘNÍ (0 0 0 1px), ne `border`: rámeček by desku zvýšil
+   o 2 px a lišta má pevnou výšku 88 px, podle které si stránka dělá
+   místo (scripts/test-hlavicka.mjs). Stín --e1 je týž jako u karty.
+   Při rolování se zvedne na --e2: lišta tím leží NAD obsahem, který
+   pod ní jede, místo aby s ním splývala. */
+header .hdr-deska{box-shadow:0 0 0 1px var(--line), var(--e1);
+  transition:box-shadow var(--cas-zakladni) var(--ease);}
+header.shrink .hdr-deska{box-shadow:0 0 0 1px var(--line-strong), var(--e2);}
 /* ŽÁDNÉ ROZMAZÁNÍ POZADÍ — NIKDE NA WEBU.
    Lepivá hlavička ho mívala na monitoru a na dotykových zařízeních
    byla vypnutá, protože na iPhonu byla hlavní příčinou toho, že
@@ -2128,6 +2143,26 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
 .hdr-hledat:hover{border-color:var(--znacka-svetla); color:var(--znacka);}
 .hdr-hledat:active{transform:translateY(1px);}
 .hdr-hledat[hidden]{display:none;}
+/* KDYŽ V LIŠTĚ PŘIBUDE LUPA, ÚČET ZŮSTANE JEN IKONOU (25. 12.).
+   ===================================================================
+   Tlačítko hledání se na úzkých displejích ukazuje až po odrolování
+   od pásu s hledáním — a to je přesně ten okamžik, kdy se řádek lišty
+   přestane vejít. Naměřeno na 430 px: deska 20..410, lupa 374..418,
+   tedy osm bodů ZA jejím okrajem a dvanáct přes celkovou šířku
+   (44 burger + 177 značka + 97 účet + 44 lupa + 24 mezer + 16
+   odsazení = 402 do 390).
+   Vypadne slovo u účtu, ne ovladač: zůstane terč 44 px i cesta do
+   profilu, jen bez popisu, který v té chvíli nese ikona panáčka.
+   Pro odečítač text zůstává (posune se mimo obraz, nemizí
+   z dokumentu) — tlačítko bez jména by bylo horší vada než přetečení.
+   Zužuje se účet, ne značka: jméno „Parcelka" je poslední, co se
+   z lišty smí schovat. */
+@media (max-width:480px){
+  header .hdr-deska:has(.hdr-hledat:not([hidden])) .hdr-ucet > span{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;}
+  header .hdr-deska:has(.hdr-hledat:not([hidden])) .hdr-ucet{padding:0; width:44px; justify-content:center;}
+}
 /* NA TELEFONU JEN IKONA — A JE TO SPOČÍTANÉ, NE ODHADNUTÉ.
    Naměřeno 11. 11. v prohlížeči: řádek lišty má na 390 px pět prvků
    o součtu 413 px (burger 44, značka 177, profil 97, hledání 95)
@@ -2371,9 +2406,31 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
    pravidlo s popiskem (id + třída + prvek), takže mu content přebíjelo
    a aktivní záložka zůstávala bez textu: naměřeno, ikona a pod ní nic.
    Rozsah média to řeší najisto — na telefonu to pravidlo neexistuje. */
+/* ODKAZY V LIŠTĚ JSOU PILULKY, NE HOLÝ TEXT (25. 12.).
+   ===================================================================
+   Majitel k liště: „chce to něco víc tvarovaného, pevnějšího." Odkazy
+   v ní byly čtyři kusy textu volně položené na desce; jediný tvar
+   v celém řádku měla značka a zelené tlačítko. Teď má každý odkaz
+   svou plochu (ovladačové zaoblení, jako přepínače jinde na webu),
+   rozsvítí se pod myší a TEN, na kterém člověk právě je, drží
+   zapuštěnou plochu s vlasovkou — stejný recept jako zapnutá poloha
+   přepínače Seznam/Mapa. Podtržení 2 px tím odpadá: vybranou položku
+   značí tvar, ne čárka pod písmeny.
+   Platí jen na monitoru. Na telefonu je `#nav` vysouvací šuplík,
+   kde je každý odkaz celý řádek a ::after nese popisek záložky. */
 @media (min-width:1041px){
-  #nav a:not(.btn-primary).active{color:var(--text);}
-  #nav a:not(.btn-primary).active::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--znacka-svetla); border-radius:2px;}
+  #nav > a:not(.btn-primary), #nav .nav-sk > summary{
+    padding:8px 12px; border-radius:var(--r-ovladani); transition:var(--prechod);}
+  #nav > a:not(.btn-primary):hover, #nav .nav-sk > summary:hover{
+    background:var(--plocha-zapustena); color:var(--text);}
+  /* Plocha vybrané položky je TÁŽ jako u záložek v účtu
+     (.uc-taby a[aria-current]): značkový inkoust na dvanáctiprocentní
+     značkové ploše. Zapuštěnou šeď jsem zkusil taky, ale v bílé desce
+     z ní byla jen vybledlá skvrna — a hlavně by to byl druhý recept
+     na touž věc. */
+  #nav a:not(.btn-primary).active{color:var(--znacka);
+    background:rgba(var(--znacka-hluboka-rgb),0.12);}
+  #nav a:not(.btn-primary).active::after{content:none;}
 }
 /* NA TELEFONU ŽÁDNÉ PODTRŽENÍ. Pruh pod aktivní položkou (pravidlo výš)
    dává smysl ve vodorovné navigaci na počítači. Ve spodní liště je
