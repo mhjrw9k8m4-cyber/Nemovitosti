@@ -3014,9 +3014,18 @@
     // protože tam naopak pomáhá je od sebe odlišit.
     var z = (typeof map !== 'undefined' && map.getZoom) ? map.getZoom() : 8;
     var blizko = Math.max(0, Math.min(1, (z - 8) / 4));      // 0 = celá ČR, 1 = od zoomu 12
-    var kryti = 0.5 + blizko * 0.42;                          // 0,50 → 0,92
+    /* PŘI POHLEDU NA REPUBLIKU JSOU TEČKY MENŠÍ A SVĚTLEJŠÍ (25. 12.).
+       Tři tisíce teček o poloměru 3,9 px na mapě 430 px široké daly
+       souvislou modrou kaši — naměřeno: 1 145 teček má souseda blíž
+       než 8 px, takže se z nich nedá přečíst hustota, jen barva.
+       Při oddálení se proto tečka zmenší na 62 % a ztlumí na 0,34;
+       od zoomu 12 výš je všechno jako dřív, tam tečky stojí samostatně
+       a mají co říct. Hustota se tím čte LÍP: světlejší tečky se
+       sčítají postupně, místo aby se slily do desky. */
+    var kryti = 0.34 + blizko * 0.58;                         // 0,34 → 0,92
     var obrys = blizko * 0.34;                                // 0 → 0,34
-    var polomer = urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R);
+    var zmenseni = 0.62 + blizko * 0.38;                      // 0,62 → 1
+    var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
     var okraj = (urgent || feat) ? 0.25 + blizko * 0.4 : obrys;
     if (urgent || feat) kryti = Math.min(0.95, kryti + 0.18);
@@ -3756,7 +3765,13 @@
    * svítila zelená na mapě a „Vyšší cena“ na stránce. */
   var cenovkyLayer = null;
   azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
-  var PRAH_CENOVEK = 14;        // od jakého přiblížení se místo teček ukazují ceny
+  /* 14 → 12 (25. 12.). Štítek s cenou je to, kvůli čemu se na mapu
+     kouká, a do zoomu 14 se člověk dostane až po třech přiblíženích.
+     Strop počtu (STROP_CENOVEK) hlídá, aby z toho nebyla kaše: kde se
+     jich do výřezu vejde víc než sedmdesát, zůstanou tečky — mez tedy
+     může jít dolů, aniž by se mapa zhoršila. Naměřeno na okrese
+     (zoom 12, 430 px): ve výřezu 18 až 44 nabídek, tedy pod stropem. */
+  var PRAH_CENOVEK = 12;        // od jakého přiblížení se místo teček ukazují ceny
   var STROP_CENOVEK = 70;       // víc štítků už je kaše, ne mapa
   /* Svítí teď cenovky? Drží se to tady, protože o tom musí vědět
      legenda pod mapou: dokud se barvy štítků nevysvětlí, je to jen
@@ -4883,7 +4898,15 @@
         });
       }
     }
-    if (krajHintEl) krajHintEl.hidden = !!(selectedKraj || okoliAktivni());
+    /* A TAKY PO PŘIBLÍŽENÍ (25. 12.). Nápověda platí pro pohled na
+       republiku — tam se klepnutím vybírá kraj. Jakmile je přiblíženo,
+       klepnutí dělá něco jiného a pilulka jen zabírá levý horní roh
+       mapy, kde pod ní mizí nabídky. */
+    if (krajHintEl) {
+      var zoomTed = 7;
+      try { zoomTed = map.getZoom(); } catch (e) {}
+      krajHintEl.hidden = !!(selectedKraj || okoliAktivni() || zoomTed >= 9);
+    }
   }
   function clearNear() {
     if (!nearMode) return;
@@ -6276,6 +6299,11 @@
   // Na přehledu (oddálené) zůstává výběr kraje — tam se tečky překrývají.
   azBudeMapa(function () {
   map.on('zoomend', function () {
+    /* Nápověda „Klepněte na kraj" platí jen pro pohled na republiku —
+       po přiblížení se musí uklidit, a o přiblížení se dozví jedině
+       odsud. (Dřív se přepočítávala pouze při výběru kraje, takže
+       po přiblížení prstem zůstávala viset.) */
+    try { updateKrajHead(); } catch (e) {}
     if (nearMode) return;
     if (map.getZoom() >= 10) { if (dotsLocked) lockDots(false); }
     else if (!selectedKraj) { if (!dotsLocked) lockDots(true); }

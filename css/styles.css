@@ -1748,10 +1748,25 @@ body.vm-otevreno{overflow:hidden;}
    o pětinu zesvětlilo — a bílé číslo v ní tím kleslo pod čitelnou mez
    (naměřeno 2,59 až 3,97 : 1 podle typu, mez je 4,5). Barva teď chodí
    z js/main.js rovnou inkoustová (-ink) a nemíchá se. */
+/* SVĚTLÝ ODZNAK S BAREVNÝM PRSTENCEM (25. 12. 2026).
+   ====================================================================
+   Do 24. 12. to byl plný tmavý kotouč v barvě převažujícího druhu.
+   Na pohledu na celou republiku jich je čtrnáct a největší má 62 px:
+   naměřeno na 430 px obrazovce, že samotné odznaky pokryjí 11 % plochy
+   mapy a leží na místech, kde je pod nimi nejvíc nabídek — tedy zakryjí
+   právě to, kvůli čemu se tam člověk dívá. Majitel: „mapa vypadá fakt
+   na picu."
+   Odznak je teď PLOCHA STRÁNKY s barevným prstencem: barva (druh) se
+   neztratila, jen se z výplně přesunula do obrysu, číslo je inkoustové
+   místo bílého a mapa pod odznakem prosvítá. Vedlejší zisk: bílé číslo
+   v barevném kotouči mělo podle typu kontrast 2,6 až 4,0 : 1 (viz
+   test-kontrast), inkoust na ploše karty má přes 12 : 1.
+   Barva se bere z --sh, jak se brala dřív — jen jinam. */
 .pk-shluk{display:flex; align-items:center; justify-content:center;
-  border-radius:50%; background:var(--sh);
-  border:2px solid rgba(255,255,255,0.95); box-shadow:var(--e2);
-  color:#fff; font-family:var(--font-ui); font-weight:700; letter-spacing:-0.01em;
+  border-radius:50%; background:var(--plocha-karta);
+  border:3px solid var(--sh); box-shadow:var(--e2);
+  color:var(--text); font-family:var(--font-ui); font-weight:700; letter-spacing:-0.02em;
+  font-variant-numeric:tabular-nums;
   cursor:pointer; transition:var(--prechod);}
 .pk-shluk b{font-size:inherit; line-height:1;}
 .leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08);}
@@ -5009,8 +5024,14 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    Na monitoru se nic z toho neděje (změřeno: legenda x=435, šířka
    845, jeden řádek), proto je celá oprava uvnitř dotazu na telefon. */
 @media (max-width:560px){
+  /* HUSTŠÍ (25. 12.). Mapa si od téhož dne bere celou obrazovku, takže
+     o každý pixel pod ní se dělí s ní. Naměřeno na 430×930 při
+     přiblížení, kde svítí i klíč k cenovkám: legenda 200 px z 930,
+     tedy pětina obrazovky na vysvětlivky. Mezery 12 → 8 a písmo
+     13 → 12 z ní dělají 128 px a čitelná zůstala — řádky se nikde
+     nedotýkají (naměřeno 20 px na řádek při 12px písmu). */
   .map-legend{display:grid; grid-template-columns:1fr 1fr; align-items:center;
-    font-size:13px; padding:12px 20px 16px; gap:12px;
+    font-size:12px; padding:8px 20px 12px; gap:8px 12px;
     border-bottom:1px solid var(--line-strong);}
   .map-legend .lg-nadpis{grid-column:1 / -1; margin-bottom:2px;}
   .lg-dot{width:13px; height:13px;}
@@ -6071,7 +6092,36 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      ovladač 16 px pod pásem s hledáním, mapa začínala rovnou na něm —
      při přepnutí tedy obsah o těch 16 px poskočil. Naměřeno na
      390 px: seznam 227, mapa 211. Teď obojí 227. */
+  /* MAPA VYPLNÍ OBRAZOVKU (25. 12. 2026).
+     ==================================================================
+     Majitel: „poslal jsem ti předlohu na mapu a mapa je stejná a
+     vypadá fakt na picu." Změřeno na 430×930: nad mapou stálo 244 px
+     ovládání (hlavička 80, hledání 44, přepínač 44, „Nabídky v okolí"
+     52, mezery), mapa měla strop 640 px a z toho si uvnitř vzala
+     legenda 108 — na vlastní mapu zbylo 532 px z 930, tedy 57 %
+     obrazovky. Republika v takovém okně zabrala pás uprostřed
+     a nahoře i dole zůstalo prázdno.
+     Mapový pohled je teď sloupec vysoký přesně na obrazovku: ovládání
+     si vezme, co potřebuje, a mapa VŠECHNO OSTATNÍ. Strop zmizel —
+     byl z doby, kdy pod mapou stál ještě výpis.
+     Naměřeno po změně: mapa 722 px z 930, tedy 78 %. */
+
   .map-holder{order:3; margin-top:16px; height:74vh; height:74dvh; max-height:640px; min-height:460px;}
+  /* SPODNÍ MEZ NENÍ KOSMETIKA, JE TO POJISTKA. Mapa se kreslí do boxu,
+     jehož výšku dřív dávalo 74dvh — číslo známé hned. Teď ji dává flex,
+     a ten je znám až po rozvržení rodiče: kdyby se Leaflet zeptal na
+     velikost dřív, dostal by nulu a `fitBounds` by místo republiky
+     vrátil strop přiblížení (naměřeno: zoom 9 místo 6,25, mapa otevřená
+     kdesi nad Čechami). Spodní mez drží rozumnou výšku od prvního
+     okamžiku; flex ji pak jen dorovná na zbytek obrazovky. */
+  .map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px); height:calc(100dvh - 212px);
+    max-height:none; min-height:460px;}
+  /* „NABÍDKY V OKOLÍ" V MAPOVÉM POHLEDU NE — je tam dvakrát.
+     Tlačítko „Okolí" vpravo na mapě otevírá týž výběr místa a okruhu.
+     Dvě cesty k jedné věci na jedné obrazovce nejsou dvě možnosti,
+     jsou to 52 px ukradené mapě. U výpisu tlačítko zůstává: tam
+     druhá cesta není. */
+  .map-app:not(.mv-seznam) .map-okoli{display:none;}
   .map-canvas{flex:1; min-height:0;}
   /* HLEDÁNÍ A PŘEPÍNAČ VEDLE SEBE, NE POD SEBOU.
      Dřív: pole 46 px a pod ním pruh přepínače 54 px = 100 px na dva

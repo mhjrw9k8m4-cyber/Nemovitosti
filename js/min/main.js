@@ -1667,9 +1667,11 @@
 
     var z = (typeof map !== 'undefined' && map.getZoom) ? map.getZoom() : 8;
     var blizko = Math.max(0, Math.min(1, (z - 8) / 4));
-    var kryti = 0.5 + blizko * 0.42;
+
+    var kryti = 0.34 + blizko * 0.58;
     var obrys = blizko * 0.34;
-    var polomer = urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R);
+    var zmenseni = 0.62 + blizko * 0.38;
+    var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
     var okraj = (urgent || feat) ? 0.25 + blizko * 0.4 : obrys;
     if (urgent || feat) kryti = Math.min(0.95, kryti + 0.18);
@@ -2083,7 +2085,8 @@
 
   var cenovkyLayer = null;
   azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
-  var PRAH_CENOVEK = 14;
+
+  var PRAH_CENOVEK = 12;
   var STROP_CENOVEK = 70;
 
   var cenovkyZap = false;
@@ -2797,7 +2800,12 @@
         });
       }
     }
-    if (krajHintEl) krajHintEl.hidden = !!(selectedKraj || okoliAktivni());
+
+    if (krajHintEl) {
+      var zoomTed = 7;
+      try { zoomTed = map.getZoom(); } catch (e) {}
+      krajHintEl.hidden = !!(selectedKraj || okoliAktivni() || zoomTed >= 9);
+    }
   }
   function clearNear() {
     if (!nearMode) return;
@@ -3720,6 +3728,8 @@
 
   azBudeMapa(function () {
   map.on('zoomend', function () {
+
+    try { updateKrajHead(); } catch (e) {}
     if (nearMode) return;
     if (map.getZoom() >= 10) { if (dotsLocked) lockDots(false); }
     else if (!selectedKraj) { if (!dotsLocked) lockDots(true); }

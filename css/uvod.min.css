@@ -166,7 +166,7 @@ body.vm-otevreno{overflow:hidden}
 }
 .pk-misto-wrap{background:none;border:0}
 .pk-shluk-obal{background:none;border:0;display:flex;align-items:center;justify-content:center}
-.pk-shluk{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sh);border:2px solid rgba(255,255,255,0.95);box-shadow:var(--e2);color:#fff;font-family:var(--font-ui);font-weight:700;letter-spacing:-0.01em;cursor:pointer;transition:var(--prechod)}
+.pk-shluk{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--plocha-karta);border:3px solid var(--sh);box-shadow:var(--e2);color:var(--text);font-family:var(--font-ui);font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;cursor:pointer;transition:var(--prechod)}
 .pk-shluk b{font-size:inherit;line-height:1}
 .leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08)}
 .leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla);outline-offset:2px}
@@ -844,7 +844,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis);font-size:var(--h1-domu);font-weig
 .lg-ring{position:relative;background:var(--c-drazba)}
 .lg-ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--c-drazba);opacity:0.75;animation:mping 1.7s ease-out infinite}
 .lg-urgent{color:var(--znacka-svetla)}
-@media (max-width:560px){.map-legend{display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:13px;padding:12px 20px 16px;gap:12px;border-bottom:1px solid var(--line-strong)}
+@media (max-width:560px){.map-legend{display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:12px;padding:8px 20px 12px;gap:8px 12px;border-bottom:1px solid var(--line-strong)}
 .map-legend .lg-nadpis{grid-column:1 / -1;margin-bottom:2px}
 .lg-dot{width:13px;height:13px}
 }
@@ -1110,6 +1110,8 @@ to{opacity:1;transform:none}
 .map-app,.hero-map .map-app{border-top:0;border-bottom:0;box-shadow:none}
 .map-side{order:2;border-right:0;max-height:none}
 .map-holder{order:3;margin-top:16px;height:74vh;height:74dvh;max-height:640px;min-height:460px}
+.map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px);height:calc(100dvh - 212px);max-height:none;min-height:460px}
+.map-app:not(.mv-seznam) .map-okoli{display:none}
 .map-canvas{flex:1;min-height:0}
 .mcp-hledani{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 .mcp-hledani .map-search{flex:1 1 100%;min-width:150px}

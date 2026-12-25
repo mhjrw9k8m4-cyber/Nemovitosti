@@ -40,6 +40,14 @@ import { BASE } from './port-zkousky.mjs';
    u dvou tříd nesedí, zkouška si proto vybrala rozcestí a čekala na
    dlaždice, které nikdy nepřijdou. Tady se to spravilo zároveň,
    protože stránku k měření vybírá stejným způsobem. */
+/* CO SE MĚŘÍ, JE SMYSL, NE SLOVOSLED (25. 12. 2026).
+   Stálo tu /plná paměť/i, tedy přesně ta dvě slova za sebou. Hláška
+   zní od 25. 12. „Nepovedlo se uložit — paměť prohlížeče je plná.
+   Uvolněte ji v Moje data." a říká člověku víc než ta předchozí: co
+   se nepovedlo, proč, a kam jít. Zkouška přesto spadla — hlídala si
+   pořadí slov místo toho, co má hlídat: že je důvodem plná paměť. */
+const PLNA = /plná paměť|paměť[^.!?]{0,40}(je )?plná/i;
+
 const NEVYKRESLI = /class="[^"]*\bpz-konec\b/;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -291,7 +299,7 @@ async function sUlozenymi(klice) {
     pravda('při plné paměti se tlačítko NEPŘEPNE do „Uloženo"', v.po === 'Uložit',
       `po klepnutí stojí „${v.po}" — a přitom se nic neuložilo`);
     pravda('a nic se opravdu neuložilo', v.vSchrance === 0, `ve schránce ${v.vSchrance} klíčů`);
-    pravda('a člověk se doví proč', /plná paměť/i.test(v.hlaska), `hláška: „${v.hlaska}"`);
+    pravda('a člověk se doví proč', PLNA.test(v.hlaska), `hláška: „${v.hlaska}"`);
   }
   await ctx.close();
 }
@@ -340,7 +348,7 @@ async function sUlozenymi(klice) {
         v.po === 'Uložit', `po klepnutí stojí „${v.po}" — a přitom se nic neuložilo`);
       pravda('a nic se opravdu neuložilo (pozemek)', v.vSchrance === 0,
         `ve schránce ${v.vSchrance} klíčů`);
-      pravda('a hláška nelže o uložení', /plná paměť/i.test(v.hlaska) && !/^Uloženo/.test(v.hlaska),
+      pravda('a hláška nelže o uložení', PLNA.test(v.hlaska) && !/^Uloženo/.test(v.hlaska),
         `hláška: „${v.hlaska}"`);
     }
     await ctx.close();

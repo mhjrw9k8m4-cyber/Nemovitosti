@@ -335,11 +335,37 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
      Přes podmínku: když značky nejsou (a to je vada, kterou hlásí
      kontroly výš), tohle by spadlo na výjimku a zkouška by neřekla nic
      — ani to, co už změřila. */
-  const klepnuto = await p.evaluate(() => {
-    const e = document.querySelector('.pk-shluk-kraj');
-    if (!e) return false;
-    e.click(); return true;
-  });
+  /* SKUTEČNÉ KLEPNUTÍ DOPROSTŘED ZNAČKY, NE `e.click()` (25. 12. 2026).
+     `element.click()` pošle událost bez souřadnic — clientX i clientY
+     jsou nula. Leaflet si z nich spočítá bod v mapě (levý horní roh
+     okna, tedy někde nad Saskem) a obsluha klepnutí do mapy, která
+     běží hned po obsluze značky, s ním naloží jako s klepnutím vedle:
+     výběr kraje zase zruší a vrátí pohled na republiku. Závisí to na
+     tom, kde zrovna mapa v okně leží — a to se mění s každou úpravou
+     rozvržení, takže zkouška hlásila vadu pokaždé, když se mapa
+     posunula, a mlčela o tom, že prstem všechno funguje (ověřeno).
+     Klepnutí myší doprostřed značky je navíc přesně to, co dělá
+     člověk — kontrola nad ním měří pravdu, ne artefakt. */
+  const klepnuto = await (async () => {
+    const r = await p.evaluate(() => {
+      /* A značka, na kterou se klepe, musí být VIDĚT. Lepivá hlavička
+         leží přes horní pruh mapy; klepnutí na střed značky, která se
+         pod ní schovala, by trefilo hlavičku. Bere se tedy první
+         značka, jejíž střed je pod hlavičkou a uvnitř okna mapy. */
+      const hl = document.querySelector('header').getBoundingClientRect().bottom;
+      const okno = document.querySelector('.map-holder').getBoundingClientRect();
+      for (const e of document.querySelectorAll('.pk-shluk-kraj')) {
+        const b = (e.querySelector('.pk-shluk') || e).getBoundingClientRect();
+        const x = Math.round(b.left + b.width / 2), y = Math.round(b.top + b.height / 2);
+        if (y > hl + 8 && y < Math.min(okno.bottom, innerHeight) - 8 &&
+            x > okno.left + 4 && x < okno.right - 4) return { x: x, y: y };
+      }
+      return null;
+    });
+    if (!r) return false;
+    await p.mouse.click(r.x, r.y);
+    return true;
+  })();
   pravda('je na co klepnout (jinak zkouška nic neměří)', klepnuto, 'žádná .pk-shluk-kraj');
   await p.waitForTimeout(1400);
   const po = await p.evaluate(() => {
@@ -430,6 +456,7 @@ if (!vyber || vyber.x == null) { console.log(zpravy.join('\n')); await prohlizec
 const zoom0 = s.zoom;
 await klepni(vyber.x, vyber.y);
 await p.waitForTimeout(1000);
+
 await priprav();   // výběr kraje stránkou pohne, mapa musí zůstat celá vidět
 s = await stav();
 je('první klepnutí neotevřelo inzerát, jen vybralo kraj', new URL(p.url()).pathname, '/index.html');
@@ -1014,6 +1041,16 @@ for (const [jm, sirka, vyska, mob, strop] of [
   pravda('a po klepnutí se opravdu něco otevře', zMapy.length > 0,
     kliknuto ? 'nic se neotevřelo' : 'na tlačítko se nedalo ani kliknout');
   await po.keyboard.press('Escape');
+  await po.waitForTimeout(900);
+  /* „Nabídky v okolí" patří k VÝPISU a od 25. 12. se v mapovém pohledu
+     neukazuje: v mapě vede k témuž výběru tlačítko „Okolí" přímo na ní
+     a dvě cesty k jedné věci na jedné obrazovce braly 52 px mapě.
+     Porovnání obou cest tím nemizí — jen se ta druhá musí zmáčknout
+     tam, kde je: ve výpisu. */
+  await po.evaluate(() => {
+    const t = document.querySelector('.mv-toggle .mvt-btn[data-mv="seznam"]');
+    if (t) t.click();
+  });
   await po.waitForTimeout(900);
   await po.click('#map-near').catch(() => {});
   await po.waitForTimeout(1200);
