@@ -36,8 +36,8 @@ Stav: `HOTOVO` / `CHYBÍ` / `JINAK` (máme to, ale jinak než předloha).
 | # | Co předloha má | Stav u nás |
 |---|---|---|
 | 3.1 | Nadpis sekce vlevo, akce vpravo v témže řádku | CHYBÍ |
-| 3.2 | Mapa v sekci s přepínačem v levém horním rohu | CHYBÍ |
-| 3.3 | Výrazné tlačítko uprostřed dole na mapě („Zvětšit mapu") | CHYBÍ |
+| 3.2 | Mapa v sekci s přepínačem v levém horním rohu | HOTOVO (25. 12. — Letecká/Základní je na mapě) |
+| 3.3 | Výrazné tlačítko uprostřed dole na mapě („Zvětšit mapu") | HOTOVO (25. 12.) |
 | 3.4 | Pod mapou odkaz ven („Zobrazit na Mapy.com →") | CHYBÍ |
 | 3.5 | Lepivá spodní lišta: dvě tlačítka — obrysové + plné | JINAK (máme jedno) |
 

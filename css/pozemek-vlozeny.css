@@ -501,21 +501,38 @@
        přepínače patří k té mapě, ne ke stránce. Ovládání je POD mapou, ne
        přes ni — přes mapu by zakrývalo právě to místo, o které jde. */
     .pzm{position:relative; border:0; border-radius:var(--r-obraz); overflow:hidden; background:var(--plocha-karta);}
-    .pzm-mapa{height:390px; width:100%; background:var(--plocha-zapustena);}
+    .pzm-mapa{height:440px; width:100%; background:var(--plocha-zapustena);}
     /* Na celou obrazovku. Mapa se roztáhne přes okno, panel s přepínači
        zůstane pod ní — ovládání musí být po ruce i tam, jinak je
        zvětšení k ničemu. */
     .pzm-mapa{position:relative;}
-    .pzm-cela-btn{position:absolute; z-index:500; right:10px; top:10px; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center;
+    /* DOLE UPROSTŘED A S TEXTEM (25. 12. 2026). Předloha (snímek 3)
+       má na mapě výrazné tlačítko uprostřed dolního okraje; u nás to
+       byla ikona 36×36 v pravém horním rohu, tedy přesně tam, kde se
+       o pozornost pere i všechno ostatní, a bez textu. Čtyři rohy
+       mířící ven přečte ten, kdo tu ikonu zná; „Zvětšit mapu" každý.
+       Dolní okraj je volný: měřítko kreslí Leaflet vlevo, zdroje
+       vpravo, střed zůstává prázdný. */
+    .pzm-cela-btn{position:absolute; z-index:500; left:50%; transform:translateX(-50%); bottom:36px; min-height:40px; gap:8px; display:inline-flex; flex-wrap:nowrap; white-space:nowrap; align-items:center; justify-content:center; padding:0 16px; font-family:var(--font-ui); font-size:13px; font-weight:700;
       /* --r-ovladani jako ostatní ovladače; --r-sm z něj dělalo třetí tvar. */
-      border-radius:var(--r-ovladani); border:1px solid var(--line-plovouci); background:var(--plocha-plovouci); color:var(--znacka-svetla); cursor:pointer; padding:0;
-      box-shadow:var(--e1); -webkit-tap-highlight-color:transparent;}
+      border-radius:var(--r-ovladani); border:1px solid var(--line-plovouci); background:var(--plocha-plovouci); color:var(--znacka-svetla); cursor:pointer;
+      box-shadow:var(--e2); -webkit-tap-highlight-color:transparent;}
+    .pzm-cela-btn:active{transform:translateX(-50%) translateY(1px);}
+    /* VE ZVĚTŠENÍ JDE TLAČÍTKO DO ROHU. Dole uprostřed tam plavou
+       karty s ovládáním (panel, přesnost, legenda) a tlačítko by
+       zůstalo pod nimi — jediná cesta ven ze zvětšené mapy kromě
+       klávesy Escape, kterou na telefonu nikdo nemá. */
+    .pzm-cela-zap .pzm-cela-btn{left:auto; right:12px; top:12px; bottom:auto; transform:none;}
+    /* PŘEPÍNAČ PODKLADU NA MAPĚ — levý horní roh, jak má předloha.
+       Je to týž ovladač jako dřív v panelu (.pzm-zaklad), jen menší
+       a na plovoucí ploše, aby se neztratil nad leteckým snímkem. */
+
     /* Tloušťka tahu se dopočítává k velikosti, ne opisuje z předlohy:
        stejné „stroke-width 2" má při 19 px na obrazovce silnější stopu
        než při 16 px a ikona pak vypadá tučnější než ostatní.
        (2 ÷ 24 × 19 = 1,58 px proti 1,33 px u šestnáctibodových —
        přesně ten rozdíl hlídá scripts/test-ikony.mjs.) */
-    .pzm-cela-btn svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
+    .pzm-cela-btn svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah); flex:none;}
     .pzm-cela-btn:hover{background:var(--plocha-karta);}
     /* ZPÁTKY NA POZEMEK — V PRUHU POD MAPOU, NE NA MAPĚ.
        Dvakrát to bylo plovoucí tlačítko a dvakrát překáželo: vpravo
@@ -615,7 +632,11 @@
        a zapnutá poloha plnou značkovou zelení s bílým písmem. Dokud
        byla zapnutá poloha bílá, nebylo na první pohled poznat, která
        ze dvou je zapnutá; vedle sebe pak web mluvil dvěma hlasy. */
-    .pzm-zaklad{display:flex; gap:2px; background:var(--plocha-naradi); border:1px solid var(--line); border-radius:var(--r-ovladani); padding:4px;}
+    /* Od 25. 12. stojí přepínač podkladu NA MAPĚ (levý horní roh, jak
+       má předloha), a je na stránce jediný — plovoucí vzhled proto
+       nepotřebuje druhé pravidlo a bydlí rovnou tady. */
+    .pzm-zaklad{position:absolute; z-index:500; left:12px; top:12px; max-width:calc(100% - 24px);
+      display:flex; gap:2px; background:var(--plocha-plovouci); border:1px solid var(--line); border-radius:var(--r-ovladani); padding:4px; box-shadow:var(--e2);}
     .pzm-z{height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0 12px; border:0; background:transparent; border-radius:var(--r-ovladani); font:inherit; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
     /* Jen v přepínači podkladu se obě poloviny dělí o řádek rovným dílem.
        `pzm-z` nosí i drobné „Zkusit znovu" u spadlé vrstvy — to se roztáhnout nesmí. */
@@ -696,7 +717,11 @@
        nerozhodujeme — jen mu dáme bílý podklad, ať je čitelný i tmavý. */
     .pzm-leg{display:flex; flex-wrap:wrap; gap:12px; padding:12px 12px; border-top:1px solid var(--line); background:var(--plocha-karta);}
     .pzm-leg-k{margin:0; display:flex; flex-direction:column; gap:4px; max-width:100%;}
-    .pzm-leg-k figcaption{font-size:11px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted);}
+    /* VERZÁLKY JSOU Z WEBU PRYČ — tahle poslední zůstala ve vysvětlivkách
+       vrstev, kam je vidět až po zvětšení mapy (25. 12.). Popisek je
+       jméno vrstvy („Hranice parcel"), ne odznak, takže se píše, jak se
+       jmenuje. */
+    .pzm-leg-k figcaption{font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--muted);}
     .pzm-leg-k img{max-width:100%; background:var(--plocha-karta); border:1px solid var(--line); border-radius:var(--r-sm); padding:4px;}
     .pzm-pod{margin:8px 0 0; font-size:13px; line-height:1.6; color:var(--muted);}
     .pzm-pod a{color:var(--znacka-svetla); font-weight:600;}
@@ -708,7 +733,7 @@
     .pzm-nahrada{height:390px;}
     .pzm .leaflet-control-attribution{font-size:11px; max-width:70%;}
     @media (max-width:560px){
-      .pzm-mapa{height:300px;}
+      .pzm-mapa{height:360px;}
       /* Posuvník tu míval width:100% a flex:1, aby na úzkém displeji
          nevisel sám v pravém rohu pod zalomenými přepínači. Od přestavby
          panelu na mřížku je každá skupina vlastní buňka a na telefonu
@@ -788,7 +813,9 @@
          má 44 px na všech displejích, takže už to není potřeba.) */
       /* (Posuvník průhlednosti tu míval svých 44 px na chytání prstem.
          Je zrušený — viz komentář u panelu výš.) */
-      .pzm-cela-btn{width:44px; height:44px;}
+      /* 25. 12.: tlačítko už není ikona ve čtverci, ale pilulka
+         s textem — šířku si bere z popisu, hlídá se jen výška terče. */
+      .pzm-cela-btn{min-height:44px;}
       /* Na dotyku terč 44 px — stejně jako dlaždice vrstev vedle. */
       .pzm-zpet-btn{height:44px; font-size:14px;}
       /* Dlaždice vrstev mají 44 px už ve výchozím stavu (jsou to terče

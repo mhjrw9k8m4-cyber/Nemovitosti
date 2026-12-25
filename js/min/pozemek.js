@@ -622,9 +622,17 @@
       '<div class="pzm" id="pzm">' +
         '<div class="pzm-mapa" id="pzm-mapa" role="application" aria-label="Mapa pozemku, kterou lze posouvat a přibližovat">' +
 
-          '<button type="button" class="pzm-cela-btn" id="pzm-cela" aria-label="Zvětšit mapu na celou obrazovku" title="Na celou obrazovku">' +
+          '<button type="button" class="pzm-cela-btn" id="pzm-cela" title="Na celou obrazovku">' +
             '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cela-obrazovka"/></svg>' +
+            '<span class="pzm-cela-txt">Zvětšit mapu</span>' +
           '</button>' +
+
+          '<div class="pzm-zaklad" role="group" aria-label="Podklad mapy">' +
+            ZAKLADY.map(function (z, i) {
+              return '<button class="pzm-z' + (i === 0 ? ' on' : '') + '" type="button" data-zaklad="' + z.id +
+                '" aria-pressed="' + (i === 0) + '">' + esc(z.nazev) + '</button>';
+            }).join('') +
+          '</div>' +
         '</div>' +
         '<div class="pzm-panel">' +
 
@@ -633,16 +641,6 @@
             '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spendlik"/></svg>' +
             '<span>Na pozemek</span>' +
           '</button>' +
-
-          '<div class="pzm-grp">' +
-            '<span class="pzm-cap">Podklad</span>' +
-            '<div class="pzm-zaklad" role="group" aria-label="Podklad mapy">' +
-              ZAKLADY.map(function (z, i) {
-                return '<button class="pzm-z' + (i === 0 ? ' on' : '') + '" type="button" data-zaklad="' + z.id +
-                  '" aria-pressed="' + (i === 0) + '">' + esc(z.nazev) + '</button>';
-              }).join('') +
-            '</div>' +
-          '</div>' +
 
           '<div class="pzm-grp pzm-grp-v">' +
             '<span class="pzm-cap">Vrstvy úřadů</span>' +
@@ -994,6 +992,9 @@
       if (celaBtn) {
         celaBtn.setAttribute('aria-label', zap ? 'Zmenšit mapu zpět do stránky' : 'Zvětšit mapu na celou obrazovku');
         celaBtn.title = zap ? 'Zpět do stránky' : 'Na celou obrazovku';
+
+        var popis = celaBtn.querySelector('.pzm-cela-txt');
+        if (popis) popis.textContent = zap ? 'Zmenšit mapu' : 'Zvětšit mapu';
 
         var pouziti = celaBtn.querySelector('use');
         if (pouziti) pouziti.setAttribute('href', zap ? IK_DOVNITR : IK_VEN);

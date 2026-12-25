@@ -1097,9 +1097,24 @@
              s vrstvou územního plánu přes letecký snímek se v takovém
              okénku nedá nic poznat. Zvětšení je rozdíl mezi hračkou
              a nástrojem, a stojí to jeden přepínač. */
-          '<button type="button" class="pzm-cela-btn" id="pzm-cela" aria-label="Zvětšit mapu na celou obrazovku" title="Na celou obrazovku">' +
+          '<button type="button" class="pzm-cela-btn" id="pzm-cela" title="Na celou obrazovku">' +
             '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cela-obrazovka"/></svg>' +
+            '<span class="pzm-cela-txt">Zvětšit mapu</span>' +
           '</button>' +
+          /* PŘEPÍNAČ PODKLADU PATŘÍ NA MAPU (25. 12. 2026).
+             Předloha (snímek 3, „Lokalita") ho má v levém horním rohu
+             mapy; u nás stál v panelu POD mapou pod popiskem
+             „Podklad". Změřeno na telefonu 430 px: mapa 300 px a pod
+             ní 560 px ovládání — víc ovládání než mapy, a přepnutí
+             na leteckou vyžadovalo odrolovat pod to, co má člověk
+             zrovna vidět. Na mapě je přepínač u věci, kterou mění,
+             a panel se o jeho výšku zkrátí. */
+          '<div class="pzm-zaklad" role="group" aria-label="Podklad mapy">' +
+            ZAKLADY.map(function (z, i) {
+              return '<button class="pzm-z' + (i === 0 ? ' on' : '') + '" type="button" data-zaklad="' + z.id +
+                '" aria-pressed="' + (i === 0) + '">' + esc(z.nazev) + '</button>';
+            }).join('') +
+          '</div>' +
         '</div>' +
         '<div class="pzm-panel">' +
           /* ZPÁTKY NA POZEMEK — V PRUHU POD MAPOU, NE NA MAPĚ.
@@ -1139,15 +1154,7 @@
              „s tím nastavením mapy je to suché, chce to vylepšit."
              Verzálky 12/600 jsou týž popisek, jaký nese panel filtrů
              nad výpisem — jedna řeč na celém webu. */
-          '<div class="pzm-grp">' +
-            '<span class="pzm-cap">Podklad</span>' +
-            '<div class="pzm-zaklad" role="group" aria-label="Podklad mapy">' +
-              ZAKLADY.map(function (z, i) {
-                return '<button class="pzm-z' + (i === 0 ? ' on' : '') + '" type="button" data-zaklad="' + z.id +
-                  '" aria-pressed="' + (i === 0) + '">' + esc(z.nazev) + '</button>';
-              }).join('') +
-            '</div>' +
-          '</div>' +
+
           /* Přepínače vrstev se dopisují, jak které služby odpovídají —
              proto aria-live: kdo nevidí, dozví se, že něco přibylo. */
           '<div class="pzm-grp pzm-grp-v">' +
@@ -1716,6 +1723,10 @@
       if (celaBtn) {
         celaBtn.setAttribute('aria-label', zap ? 'Zmenšit mapu zpět do stránky' : 'Zvětšit mapu na celou obrazovku');
         celaBtn.title = zap ? 'Zpět do stránky' : 'Na celou obrazovku';
+        /* Od 25. 12. nese tlačítko i text — ten musí říkat totéž co
+           ikona, jinak by u zvětšené mapy stálo „Zvětšit mapu". */
+        var popis = celaBtn.querySelector('.pzm-cela-txt');
+        if (popis) popis.textContent = zap ? 'Zmenšit mapu' : 'Zvětšit mapu';
         /* Tvar se nepřepisuje, přepíná se JMÉNO ikony ze sady. Dokud
            se kreslilo na místě, měnil se tu atribut d — po přechodu na
            sadu by querySelector('path') nenašel nic a tlačítko by po
