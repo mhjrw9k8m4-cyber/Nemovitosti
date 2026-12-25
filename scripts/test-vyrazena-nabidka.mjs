@@ -92,6 +92,7 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
       /* Popisek a hodnota: na úzkém okně mají být pod sebou, na širokém
          vedle sebe — a nikdy jeden přes druhý. */
       const dvojice = [];
+      const dl = zaznam.querySelector('dl');
       const dts = [...zaznam.querySelectorAll('dt')];
       dts.forEach((dt) => {
         const dd = dt.nextElementSibling;
@@ -101,6 +102,10 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
           prekryv: (a.right > b.left + 0.5 && a.left < b.right - 0.5
                  && a.bottom > b.top + 0.5 && a.top < b.bottom - 0.5),
           vedleSebe: Math.abs(a.top - b.top) < 4,
+          /* Hodnota má být u pravé hrany tabulky, ne hned za popiskem:
+             tak se čtou čísla pod sebou. Měří se proti obalu, ne proti
+             okraji okna. */
+          uPravehoKraje: Math.abs(b.right - dl.getBoundingClientRect().right) < 20,
           preteklo: Math.round(dd.scrollWidth - dd.clientWidth) > 1 });
       });
       const plocha = (e) => getComputedStyle(e).backgroundColor;
@@ -108,6 +113,7 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
       return { poradi: Math.round(rk.top) < Math.round(rz.top),
         konecPlocha: plocha(konec), zaznamPlocha: plocha(zaznam),
         tabulkaPlocha: plocha(zaznam.querySelector('dl') || zaznam),
+        uPravehoKraje: dvojice.filter((x) => x.uPravehoKraje).length,
         prusvitny: [konec, zaznam.querySelector('dl')].filter(Boolean)
           .filter((e) => prusvitna(plocha(e))).length,
         zaznamPrusvitny: prusvitna(plocha(zaznam)),
@@ -144,16 +150,26 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
       `průhledných ${v.prusvitny} ze dvou (${v.konecPlocha} | ${v.tabulkaPlocha})`);
     pravda(`${W}px ${s}: a obal záznamu mezi nimi plochu nemá`, v.zaznamPrusvitny === true,
       `obal záznamu má ${v.zaznamPlocha} — tři odstíny na sobě`);
-    /* Na telefonu pod sebou, na monitoru vedle sebe — to je celý rozdíl
-       mezi tabulkou a sloupcem textu a je to jediné, co se o rozvržení
-       dá tvrdit bez hádání o estetice. */
-    if (W >= 640) {
-      pravda(`${W}px ${s}: tabulka má dva sloupce`, v.vedleSebe === v.dvojic,
-        `vedle sebe ${v.vedleSebe} z ${v.dvojic}`);
-    } else {
-      pravda(`${W}px ${s}: na telefonu je hodnota pod popiskem`, v.vedleSebe === 0,
-        `vedle sebe ${v.vedleSebe} z ${v.dvojic}`);
-    }
+    /* DVA SLOUPCE I NA TELEFONU — a je to změna oproti 27. 10.
+       -----------------------------------------------------------------
+       Do 24. 12. tady stálo opačné pravidlo: na telefonu hodnota POD
+       popiskem. Dávalo smysl, dokud byl záznam holý dokument bez jediného
+       pravidla ve stylopisu — řádek „Cena za m²" a pod ním „1 234 Kč" se
+       aspoň dal přečíst. Jenže zbytek webu mluví jazykem karty nabídky:
+       popisek vlevo šedě, hodnota vpravo tučně, čísla pod sebou
+       (tabulková číslice). Tak vypadá karta ve výpisu, pruh účtu
+       i tabulky na stránce dat, a od 24. 12. i tenhle záznam.
+       Dvě podoby téhož řádku na jednom webu jsou horší než kterákoli
+       z nich zvlášť.
+       Pravidlo se tedy neruší, obrací se — a přidává se k němu to, co
+       u řádku s číslem rozhoduje: hodnota u PRAVÉ hrany, aby se čísla
+       dala srovnat okem. Že se popisek s hodnotou nepřekrývají a že
+       hodnota nepřetekla, se měří dál (o dva kroky výš); na 390 px to
+       prošlo pro všechny osm dvojic na každé ze tří stránek. */
+    pravda(`${W}px ${s}: popisek vlevo, hodnota vpravo na témž řádku`,
+      v.vedleSebe === v.dvojic, `vedle sebe ${v.vedleSebe} z ${v.dvojic}`);
+    pravda(`${W}px ${s}: a hodnota stojí u pravé hrany tabulky`,
+      v.uPravehoKraje === v.dvojic, `u pravé hrany ${v.uPravehoKraje} z ${v.dvojic}`);
     await p.close();
   }
   await ctx.close();
