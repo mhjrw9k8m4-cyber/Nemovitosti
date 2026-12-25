@@ -3765,13 +3765,19 @@
    * svítila zelená na mapě a „Vyšší cena“ na stránce. */
   var cenovkyLayer = null;
   azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
-  /* 14 → 12 (25. 12.). Štítek s cenou je to, kvůli čemu se na mapu
+  /* 14 → 13 (25. 12.). Štítek s cenou je to, kvůli čemu se na mapu
      kouká, a do zoomu 14 se člověk dostane až po třech přiblíženích.
+     Níž než na 13 to nejde: pod mezí se kreslí tečky a jejich TVAR
+     (kolečko prodej, kosočtverec dražba, trojúhelník exekuce) je
+     druhá řeč mapy — na zoomu 11, kde má tečka 8 px, se už tvar
+     nepozná (naměřeno, scripts/test-tvary.mjs: kosočtverec měl první
+     řádek 2 px). Mez 13 nechává tečkám zoom 12 s desetipixelovou
+     tečkou, kde tvar drží.
      Strop počtu (STROP_CENOVEK) hlídá, aby z toho nebyla kaše: kde se
      jich do výřezu vejde víc než sedmdesát, zůstanou tečky — mez tedy
      může jít dolů, aniž by se mapa zhoršila. Naměřeno na okrese
      (zoom 12, 430 px): ve výřezu 18 až 44 nabídek, tedy pod stropem. */
-  var PRAH_CENOVEK = 12;        // od jakého přiblížení se místo teček ukazují ceny
+  var PRAH_CENOVEK = 13;        // od jakého přiblížení se místo teček ukazují ceny
   var STROP_CENOVEK = 70;       // víc štítků už je kaše, ne mapa
   /* Svítí teď cenovky? Drží se to tady, protože o tom musí vědět
      legenda pod mapou: dokud se barvy štítků nevysvětlí, je to jen

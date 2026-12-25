@@ -2086,7 +2086,7 @@
   var cenovkyLayer = null;
   azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
 
-  var PRAH_CENOVEK = 12;
+  var PRAH_CENOVEK = 13;
   var STROP_CENOVEK = 70;
 
   var cenovkyZap = false;

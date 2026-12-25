@@ -232,8 +232,11 @@ pravda('tvary v legendě se navzájem liší',
    22. 12. hlásila „0 barevných pixelů": měřila přesně na hranici,
    kde ta vrstva končí. Tvar tečky (trojúhelník u exekuce, kolečko
    u prodeje, kosočtverec u dražby) se dá měřit jen tam, kde se tečky
-   doopravdy kreslí. */
-const ZOOM_TECEK = 13;
+   doopravdy kreslí.
+   25. 12.: mez cenovek šla ze 14 na 13 (člověk se k cenám má dostat
+   dřív), takže měření sjelo na 12 — pořád o stupeň pod hranicí, ať
+   se o ni zkouška neotírá. */
+const ZOOM_TECEK = 12;
 async function profil(d) {
   return await p.evaluate(({ lat, lng, z }) => {
     const map = window.PK_MAPA;

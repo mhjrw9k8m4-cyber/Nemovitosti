@@ -5027,11 +5027,12 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
   /* HUSTŠÍ (25. 12.). Mapa si od téhož dne bere celou obrazovku, takže
      o každý pixel pod ní se dělí s ní. Naměřeno na 430×930 při
      přiblížení, kde svítí i klíč k cenovkám: legenda 200 px z 930,
-     tedy pětina obrazovky na vysvětlivky. Mezery 12 → 8 a písmo
-     13 → 12 z ní dělají 128 px a čitelná zůstala — řádky se nikde
-     nedotýkají (naměřeno 20 px na řádek při 12px písmu). */
+     tedy pětina obrazovky na vysvětlivky. Sevřenější mezery a odsazení
+     z ní dělají 150 px. Písmo zůstává 13 px: zmenšit ho šlo, ale
+     legenda je jediné, co na mapě vysvětluje tvary, a pod 13 px ji
+     hlídač sazby (scripts/test-tvary.mjs) právem nepustí. */
   .map-legend{display:grid; grid-template-columns:1fr 1fr; align-items:center;
-    font-size:12px; padding:8px 20px 12px; gap:8px 12px;
+    font-size:13px; padding:8px 20px 12px; gap:8px 12px;
     border-bottom:1px solid var(--line-strong);}
   .map-legend .lg-nadpis{grid-column:1 / -1; margin-bottom:2px;}
   .lg-dot{width:13px; height:13px;}
@@ -6116,12 +6117,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      okamžiku; flex ji pak jen dorovná na zbytek obrazovky. */
   .map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px); height:calc(100dvh - 212px);
     max-height:none; min-height:460px;}
-  /* „NABÍDKY V OKOLÍ" V MAPOVÉM POHLEDU NE — je tam dvakrát.
-     Tlačítko „Okolí" vpravo na mapě otevírá týž výběr místa a okruhu.
-     Dvě cesty k jedné věci na jedné obrazovce nejsou dvě možnosti,
-     jsou to 52 px ukradené mapě. U výpisu tlačítko zůstává: tam
-     druhá cesta není. */
-  .map-app:not(.mv-seznam) .map-okoli{display:none;}
+  /* „NABÍDKY V OKOLÍ" V MAPĚ ZŮSTÁVAJÍ. Zkusil jsem je 25. 12. v mapovém
+     pohledu schovat — tlačítko „Okolí" na mapě otevírá týž výběr, takže
+     to vypadalo jako 52 px zadarmo. Jenže výpis i mapa musí začínat na
+     TÉŽE úrovni, jinak obsah při přepnutí poskočí (pravidlo z 31. 10.,
+     hlídá scripts/test-ovladani-vypisu.mjs): bez tlačítka začínala mapa
+     na 268 px proti 320 px výpisu. Poskok při přepnutí je horší vada
+     než ovladač navíc, a tak je zpátky. */
   .map-canvas{flex:1; min-height:0;}
   /* HLEDÁNÍ A PŘEPÍNAČ VEDLE SEBE, NE POD SEBOU.
      Dřív: pole 46 px a pod ním pruh přepínače 54 px = 100 px na dva

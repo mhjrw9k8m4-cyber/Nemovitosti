@@ -1042,16 +1042,6 @@ for (const [jm, sirka, vyska, mob, strop] of [
     kliknuto ? 'nic se neotevřelo' : 'na tlačítko se nedalo ani kliknout');
   await po.keyboard.press('Escape');
   await po.waitForTimeout(900);
-  /* „Nabídky v okolí" patří k VÝPISU a od 25. 12. se v mapovém pohledu
-     neukazuje: v mapě vede k témuž výběru tlačítko „Okolí" přímo na ní
-     a dvě cesty k jedné věci na jedné obrazovce braly 52 px mapě.
-     Porovnání obou cest tím nemizí — jen se ta druhá musí zmáčknout
-     tam, kde je: ve výpisu. */
-  await po.evaluate(() => {
-    const t = document.querySelector('.mv-toggle .mvt-btn[data-mv="seznam"]');
-    if (t) t.click();
-  });
-  await po.waitForTimeout(900);
   await po.click('#map-near').catch(() => {});
   await po.waitForTimeout(1200);
   const zVypisu = await coJeOtevrene();
