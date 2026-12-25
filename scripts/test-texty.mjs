@@ -91,15 +91,40 @@ for (const { soubor, text } of texty) {
   for (const m of text.matchAll(TYKANI)) tyka.push(`${kdeJe(soubor)}: „${text.slice(0, 90)}" → ${m[0]}`);
 }
 
-/* ---- 2. jeden název pro uložené pozemky ---- */
-const spatnyNazev = [];
-let spravnyNazev = 0;
+/* ---- 2. jeden název pro jednu věc ----
+   Tabulka dvojic: co se na webu říká, a co se říkat nemá, protože už
+   má jméno jinde. Přibývá sem každá vada, která se najde — levnější je
+   to než hádat se o ní podruhé.
+     · uložené pozemky: tak se jmenují v menu, v profilu i ve výpisu
+       (69 výskytů), na stránce Můj inzerát se ale týmž slovům říkalo
+       „uložené nabídky" (2 výskyty).
+     · účet se VYTVÁŘÍ: tlačítko „Vytvořit účet" stojí na webu
+       sedmkrát, pracovní hláška k němu ale na dvou stránkách hlásila
+       „Zakládám účet…". Hláška má navazovat na to, co člověk zmáčkl. */
+const SLOVNIK = [
+  { spravne: /[Uu]ložené pozemky/g, spatne: /[Uu]ložen[éýáou]{1,2} nabídk[yuy]/g,
+    popis: 'uložené pozemky se jmenují „uložené pozemky", ne nabídky' },
+  { spravne: /[VvZ]ytvo[řr]it účet|[Vv]ytvářím účet/g, spatne: /[Zz]aklád[aá]m účet|[Zz]aložit účet/g,
+    popis: 'účet se vytváří („Vytvořit účet"), ne zakládá' },
+];
+const slovnikNalez = SLOVNIK.map(() => ({ spravne: 0, spatne: [] }));
 for (const f of stranky) {
   const t = viditelny(bezCiziho(readFileSync(path.join(ROOT, f), 'utf8')));
-  spravnyNazev += (t.match(/[Uu]ložené pozemky/g) || []).length;
-  for (const m of t.matchAll(/[Uu]ložen[éýáou]{1,2} nabídk[yuy]/g)) {
-    spatnyNazev.push(`${f}: …${t.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\0/g, '|').replace(/\s+/g, ' ').trim()}…`);
-  }
+  SLOVNIK.forEach((pravidlo, i) => {
+    slovnikNalez[i].spravne += (t.match(pravidlo.spravne) || []).length;
+    for (const m of t.matchAll(pravidlo.spatne)) {
+      slovnikNalez[i].spatne.push(`${f}: …${t.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\0/g, '|').replace(/\s+/g, ' ').trim()}…`);
+    }
+  });
+}
+/* A v textech v kódu taky — hlášky k tlačítkům bydlí tam. */
+for (const { soubor, text } of texty) {
+  SLOVNIK.forEach((pravidlo, i) => {
+    slovnikNalez[i].spravne += (text.match(pravidlo.spravne) || []).length;
+    for (const m of text.matchAll(pravidlo.spatne)) {
+      slovnikNalez[i].spatne.push(`${kdeJe(soubor)}: „${text.slice(0, 80)}" → ${m[0]}`);
+    }
+  });
 }
 
 /* ---- 3. chybová hláška s cestou ven ----
@@ -131,9 +156,11 @@ pravda(`hlášek o selhání je co kontrolovat (${texty.filter((x) => SELHANI.te
 /* ---- vlastní pravidla ---- */
 pravda('celý web vyká — nikde se nepřepne na tykání', tyka.length === 0,
   tyka.slice(0, 8).join('\n      ') + (tyka.length > 8 ? `\n      … a dalších ${tyka.length - 8}` : ''));
-pravda(`uložené pozemky se jmenují „uložené pozemky" (${spravnyNazev}×), ne nabídky`,
-  spatnyNazev.length === 0,
-  spatnyNazev.slice(0, 6).join('\n      '));
+SLOVNIK.forEach((pravidlo, i) => {
+  const n = slovnikNalez[i];
+  pravda(`${pravidlo.popis} (správně ${n.spravne}×)`, n.spatne.length === 0,
+    n.spatne.slice(0, 6).join('\n      '));
+});
 pravda('každá hotová věta o selhání říká, co dál', bezCesty.length === 0,
   bezCesty.slice(0, 8).join('\n      ') + (bezCesty.length > 8 ? `\n      … a dalších ${bezCesty.length - 8}` : ''));
 
