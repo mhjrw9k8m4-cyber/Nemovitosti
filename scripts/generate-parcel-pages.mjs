@@ -992,6 +992,65 @@ const VETA_UKONCENO = 'Nabídka už není aktuální.';
    OutOfStock, ne SoldOut: nabídka zmizela ze zdroje, což neznamená,
    že se prodala. `priceValidUntil` je ten den, kdy zmizela — po něm
    už o té ceně nic netvrdíme. */
+/* Je cílová stránka rozcestí ukončená? Čte se z disku a pamatuje se,
+   protože na jednu novou adresu může mířit víc starých. */
+function ukoncenost(koren) {
+  const pamet = new Map();
+  return function (soubor) {
+    if (pamet.has(soubor)) return pamet.get(soubor);
+    let je = false;
+    try { je = /window\.PK_UKONCENO="\d{4}-\d{2}-\d{2}"/
+      .test(fs.readFileSync(path.join(koren, soubor), 'utf8')); } catch (e) { je = false; }
+    pamet.set(soubor, je);
+    return je;
+  };
+}
+
+/* ROZCESTÍ NESMÍ POSÍLAT NA NABÍDKU, KTERÁ UŽ TAKY SKONČILA.
+ *
+ * (26. 12. 2026) Stránka, které se opravilo jméno obce, nosí pruh
+ * „Pozemek je dál v nabídce, jen pod správným jménem obce (X)".
+ * Jenže cílová stránka mezitím sama skončila — a tak 946 z 1 040
+ * takových rozcestí slibovalo nabídku, která na nové adrese vítá
+ * nápisem „Tato nabídka už není aktuální". Věta je nepravdivá v tom
+ * jediném, kvůli čemu tam je.
+ *
+ * Odkaz zůstává: vede na archiv téhož pozemku, což je pořád
+ * užitečnější než nic. Mění se jen to, co pruh slibuje, a přibývá
+ * jmenovka `pz-presun-konec`, podle které migrujUkoncenoShrnuti pozná,
+ * že i shrnutí má říkat „Nabídka ukončena".
+ *
+ * Stav cíle se čte z disku (`jeUkoncena`), ne z tabulky: cíl mohl
+ * skončit kterýmkoli dřívějším během. Když cíl skončí v TOMTÉŽ běhu,
+ * opraví se rozcestí až příští sestavení — a to je v pořádku, protože
+ * sestavení běží každých pár hodin.
+ */
+export function migrujPresunNaUkonceny(h, jeUkoncena) {
+  if (typeof jeUkoncena !== 'function') return h;
+  /* Bez uzavírací uvozovky: stránka, kterou dřívější běh už označil,
+     má ve třídě navíc `pz-presun-konec` — a musí sem projít taky,
+     jinak by se oprava zasekla na půl cesty (jmenovka ano, věta ne). */
+  if (!/class="pz-konec pz-presun/.test(h)) return h;
+  /* „pozemek" i „záznam": druhé slovo je to, které sem dopisuje tahle
+     migrace. Stránku, kterou dřívější běh přejmenoval jen zpola, je
+     potřeba poznat taky — jinak se oprava zasekne. */
+  const m = h.match(/<a href="(pozemek-[^"]+\.html)">Otevřít (?:pozemek|záznam) na nové adrese<\/a>/);
+  if (!m || !jeUkoncena(m[1])) return h;
+  /* Věta se nehledá doslova: typografický průchod v ní nechává
+     nezlomitelné mezery (U+00A0) — i uprostřed „v nabídce" a
+     „v názvu" — takže doslovný řetězec nesedne. Kotví se proto jen na
+     první tři slova a bere se po konec <span>. */
+  const obec = (h.match(/<span>Pozemek je d[^<]{0,90}?obce \(([^)]*)\)/) || [, ''])[1];
+  return h
+    .replace('class="pz-konec pz-presun"', 'class="pz-konec pz-presun pz-presun-konec"')
+    .replace(/<b>Tato stránka se přestěhovala\.<\/b>\s*<span>Pozemek je d[^<]*<\/span>/,
+      '<b>Tato nabídka už není aktuální.</b> <span>Stránka se mezitím '
+      + 'přestěhovala pod správné jméno obce' + (obec ? ' (' + obec + ')' : '')
+      + ', ale ani tam už pozemek v nabídce není — zůstal z něj jen '
+      + 'poslední známý záznam.</span>')
+    .replace('>Otevřít pozemek na nové adrese<', '>Otevřít záznam na nové adrese<');
+}
+
 /* SHRNUTÍ UKONČENÉ STRÁNKY SI NESMÍ ODPOROVAT S PRUHEM NAD SEBOU.
  *
  * (26. 12. 2026) Pruh nahoře říká „Tato nabídka už není aktuální",
@@ -1013,8 +1072,12 @@ const VETA_UKONCENO = 'Nabídka už není aktuální.';
  * ním, aby se trefil právě ten jeden řádek. Běh podruhé nic nedělá:
  * „Nabídka ukončena" už mezi jmény typů není. */
 export function migrujUkoncenoShrnuti(h) {
-  if (!/class="pz-konec(?!\s|")/.test(h) && !/class="pz-konec"/.test(h)) return h;
-  if (/class="pz-presun"/.test(h)) return h;   // přestěhovaná dál v nabídce je
+  if (!/window\.PK_UKONCENO="\d{4}-\d{2}-\d{2}"/.test(h)) return h;
+  /* Rozcestí, které vede na ŽIVOU nabídku, není ukončené: pozemek se
+     dál prodává, jen na jiné adrese. Rozcestí na ukončenou nabídku
+     ano — to pozná migrujPresunNaUkonceny níž podle jmenovky, kterou
+     na takovou stránku dá. */
+  if (/class="pz-konec pz-presun"/.test(h)) return h;
   return h.replace(
     /(<article class="pz-staticky">[\s\S]*?<p><b>[\s\S]{0,160}?) · (?:Na prodej|Dražba|Exekuce|Od obce|Od majitele)(<\/p>)/,
     '$1 · Nabídka ukončena$2');
@@ -2248,6 +2311,8 @@ export function generuj() {
      párování podle totožnosti, ne podle podobnosti: adresa inzerátu se
      s posunem souřadnic ani s přepsanou obcí nemění. */
   const ziveDleAdresy = new Map();
+  /* Stav cílových stránek rozcestí; čte se z disku, pamatuje se. */
+  const JE_UKONCENA = ukoncenost(ROOT);
   for (const { d, soubor } of mapa.values()) {
     if (poTerminu(d)) continue;
     const bez = klicBezObce(pkey(d));
@@ -2289,10 +2354,10 @@ export function generuj() {
       /* Úklid komentářů patří mezi přepisy, které musí na KAŽDOU stránku:
          ukončené stránky se jinak nepřepisují, takže by si 221 z nich
          komentáře z předlohy neslo až do smazání. */
-      const migrovano = migrujUkoncenoShrnuti(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
+      const migrovano = migrujUkoncenoShrnuti(migrujPresunNaUkonceny(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
         migrujGrafCeny(
           migrujZpet(migrujOstrovNahoru(migrujOdlozene(sablona, migrujStyl(sablona, migrujPredvykresleni(sablona, migrujSkripty(sablona, migrujRezDat(migrujLeaflet(obsah)))))))),
-          (CENY && CENY.OKRES_KRAJ) || null), uz[1]))))));
+          (CENY && CENY.OKRES_KRAJ) || null), uz[1]))))), JE_UKONCENA));
       if (migrovano !== obsah) { fs.writeFileSync(cesta, migrovano); prepsano++; }
       continue;
     }
@@ -2328,9 +2393,9 @@ export function generuj() {
         const stari = (Date.parse(dnes) - Date.parse(presun[1])) / 86400000;
         if (stari >= DNI_ARCHIV) { fs.unlinkSync(cesta); smazano++; continue; }
       }
-      const novy = migrujMrtvyOdkazOkresu(bezKomentaruVHtml(prestehovanaStranka(
+      const novy = migrujPresunNaUkonceny(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(prestehovanaStranka(
         migrujZpet(migrujOstrovNahoru(migrujStyl(sablona, migrujPredvykresleni(sablona, migrujSkripty(sablona, obsah))))),
-        jinde.soubor, jinde.place, presun ? presun[1] : dnes)));
+        jinde.soubor, jinde.place, presun ? presun[1] : dnes))), JE_UKONCENA);
       if (novy !== obsah) { fs.writeFileSync(cesta, novy); prestehovano++; }
       continue;
     }

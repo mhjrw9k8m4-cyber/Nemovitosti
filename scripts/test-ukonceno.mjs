@@ -348,6 +348,25 @@ try {
       if (nabidky.some((o) => o.availability && o.availability !== 'https://schema.org/OutOfStock')) {
         zleUkoncene.push(f + ' → ' + nabidky.map((o) => o.availability).join(','));
       }
+      /* A TOTÉŽ PRO ČLOVĚKA, NE JEN PRO STROJ (26. 12. 2026).
+         OutOfStock se hlídá od začátku, jenže v shrnutí pod nadpisem
+         stálo dál „12 500 000 Kč · 774 m² · Na prodej" — tedy přesně
+         to, co pruh nad tím popírá. Stránka tvrdila dvě věci naráz
+         a strojová kontrola to nevidí, protože čte jen ld+json.
+         Měří se jediný řádek: první <p><b>…</b>…</p> ve statickém
+         shrnutí. */
+      const radek = (h.match(/<article class="pz-staticky">[\s\S]*?<p><b>[\s\S]{0,200}?<\/p>/) || [''])[0];
+      /* VÝJIMKA: ROZCESTÍ NA ŽIVOU NABÍDKU. Stránka starého jména obce
+         má vlastní značku ukončení (její záznam skončil), ale pruh na
+         ní posílá na nabídku, která se DÁL PRODÁVÁ — tam „Na prodej"
+         v shrnutí pravda je. Pozná se podle toho, že pruh NENÍ
+         přepsaný na „ani tam už pozemek v nabídce není"; ten přepis
+         si nese jmenovku pz-presun-konec (migrujPresunNaUkonceny).
+         Dnes je takových stránek 94 z 1 040 rozcestí. */
+      const rozcestiNaZivou = /class="pz-konec pz-presun"/.test(h);
+      if (!rozcestiNaZivou && / · (?:Na prodej|Dražba|Exekuce|Od obce|Od majitele)<\/p>/.test(radek)) {
+        zleUkoncene.push(f + ' → v shrnutí stojí ' + (radek.match(/ · ([^·<]+)<\/p>/) || [, '?'])[1]);
+      }
     } else {
       zivych++;
       if (nabidky.some((o) => o.availability === 'https://schema.org/OutOfStock')) zleZive.push(f);
