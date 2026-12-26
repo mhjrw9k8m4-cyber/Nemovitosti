@@ -38,7 +38,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=804aa994">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=375b1b4f">
   <style>
     .kt-mail{display:flex; align-items:center; gap:12px; margin:4px 0 4px; padding:16px 16px; background:rgba(var(--plocha-znacka-svetla-rgb),0.08); border:1px solid rgba(var(--plocha-znacka-svetla-rgb),0.24); border-radius:var(--r-md); text-decoration:none;}
     .kt-mail .kt-ico{flex:none; width:44px; height:44px; border-radius:var(--r-md); display:flex; align-items:center; justify-content:center; background:var(--plocha-znacka);}
@@ -135,10 +135,16 @@
 
       <section class="st-karta">
         <h2 class="st-nadpis">Rychlejší cesty</h2>
-        <ul class="st-seznam st-ano">
-          <li><span class="st-znak" aria-hidden="true">✓</span><span>Závadný inzerát → <a href="pravidla-inzerce.html#nahlasit">nahlásit</a></span></li>
-          <li><span class="st-znak" aria-hidden="true">✓</span><span>Výmaz údajů → <a href="ochrana-udaju.html">ochrana údajů</a></span></li>
-          <li><span class="st-znak" aria-hidden="true">✓</span><span>Prodáváte pozemek → <a href="pridat.html">přidat zdarma</a></span></li>
+        <!-- BEZ FAJFEK (26. 12.). Stála tu zelená ✓ u každého řádku —
+             jenže tohle nejsou pravidla, která něco splňují (tam fajfka
+             patří, viz pravidla-inzerce.html), ale tři cesty jinam.
+             Fajfka u „Závadný inzerát" navíc vypadala, jako že je to
+             v pořádku. Šipka v textu říká, kam to vede; značka je
+             proto tichá tečka. -->
+        <ul class="st-seznam st-cesty">
+          <li><span class="st-znak" aria-hidden="true"></span><span>Závadný inzerát → <a href="pravidla-inzerce.html#nahlasit">nahlásit</a></span></li>
+          <li><span class="st-znak" aria-hidden="true"></span><span>Výmaz údajů → <a href="ochrana-udaju.html">ochrana údajů</a></span></li>
+          <li><span class="st-znak" aria-hidden="true"></span><span>Prodáváte pozemek → <a href="pridat.html">přidat zdarma</a></span></li>
         </ul>
       </section>
     </div>

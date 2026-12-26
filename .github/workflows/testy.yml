@@ -1370,6 +1370,10 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-deska.mjs
 
+      - name: Značka oddílu (ikona, nebo vlasovka, nebo číslo — nikdy dvě naráz)
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-znacka-oddilu.mjs
+
       - name: Přechody (co se mění při najetí, mění se měkce; stisk je jedno gesto)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-prechody.mjs

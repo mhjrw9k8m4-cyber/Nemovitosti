@@ -2660,6 +2660,8 @@ main>.st-hlava + *>:first-child{margin-top:0}
 .st-znak{font-weight:700;line-height:1.5}
 .st-ano .st-znak{color:var(--c-ok)}
 .st-ne .st-znak{color:var(--c-nalehave)}
+.st-cesty .st-znak{position:relative}
+.st-cesty .st-znak::before{content:"";position:absolute;left:6px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--plocha-znacka)}
 .st-odkazy{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .st-odkazy a{display:block;padding:16px;text-decoration:none;color:var(--text);background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);transition:var(--prechod)}
 .st-odkazy b{display:block;font-size:16px;font-weight:600;line-height:1.4}
