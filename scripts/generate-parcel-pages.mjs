@@ -1011,6 +1011,43 @@ export function okresStranky(h) {
   return o ? slug(o) : '';
 }
 
+/** Tři nejbližší z nabídnutých — aby „podobné" něco znamenalo.
+ *
+ * (26. 12. 2026) Seznam se dosud bral jako `kandidati.slice(0, 3)`,
+ * tedy tři libovolné nabídky z okresu v pořadí, v jakém je robot
+ * stáhl. Okres je velký kus země; tři náhodné pozemky z něj nejsou
+ * „podobné" nijak, a nadpis to přitom slibuje. Řadí se proto podle
+ * vzdálenosti od toho pozemku, co na stránce dosloužil — souřadnice
+ * nese `ll` v jeho vlastním záznamu — a při shodné vzdálenosti podle
+ * toho, jak blízko má výměrou. Bez souřadnic zůstává pořadí, jaké
+ * přišlo.
+ */
+export function podobneNejblizsi(obsah, kandidati) {
+  const vsichni = kandidati || [];
+  if (vsichni.length <= 3) return vsichni.slice(0, 3);
+  let ja = null;
+  try { ja = JSON.parse((obsah.match(/window\.PK_POZEMEK=(\{[\s\S]*?\});<\/script>/) || [, 'null'])[1]); }
+  catch (e) { ja = null; }
+  const ll = ja && Array.isArray(ja.ll) ? ja.ll : null;
+  if (!ll || !Number.isFinite(ll[0]) || !Number.isFinite(ll[1])) return vsichni.slice(0, 3);
+  const mojeV = Number(ja.v) > 0 ? Number(ja.v) : 0;
+  /* Rovinná vzdálenost stačí: jde o pořadí v jednom okrese, ne o km.
+     Stupeň zeměpisné délky je u nás asi 0,64 stupně šířky. */
+  const dalka = (d) => {
+    if (!Number.isFinite(d.lat) || !Number.isFinite(d.lng)) return Infinity;
+    const x = (d.lng - ll[1]) * 0.64, y = d.lat - ll[0];
+    return x * x + y * y;
+  };
+  const rozdilV = (d) => {
+    const v = Number(d.area);
+    if (!mojeV || !(v > 0)) return 0;
+    return Math.abs(Math.log(v / mojeV));
+  };
+  return vsichni.slice()
+    .sort((a, b) => (dalka(a.d) - dalka(b.d)) || (rozdilV(a.d) - rozdilV(b.d)))
+    .slice(0, 3);
+}
+
 /* PODOBNÉ POZEMKY NA ARCHIVU MUSÍ BÝT ŽIVÉ.
  *
  * (26. 12. 2026) Ukončená stránka nabízí „Podobné pozemky ve stejném
@@ -2420,7 +2457,7 @@ export function generuj() {
          teď žije — viz migrujPodobneZive. Okres nese název souboru
          jako první úsek za „pozemek-". */
       const okresUkoncene = okresStranky(obsah);
-      const podobneZive = (podleOkresu.get(okresUkoncene) || []).slice(0, 3);
+      const podobneZive = podobneNejblizsi(obsah, podleOkresu.get(okresUkoncene) || []);
       const migrovano = migrujPodobneZive(migrujUkoncenoShrnuti(migrujPresunNaUkonceny(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
         migrujGrafCeny(
           migrujZpet(migrujOstrovNahoru(migrujOdlozene(sablona, migrujStyl(sablona, migrujPredvykresleni(sablona, migrujSkripty(sablona, migrujRezDat(migrujLeaflet(obsah)))))))),
@@ -2470,7 +2507,7 @@ export function generuj() {
 
     /* Okres ze záznamu, ne z názvu souboru — viz okresStranky(). */
     const okres = okresStranky(obsah);
-    const podobne = (podleOkresu.get(okres) || []).slice(0, 3);
+    const podobne = podobneNejblizsi(obsah, podleOkresu.get(okres) || []);
     /* PŘEPISY, KTERÉ PATŘÍ NA KAŽDOU STRÁNKU, MUSÍ PROJÍT I TUDY.
        Větev výš (už ukončená stránka) pouští migrujSkripty
        i migrujPredvykresleni, tahle je nepouštěla — a tím se strom
