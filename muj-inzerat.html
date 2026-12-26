@@ -240,6 +240,30 @@
     .pf-empty h3{font-family:var(--font-ui); font-size:20px; font-weight:600; color:var(--text); margin:0 0 8px;}
     .pf-empty p{font-size:14px; line-height:1.6; color:var(--muted); margin:0 auto 16px; max-width:var(--m-popisek);}
     .pf-empty .pf-add{width:auto; padding-left:20px; padding-right:20px;}
+    /* NA ŠIROKÉ OBRAZOVCE LEŽÍ, NA ÚZKÉ STOJÍ (26. 12. 2026).
+       Na monitoru stály v účtu dvě takové desky pod sebou, každá
+       290 px vysoká, a v každé byla uprostřed ikona, nadpis, věta
+       a pod tím vzduch — sloupec 720 px široký, z něhož se využilo
+       necelých 400. Prázdný stav tím vypadal jako výpadek, ne jako
+       místo, které na obsah čeká.
+       Od 700 px se proto skládá do řádku: ikona vlevo, text vedle ní
+       zarovnaný doleva, tlačítko pod textem. Výška spadne na
+       polovinu a deska využije šířku, kterou má.
+       Odsazení desky zůstává 32/20 (výjimka v test-deska) — mění se
+       jen to, jak se obsah uvnitř skládá. */
+    @media (min-width:700px){
+      .pf-empty{text-align:left; display:grid; grid-template-columns:66px 1fr;
+        /* Řádková mezera je nula: odstupy si nesou nadpis a odstavec
+           ve svých okrajích (8 a 16 px). S gapem 20 px by se sečetly
+           a deska by zůstala stejně vysoká jako na výšku. */
+        column-gap:20px; row-gap:0; align-items:start;}
+      .pf-empty-ico{margin:0;}
+      .pf-empty p{margin-left:0; margin-right:0;}
+      .pf-empty h3, .pf-empty p, .pf-empty .mi-znovu{grid-column:2;}
+      .pf-empty .pf-add, .pf-empty .btn-primary{grid-column:2; justify-self:start;}
+      .pf-empty-ico{grid-row:1 / span 4;}
+      .pf-empty .mi-znovu{margin-top:4px;}
+    }
     /* Uložené pozemky — čisté karty */
     #mi-saved{display:flex; flex-direction:column; gap:8px;}
     /* 24. 12.: bez rámu, jako každá deska na webu. Najetí myší se

@@ -77,7 +77,9 @@
       popis: 'Nastavení, aby se nemuselo klikat pokaždé znovu.' },
     { id: 'provoz', nazev: 'Drobnosti kvůli chodu webu',
       popis: 'Pomocné údaje. Smazáním o nic nepřijdete, jen se pár věcí nastaví znovu.' },
-    { id: 'ucet', nazev: 'Přihlášení', popis: '' }
+
+    { id: 'ucet', nazev: 'Váš účet',
+      popis: 'Čím se web pozná, že jste přihlášení. Mazat nemusíte — stačí se odhlásit.' }
   ];
 
   var ZRUSENE = [

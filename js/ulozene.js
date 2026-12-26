@@ -113,7 +113,14 @@
       popis: 'Nastavení, aby se nemuselo klikat pokaždé znovu.' },
     { id: 'provoz', nazev: 'Drobnosti kvůli chodu webu',
       popis: 'Pomocné údaje. Smazáním o nic nepřijdete, jen se pár věcí nastaví znovu.' },
-    { id: 'ucet', nazev: 'Přihlášení', popis: '' }
+    /* SKUPINA SE NESMÍ JMENOVAT JAKO SVÁ JEDINÁ POLOŽKA (26. 12.).
+       Jmenovala se „Přihlášení" a byl v ní jediný klíč, taky
+       „Přihlášení" — na stránce tedy stálo totéž slovo dvakrát pod
+       sebou, jednou jako nadpis oddílu a hned pod ním jako jméno
+       karty. A jako jediná skupina neměla popis, takže pod nadpisem
+       zelo prázdno tam, kde ostatní tři říkají, co ta hromádka je. */
+    { id: 'ucet', nazev: 'Váš účet',
+      popis: 'Čím se web pozná, že jste přihlášení. Mazat nemusíte — stačí se odhlásit.' }
   ];
 
   /* CO UŽ NEUKLÁDÁME, ALE V PROHLÍŽEČÍCH TO LEŽÍ.
