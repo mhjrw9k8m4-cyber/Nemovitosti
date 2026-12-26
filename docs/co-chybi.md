@@ -937,7 +937,8 @@ Excel, LibreOffice i Google Tabulky berou buňku, která začíná **`=`,
 text. Stažená tabulka se přitom otevírá na cizím počítači — tedy
 u člověka, který si jen stáhl výpis pozemků.
 
-`pole()` v `js/vyvoz.js` uvozoval správně podle RFC 4180 (středník,
+`pole()` v js/vyvoz.js (soubor už v repozitáři není, viz 26. 12.)
+uvozoval správně podle RFC 4180 (středník,
 uvozovka, nová řádka), ale vedoucí rovnítko neřešil.
 
 **Odkud by se tam vzalo.** Obec, okres a druh u inzerátu od majitele
@@ -959,7 +960,8 @@ Nově se před takovou buňku dá apostrof. **Čísla se nechávají být:**
 podle něj třídí — apostrof by z čísla udělal text. Pomlčka se proto
 neutralizuje jen tam, kde za ní nestojí číslo.
 
-`scripts/test-vyvoz.mjs` (53 kontrol, dřív 44) zkouší pět vedoucích
+scripts/test-vyvoz.mjs (53 kontrol, dřív 44; soubor už neexistuje)
+zkoušel pět vedoucích
 znaků a k nim i opačný směr — že výměra, cena a záporný počet dnů
 zůstaly čísly, včetně kontroly předpokladu, že ten termín je opravdu
 v minulosti. Sabotáž (vyjmout tu jednu řádku) hlásí všech pět.

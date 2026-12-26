@@ -81,7 +81,7 @@ const VYJIMKY = {
      390 px: mezera písma 3,1 px, díra mezi slovy 8 px). Obal to spraví
      tím, že existuje; žádnou deklaraci k tomu nepotřebuje, a dopsat mu
      ji jen kvůli téhle kontrole by bylo podvádění. Stavba je popsaná
-     v js/main.js u tlačítka #mc-vyvoz. */
+     v js/main.js u tlačítek nad výpisem. */
   'mc-popis': 'obal nápisu v tlačítku nad výpisem: jeho prací je být JEDNOU flexovou položkou, aby gap nerozdělil dvě slova jedné věty — to nepotřebuje žádnou deklaraci',
 };
 

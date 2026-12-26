@@ -157,7 +157,9 @@ pravda('a za § ani za zkratkou čísla nestojí obyčejná mezera',
    skládá soubor: je to text smlouvy pro člověka a čísla v něm už
    nezlomitelnou mezeru po tisících mají (viz mezery() tamtéž), takže
    obyčejná mezera před „m²" by byla nedůslednost uvnitř jedné věty. */
-const JS_VYJIMKY = new Set(['vyvoz.js']);
+/* Po smazání js/vyvoz.js (26. 12.) tu žádná výjimka není;
+   seznam zůstává pro další takový soubor. */
+const JS_VYJIMKY = new Set();
 const JEDNOTKA_PO_HODNOTE = /(?:\+\s*['"`]|\})\u0020(Kč|m²|m|ha|km|%|×)(?![\wÁ-Žá-ž²])/g;
 {
   const sazena = [];

@@ -558,9 +558,6 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-popisy.mjs
 
-      - name: Vývoz nabídek do tabulky
-        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
-        run: node scripts/test-vyvoz.mjs
 
       - name: Stav mapy v adrese (sdílené odkazy)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
@@ -1097,9 +1094,6 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-rozbalovac.mjs
 
-      - name: Okno „Stáhnout výběr" (co slíbí, to stáhne)
-        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
-        run: node scripts/test-vyvoz-okno.mjs
 
       - name: Graf vývoje cenové hladiny
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}

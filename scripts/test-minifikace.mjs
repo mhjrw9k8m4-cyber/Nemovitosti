@@ -329,11 +329,12 @@ pravda('a ušetří to aspoň 100 kB', usetreno > 100 * 1024,
     mrtve.length ? `v js/ už není: ${mrtve.map((v) => JSON.stringify(v.slice(0, 40))).join(', ')}`
       : 'seznam výjimek je prázdný — pak ho smaž, ať nelže');
 
-  /* SOUBOR VYJMUTÝ ZE SAZBY JI OPRAVDU NEDOSTANE. js/vyvoz.js
-     neskládá věty na stránku, ale obsah staženého souboru: jeho
-     řetězce jsou názvy sloupců v CSV. Sazba do nich vkládala
-     nezlomitelnou mezeru („Sítě a cesta"), takže vzorec psaný proti
-     normální mezeře v Excelu nenašel nic — a nebylo to vidět.
+  /* SOUBOR VYJMUTÝ ZE SAZBY JI OPRAVDU NEDOSTANE. Dnes je to
+     js/dotaz.js: jeho řetězce nejsou věty ke čtení, ale tvary,
+     proti kterým se poměřuje, co člověk napsal do políčka. Sazba
+     v nich jednopísmenné slovo spojila nezlomitelnou mezerou,
+     jenže člověk píše obyčejnou — a shoda se od té chvíle nedala
+     trefit vůbec, aniž by bylo navenek co vidět.
      Hlídá se obojí: že se tam sazba nedostane, a že ten soubor
      vůbec existuje a nese, kvůli čemu je ve výjimce (jinak by to
      byla výjimka, která nic nechrání). */

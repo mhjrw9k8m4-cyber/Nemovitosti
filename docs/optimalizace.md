@@ -82,7 +82,8 @@ V jednom souboru je přitom i to, co se na první obrazovce nepoužije:
 kreslení výběru prstem, vrstvy úřadů, rychlý výběr, vývoz do tabulky.
 **Změřeno pokrytím (bez jediného klepnutí):** z `main.js` se spustí
 **41 %**, z Leafletu 47 %, z `hledani.js` 9 %, z `auth.js` 14 %,
-z `vyvoz.js` 17 %. Zbytek jsou obsluhy, které čekají na klepnutí —
+z js/vyvoz.js 17 % (soubor už v repozitáři není). Zbytek jsou
+obsluhy, které čekají na klepnutí —
 nejde je smazat, jde je natáhnout později.
 
 Skripty přitom NEJSOU brzdou vykreslování: všech 26 má `defer` (jediná
@@ -124,7 +125,7 @@ kdy se ukáže první nabídka, tohle:
 | `js/min/okruh.js` | 3,4 kB | 39 % | 2,1 kB |
 | `js/min/ceny.js` | 6,6 kB | 69 % | 2,0 kB |
 | `js/min/mapove-vrstvy.js` | 2,2 kB | **9 %** | 2,0 kB |
-| `js/min/vyvoz.js` | 2,1 kB | 17 % | 1,8 kB |
+| js/min/vyvoz.js (už neexistuje) | 2,1 kB | 17 % | 1,8 kB |
 | `js/min/auth.js` | 2,0 kB | 14 % | 1,7 kB |
 | ostatních 18 skriptů | 20,6 kB | — | 9,0 kB |
 
@@ -3648,7 +3649,8 @@ k funkcím, které člověk vyvolá klepnutím:
 Smazat není co; **odložit** je co. Osm souborů, které úvodní stránka
 stahuje a parsuje hned, se na první obrazovce téměř nepoužije:
 `hledani.js` (9 %), `auth.js` (15 %), `mapove-vrstvy.js` (9 %),
-`vyvoz.js` (17 %), `mereni.js` (19 %), `ulozene-ucet.js` (19 %),
+js/vyvoz.js (17 %, soubor už není), `mereni.js` (19 %),
+`ulozene-ucet.js` (19 %),
 `rychlovyber.js` (21 %), `poznamky.js` (28 %) — dohromady **11,3 kB
 brotli** a, co je na telefonu dražší, práce parseru a kompilátoru.
 Jsou to už dnes samostatné soubory s `defer`, takže se nemusí nic
@@ -3914,7 +3916,7 @@ na `load`; i ten zůstává.
 
 | modul | min | gzip | brotli |
 |---|---|---|---|
-| `vyvoz.js` | 5 084 B | 2 119 B | 1 929 B |
+| js/vyvoz.js (už není) | 5 084 B | 2 119 B | 1 929 B |
 | `rychlovyber.js` | 2 855 B | 1 066 B | 973 B |
 | `mapove-vrstvy.js` | 5 479 B | 2 151 B | 1 892 B |
 | **celkem** | **13 418 B** | **5 336 B** | **4 794 B** |
@@ -18647,8 +18649,8 @@ ZBÝVÁ (změřeno, NEUDĚLÁNO): týž problém je v prohlížečovém JS ješt
 `js/ceny.js`, `js/radce.js`, `js/pozemek.js`, `js/main.js`,
 `js/zlevneni.js`, `js/hypoteka.js`, `js/graf-cen.js`, `js/naklady.js`,
 `js/rozpocet.js`, `js/smlouva.js`, `js/dotaz.js`, `js/pridat.js`,
-`js/vyvoz.js`. Krok sazby je nevidí, protože text vzniká až
-v prohlížeči. Není to jedno hromadné `sed`: `js/vyvoz.js` skládá CSV
+js/vyvoz.js. Krok sazby je nevidí, protože text vzniká až (soubor už v repozitáři neexistuje)
+v prohlížeči. Není to jedno hromadné `sed`: js/vyvoz.js skládá CSV
 k vývozu, kam nezlomitelná mezera nepatří, a `js/smlouva.js` text
 smlouvy, kam naopak patří. Chce to vlastní průchod se zkouškou, která
 rozlišuje text pro obrazovku od textu pro soubor.
@@ -18805,7 +18807,7 @@ OPRAVENO 42 MÍST ve dvanácti souborech: `ceny.js` 5, `dotaz.js` 1,
 `pozemek.js` 8, `pridat.js` 1, `radce.js` 5, `rozpocet.js` 1,
 `smlouva.js` 2, `zlevneni.js` 3.
 
-TŘI ZŮSTALA, A NENÍ TO OPOMENUTÍ. `js/vyvoz.js` skládá CSV a GPX ke
+TŘI ZŮSTALA, A NENÍ TO OPOMENUTÍ. js/vyvoz.js skládá CSV a GPX ke
 stažení — text pro jiný program (Excel, navigace), ne pro oko.
 Nezlomitelná mezera tam nepatří: v CSV se protáhne do buňky, kde ji pak
 nikdo nevyhledá, a v názvu bodu v GPX ji starší navigace vykreslí jako
@@ -19253,7 +19255,7 @@ s jednopísmennou předložkou. Krok `ocistiJs` v `minifikace.mjs` sází
 stránce, ale **obsah souboru**. Navenek to nebylo vidět vůbec:
 v hlavičce stálo „Sítě a cesta", jen s jiným znakem mezi „a"
 a „cesta" — a vyhledávací vzorec psaný proti normální mezeře vrátil
-#N/A. `js/vyvoz.js` je proto ze sazby vyjmutý (zkouška sazby to měla
+#N/A. js/vyvoz.js je proto ze sazby vyjmutý (zkouška sazby to měla (soubor už v repozitáři neexistuje)
 ve výjimkách už dřív, sestavení to jen nevědělo) a hlídá se obojí:
 že mezery nepřibyly, **i** že by bez té výjimky přibyly.
 
@@ -19267,7 +19269,7 @@ předtím, ne slabší.
 ### Prokázáno sabotáží
 
 Schránka se středníkem, chybějící sedmý sloupec, vrácení popisu filtru
-na starý zdroj, zrušení stropu bodů i vrácení `vyvoz.js` do sazby —
+na starý zdroj, zrušení stropu bodů i vrácení vyvoz.js do sazby —
 každé shodí právě tu kontrolu, která o tom je.
 
 ---

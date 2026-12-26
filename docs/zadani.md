@@ -62,11 +62,11 @@ na webu vidět.
 | 27 | „Pořád jsi nesjednotil design, je tam několik designů naráz“ | ✓ tlačítka: 26 receptů srazáno na čtyři (běžná 44 px 16/700, drobná 36 px 14/700, volba, pilulka na kartě), hlídá test-soustava-ovladacu — pokračuju poli a kartami |
 | 28 | „Koukni, jak se vše překrývá, má se mi zobrazit jen to, na co kliknu" (filtry) | ✓ otevřené filtry zabírají na telefonu celou obrazovku pod hlavičkou, nic neprosvítá |
 | 29 | „Proč jsi to změnil na text místo inzerátů, mají tam být inzeráty" (uložené) | ✓ uložené kreslí TÁŽ karta jako výpis — náhled, odznak, cena, Kč/m² |
-| 30 | „Naše ikonky mi připadají moc laciné, chce to víc promyslet" | — v řadě |
+| 30 | „Naše ikonky mi připadají moc laciné…“ | ✓ sedm ikon překresleno, aby držely i v 16 px (výměra, druh, oplocení, příjezd, kladívko, šance, okolí) |
 | 31 | „Web má být čitelnější, hlavně na mapě zapracuj a věnuj se jí nejvíc" | — dělám: zatím ztišené shluky, když svítí ceny, a jedna lišta místo tří tlačítek |
 | 32 | „Proč nejde jezdit na obě strany" (fotky na detailu pozemku) | ✓ galerie se cyklí, obě šipky jsou vidět pořád |
 | 33 | „Víc si hraj s designem těch webů, najdi si prompt a předělej podle toho web" | — dělám |
-| 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důležité" | — v řadě |
+| 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důleżité“ | — dělám: pryč je mrtvý vývoz (378 řádků v main.js, js/vyvoz.js a dvě zkoušky) |
 
 ## Co nově hlídá robot, aby se to nevrátilo
 

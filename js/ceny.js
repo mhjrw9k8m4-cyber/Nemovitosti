@@ -216,8 +216,8 @@
    * není popisek na kartě: TÝMŽ ČÍSLEM se nabídky SROVNÁVAJÍ MEZI
    * SEBOU. Změřeno, kdo ho čte: řazení podle ceny za metr
    * (perM2Val v js/main.js), filtr „jen levné", stupnice barev na
-   * mapě, karta ve výpisu, porovnání (js/porovnani.js), vývoz do
-   * tabulky (js/vyvoz.js), rádce (js/radce.js) a hlídání
+   * mapě, karta ve výpisu, porovnání (js/porovnani.js),
+   * rádce (js/radce.js) a hlídání
    * „do N Kč/m²". Byt za 122 421 Kč/m² podlahové plochy v jedné
    * stupnici s polem za 44 Kč/m² znamená, že každý pozemek vyjde jako
    * zdarma — a nespadne nic, čísla se jen tiše pokřiví. Hlídání

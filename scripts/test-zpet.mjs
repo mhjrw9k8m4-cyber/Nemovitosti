@@ -74,8 +74,6 @@ const VRSTVY = [
     () => document.querySelector('.vm-ov .vm-x').click()],
   ['rychlý výběr', '#rv-vrstva', () => document.getElementById('mc-rychly').click(),
     () => document.getElementById('rv-zavrit').click()],
-  ['stahování tabulky', '#vyv-vrstva', () => document.getElementById('mc-vyvoz').click(),
-    () => document.getElementById('vyv-zrus').click()],
   ['zdroje dat', '#info-modal', () => document.querySelector('[data-info]').click(),
     () => document.querySelector('#info-modal [data-close]').click()],
 ];
@@ -174,7 +172,7 @@ try {
   await p.evaluate(() => { try { window.PK_MAPA && window.PK_MAPA.panBy([1, 1]); } catch (e) {} });
   await p.waitForFunction(() => /m=/.test(location.hash), null, { timeout: 20000 })
     .catch(() => {});
-  await p.evaluate(() => document.getElementById('mc-vyvoz').click());
+  await p.evaluate(() => document.getElementById('mc-rychly').click());
   await p.waitForTimeout(700);
   const pred = await p.evaluate(() => location.hash);
   await p.goBack({ timeout: 10000 }).catch(() => {});

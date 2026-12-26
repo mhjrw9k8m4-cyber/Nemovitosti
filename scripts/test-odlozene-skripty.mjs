@@ -75,7 +75,6 @@ function hotovo() {
 
 /* Klíč v metaznačce, soubor, a tlačítko, kterým se modul vyvolá. */
 const MODULY = [
-  { klic: 'vyvoz', soubor: 'vyvoz.js', global: 'PKVyvoz' },
   { klic: 'rychly', soubor: 'rychlovyber.js', global: 'PKRychly' },
   { klic: 'vrstvy', soubor: 'mapove-vrstvy.js', global: 'PK_VRSTVY' },
 ];
@@ -143,26 +142,6 @@ pravda('ani poznámky a uložené se prvnímu návštěvníkovi nestahují',
   vyzadaneStav.length === 0, 'stáhlo se: ' + vyzadaneStav.join(', '));
 
 // ===== 3) PO KLEPNUTÍ SE DOTÁHNOU A OKNO SE OTEVŘE =====================
-await p.click('#mc-vyvoz');
-await p.waitForSelector('#vyv-vrstva:not([hidden])', { timeout: 30000 }).catch(() => {});
-pravda('po klepnutí na „Stáhnout" se okno vývozu otevřelo',
-  await p.evaluate(() => { const e = document.getElementById('vyv-vrstva'); return !!e && !e.hidden; }),
-  'okno zůstalo zavřené — modul se nedotáhl, nebo se po dotažení nepokračovalo');
-/* Popis se počítá z PKVyvoz.SLOUPCE, takže jeho text dokazuje, že se
-   modul nejen stáhl, ale i použil. */
-pravda('a popis v něm zná počet sloupců z modulu',
-  /\d+\s*sloupc/.test(await p.textContent('#vyv-popis').catch(() => '') || ''),
-  'popis: ' + JSON.stringify((await p.textContent('#vyv-popis').catch(() => '') || '').slice(0, 80)));
-/* ODLOŽENÍ SE NESMÍ ŠÍŘIT DÁL. Vývoz umí sloupec s poznámkou i vrstvu
-   „jen s poznámkou", ale jen když je PKPoznamky na stránce — jinak okno
-   nabídne nulu a sloupec ve vyvezeném souboru chybí, aniž by to kdo
-   řekl. Dotahuje se proto spolu s vývozem. */
-pravda('a s vývozem se dotáhly i poznámky (jinak by chyběl sloupec)',
-  await p.evaluate(() => !!window.PKPoznamky),
-  'PKPoznamky na stránce není — vývoz by mlčky vynechal poznámky');
-await p.keyboard.press('Escape');
-await p.waitForSelector('#vyv-vrstva[hidden]', { timeout: 20000 }).catch(() => {});
-
 await p.click('#mc-rychly');
 await p.waitForSelector('#rv-vrstva:not([hidden])', { timeout: 30000 }).catch(() => {});
 pravda('po klepnutí na „Rychlý výběr" se okno s kartami otevřelo',
@@ -193,8 +172,8 @@ pravda('po klepnutí na „Zkusit, které vrstvy jedou" je modul vrstev na strá
   'PK_VRSTVY se nedotáhlo — panel by zůstal na hlášce');
 
 const stazene = [...new Set(vyzadane)].sort();
-pravda('dotáhly se všechny tři, a každý jen jednou',
-  vyzadane.length === 3 && stazene.join(',') === 'rychly,vrstvy,vyvoz',
+pravda('dotáhly se oba, a každý jen jednou',
+  vyzadane.length === 2 && stazene.join(',') === 'rychly,vrstvy',
   'vyžádáno: ' + vyzadane.join(', '));
 pravda('a stránka u toho nespadla', padlo.length === 0, padlo.slice(0, 2).join(' | '));
 
@@ -209,14 +188,14 @@ await ctx.close();
 {
   const ctx2 = await prohlizec.newContext({ bypassCSP: true,  viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   let padat = true;
-  await ctx2.route('**/js/min/vyvoz.js*', (r) => (padat ? r.abort() : r.continue()));
+  await ctx2.route('**/js/min/rychlovyber.js*', (r) => (padat ? r.abort() : r.continue()));
   const p2 = await ctx2.newPage();
   const padlo2 = [];
   p2.on('pageerror', (e) => padlo2.push(String(e)));
   await p2.goto(`${BASE}/index.html`, { waitUntil: 'load' });
   await p2.waitForFunction(() => document.querySelectorAll('#opp-list .opp-item').length > 0,
     null, { timeout: 60000 });
-  await p2.click('#mc-vyvoz');
+  await p2.click('#mc-rychly');
   await p2.waitForFunction(() => {
     const e = document.getElementById('toast');
     return !!e && !e.hasAttribute('hidden') && e.textContent.trim().length > 0;
@@ -228,13 +207,13 @@ await ctx.close();
   pravda('při výpadku sítě to tlačítko řekne, ne že mlčí',
     /nepodařilo/.test(hlaska), 'hláška: ' + JSON.stringify(hlaska));
   pravda('a okno se u toho neotevře prázdné',
-    await p2.evaluate(() => { const e = document.getElementById('vyv-vrstva'); return !e || e.hidden; }),
+    await p2.evaluate(() => { const e = document.getElementById('rv-vrstva'); return !e || e.hidden; }),
     'okno je otevřené, ale modul v něm není');
   padat = false;
-  await p2.click('#mc-vyvoz');
-  await p2.waitForSelector('#vyv-vrstva:not([hidden])', { timeout: 30000 }).catch(() => {});
+  await p2.click('#mc-rychly');
+  await p2.waitForSelector('#rv-vrstva:not([hidden])', { timeout: 30000 }).catch(() => {});
   pravda('a druhé klepnutí (síť už jede) okno otevře',
-    await p2.evaluate(() => { const e = document.getElementById('vyv-vrstva'); return !!e && !e.hidden; }),
+    await p2.evaluate(() => { const e = document.getElementById('rv-vrstva'); return !!e && !e.hidden; }),
     'zavaděč si schoval odmítnutý slib a tlačítko zůstalo umlčené');
   pravda('a stránka u výpadku nespadne', padlo2.length === 0, padlo2.slice(0, 2).join(' | '));
   await ctx2.close();

@@ -625,7 +625,6 @@ pravda('celkem se prošlo aspoň padesát ovládacích prvků', celkemPrvku >= 5
 {
   const OKNA = [
     ['zásady soukromí', '[data-info]', '#info-modal'],
-    ['stáhnout tabulku', '#mc-vyvoz', '#vyv-vrstva'],
     ['procházet po jednom', '#mc-rychly', '#rv-vrstva'],
     ['vyberte své okolí', '#map-near', '.vm-panel'],
   ];

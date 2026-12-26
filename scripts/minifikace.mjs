@@ -275,17 +275,13 @@ function jeVeta(t) {
    `.split(' ')` na literální mezeru. Nezlomitelná mezera by z „v" a
    „ve" udělala jedno slovo a našeptávač by je přestal zahazovat.
    Že výjimka není mrtvá, hlídá test-minifikace. */
-/* A CELÝ SOUBOR, KTERÝ NEMLUVÍ NA STRÁNKU. js/vyvoz.js neskládá věty
-   pro člověka na obrazovce — skládá OBSAH SOUBORU, který se stáhne
-   a otevře v Excelu. Jeho řetězce jsou názvy sloupců, a ty vypadají
-   jako česká věta („Sítě a cesta", „V nabídce od", „Dní v nabídce"),
-   takže je sazba vzala a vložila do nich nezlomitelnou mezeru.
-   Navenek to nebylo vidět vůbec: v hlavičce stálo „Sítě a cesta",
-   jen s jiným znakem mezi „a" a „cesta". Kdo si na ten sloupec
-   napsal vyhledávací vzorec, dostal #N/A a neměl šanci přijít proč.
-   Nalezeno vlastní zkouškou, která četla názvy ze staženého souboru.
-   Že ten soubor sazbu nechce, říkala už zkouška sazby (JS_VYJIMKY
-   v test-sazba.mjs) — sestavení to jen nevědělo. */
+/* CELÝ SOUBOR, KTERÝ NEMLUVÍ NA STRÁNKU, SAZBU NECHCE. První
+   takový byl js/vyvoz.js, který už v repozitáři není (názvy sloupců
+   staženého souboru, do
+   nichž sazba vložila nezlomitelnou mezeru, takže vyhledávací
+   vzorec v Excelu vracel #N/A). Ten soubor je od 26. 12. pryč
+   i s tlačítkem, které ho volalo; pravidlo zůstává kvůli
+   dalšímu takovému souboru. */
 /* A DOTAZ.JS Z TÉHOŽ DŮVODU (25. 12.). Jeho řetězce nejsou věty ke
    čtení, ale TVARY, proti kterým se poměřuje, co člověk napsal do
    políčka: 'k vystavbe domu', 'zastavena plocha a nadvori', 'na
@@ -298,7 +294,7 @@ function jeVeta(t) {
    přitom nic rozbitého vidět nebylo. Nezlomitelné mezery, které do
    výpisů patří, jsou v tomhle souboru napsané rukou (např. „do 5 km"),
    takže se vynecháním sazby nic neztratí. */
-export const BEZ_SAZBY_SOUBORY = new Set(['vyvoz.js', 'dotaz.js']);
+export const BEZ_SAZBY_SOUBORY = new Set(['dotaz.js']);
 
 export const BEZ_SAZBY = [
   'a i s se v ve na do od ze z k ke u o po pro pri za nad pod mezi kolem okoli',
