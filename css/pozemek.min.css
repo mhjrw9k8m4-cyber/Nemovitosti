@@ -175,7 +175,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 }
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:4000;max-width:calc(100% - 32px);background:var(--plocha-tlumena);border:1px solid var(--znacka);color:var(--text);font-size:14px;font-weight:500;padding:12px 20px;border-radius:var(--r-plocha);box-shadow:var(--e2);opacity:0;transition:opacity var(--cas-pomaly) var(--ease),transform var(--cas-pomaly) var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.btn-primary{background-color:var(--plocha-znacka);color:#fff;font-weight:700;font-size:14px;padding:8px 20px;border-radius:var(--r-ovladani);display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border:1px solid var(--obrys-tlacitka);box-shadow:var(--glow);transition:var(--prechod);white-space:nowrap;cursor:pointer}
+.btn-primary{background-color:var(--plocha-znacka);color:#fff;font-weight:700;font-size:16px;padding:8px 20px;border-radius:var(--r-ovladani);display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border:1px solid var(--obrys-tlacitka);box-shadow:var(--glow);transition:var(--prechod);white-space:nowrap;cursor:pointer}
 .btn-primary:hover{filter:brightness(1.06);box-shadow:var(--glow-lg)}
 button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]{opacity:0.45;cursor:not-allowed;box-shadow:none}
 button:disabled:hover,input:disabled:hover,select:disabled:hover,[aria-disabled="true"]:hover{border-color:var(--line-ui);color:inherit;background:inherit;transform:none;box-shadow:none}
@@ -422,7 +422,7 @@ to{opacity:1}
 .nav-del{order:6}
 .nav-ucet-sk{order:7}
 #nav>*{flex:none}
-#nav a.btn-primary{order:-2;display:block;margin:16px 16px 8px;text-align:center;padding:16px;font-size:16px}
+#nav a.btn-primary{order:-2;display:flex;align-items:center;justify-content:center;margin:16px 16px 8px;text-align:center;padding:8px 20px;min-height:44px;font-size:16px}
 .nav-hlava{display:flex;align-items:center;gap:12px;order:-4;padding:16px 12px 16px 20px;background:none;border-bottom:1px solid var(--line)}
 .nav-hlava .logo-mark{width:40px;height:40px}
 .nav-znacka{font-family:var(--font-ui);font-size:20px;font-weight:700;letter-spacing:-0.04em;color:var(--znacka)}

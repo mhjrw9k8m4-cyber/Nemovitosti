@@ -2487,7 +2487,34 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
 /* PLNÁ BARVA, ŽÁDNÝ PŘELIV. Tlačítko mělo přes plnou zeleň ještě
    přeliv --brand-grad; na ploše 36 px vysoké to nikdo nepozná jako
    záměr, jen to rozmazává hranu barvy. */
-.btn-primary{background-color:var(--plocha-znacka); color:#fff; font-weight:700; font-size:14px; padding:8px 20px; border-radius:var(--r-ovladani);
+/* =====================================================================
+   SOUSTAVA OVLADAČŮ — ČTYŘI PODOBY, DVĚ VELIKOSTI, NIC JINÉHO
+   =====================================================================
+   Majitel 26. 12.: „pořád jsi nesjednotil design webu, pořád je na
+   webu několik designů naráz." Změřeno na dvanácti stránkách v obou
+   stavech přihlášení: 23 různých receptů tlačítka. Lišila se výška
+   (44, 46, 48, 62), písmo (13, 13,3, 14, 16), tučnost (400, 600,
+   700), pozadí téže role (bílá, #F8FAF9, #EDEFEE) i rámeček
+   (rgba(16,21,19,.55), rgba(18,70,50,.7), rgba(16,21,19,.28)).
+   Nikdo z toho nepozná pravidlo, protože žádné nebylo.
+
+   OD TEĎ PLATÍ TOHLE a nic jiného se nepřidává:
+
+     PODOBA   kdy                      plocha        text
+     hlavní   jedna akce na obrazovce  plná značka   bílý
+     druhá    rovnocenná volba vedle   bílá + rám    zelený
+     tichá    ustupující akce          průhledná     inkoust
+     vážná    maže, ruší, odhlašuje    průhledná     cihlová
+
+     VELIKOST
+     běžná    44 px, písmo 16/700, zaoblení --r-ovladani
+     drobná   36 px, písmo 14/700 — jen uvnitř karty nebo dlaždice,
+              kde se vedle sebe tísní víc akcí
+
+   Zaoblení je vždy --r-ovladani, mezera mezi ikonou a textem 8 px
+   a přechod --prechod. Hlídá scripts/test-soustava-ovladacu.mjs.
+   ===================================================================== */
+.btn-primary{background-color:var(--plocha-znacka); color:#fff; font-weight:700; font-size:16px; padding:8px 20px; border-radius:var(--r-ovladani);
   display:inline-flex; align-items:center; justify-content:center; min-height:44px; text-decoration:none; border:1px solid var(--obrys-tlacitka); box-shadow:var(--glow); transition:var(--prechod); white-space:nowrap; cursor:pointer;}
 .btn-primary:hover{filter:brightness(1.06); box-shadow:var(--glow-lg);}
 
@@ -2505,7 +2532,7 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
    primary/ghost). Tady je pro celý web: plná zelená pro jednu hlavní akci,
    obrys pro tu vedlejší. */
 .btn-secondary{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:44px; background:#fff; color:var(--znacka-svetla); font-weight:700; font-size:14px; padding:8px 20px;
+  min-height:44px; background:#fff; color:var(--znacka-svetla); font-weight:700; font-size:16px; padding:8px 20px;
   border-radius:var(--r-ovladani); text-decoration:none; border:1.5px solid var(--obrys-tlacitka);
   box-shadow:var(--e1); cursor:pointer; white-space:nowrap;
   transition:var(--prechod);}
@@ -2995,7 +3022,7 @@ main > section > .wrap > :last-child{margin-bottom:0;}
    O obrysu tu stálo měření kontrastu (0,7 dává 4,10 proti meze 3:1);
    neruší se proto, že by měření bylo špatně, ale proto, že obrys
    zmizel všem ovladačům v téhle řadě a odlišuje je výplň. */
-.map-near-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:8px; padding:12px 12px; border-radius:var(--r-ovladani); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; color:var(--znacka-svetla); background:var(--plocha-naradi);
+.map-near-btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:8px; padding:12px 12px; border-radius:var(--r-ovladani); font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; color:var(--znacka-svetla); background:var(--plocha-naradi);
   border:1.5px solid var(--obrys-tlacitka); transition:var(--prechod);}
 /* Čekání na polohu musí být vidět na tlačítku, ne jen v hlášce, která po
    dvou vteřinách zmizí. Deset sekund ticha po klepnutí se čte jako „nejde to". */
@@ -4658,8 +4685,8 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
      byl jediný rámeček jiné barvy (změřeno 22. 12.: rgb(88,95,91)
      proti rgba(16,21,19,0.55) u všech ostatních ovládacích prvků). */
   border:1px solid var(--line-ui); background:transparent; color:var(--text);
-  font:inherit; font-size:14px; font-weight:600; letter-spacing:0.01em;
-  display:inline-flex; align-items:center; gap:4px;}
+  font:inherit; font-size:16px; font-weight:700; letter-spacing:0;
+  display:inline-flex; align-items:center; gap:8px;}
 .ops-btn:hover:not(:disabled){border-color:var(--znacka-svetla); color:var(--znacka-svetla);}
 /* Vypnuté tlačítko se nesmí tvářit jako klikatelné — ale ani zmizet:
    když je vidět, že „Předchozí" je zašedlé, člověk pozná, že je na
@@ -6509,7 +6536,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      Celou výšku 44 px si drží obě, takže dotykový terč zůstává celý;
      zapnutá si kreslí plochu jen dovnitř průhledného 3px rámu
      (`background-clip:padding-box`), což je přesně obdélník jezdce. */
-  .mvt-btn{flex:1 1 0; position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 12px; border:3px solid transparent; background-clip:padding-box; border-radius:var(--r-ovladani); background-color:transparent; color:var(--muted); font-weight:600; font-family:inherit; font-size:16px; cursor:pointer; white-space:nowrap;
+  .mvt-btn{flex:1 1 0; position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 12px; border:3px solid transparent; background-clip:padding-box; border-radius:var(--r-ovladani); background-color:transparent; color:var(--muted); font-weight:700; font-family:inherit; font-size:16px; cursor:pointer; white-space:nowrap;
     transition:var(--prechod), background-color 0s;}
   .mv-toggle .mvt-btn:hover{color:var(--text);}
   /* ZNAČKY V PŘEPÍNAČI. Chvíli tu bylo `display:none` s odůvodněním,
@@ -7189,8 +7216,11 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      Stálo tu 20 px, takže tlačítko bylo o 4 px užší než řádky nabídky
      pod ním a jeho hrany nestály na téže svislici — naměřeno x=20
      proti x=16 u všeho dalšího. */
-  #nav a.btn-primary{order:-2; display:block; margin:16px 16px 8px; text-align:center;
-    padding:16px; font-size:16px;}
+  /* VÝŠKA ZE SOUSTAVY (26. 12.). Stálo tu padding:16px, z čehož byl
+   ovladač 62 px vysoký — jediný takový na webu, kde každé tlačítko
+   měří 44. V šuplíku to vypadalo jako jiný web. */
+#nav a.btn-primary{order:-2; display:flex; align-items:center; justify-content:center; margin:16px 16px 8px; text-align:center;
+    padding:8px 20px; min-height:44px; font-size:16px;}
 
   /* =================================================================
      HLAVIČKA ŠUPLÍKU, POČET A PATIČKA (30. 10.)
@@ -8309,8 +8339,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    i zarovnání jako hlavní tlačítko; liší se jen vahou plochy, což
    je přesně to, co má druhé tlačítko říkat. */
 .btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:48px; background:none; border:1px solid var(--line-strong); color:var(--text);
-  border-radius:var(--r-ovladani); padding:12px 20px; font-family:inherit; font-weight:600;
+  min-height:44px; background:none; border:1px solid var(--line-ui); color:var(--text);
+  border-radius:var(--r-ovladani); padding:8px 20px; font-family:inherit; font-weight:700;
   font-size:16px; line-height:1.2; text-decoration:none; cursor:pointer; transition:var(--prechod);}
 .btn-ghost:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
 .btn-ghost:active{transform:translateY(1px);}
@@ -12133,9 +12163,9 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
    moje-data.html, našly se tu čtyři odchylky naráz. Tahle je první:
    pilulka na tlačítku, které není odznak. Pravidlo zní jedno zaoblení
    (--r-ovladani) na všechno, čím se ovládá; pilulka patří odznakům. */
-.md-smaz-skup{min-height:44px; padding:0 12px;
+.md-smaz-skup{min-height:36px; padding:0 12px;
   border:1px solid var(--line-ui); border-radius:var(--r-ovladani); background:none;
-  font:inherit; font-size:13px; font-weight:600; color:var(--muted);
+  font:inherit; font-size:14px; font-weight:700; color:var(--muted);
   cursor:pointer; transition:var(--prechod);}
 .md-smaz-skup:hover{border-color:var(--c-exekuce); color:var(--c-exekuce);}
 /* Deska má 16 px odsazení jako všechny ostatní (viz test-deska). */
@@ -12148,9 +12178,11 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
   color:var(--muted);}
 .md-r-kolik{display:block; margin-top:4px; font-style:normal; font-size:12px;
   color:var(--muted); font-variant-numeric:tabular-nums;}
-.md-smaz{flex:none; min-height:44px; padding:0 12px; border-radius:var(--r-ovladani);
-  border:1px solid var(--line-ui); background:var(--plocha-zapustena); font:inherit;
-  font-size:13px; font-weight:600; color:var(--text); cursor:pointer;
+/* Drobná tichá akce ze soustavy: 36 px, 14/700, průhledná. Stálo tu
+   13/600 na zapuštěné ploše — třetí recept téže role na webu. */
+.md-smaz{flex:none; min-height:36px; padding:0 12px; border-radius:var(--r-ovladani);
+  border:1px solid var(--line-ui); background:none; font:inherit;
+  font-size:14px; font-weight:700; color:var(--text); cursor:pointer;
   transition:var(--prechod);}
 .md-smaz:hover{border-color:var(--c-exekuce); color:var(--c-exekuce);}
 /* Rám desky má jednu sílu: --line. Silnější rám tu nic neříkal —
@@ -12859,8 +12891,8 @@ main > .st-hlava + * > :first-child{margin-top:0;}
 
 /* --- tlačítko: tři úrovně, jedna hlavní na oblast ------------------- */
 .st-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:48px; padding:0 20px; border-radius:var(--r-ovladani);
-  font-family:var(--font-ui); font-size:16px; font-weight:600;
+  min-height:44px; padding:0 20px; border-radius:var(--r-ovladani);
+  font-family:var(--font-ui); font-size:16px; font-weight:700;
   text-decoration:none; border:1px solid transparent; cursor:pointer;
   transition:var(--prechod);}
 .st-btn-1{background:var(--znacka-hluboka); color:var(--text-ondeep); width:100%;}

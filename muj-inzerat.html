@@ -58,7 +58,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=3aec1188">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=7ab95861">
   <style>
     /* Karta profilu */
     /* Kotvu ani ořez karta nepotřebuje: position:relative a
@@ -107,8 +107,10 @@
        řádky. */
     .pf-id .pf-mail{font-size:13px; font-weight:600; color:var(--muted); margin-top:2px; line-height:1.4;
       white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-    .pf-logout{flex:none; align-self:flex-start; display:inline-flex; align-items:center; gap:4px; background:var(--plocha-zapustena); border:1px solid var(--line-strong);
-      color:var(--muted); border-radius:var(--r-ovladani); padding:8px 12px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:var(--prechod);}
+    /* Drobná tichá akce ze soustavy (viz komentář u .btn-primary
+       v css/styles.css): 36 px, 14/700, průhledná, rámeček --line-ui. */
+    .pf-logout{flex:none; align-self:flex-start; display:inline-flex; align-items:center; gap:4px; min-height:44px; background:none; border:1px solid var(--line-ui);
+      color:var(--text); border-radius:var(--r-ovladani); padding:8px 16px; font:inherit; font-size:16px; font-weight:700; cursor:pointer; transition:var(--prechod);}
     .pf-logout svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);}
     .pf-logout:hover{color:var(--text); border-color:var(--znacka-svetla);}
     .pf-logout span{display:none;}

@@ -1372,6 +1372,9 @@ jobs:
 
       - name: Prostrkání nadpisů (jedna optická stupnice na celém webu)
         run: node scripts/test-prostrkani.mjs
+      - name: Soustava ovladačů (tlačítka na celém webu mluví jednou řečí)
+        if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
+        run: node scripts/test-soustava-ovladacu.mjs
       - name: Odkaz na mapu (co slibuje adresu mapy, mapu ukáže)
         run: node scripts/test-odkaz-na-mapu.mjs
       - name: Značka oddílu (ikona, nebo vlasovka, nebo číslo — nikdy dvě naráz)

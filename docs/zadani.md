@@ -56,16 +56,17 @@ na webu vidět.
 |---|----------------------|------|
 | 22 | „Tyto dvě políčka úplně smaž" — **Porovnat (N)** a **Stáhnout výběr** | ✓ obě pryč i s vrstvou pro stahování |
 | 23 | „Když kliknu na Uložené, vidím tohle hovno a ne normální inzeráty" | ✓ panel „Odešlo z nabídky" je teď POD výpisem, živé uložené jsou hned vidět |
-| 24 | „Koukni, jak je tam vše přes sebe" (ovládání mapy) | — dělám |
+| 24 | „Koukni, jak je tam vše přes sebe" (ovládání mapy) | ✓ tři plovoucí tlačítka jsou jedna lišta u spodní hrany mapy; zámek i vysvětlivka Leafletu se nad ni posunuly |
 | 25 | „Když rozkliknu mapu, nic jiného než mapa tam nemá být" | ✓ v pohledu na mapu zmizelo hledání, „Nabídky v okolí" i otvírač filtrů; mapa má 792 px z 932 místo 720 |
 | 26 | „Chci, aby mapa vypadala takto" (předloha s cenovkami) | ✓ z části — cenovky se ukazují od přiblížení 11 místo 13 |
-| 27 | „Pořád jsi nesjednotil design, je tam několik designů naráz" | — dělám |
-| 28 | „Koukni, jak se vše překrývá, má se mi zobrazit jen to, na co kliknu" (filtry) | — dělám |
+| 27 | „Pořád jsi nesjednotil design, je tam několik designů naráz“ | ✓ tlačítka: 26 receptů srazáno na čtyři (běžná 44 px 16/700, drobná 36 px 14/700, volba, pilulka na kartě), hlídá test-soustava-ovladacu — pokračuju poli a kartami |
+| 28 | „Koukni, jak se vše překrývá, má se mi zobrazit jen to, na co kliknu" (filtry) | ✓ otevřené filtry zabírají na telefonu celou obrazovku pod hlavičkou, nic neprosvítá |
 | 29 | „Proč jsi to změnil na text místo inzerátů, mají tam být inzeráty" (uložené) | ✓ uložené kreslí TÁŽ karta jako výpis — náhled, odznak, cena, Kč/m² |
 | 30 | „Naše ikonky mi připadají moc laciné, chce to víc promyslet" | — v řadě |
-| 31 | „Web má být čitelnější, hlavně na mapě zapracuj a věnuj se jí nejvíc" | — dělám |
-| 32 | „Proč nejde jezdit na obě strany" (fotky na detailu pozemku) | — v řadě |
-| 33 | „Víc si hraj s designem těch webů, najdi si prompt a předělej podle toho web" | — v řadě |
+| 31 | „Web má být čitelnější, hlavně na mapě zapracuj a věnuj se jí nejvíc" | — dělám: zatím ztišené shluky, když svítí ceny, a jedna lišta místo tří tlačítek |
+| 32 | „Proč nejde jezdit na obě strany" (fotky na detailu pozemku) | ✓ galerie se cyklí, obě šipky jsou vidět pořád |
+| 33 | „Víc si hraj s designem těch webů, najdi si prompt a předělej podle toho web" | — dělám |
+| 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důležité" | — v řadě |
 
 ## Co nově hlídá robot, aby se to nevrátilo
 
