@@ -1333,17 +1333,6 @@
       ? 'Uložené pozemky se ukládají k vašemu účtu — uvidíte je i na jiném zařízení.'
       : 'Uložené pozemky zůstávají v tomhle prohlížeči — na jiném zařízení je neuvidíte. Po přihlášení se přenesou na účet.';
 
-    var por = document.getElementById('map-porovnat');
-    if (!por) {
-      por = document.createElement('a');
-      por.id = 'map-porovnat';
-      por.className = 'mc-prep msv-porovnat';
-      por.href = 'porovnani.html';
-      favEl.insertAdjacentElement('afterend', por);
-    }
-    por.textContent = 'Porovnat (' + n + ')';
-    por.hidden = n < 2;
-
     srovnejOvladani();
   }
 
@@ -2118,7 +2107,7 @@
   var cenovkyLayer = null;
   azBudeMapa(function () { cenovkyLayer = L.layerGroup(); });
 
-  var PRAH_CENOVEK = 13;
+  var PRAH_CENOVEK = 11;
   var STROP_CENOVEK = 70;
 
   var cenovkyZap = false;
@@ -5161,11 +5150,6 @@
             + '<span class="mc-pocet"> (' + podobnychStranou + ')</span></span>')
       + '</button>';
 
-    if (matched) tlacitka += '<button type="button" class="mc-nastroj" id="mc-vyvoz"'
-      + ' aria-label="Stáhnout výběr (' + fmt(matched) + ')">'
-
-      + ikonaNastroje('vyvoz') + '<span class="mc-popis">Stáhnout<span class="mc-dl"> výběr<span class="mc-pocet"> (' + fmt(matched) + ')</span></span></span></button>';
-
     if (matched >= 5) tlacitka = '<button type="button" class="mc-nastroj mc-rychly" id="mc-rychly"'
       + ' aria-label="Procházet po jednom">'
       + ikonaNastroje('rychly') + '<span class="mc-popis">Procházet<span class="mc-dl"> po jednom</span></span></button>' + tlacitka;
@@ -5184,9 +5168,6 @@
     var akceEl = document.getElementById('mc-akce') || countEl;
     if (akceEl !== countEl) akceEl.innerHTML = tlacitka;
     else if (tlacitka) countEl.innerHTML += '<span class="mc-akce">' + tlacitka + '</span>';
-    var vb = akceEl.querySelector('#mc-vyvoz');
-    if (vb) vb.addEventListener('click', function (e) { e.stopPropagation(); stahniTabulku(); });
-    pripravModulPoRuce(vb, 'vyvoz', 'PKVyvoz');
     var rb = akceEl.querySelector('#mc-rychly');
     if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); otevriRychly(); });
     pripravModulPoRuce(rb, 'rychly', 'PKRychly');

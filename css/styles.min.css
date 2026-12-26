@@ -1173,7 +1173,8 @@ to{opacity:1;transform:none}
 .map-app,.hero-map .map-app{border-top:0;border-bottom:0;box-shadow:none}
 .map-side{order:2;border-right:0;max-height:none}
 .map-holder{order:3;margin-top:16px;height:74vh;height:74dvh;max-height:640px;min-height:460px}
-.map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px);height:calc(100dvh - 212px);max-height:none;min-height:460px}
+.map-app:not(.mv-seznam) .map-search,.map-app:not(.mv-seznam) .map-okoli,.map-app:not(.mv-seznam) .ms-filters{display:none}
+.map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 148px);height:calc(100dvh - 148px);max-height:none;min-height:460px;margin-top:8px}
 .map-tools{top:auto;bottom:14px;right:12px}
 .map-lock{right:auto;left:12px;bottom:34px}
 .kraj-hint,.kraj-head{max-width:calc(100% - 24px)}
@@ -1637,7 +1638,6 @@ to{opacity:1;transform:none}
 .okr-foto .okr-badge.t-drazba::before{background:var(--c-drazba)}
 .okr-foto .okr-badge.t-exekuce::before{background:var(--c-exekuce)}
 .okr-foto .okr-badge.t-obec::before{background:var(--c-obec)}
-.okr-foto .okr-badge.t-majitel::before{background:var(--c-majitel)}
 .okr-item .okr-foto .okr-badge{font-size:12px;padding:4px 8px 4px 8px}
 .okr-list:has(.okr-foto img)::after{content:"Letecké snímky © Esri,Maxar,Earthstar Geographics";display:block;margin-top:8px;font-size:11px;color:var(--muted);opacity:0.75}
 .okr-item .okr-place{grid-area:misto;text-wrap:balance}
@@ -2212,39 +2212,6 @@ body>footer{flex:none}
 }
 .opp-item.je-skryty{opacity:0.55}
 .opp-item.je-skryty .opp-skryt{opacity:1;background:var(--accent-warm);color:#fff}
-.vyv-vrstva{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(var(--text-rgb),0.5)}
-.vyv-vrstva[hidden]{display:none}
-.vyv-okno{width:100%;max-width:460px;max-height:90vh;display:flex;flex-direction:column;padding:20px;background:var(--plocha-plovouci);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--e3)}
-.vyv-telo{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.vyv-nadpis{font-size:20px;margin:0 0 12px;flex:none}
-.vyv-skup{border:0;padding:0;margin:0 0 12px}
-.vyv-skup legend{padding:0;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:0;color:var(--popisek)}
-.vyv-volba{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:4px;cursor:pointer;background:var(--plocha-karta)}
-.vyv-volba:hover{border-color:var(--znacka-svetla)}
-.vyv-volba span{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.4}
-.vyv-volba b{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;line-height:1.4}
-.vyv-volba input{width:20px;height:20px;accent-color:var(--plocha-znacka);flex:none;margin:1px 0 0}
-.vyv-pod{display:block;margin-top:2px;font-size:12px;font-style:normal;line-height:1.4;color:var(--muted)}
-.vyv-volba.nejde{opacity:0.45;cursor:default}
-.vyv-nahled-obal{margin:0 0 12px}
-.vyv-nahled-obal[hidden]{display:none}
-.vyv-nahled-cap{display:block;margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--popisek)}
-.vyv-tab-obal{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--plocha-karta)}
-.vyv-tab{border-collapse:collapse;font-size:12px;line-height:1.4;white-space:nowrap}
-.vyv-tab th,.vyv-tab td{padding:4px 8px;text-align:left;border-bottom:1px solid var(--line);max-width:180px;overflow:hidden;text-overflow:ellipsis}
-.vyv-tab th{font-weight:700;color:var(--popisek);background:var(--plocha-zapustena)}
-.vyv-tab td{color:var(--text);font-variant-numeric:tabular-nums}
-.vyv-tab tr:last-child td{border-bottom:0}
-.vyv-nahled-pod{margin:4px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
-.vyv-popis{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--muted)}
-.vyv-akce{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:none;padding-top:12px;border-top:1px solid var(--line)}
-.vyv-zrus{margin-right:auto}
-.vyv-zrus,.vyv-kopir,.vyv-ok{min-height:44px;padding:0 16px;border-radius:var(--r-ovladani);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.vyv-zrus{border:1px solid var(--line-strong);background:none;color:var(--text)}
-.vyv-kopir{border:1px solid var(--obrys-tlacitka);background:#fff;color:var(--znacka-svetla)}
-.vyv-kopir[hidden]{display:none}
-.vyv-ok{border:1px solid var(--obrys-tlacitka);background:var(--plocha-znacka);color:#fff}
-.vyv-zrus:disabled,.vyv-kopir:disabled,.vyv-ok:disabled{opacity:0.5;cursor:default}
 body.vybiram-misto .leaflet-container{cursor:crosshair}
 .gtk-otazky{display:block;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
 .gtk-otazky .gtk-k{display:block;margin-bottom:8px}
@@ -2307,8 +2274,6 @@ to{opacity:1;transform:none}
 .vm-km:hover input:not(:checked) + span{background:rgba(var(--znacka-hluboka-rgb),0.08);border-color:transparent}
 .vm-ok{border-radius:var(--r-pill);min-height:50px;font-size:16px;transition:var(--prechod)}
 .vm-ok:active{transform:translateY(1px)}
-.msv-porovnat{text-decoration:none;white-space:nowrap}
-.msv-porovnat[hidden]{display:none}
 .por-tab-obal{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-plocha);background:var(--plocha-karta)}
 .por-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px}
 .por-tab th,.por-tab td{padding:12px 12px;text-align:right;white-space:nowrap;font-size:14px}
@@ -2324,7 +2289,7 @@ to{opacity:1;transform:none}
 .por-tab tbody th::after,.por-tab thead th:first-child::after{content:"";position:absolute;top:0;right:0;bottom:-1px;width:10px;transform:translateX(100%);background:linear-gradient(90deg,rgba(var(--text-rgb),0.10),rgba(var(--text-rgb),0));pointer-events:none}
 @media (min-width:1060px){.por-tab tbody th::after,.por-tab thead th:first-child::after{display:none}
 }
-.por-tab-obal.je-dal,.dt-tab-obal.je-dal,.vyv-tab-obal.je-dal{mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+.por-tab-obal.je-dal,.dt-tab-obal.je-dal{mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
 @media (max-width:700px){.por-tab-obal{overflow:visible;mask-image:none;-webkit-mask-image:none}
 .por-tab{min-width:0;display:block}
 .por-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -2729,6 +2694,6 @@ main>.st-hlava + *>:first-child{margin-top:0}
 .pz-stupen-t{font-size:16px;font-weight:700;color:var(--text)}
 .pz-stupen-vic{font-size:13px;font-weight:600;color:var(--znacka-svetla);text-decoration:underline;text-underline-offset:3px}
 .pz-stupen:hover .pz-stupen-vic{text-decoration:none}
-.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.vyv-ok,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
+.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
 @media (max-width:560px){.map-count .mc-pozn{display:none}
 }

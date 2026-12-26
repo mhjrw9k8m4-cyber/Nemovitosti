@@ -2404,19 +2404,8 @@
     favEl.title = jePrihlasen()
       ? 'Uložené pozemky se ukládají k vašemu účtu — uvidíte je i na jiném zařízení.'
       : 'Uložené pozemky zůstávají v tomhle prohlížeči — na jiném zařízení je neuvidíte. Po přihlášení se přenesou na účet.';
-    /* ODKAZ NA POROVNÁNÍ AŽ OD DVOU. S jedním uloženým pozemkem není co
-       porovnávat a odkaz by byl jen další věc na obrazovce. Vyrábí se
-       tady, a ne v HTML, protože počet uložených zná jen prohlížeč. */
-    var por = document.getElementById('map-porovnat');
-    if (!por) {
-      por = document.createElement('a');
-      por.id = 'map-porovnat';
-      por.className = 'mc-prep msv-porovnat';
-      por.href = 'porovnani.html';
-      favEl.insertAdjacentElement('afterend', por);
-    }
-    por.textContent = 'Porovnat (' + n + ')';
-    por.hidden = n < 2;
+    /* „POROVNAT (N)" PRYČ (26. 12., přání majitele). Odkaz se tu
+       vyráběl od dvou uložených pozemků a vedl na porovnani.html. */
     /* Ubylo-li nebo přibylo políčko, řada se musí srovnat — jinak po ní
        zůstane prázdné místo (viz srovnejOvladani). */
     srovnejOvladani();
@@ -3858,7 +3847,14 @@
      jich do výřezu vejde víc než sedmdesát, zůstanou tečky — mez tedy
      může jít dolů, aniž by se mapa zhoršila. Naměřeno na okrese
      (zoom 12, 430 px): ve výřezu 18 až 44 nabídek, tedy pod stropem. */
-  var PRAH_CENOVEK = 13;        // od jakého přiblížení se místo teček ukazují ceny
+  /* CENY MÍSTO TEČEK UŽ OD JEDENÁCTKY (26. 12.). Předloha, kterou
+     majitel posílá od začátku, je mapa plná cenovek — a ta se do
+     třináctky skoro nikdy nedostala: na telefonu je okres zhruba
+     devítka, město desítka, takže člověk viděl modré puntíky s počty
+     a cenovky jen když se prokliká až do ulic. Strop 70 štítků
+     a vyhýbání se překryvu zůstávají, takže kde by z toho byla kaše,
+     spadne to zpátky na tečky samo. */
+  var PRAH_CENOVEK = 11;        // od jakého přiblížení se místo teček ukazují ceny
   var STROP_CENOVEK = 70;       // víc štítků už je kaše, ne mapa
   /* Svítí teď cenovky? Drží se to tady, protože o tom musí vědět
      legenda pod mapou: dokud se barvy štítků nevysvětlí, je to jen
@@ -8953,39 +8949,9 @@
        stahuje se právě to, co je vyfiltrované, ne celá databáze. */
     /* „Stáhnout výběr", ne „tabulku": dá se stáhnout i jako body do
        navigace, takže by slovo tabulka slibovalo jen půlku. */
-    /* DELŠÍ POLOVINA NÁPISU JE VE SPANU — A NA ÚZKÉM TELEFONU SE
-       SCHOVÁ. Naměřeno 26. 10. na 360 px: ovladače nad výpisem se tam
-       skládaly do JEDNOHO sloupce (čtyři řádky po 44 px) a první
-       nabídka začínala na 595 px z 844 — tedy pod obrazovkou, zatímco
-       na 390 px byla na 439. Jeden sloupec si vynutila délka nápisů:
-       „Procházet po jednom" měří 160 px a „Stáhnout výběr (1 926)"
-       167, kdežto dvousloupcová mřížka dává na 320px displeji 136.
-       Zkracuje se tedy NÁPIS, ne sloupec: v ovladači zůstane sloveso
-       („Stáhnout", „Procházet") a zmizí doplněk. Počet se tím
-       neztratí — stojí v nadpisu výpisu o řádek výš. Celé znění drží
-       aria-label, takže odečítač slyší pořád totéž.
-       Hlídá scripts/test-ovladani-vypisu.mjs (nápis nesmí lézt přes
-       rámeček na 320 i 390 px). */
-    if (matched) tlacitka += '<button type="button" class="mc-nastroj" id="mc-vyvoz"'
-      + ' aria-label="Stáhnout výběr (' + fmt(matched) + ')">'
-      /* NÁPIS JE JEDEN CELEK, NE DVĚ SLOVA VEDLE SEBE. Tlačítko je
-         inline-flex s gap:8px, aby ikona nelepila na text — jenže
-         „Stáhnout" a <span> jsou dvě flexové položky, takže tatáž
-         mezera rozdělila i dvě slova jedné věty. Naměřeno 27. 10. na
-         390 px: mezera písma 3,1 px, díra mezi slovy 8 px, tedy
-         dvaapůlnásobek. Vypadalo to jako dvojitá mezera, protože to
-         dvojitá mezera byla. Obal .mc-popis z nápisu udělá jednu
-         položku a uvnitř platí běžná sazba. */
-      /* POČET MÁ VLASTNÍ OBAL, PROTOŽE MIZÍ DŘÍV NEŽ DOPLNĚK.
-         Na 390 px dává dvousloupcová mřížka políčko 173 px a nápis
-         „Stáhnout výběr (1 902)" potřebuje 175 — v CI to padalo,
-         lokálně o chlup procházelo. Není to o pár pixelech sazby:
-         šířka závisí na POČTU NABÍDEK, takže čtyřmístné číslo to
-         rozbije vždycky a pětimístné tím spíš. Mizí proto samo číslo
-         (.mc-pocet, pravidlo v css/styles.css u .mc-dl) a nápis
-         zůstane „Stáhnout výběr", což je šířka, kterou data nemění.
-         Počet se neztratí: stojí v aria-label i v nadpisu výpisu. */
-      + ikonaNastroje('vyvoz') + '<span class="mc-popis">Stáhnout<span class="mc-dl"> výběr<span class="mc-pocet"> (' + fmt(matched) + ')</span></span></span></button>';
+    /* „STÁHNOUT VÝBĚR" PRYČ (26. 12., přání majitele). Tlačítko
+       otevíralo vrstvu s volbou CSV/GeoJSON; vrstva i její obsluha
+       šly pryč s ním. */
     /* RYCHLÝ VÝBĚR. Nabízí se jen tehdy, když je co třídit — pod pěti
        nabídkami je rychlejší projít seznam než pouštět vrstvu. */
     /* RYCHLÝ VÝBĚR JE ZPÁTKY PILULKA — A TENTOKRÁT SPRÁVNĚ.
@@ -9075,9 +9041,6 @@
     var akceEl = document.getElementById('mc-akce') || countEl;
     if (akceEl !== countEl) akceEl.innerHTML = tlacitka;
     else if (tlacitka) countEl.innerHTML += '<span class="mc-akce">' + tlacitka + '</span>';
-    var vb = akceEl.querySelector('#mc-vyvoz');
-    if (vb) vb.addEventListener('click', function (e) { e.stopPropagation(); stahniTabulku(); });
-    pripravModulPoRuce(vb, 'vyvoz', 'PKVyvoz');
     var rb = akceEl.querySelector('#mc-rychly');
     if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); otevriRychly(); });
     pripravModulPoRuce(rb, 'rychly', 'PKRychly');

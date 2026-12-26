@@ -153,18 +153,23 @@
     var ted = host.querySelector('.pzg-ted');
     function kolikata() {
       var sir = g.clientWidth || 1;
+
+      var konec = g.scrollWidth - g.clientWidth;
+
+      if (konec > 0 && g.scrollLeft >= konec - Math.max(4, sir * 0.02)) return fotek - 1;
       return Math.max(0, Math.min(fotek - 1, Math.round(g.scrollLeft / sir)));
     }
     function obnov() {
       var i = kolikata();
       if (ted) ted.textContent = String(i + 1);
       for (var k = 0; k < tecky.length; k++) tecky[k].classList.toggle('je', k === i);
-      if (vlevo) vlevo.hidden = i <= 0;
-      if (vpravo) vpravo.hidden = i >= fotek - 1;
+
     }
     function skoc(kam) {
       var sir = g.clientWidth || 1;
-      var i = Math.max(0, Math.min(fotek - 1, kolikata() + kam));
+      var i = ((kolikata() + kam) % fotek + fotek) % fotek;
+
+      if (i === fotek - 1) { g.scrollTo({ left: g.scrollWidth }); return; }
 
       g.scrollTo({ left: i * sir });
     }
@@ -204,7 +209,7 @@
           + '</span>';
       }
       var sipky = fotky.length > 1
-        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka" hidden>'
+        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka">'
           + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vlevo"/></svg></button>'
           + '<button type="button" class="pzg-sip pzg-vpravo" aria-label="Další fotka">'
           + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vpravo"/></svg></button>'

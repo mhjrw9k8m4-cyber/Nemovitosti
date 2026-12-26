@@ -457,7 +457,6 @@ to{opacity:1;transform:none}
 .okr-foto .okr-badge.t-drazba::before{background:var(--c-drazba)}
 .okr-foto .okr-badge.t-exekuce::before{background:var(--c-exekuce)}
 .okr-foto .okr-badge.t-obec::before{background:var(--c-obec)}
-.okr-foto .okr-badge.t-majitel::before{background:var(--c-majitel)}
 .okr-item .okr-foto .okr-badge{font-size:12px;padding:4px 8px 4px 8px}
 .okr-list:has(.okr-foto img)::after{content:"Letecké snímky © Esri,Maxar,Earthstar Geographics";display:block;margin-top:8px;font-size:11px;color:var(--muted);opacity:0.75}
 .okr-item .okr-place{grid-area:misto;text-wrap:balance}
@@ -489,6 +488,7 @@ to{opacity:1;transform:none}
 .okr-badge.t-drazba{color:var(--c-drazba-ink)}
 .okr-badge.t-exekuce{color:var(--c-exekuce-ink)}
 .okr-badge.t-obec{color:var(--c-obec-ink)}
+.okr-badge.t-majitel{color:var(--c-majitel-ink)}
 .okr-item .okr-meta{color:var(--muted,#9db0a4);font-size:14px;line-height:1.3}
 .okr-item .okr-meta b{color:var(--text,#12241A);font-weight:600}
 .okr-item .okr-druh{font-size:16px;font-weight:600;letter-spacing:-0.01em;color:var(--text,#12241A)}
@@ -772,4 +772,4 @@ code,kbd,samp{font-family:var(--font-popisek)}
 .st-odznak::before{content:"";width:6px;height:6px;border-radius:var(--r-pill);background:var(--pas-akcent)}
 
 
-.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.vyv-ok,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
+.btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}

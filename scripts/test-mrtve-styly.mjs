@@ -49,6 +49,9 @@ const SKLADANE = {
   '.rv-duch2': "js/main.js: totéž, druhý duch",
   '.t-obec': 'scripts/generate-region-pages.mjs: `<span class="okr-badge t-${o.type}">` — druh nabídky; '
     + 'typ „obec" v datech dnes není, ale přijde-li, odznak musí mít barvu',
+  '.t-majitel': 'scripts/generate-region-pages.mjs: totéž `t-${o.type}` — nabídka od majitele '
+    + '(js/main.js, oddíl „Pozemky od lidí", type:\'majitel\'); v datech dnes žádná není, '
+    + 'ale jakmile někdo vloží vlastní inzerát, musí mít odznak svou barvu',
   '.leaflet-popup-content': 'vendor/leaflet/leaflet.js skládá své třídy jako prefix + \'-content\'',
   '.leaflet-popup-content-wrapper': 'vendor/leaflet/leaflet.js, totéž',
   '.leaflet-popup-tip': 'vendor/leaflet/leaflet.js, totéž',

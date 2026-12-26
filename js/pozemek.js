@@ -292,18 +292,40 @@
     var ted = host.querySelector('.pzg-ted');
     function kolikata() {
       var sir = g.clientWidth || 1;
+      /* NA KONCI JE POSLEDNÍ FOTKA, I KDYŽ MATEMATIKA ŘÍKÁ JINAK.
+         Počítadlo dělilo posun šířkou okna — jenže galerie má po
+         stranách odsazení, takže na úplném konci je posun o kousek
+         menší než (počet − 1) × šířka a zaokrouhlení spadlo o jedna
+         níž. Na dvanácti fotkách pak poslední hlásila „11 / 12"
+         a nešlo se dostat na dvanáctku. Když je posuvník doražený
+         doprava, je to poslední fotka, a nic se nepočítá. */
+      var konec = g.scrollWidth - g.clientWidth;
+      /* Tolerance není kosmetika: šířky jsou zlomkové, takže doraz
+         bývá o pár pixelů jinde, než kolik vyjde z výpočtu (naměřeno
+         4 px na 658px okně). Dva procenta šířky jsou pořád kus
+         poslední fotky, ne té předchozí. */
+      if (konec > 0 && g.scrollLeft >= konec - Math.max(4, sir * 0.02)) return fotek - 1;
       return Math.max(0, Math.min(fotek - 1, Math.round(g.scrollLeft / sir)));
     }
     function obnov() {
       var i = kolikata();
       if (ted) ted.textContent = String(i + 1);
       for (var k = 0; k < tecky.length; k++) tecky[k].classList.toggle('je', k === i);
-      if (vlevo) vlevo.hidden = i <= 0;
-      if (vpravo) vpravo.hidden = i >= fotek - 1;
+      /* OBĚ ŠIPKY JSOU VIDĚT POŘÁD (26. 12.). Dřív se ta krajní
+         schovávala — na první fotce šlo jet jen doprava. Majitel:
+         „proč nejde jezdit na obě strany a jde jet jen na jednu
+         stranu, vypadá to divně." Měl pravdu i opticky: fotka
+         s jednou šipkou je nesouměrná a vypadá jako rozbitá. Galerie
+         se proto zacyklila (za poslední fotkou je zase první) a obě
+         šipky zůstávají. Počítadlo „3 / 9" pořád říká, kde člověk je,
+         takže se nikdo neztratí. */
     }
     function skoc(kam) {
       var sir = g.clientWidth || 1;
-      var i = Math.max(0, Math.min(fotek - 1, kolikata() + kam));
+      var i = ((kolikata() + kam) % fotek + fotek) % fotek;
+      /* Poslední fotka: doraz, ne výpočet — ze stejného důvodu jako
+         v kolikata(). Jinak by na ní zbyl proužek té předchozí. */
+      if (i === fotek - 1) { g.scrollTo({ left: g.scrollWidth }); return; }
       /* BEZ `behavior` — plynulost zadává stylopis (`.pz-gallery`
          scroll-behavior v css/styles.css) a tam se taky vypíná při
          „omezeném pohybu". Ze skriptu by to tu volbu přebilo. */
@@ -367,7 +389,7 @@
           + '</span>';
       }
       var sipky = fotky.length > 1
-        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka" hidden>'
+        ? '<button type="button" class="pzg-sip pzg-vlevo" aria-label="Předchozí fotka">'
           + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vlevo"/></svg></button>'
           + '<button type="button" class="pzg-sip pzg-vpravo" aria-label="Další fotka">'
           + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sipka-vpravo"/></svg></button>'

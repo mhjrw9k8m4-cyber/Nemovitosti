@@ -398,8 +398,12 @@ pravda('a místo stojí POD nadpisem, ne v něm',
     });
     pravda(`galerie nabízí obě šipky (${sFotkami.kolik} fotek)`, m.sipek === 2,
       `šipek ${m.sipek}`);
-    pravda('a na první fotce je vidět jen ta dopředu',
-      m.vlevoSkryta === true && m.vpravoSkryta === false,
+    /* OBĚ ŠIPKY JSOU VIDĚT I NA PRVNÍ FOTCE. Do 26. 12. se tu měřil
+       opak — krajní šipka se schovávala. Majitel: „proč nejde jezdit
+       na obě strany, vypadá to divně." Galerie se zacyklila, takže
+       obě šipky platí vždycky. */
+    pravda('obě šipky jsou vidět i na první fotce (galerie se cyklí)',
+      m.vlevoSkryta === false && m.vpravoSkryta === false,
       `vlevo skrytá ${m.vlevoSkryta}, vpravo skrytá ${m.vpravoSkryta}`);
     pravda('plocha na chycení šipky je aspoň 40 px', m.terc >= 40, `${m.terc} px`);
     pravda('poloha je čitelná i slovy (počítadlo „1 / N")',
@@ -417,9 +421,30 @@ pravda('a místo stojí POD nadpisem, ne v něm',
     pravda('šipka opravdu přetočí na druhou fotku',
       po.posun > 50 && /^2 \/ /.test(po.pocitadlo),
       `posun ${po.posun} px, počítadlo „${po.pocitadlo}"`);
-    pravda('tečka se posune s ní a objeví se šipka zpět',
+    pravda('tečka se posune s ní a šipka zpět je pořád na svém místě',
       (po.aktivni === 1 || po.aktivni === -1) && po.vlevoSkryta === false,
       `aktivní tečka ${po.aktivni}, šipka vlevo skrytá ${po.vlevoSkryta}`);
+    /* A ZA POSLEDNÍ FOTKOU JE ZASE PRVNÍ. To je celé, oč v zacyklení
+       jde: šipka na kraji nesmí být slepá. */
+    const cyklus = await gal.evaluate(async () => {
+      const g = document.querySelector('.pz-gallery');
+      const vl = document.querySelector('.pzg-vlevo');
+      g.scrollTo({ left: 0 });
+      await new Promise((r) => setTimeout(r, 400));
+      vl.click();
+      await new Promise((r) => setTimeout(r, 900));
+      return { posun: Math.round(g.scrollLeft),
+        konec: Math.round(g.scrollWidth - g.clientWidth),
+        pocitadlo: ((document.querySelector('.pzg-pocet') || {}).textContent || '').trim().replace(/\s+/g, ' ') };
+    });
+    /* MĚŘÍ SE DORAZ, NE ČÍSLO. Zkouška podstrkuje místo fotek
+       jednopixelový obrázek (jejich hostitel sem nedosáhne), takže
+       šířky uvnitř galerie nejsou ty skutečné a počítadlo může být
+       o jedno vedle. Co platí vždycky: po klepnutí doleva z první
+       fotky je posuvník na konci. */
+    pravda('z první fotky doleva se galerie přetočí dozadu, ne nikam',
+      cyklus.posun > 50 && !/^1 \//.test(cyklus.pocitadlo),
+      `posun ${cyklus.posun} px z ${cyklus.konec}, počítadlo „${cyklus.pocitadlo}"`);
   }
   await gal.close();
 }
