@@ -992,6 +992,61 @@ const VETA_UKONCENO = 'Nabídka už není aktuální.';
    OutOfStock, ne SoldOut: nabídka zmizela ze zdroje, což neznamená,
    že se prodala. `priceValidUntil` je ten den, kdy zmizela — po něm
    už o té ceně nic netvrdíme. */
+/** Okres stránky — ze záznamu v ní, ne z názvu souboru.
+ *
+ * (26. 12. 2026) Název se skládá `pozemek-OKRES-OBEC-otisk.html`
+ * a okres se z něj dosud četl nenasytným `([a-z0-9-]+?)`, tedy po
+ * první pomlčku. U jednoslovných okresů to vyjde; u „Brno-město",
+ * „Praha-západ", „Frýdek-Místek" nebo „Ústí nad Labem" ne — vyšlo
+ * „brno", „praha", „frydek", „usti". Změřeno: na 5 099 z 16 857
+ * stránek. Okres se pak v tabulce živých nabídek NENAŠEL, takže
+ * archiv mlčky nenabídl ani jeden podobný pozemek; vypadalo to jako
+ * rozhodnutí, a byla to vada v jednom regulárním výrazu.
+ *
+ * Klíč v záznamu stránky má tvar „obec|ulice|okres|lat|lng".
+ */
+export function okresStranky(h) {
+  const k = (h.match(/"k":"([^"]*)"/) || [, ''])[1];
+  const o = String(k).split('|')[2] || '';
+  return o ? slug(o) : '';
+}
+
+/* PODOBNÉ POZEMKY NA ARCHIVU MUSÍ BÝT ŽIVÉ.
+ *
+ * (26. 12. 2026) Ukončená stránka nabízí „Podobné pozemky ve stejném
+ * okrese" — jediná cesta dál, kterou archiv má. Seznam se ale skládá
+ * jednou, v den ukončení, a pak zkamení. Změřeno: ze 23 412 takových
+ * odkazů jich 16 263 (69 %) vedlo na stránku, která je sama archiv,
+ * a na 3 736 stránkách byly MRTVÉ VŠECHNY TŘI — kdo na archiv přišel,
+ * skákal z archivu do archivu.
+ *
+ * Seznam se proto při každém sestavení přepíše podle toho, co v tom
+ * okrese právě teď žije. Když v okrese nežije nic, zmizí celý odstavec
+ * i se seznamem: nabídnout tři slepé uličky je horší než nenabídnout
+ * nic — dole zůstává odkaz na mapu.
+ */
+export function migrujPodobneZive(h, podobne, odkazyHtml) {
+  const m = h.match(/<p>Podobné pozemky ve stejném okrese:<\/p><ul>[\s\S]*?<\/ul>/);
+  if (!m) {
+    /* SEZNAM, KTERÝ TAM NIKDY NEBYL. Dokud se okres četl z názvu
+       souboru, u „Brno-město" a spol. vyšel špatně, živé nabídky se
+       nenašly a archiv zůstal bez jediné cesty dál. Takových stránek
+       je 4 007. Když teď v okrese nabídky jsou, seznam se doplní —
+       před odkaz na mapu, který je v pruhu poslední.
+       Rozcestí (pz-presun) se vynechává: to má vlastní cestu dál, na
+       nástupnickou stránku. */
+    if (!podobne || !podobne.length) return h;
+    if (/class="pz-konec pz-presun/.test(h)) return h;
+    const kotva = '<p><a href="index.html#mapa">';
+    if (h.indexOf(kotva) < 0) return h;
+    return h.replace(kotva,
+      `<p>Podobné pozemky ve stejném okrese:</p><ul>${odkazyHtml}</ul>` + kotva);
+  }
+  if (!podobne || !podobne.length) return h.replace(m[0], '');
+  const novy = `<p>Podobné pozemky ve stejném okrese:</p><ul>${odkazyHtml}</ul>`;
+  return novy === m[0] ? h : h.replace(m[0], novy);
+}
+
 /* Je cílová stránka rozcestí ukončená? Čte se z disku a pamatuje se,
    protože na jednu novou adresu může mířit víc starých. */
 function ukoncenost(koren) {
@@ -1315,6 +1370,14 @@ export function migrujMrtvyOdkazOkresu(h) {
   });
 }
 
+/** Položky seznamu „Podobné pozemky" — jedno místo pro obě cesty:
+ *  pro stránku, která se ukončuje teď, i pro migraci, která seznam
+ *  přepisuje při každém sestavení. Dvě kopie by se rozešly. */
+export function odkazyPodobnych(podobne) {
+  return (podobne || []).map(({ soubor, d }) =>
+    `<li><a href="${esc(soubor)}">${esc(d.place)}${d.area ? ' — ' + fmt(d.area) + '\u00a0m²' : ''}</a></li>`).join('');
+}
+
 export function ukoncenaStranka(obsah, den, podobne) {
   let h = obsah;
 
@@ -1336,8 +1399,7 @@ export function ukoncenaStranka(obsah, den, podobne) {
   }
 
   // 3) Pruh na začátek obsahu + podobné pozemky v témže okrese.
-  const odkazy = podobne.map(({ soubor, d }) =>
-    `<li><a href="${esc(soubor)}">${esc(d.place)}${d.area ? ' — ' + fmt(d.area) + '\u00a0m²' : ''}</a></li>`).join('');
+  const odkazy = odkazyPodobnych(podobne);
   /* DATUM PRO LIDI, ne pro stroje. „2026-10-04" je zápis pro ukládání;
      na stránce má stát „4. 10. 2026". Web to pravidlo drží i jinde
      (zdrojText v js/pozemek.js), tak ať se tady nerozchází. */
@@ -2354,10 +2416,16 @@ export function generuj() {
       /* Úklid komentářů patří mezi přepisy, které musí na KAŽDOU stránku:
          ukončené stránky se jinak nepřepisují, takže by si 221 z nich
          komentáře z předlohy neslo až do smazání. */
-      const migrovano = migrujUkoncenoShrnuti(migrujPresunNaUkonceny(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
+      /* Podobné pozemky se přepisují podle toho, co v okrese právě
+         teď žije — viz migrujPodobneZive. Okres nese název souboru
+         jako první úsek za „pozemek-". */
+      const okresUkoncene = okresStranky(obsah);
+      const podobneZive = (podleOkresu.get(okresUkoncene) || []).slice(0, 3);
+      const migrovano = migrujPodobneZive(migrujUkoncenoShrnuti(migrujPresunNaUkonceny(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
         migrujGrafCeny(
           migrujZpet(migrujOstrovNahoru(migrujOdlozene(sablona, migrujStyl(sablona, migrujPredvykresleni(sablona, migrujSkripty(sablona, migrujRezDat(migrujLeaflet(obsah)))))))),
-          (CENY && CENY.OKRES_KRAJ) || null), uz[1]))))), JE_UKONCENA));
+          (CENY && CENY.OKRES_KRAJ) || null), uz[1]))))), JE_UKONCENA)),
+        podobneZive, odkazyPodobnych(podobneZive));
       if (migrovano !== obsah) { fs.writeFileSync(cesta, migrovano); prepsano++; }
       continue;
     }
@@ -2400,7 +2468,8 @@ export function generuj() {
       continue;
     }
 
-    const okres = (f.match(/^pozemek-([a-z0-9-]+?)-[a-z0-9-]+-[0-9a-z]{4,8}\.html$/) || [])[1] || '';
+    /* Okres ze záznamu, ne z názvu souboru — viz okresStranky(). */
+    const okres = okresStranky(obsah);
     const podobne = (podleOkresu.get(okres) || []).slice(0, 3);
     /* PŘEPISY, KTERÉ PATŘÍ NA KAŽDOU STRÁNKU, MUSÍ PROJÍT I TUDY.
        Větev výš (už ukončená stránka) pouští migrujSkripty

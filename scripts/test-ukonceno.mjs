@@ -325,6 +325,9 @@ try {
 {
   let ukoncenych = 0, zivych = 0;
   const zleUkoncene = [], zleZive = [];
+  /* Kam archiv posílá dál — vyhodnocuje se až za smyčkou. */
+  const cestyVen = new Map();
+  const jeUkoncena = new Map();
   for (const f of readdirSync(KOREN)) {
     if (!/^pozemek-(?!od-obce\.html$).+-[0-9a-z]{4,8}\.html$/.test(f)) continue;
     const h = readFileSync(path.join(KOREN, f), 'utf8');
@@ -337,6 +340,7 @@ try {
        a hlásila šestnáct chyb za správná data. */
     const presun = /window\.PK_PRESUNUTO="\d{4}-\d{2}-\d{2}"/.test(h);
     const konec = /window\.PK_UKONCENO="\d{4}-\d{2}-\d{2}"/.test(h);
+    jeUkoncena.set(f, konec);
     const nabidky = ldOffers(h);
     if (presun && !konec) {
       /* Přestěhovaná: pozemek platí dál, takže InStock je tu pravda. */
@@ -345,6 +349,16 @@ try {
     }
     if (konec) {
       ukoncenych++;
+      /* CESTA VEN Z ARCHIVU. Sbírá se pro kontrolu za smyčkou: stav
+         cílových stránek se dá posoudit, až když jsou známé všechny. */
+      {
+        const b = h.match(/Podobné pozemky ve stejném okrese:<\/p><ul>([\s\S]*?)<\/ul>/);
+        const cile = b ? [...b[1].matchAll(/href="(pozemek-[^"]+\.html)"/g)].map((x) => x[1]) : [];
+        const nastupce = /class="pz-konec pz-presun/.test(h)
+          ? (h.match(/<a href="(pozemek-[^"]+\.html)">Otevřít (?:pozemek|záznam) na nové adrese<\/a>/) || [])[1]
+          : null;
+        cestyVen.set(f, { cile, nastupce });
+      }
       if (nabidky.some((o) => o.availability && o.availability !== 'https://schema.org/OutOfStock')) {
         zleUkoncene.push(f + ' → ' + nabidky.map((o) => o.availability).join(','));
       }
@@ -381,6 +395,31 @@ try {
     zleUkoncene.length === 0, zleUkoncene.slice(0, 4).join(' | '));
   pravda('a žádné živé stránce se to pravidlo nerozlilo',
     zleZive.length === 0, zleZive.slice(0, 4).join(' | '));
+
+  /* ---- CESTA VEN Z ARCHIVU -----------------------------------------
+     (26. 12. 2026) Ukončená stránka nabízí „Podobné pozemky ve stejném
+     okrese" — jediná cesta dál, kterou má. Seznam se ale skládal jednou,
+     v den ukončení, a pak kameněl: ze 23 412 odkazů jich 16 263 vedlo
+     na stránku, která je sama archiv, a na 3 736 stránkách byly mrtvé
+     všechny tři. Dalších 4 007 archivů seznam nemělo vůbec, protože se
+     okres četl z názvu souboru a u „Brno-město" z něj vyšlo „brno".
+     Měří se tedy obojí: že cesta ven je, a že vede na živou nabídku. */
+  {
+    const bezCesty = [], doArchivu = [];
+    for (const [f, { cile, nastupce }] of cestyVen) {
+      if (nastupce) continue;           // rozcestí má vlastní cestu dál
+      if (!cile.length) { bezCesty.push(f); continue; }
+      for (const c of cile) {
+        if (jeUkoncena.get(c) !== false) doArchivu.push(f + ' → ' + c);
+      }
+    }
+    pravda('každý archiv nabízí aspoň jednu cestu dál',
+      bezCesty.length === 0,
+      `bez ní ${bezCesty.length}, např. ` + bezCesty.slice(0, 3).join(', '));
+    pravda('a všechny ty cesty vedou na živou nabídku, ne na další archiv',
+      doArchivu.length === 0,
+      `do archivu ${doArchivu.length}, např. ` + doArchivu.slice(0, 3).join(' | '));
+  }
 }
 
 /* ---- POSUN POLOHY NESMÍ UKONČIT NABÍDKU, KTERÁ JE NA TRHU ----------
