@@ -5256,7 +5256,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 .status-card p{font-size:14px; color:var(--muted);}
 .status-list{list-style:none; display:flex; flex-direction:column; gap:8px; margin:0;}
 .status-list li{position:relative; padding-left:20px; font-size:14px; line-height:1.5; color:var(--muted);}
-.status-list li::before{content:""; position:absolute; left:2px; top:8px; width:6px; height:6px; border-radius:50%; background:var(--znacka-svetla); opacity:0.85;}
+.status-list li::before{content:""; position:absolute; left:2px; top:8px; width:7px; height:7px; border-radius:50%; background:var(--plocha-znacka);}
 .status-list li b{color:var(--text);}
 /* Odkaz v odrážce musí být poznat: a{color:inherit} ho jinak udělá
    k nerozeznání od textu. Je tu jediný — u obecních záměrů, které
@@ -5548,7 +5548,8 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
 .info-body p{margin-bottom:12px;}
 .info-body ul{list-style:none; display:flex; flex-direction:column; gap:8px; margin:0 0 12px;}
 .info-body li{position:relative; padding-left:16px;}
-.info-body li::before{content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:50%; background:var(--znacka);}
+.info-body li::before{content:""; position:absolute; left:0; top:8px;
+  width:7px; height:7px; border-radius:50%; background:var(--plocha-znacka);}
 .info-body b{color:var(--text);}
 .info-body a{color:var(--znacka-svetla);}
 
@@ -8191,8 +8192,8 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    v pruhu pro realitky zelená čárka a v článcích fajfka v kolečku —
    tři tvary pro tutéž věc. Fajfka zůstává tam, kde opravdu znamená
    „tohle ANO" (seznam ano/ne); obyčejný výčet má čárku. */
-.tips-list li::before{content:""; position:absolute; left:0; top:9px;
-  width:8px; height:2px; background:var(--plocha-znacka);}
+.tips-list li::before{content:""; position:absolute; left:0; top:8px;
+  width:7px; height:7px; border-radius:50%; background:var(--plocha-znacka);}
 
 /* Oslavné potvrzení po odeslání */
 .add-success{background:var(--plocha-karta); border:1px solid rgba(95,176,126,0.4); border-radius:var(--r-plocha); padding:40px 28px; text-align:center; box-shadow:var(--e3); animation:addfade var(--cas-pomaly) var(--ease) both;}
@@ -8977,8 +8978,16 @@ body{background:var(--bg);}
 .rea-seznam{list-style:none; margin:12px 0 0; padding:0;}
 .rea-seznam li{position:relative; padding:0 0 0 20px; margin:0 0 12px;}
 .rea-seznam li:last-child{margin-bottom:0;}
+/* JEDNA ZNAČKA VÝČTU NA CELÉM WEBU (26. 12. 2026). Pro touž roli —
+   „tohle je položka výčtu" — tu stálo pět receptů: tečka 6×6 ve
+   --znacka-svetla (.status-list), tečka 6×6 ve --znacka (.info-body),
+   tečka 7×7 v --plocha-znacka (.rule-list v rádcích), a dvě pomlčky
+   8×2 (.tips-list a .rea-seznam). Tři velikosti teček ve třech
+   zelených a k tomu pomlčka. Platí recept z rádců, protože těch je
+   na webu nejvíc: tečka 7×7 v --plocha-znacka. Odsazení zůstává
+   každému seznamu vlastní, liší se šířkou sloupce. */
 .rea-seznam li::before{content:""; position:absolute; left:0; top:8px;
-  width:8px; height:2px; background:var(--plocha-znacka);}
+  width:7px; height:7px; border-radius:50%; background:var(--plocha-znacka);}
 
 /* POSTUP MÁ ČÍSLA, PROTOŽE NA POŘADÍ ZÁLEŽÍ. Potvrzení e-mailu je
    krok dva a kdo ho přeskočí, narazí až u odeslání formuláře. */

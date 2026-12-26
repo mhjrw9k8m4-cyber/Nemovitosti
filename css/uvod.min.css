@@ -916,7 +916,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis);font-size:var(--h1-domu);font-weig
 .status-card p{font-size:14px;color:var(--muted)}
 .status-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin:0}
 .status-list li{position:relative;padding-left:20px;font-size:14px;line-height:1.5;color:var(--muted)}
-.status-list li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--znacka-svetla);opacity:0.85}
+.status-list li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--plocha-znacka)}
 .status-list li b{color:var(--text)}
 .status-list a{color:var(--znacka-svetla);text-decoration:underline;text-underline-offset:2px}
 .realtor-contact{margin-top:20px;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-md);padding:32px;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
@@ -1010,7 +1010,7 @@ footer .wrap:not(.foot-bottom){display:flex;justify-content:space-between;align-
 .info-body p{margin-bottom:12px}
 .info-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 .info-body li{position:relative;padding-left:16px}
-.info-body li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--znacka)}
+.info-body li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--plocha-znacka)}
 .info-body b{color:var(--text)}
 .info-body a{color:var(--znacka-svetla)}
 .to-top{position:fixed;bottom:24px;right:24px;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 16px 0 12px;border-radius:var(--r-pill);background:var(--plocha-znacka-svetla);color:var(--znacka);border:1.5px solid var(--znacka);font-size:16px;font-weight:700;letter-spacing:0.01em;cursor:pointer;box-shadow:var(--e2);opacity:0;pointer-events:none;transform:translateY(12px);transition:var(--prechod);z-index:900}
