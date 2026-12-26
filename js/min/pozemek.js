@@ -624,7 +624,8 @@
 
           '<button type="button" class="pzm-cela-btn" id="pzm-cela" title="Na celou obrazovku">' +
             '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cela-obrazovka"/></svg>' +
-            '<span class="pzm-cela-txt">Zvětšit mapu</span>' +
+
+            '<span>Zvětšit mapu</span>' +
           '</button>' +
 
           '<div class="pzm-zaklad" role="group" aria-label="Podklad mapy">' +
@@ -993,7 +994,7 @@
         celaBtn.setAttribute('aria-label', zap ? 'Zmenšit mapu zpět do stránky' : 'Zvětšit mapu na celou obrazovku');
         celaBtn.title = zap ? 'Zpět do stránky' : 'Na celou obrazovku';
 
-        var popis = celaBtn.querySelector('.pzm-cela-txt');
+        var popis = celaBtn.querySelector('span');
         if (popis) popis.textContent = zap ? 'Zmenšit mapu' : 'Zvětšit mapu';
 
         var pouziti = celaBtn.querySelector('use');

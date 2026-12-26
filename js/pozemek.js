@@ -1099,7 +1099,12 @@
              a nástrojem, a stojí to jeden přepínač. */
           '<button type="button" class="pzm-cela-btn" id="pzm-cela" title="Na celou obrazovku">' +
             '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cela-obrazovka"/></svg>' +
-            '<span class="pzm-cela-txt">Zvětšit mapu</span>' +
+            /* Nápis BEZ TŘÍDY schválně: skript si ho najde jako jediný <span>
+             v tlačítku a překlápí mu text. Třída by musela mít pravidlo ve
+             vloženém stylopisu (scripts/test-mrtva-jmena.mjs), a ten je na
+             svém stropu 240 pravidel — jméno, které nic nekreslí, by tam
+             bralo místo opravdovému. */
+            '<span>Zvětšit mapu</span>' +
           '</button>' +
           /* PŘEPÍNAČ PODKLADU PATŘÍ NA MAPU (25. 12. 2026).
              Předloha (snímek 3, „Lokalita") ho má v levém horním rohu
@@ -1725,7 +1730,7 @@
         celaBtn.title = zap ? 'Zpět do stránky' : 'Na celou obrazovku';
         /* Od 25. 12. nese tlačítko i text — ten musí říkat totéž co
            ikona, jinak by u zvětšené mapy stálo „Zvětšit mapu". */
-        var popis = celaBtn.querySelector('.pzm-cela-txt');
+        var popis = celaBtn.querySelector('span');
         if (popis) popis.textContent = zap ? 'Zmenšit mapu' : 'Zvětšit mapu';
         /* Tvar se nepřepisuje, přepíná se JMÉNO ikony ze sady. Dokud
            se kreslilo na místě, měnil se tu atribut d — po přechodu na

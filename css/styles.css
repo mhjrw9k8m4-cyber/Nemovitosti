@@ -1904,14 +1904,18 @@ header.shrink{padding:12px 0;}
    okraj lišty dal spíš tušit než vidět — a „pevné" to nebylo. Karta
    nabídky pod ní přitom stojí na světle s vlasovkou kolem; lišta teď
    mluví stejně.
-   Obrys je VNITŘNÍ (0 0 0 1px), ne `border`: rámeček by desku zvýšil
-   o 2 px a lišta má pevnou výšku 88 px, podle které si stránka dělá
-   místo (scripts/test-hlavicka.mjs). Stín --e1 je týž jako u karty.
+   Obrys je `outline` se záporným odsazením, ne `border` a ne vnitřní
+   stín: rámeček by desku zvýšil o 2 px (lišta má pevnou výšku 88 px,
+   podle které si stránka dělá místo — scripts/test-hlavicka.mjs),
+   a vnitřní stín „0 0 0 1px" by z lišty udělal TŘETÍ recept stínu
+   na webu, což scripts/test-deska.mjs právem zakazuje. Outline
+   nezabírá místo v rozvržení a stín zůstane čistě --e1, tedy týž
+   jako u karty nabídky.
    Při rolování se zvedne na --e2: lišta tím leží NAD obsahem, který
    pod ní jede, místo aby s ním splývala. */
-header .hdr-deska{box-shadow:0 0 0 1px var(--line), var(--e1);
-  transition:box-shadow var(--cas-zakladni) var(--ease);}
-header.shrink .hdr-deska{box-shadow:0 0 0 1px var(--line-strong), var(--e2);}
+header .hdr-deska{outline:1px solid var(--line); outline-offset:-1px;
+  box-shadow:var(--e1); transition:box-shadow var(--cas-zakladni) var(--ease);}
+header.shrink .hdr-deska{outline-color:var(--line-strong); box-shadow:var(--e2);}
 /* ŽÁDNÉ ROZMAZÁNÍ POZADÍ — NIKDE NA WEBU.
    Lepivá hlavička ho mívala na monitoru a na dotykových zařízeních
    byla vypnutá, protože na iPhonu byla hlavní příčinou toho, že
@@ -5164,7 +5168,11 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    tahle značka kraj vybírá taky, jen na ni jde zamířit prstem. */
 .kraj-lock .pk-shluk-kraj, .kraj-lock .pk-shluk-kraj *{pointer-events:auto !important;}
 /* Nápověda „vyberte kraj" (fáze 1) */
-.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text); font-size:13px; font-weight:600; padding:8px 12px; border-radius:var(--r-plocha); box-shadow:var(--e3); pointer-events:none; max-width:calc(100% - 118px);}
+.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text); font-size:13px; font-weight:600; padding:8px 12px; border-radius:var(--r-plocha); box-shadow:var(--e2); pointer-events:none; max-width:calc(100% - 118px);}
+/* STÍN --e2, NE --e3 (25. 12.): nápověda plave nad mapou, ne nad celou
+   stránkou jako šuplík nebo rozbalovač. S --e3 to byl TŘETÍ klidový
+   recept stínu na webu a scripts/test-deska.mjs ho právem zachytil:
+   dva jsou dovolené, deska na stránce a deska nad obsahem. */
 .kraj-hint[hidden]{display:none;}
 .kraj-hint .kh-pin{width:9px; height:9px; border-radius:50%; background:var(--znacka-svetla); box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.22); flex:none;}
 /* Vymazlený nadpis vybraného kraje (fáze 2) */
@@ -8153,21 +8161,31 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    tam se nikdo nedoroluje. Zbytek se proto skládá do <details>; obsah
    zůstává v HTML i bez JavaScriptu (viz vypisSeZkracenim v
    scripts/generate-region-pages.mjs).
-   Ovladač vypadá jako ostatní odkazy webu, ne jako nativní trojúhelník:
-   ten se v každém prohlížeči kreslí jinak a tady by vedle karet
-   vypadal jako cizí prvek. */
+   Ovladač nekreslí nativní trojúhelník: ten se v každém prohlížeči
+   vykresluje jinak a vedle karet vypadal jako cizí prvek.
+   PODTRŽENÉ SLOVO TO BÝT NESMÍ (25. 12.). Majitel: „Zobrazit další
+   nejde vidět, musí to být vidět — a tohle platí na celém webu."
+   Na okresní stránce je přitom tenhle ovladač JEDINÁ cesta ke zbylým
+   nabídkám (u Hodonína k devadesáti), a byl to podtržený nápis
+   bez plochy. Teď nese týž recept jako „Zobrazit všechny" v hlídání
+   a u odešlých nabídek (.vic-btn): plocha, obtažení, terč 44 px,
+   písmo 16/700. Šipka zůstává — říká, že se tím něco rozbalí. */
 .okr-vic{margin:0;}
 .okr-vic > summary{list-style:none; cursor:pointer;
-  display:inline-flex; align-items:center; gap:8px; min-height:44px;
-  font-size:14px; font-weight:600; color:var(--znacka);
-  text-decoration:underline; text-underline-offset:3px;}
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; padding:0 16px;
+  border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
+  background:var(--plocha-karta); transition:var(--prechod);
+  font-size:16px; font-weight:700; color:var(--znacka);
+  text-decoration:none;}
 .okr-vic > summary::-webkit-details-marker{display:none;}
 .okr-vic > summary::after{content:""; width:9px; height:9px; flex:none;
   border-right:2px solid currentColor; border-bottom:2px solid currentColor;
   transform:rotate(45deg) translate(-2px,-2px);
   transition:var(--prechod);}
 .okr-vic[open] > summary::after{transform:rotate(225deg) translate(-2px,-2px);}
-.okr-vic > summary:hover{color:var(--znacka-svetla);}
+.okr-vic > summary:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
+.okr-vic > summary:active{transform:translateY(1px);}
 .okr-vic > summary:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
 .okr-vic-list{display:flex; flex-direction:column; gap:8px; margin:8px 0 0;}
 /* PEVNÁ MŘÍŽKA MÍSTO ZALAMOVÁNÍ.

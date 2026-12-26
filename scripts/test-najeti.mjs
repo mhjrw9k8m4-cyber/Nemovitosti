@@ -73,9 +73,22 @@ function deklarace(telo) {
 
 // ze selektoru „a:hover, b:hover span" vytáhne jen ty části, které :hover
 // opravdu mají, a :hover z nich odřízne (včetně toho, co je za ním)
+/* :not(...) A SPOL. SE NESMÍ ODŘÍZNOUT (25. 12.).
+   Stálo tu `.replace(/::?[a-z-]+\([^)]*\)/gi, '')`, což mělo uklidit
+   pseudoprvky — jenže to stejným tahem smazalo i :not(), :is(), :has()
+   a :nth-child(), tedy přesně ty závorky, které selektor ZUŽUJÍ.
+   Z pravidla `#nav > a:not(.btn-primary):hover{color:var(--text)}` tím
+   vznikl dotaz `#nav > a`, pod který spadlo i zelené tlačítko „Přidat
+   nemovitost" — a test hlásil, že má po najetí kontrast 2,29 : 1,
+   ačkoli na ně to pravidlo vůbec nesahá (svou barvu po najetí má
+   v `#nav a.btn-primary:hover`). Osm stránek padlo na vadu, která
+   nebyla na webu, ale tady.
+   querySelectorAll všechny čtyři funkční pseudotřídy umí, takže se
+   nechávají být; odřezávají se jen pseudoprvky (::before a spol.),
+   o což se stará filtr na konci. */
 function zaklad(sel) {
   return sel.split(',').map((s) => s.trim()).filter((s) => /:hover\b/.test(s))
-    .map((s) => s.replace(/:hover\b/g, '').replace(/::?[a-z-]+\([^)]*\)/gi, '').trim())
+    .map((s) => s.replace(/:hover\b/g, '').trim())
     .filter((s) => s && !/::/.test(s));
 }
 
@@ -130,7 +143,8 @@ for (const r of pravidla(css)) {
   if (!d.color && !pozadi) continue;
   for (const cast of r.sel.split(',').map((x) => x.trim())) {
     if (!/:hover\b/.test(cast)) continue;
-    const z = cast.replace(/:hover\b/g, '').replace(/::?[a-z-]+\([^)]*\)/gi, '').trim();
+    /* Pseudotřídy se závorkou tu zůstávají — viz zaklad() výš. */
+    const z = cast.replace(/:hover\b/g, '').trim();
     if (!z || /::/.test(z)) continue;
     najeti.push({ sel: z, puvodni: r.sel, barva: d.color || null, pozadi: pozadi,
       spec: specificita(cast), poradi: poradi });

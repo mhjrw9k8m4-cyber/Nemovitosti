@@ -256,7 +256,14 @@ async function otevri(soubor, sirka, vyska) {
            výjimka neměla co vyjímat.) */
         if (a.classList.contains('btn-primary')) return false;
         const r = a.getBoundingClientRect();
-        return r.height > parseFloat(getComputedStyle(a).lineHeight) * 1.6;
+        /* VÝŠKA MÍNUS VÝPLŇ, ne celá výška (25. 12.). Odkazy v liště
+           dostaly vlastní plochu (pilulka s výplní 8 px nahoře i dole),
+           takže měřit celou výšku proti řádku znamenalo hlásit zalomení
+           tam, kde se text nezalomil — jen kolem něj přibylo místo.
+           Měří se tedy prostor, který zabírá SAZBA. */
+        const cs = getComputedStyle(a);
+        const text = r.height - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+        return text > parseFloat(cs.lineHeight) * 1.6;
       }).map((a) => a.textContent.trim());
       return { menuVidno, radku, mezera, sirsi };
     });

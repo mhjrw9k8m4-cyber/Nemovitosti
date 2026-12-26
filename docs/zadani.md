@@ -12,15 +12,15 @@ na webu vidět.
 
 | # | Zadání | Stav |
 |---|--------|------|
-| 19 | **Mapa podle předlohy — čistě a přehledně, ne tečkovaná kaše** | dělá se: mapa má celou obrazovku, odznaky krajů jsou světlé s barevným prstencem, tečky při oddálení tišší, cenovky od menšího přiblížení |
+| 18 | **Neviditelné části webu zviditelnit** | dělá se: „Zobrazit zbylých N nabídek" na 77 okresních stránkách byl podtržený nápis — teď je to tlačítko s plochou a rámem, stejné jako „Zobrazit všechny" v hlídání. Procházím zbytek webu. |
 
 ## Čeká ve frontě
 
 | # | Zadání | Pozn. |
 |---|--------|-------|
-| 17 | Horní lišta — něco tvarovanějšího, pevnějšího a hezčího | |
-| 18 | Neviditelné části webu zviditelnit („a 23 dalších — zobrazit všechny") | |
 | 15 | Kompozice celého webu do poslední tečky | průběžně, s každou stránkou |
+
+*(Víc ve frontě není — jakmile napíšeš další, přibude sem.)*
 
 ## Hotové
 
@@ -41,6 +41,8 @@ na webu vidět.
 | 13 | Celý web do jazyka karty nabídky | ✓ |
 | 14 | Jedna plocha bez švů mezi oddíly | ✓ |
 | 16 | Designový průchod webu | ✓ |
+| 17 | Horní lišta — tvarovanější, pevnější, hezčí | ✓ 25. 12. — lišta je deska s hranou a stínem, odkazy jsou pilulky, vybraný je na zelené ploše; na telefonu se po odrolování účet zúží na ikonu, aby se vešla lupa |
+| 19 | Mapa podle předlohy | ✓ 25. 12. — mapa má na telefonu celou obrazovku, kraje jsou světlé odznaky s číslem, tečky při oddálení tišší, cenovky dřív; mapa u pozemku má přepínač podkladu na mapě a „Zvětšit mapu" s nápisem |
 | — | Výkon: první nabídka je vidět za 0,8 s místo 1,4 | ✓ |
 | — | Web mluví jedním hlasem (vykání, jeden název, chyba říká co dál) | ✓ |
 | — | Otázka před smazáním říká, o kolik položek jde | ✓ |

@@ -462,6 +462,25 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
+
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function (zmeny) {
+        for (var zi = 0; zi < zmeny.length; zi++) {
+          var pridane = zmeny[zi].addedNodes;
+          for (var pi = 0; pi < pridane.length; pi++) {
+            var uzel = pridane[pi];
+            if (!uzel || uzel.nodeType !== 1) continue;
+            if (uzel.classList && uzel.classList.contains('reveal') &&
+                !uzel.classList.contains('in')) io.observe(uzel);
+            if (uzel.querySelectorAll) {
+              var vnitrni = uzel.querySelectorAll('.reveal:not(.in)');
+              for (var vi = 0; vi < vnitrni.length; vi++) io.observe(vnitrni[vi]);
+            }
+          }
+        }
+      });
+      try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    }
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }

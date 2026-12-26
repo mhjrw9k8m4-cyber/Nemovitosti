@@ -204,8 +204,8 @@ header.shrink{padding:12px 0}
 @media (min-width:1041px){header,header.shrink{background:var(--bg);border-bottom:0;padding:8px 0}
 header>.hdr-deska{min-height:72px;padding-left:16px;padding-right:16px;background:var(--plocha-karta);border-radius:var(--r-plocha)}
 }
-header .hdr-deska{box-shadow:0 0 0 1px var(--line),var(--e1);transition:box-shadow var(--cas-zakladni) var(--ease)}
-header.shrink .hdr-deska{box-shadow:0 0 0 1px var(--line-strong),var(--e2)}
+header .hdr-deska{outline:1px solid var(--line);outline-offset:-1px;box-shadow:var(--e1);transition:box-shadow var(--cas-zakladni) var(--ease)}
+header.shrink .hdr-deska{outline-color:var(--line-strong);box-shadow:var(--e2)}
 
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-family:var(--font-ui);font-weight:700;letter-spacing:-0.04em;font-size:28px;line-height:1;color:var(--znacka);display:flex;align-items:center;gap:12px;text-decoration:none;transition:var(--prechod)}
@@ -881,7 +881,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis);font-size:var(--h1-domu);font-weig
 .kraj-lock .leaflet-marker-pane{pointer-events:none}
 .kraj-lock .leaflet-marker-icon,.kraj-lock .leaflet-marker-icon *{pointer-events:none !important}
 .kraj-lock .pk-shluk-kraj,.kraj-lock .pk-shluk-kraj *{pointer-events:auto !important}
-.kraj-hint{position:absolute;top:12px;left:12px;z-index:600;display:inline-flex;align-items:center;gap:8px;background:var(--plocha-plovouci);border:1px solid var(--line-plovouci);color:var(--text);font-size:13px;font-weight:600;padding:8px 12px;border-radius:var(--r-plocha);box-shadow:var(--e3);pointer-events:none;max-width:calc(100% - 118px)}
+.kraj-hint{position:absolute;top:12px;left:12px;z-index:600;display:inline-flex;align-items:center;gap:8px;background:var(--plocha-plovouci);border:1px solid var(--line-plovouci);color:var(--text);font-size:13px;font-weight:600;padding:8px 12px;border-radius:var(--r-plocha);box-shadow:var(--e2);pointer-events:none;max-width:calc(100% - 118px)}
 .kraj-hint[hidden]{display:none}
 .kraj-hint .kh-pin{width:9px;height:9px;border-radius:50%;background:var(--znacka-svetla);box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.22);flex:none}
 .kraj-head{position:absolute;top:12px;left:12px;z-index:600;max-width:calc(100% - 118px);display:inline-flex;align-items:center;gap:8px;background:var(--plocha-plovouci);border:1px solid rgba(var(--znacka-hluboka-rgb),0.3);border-radius:var(--r-md);padding:8px 12px 8px 8px;box-shadow:var(--e2)}

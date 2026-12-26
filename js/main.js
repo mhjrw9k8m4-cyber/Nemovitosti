@@ -821,6 +821,37 @@
       });
     }, { threshold: 0.12 });
     reveals.forEach(function (el) { io.observe(el); });
+
+    /* A CO PŘIBUDE POZDĚJI? (25. 12.)
+       ---------------------------------------------------------------
+       `.reveal` má v stylopisu opacity:0 a viditelnost mu dává až
+       třída `in`. Tenhle pozorovatel ale projde jen prvky, které na
+       stránce byly PŘI STARTU — a většina obsahu webu se dokresluje
+       až po dotažení dat. Kdo takovému bloku `.reveal` přidá a `in`
+       zapomene, udělal díru: oddíl v HTML je, čte ho odečítač, měří
+       ho rozvržení, a vidět není. Jednou se to stalo („Pozemky přímo
+       od majitelů", 259 px prázdna na telefonu) a opravilo se to na
+       tom jednom místě; tohle je záchytná síť pro všechna ostatní.
+       Sleduje se jen přibývání uzlů, a práce je úměrná tomu, co
+       přibylo — ne velikosti stránky. */
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(function (zmeny) {
+        for (var zi = 0; zi < zmeny.length; zi++) {
+          var pridane = zmeny[zi].addedNodes;
+          for (var pi = 0; pi < pridane.length; pi++) {
+            var uzel = pridane[pi];
+            if (!uzel || uzel.nodeType !== 1) continue;
+            if (uzel.classList && uzel.classList.contains('reveal') &&
+                !uzel.classList.contains('in')) io.observe(uzel);
+            if (uzel.querySelectorAll) {
+              var vnitrni = uzel.querySelectorAll('.reveal:not(.in)');
+              for (var vi = 0; vi < vnitrni.length; vi++) io.observe(vnitrni[vi]);
+            }
+          }
+        }
+      });
+      try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    }
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
