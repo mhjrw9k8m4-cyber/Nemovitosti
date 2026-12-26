@@ -149,9 +149,24 @@
     if (prvni) prvni.focus();
     prekresli();
   }
+
+  function uber(kdo) {
+    if (pocetStran[kdo] < 2) return;
+    pocetStran[kdo] = 1;
+    var misto = document.getElementById('sml-' + kdo + '-dalsi');
+    if (!misto) return;
+    var pole = misto.querySelectorAll('input');
+    for (var i = 0; i < pole.length; i++) pole[i].value = '';
+    misto.hidden = true;
+    var b = document.getElementById('sml-' + kdo + '-pridat');
+    if (b) { b.hidden = false; b.focus(); }
+    prekresli();
+  }
   ['prodavajici', 'kupujici'].forEach(function (kdo) {
     var b = document.getElementById('sml-' + kdo + '-pridat');
     if (b) b.addEventListener('click', function () { pridej(kdo); });
+    var u = document.getElementById('sml-' + kdo + '-ubrat');
+    if (u) u.addEventListener('click', function () { uber(kdo); });
   });
 
   (function predvypln() {

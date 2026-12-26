@@ -12,15 +12,14 @@ na webu vidět.
 
 | # | Zadání | Stav |
 |---|--------|------|
-| 20 | **Tlačítka a části webu bez smyslu a směru** | dělá se: projel jsem 13 stránek robotem, který zmáčkne každé tlačítko a změří, jestli se po něm něco stalo — mrtvé tlačítko se nenašlo ani jedno. Co se našlo a opravilo: druhé tlačítko (rámeček s podtrženým nápisem, nižší než hlavní) má teď tutéž výšku i sazbu; adresa dat na stránce Data byla v rámečku, který vypadal jako políčko, ale nešlo z něj nic vzít — je z ní odkaz s tlačítkem „Kopírovat". |
-| 21 | **Víc si hrát s prostorem, barvami a umístěním** | dělá se: porovnání uložených pozemků je na telefonu karta místo tabulky, která ze tří čtvrtin ležela mimo okno; prázdné porovnání je deska s ikonou jako prázdné stavy v účtu; čísla o webu na stránce pro realitky jsou dlaždice, ne holý text. |
+| 20 | **Tlačítka a části webu bez smyslu a směru** | dělá se: projel jsem 13 stránek robotem, který zmáčkne každé tlačítko a změří, jestli se po něm něco stalo — mrtvé tlačítko se nenašlo ani jedno. Co se našlo a opravilo: druhé tlačítko (rámeček s podtrženým nápisem, nižší než hlavní) má teď tutéž výšku i sazbu; adresa dat na stránce Data byla v rámečku, který vypadal jako políčko, ale nešlo z něj nic vzít — je z ní odkaz s tlačítkem „Kopírovat". Dál: na stránce Přidat nemovitost se tentýž údaj jmenoval třikrát pod sebou („Co prodáváte" jako nadpis, „Co prodáváte" jako jmenovka pole a „Kategorie" v samotném ovladači); na stránce Moje data se oddíl jmenoval stejně jako jeho jediná karta („Přihlášení") a jako jediný neměl popis; na Kontaktu odškrtávala zelená fajfka tři cesty jinam, mezi nimi „Závadný inzerát", jako by to bylo v pořádku. |
+| 21 | **Víc si hrát s prostorem, barvami a umístěním** | dělá se: porovnání uložených pozemků je na telefonu karta místo tabulky, která ze tří čtvrtin ležela mimo okno; prázdné porovnání je deska s ikonou jako prázdné stavy v účtu; čísla o webu na stránce pro realitky jsou dlaždice, ne holý text. Dál: prázdné stavy v účtu na monitoru ležely jako dvě skoro prázdné desky 290 px vysoké a 720 široké — od 700 px se skládají do řádku (ikona vlevo, text vedle ní) a jsou o třetinu nižší; a rádcovský rozcestník je devět karet místo holého seznamu s vlasovkami. |
 
 ## Čeká ve frontě
 
 | # | Zadání | Pozn. |
 |---|--------|-------|
 | 15 | Kompozice celého webu do poslední tečky | průběžně, s každou stránkou |
-| 18 | Neviditelné části webu zviditelnit | hlavní nález opraven (viz Hotové); zbývá projít stavy po klepnutí na přihlášených stránkách |
 
 *(Víc ve frontě není — jakmile napíšeš další, přibude sem.)*
 
@@ -28,6 +27,7 @@ na webu vidět.
 
 | # | Zadání | Hotovo |
 |---|--------|--------|
+| 18 | **Neviditelné části webu zviditelnit** | ✓ 26. 12. — hlavní nález („a 23 dalších" bez cesty dál) opraven dřív; stavy po klepnutí na přihlášených stránkách prošly bez nálezu, hledal jsem je robotem, který zmáčkne každé tlačítko a porovná otisk stránky před a po. |
 | 19 | **Mapa — druhé kolo (po tvojí stížnosti)** | ✓ 26. 12. — při pohledu na celou republiku mají tečky jeden tlumený tón místo čtyř barev (byla z toho kaše) a nad mapou stojí titulek s živým počtem. Po klepnutí na kraj se mapa na kraj opravdu přiblíží (dřív zůstala stát a Praha byla tečka uprostřed), vybraný kraj je zelený místo modrého, pod odznakem s počtem se už nekreslí jeho tečky (v Praze jich bylo 654 pod 13 odznaky) a zmizel odznak filtru „Praha ×", který sliboval filtr, co ve výpisu neplatil. Tlačítka mapy jsou na telefonu dole u palce. |
 | 1 | Pryč s tmavým pásem „Proč Parcelka" | ✓ |
 | 2 | Lišta stránkování podle předlohy | ✓ |
@@ -49,6 +49,15 @@ na webu vidět.
 | — | Výkon: první nabídka je vidět za 0,8 s místo 1,4 | ✓ |
 | — | Web mluví jedním hlasem (vykání, jeden název, chyba říká co dál) | ✓ |
 | — | Otázka před smazáním říká, o kolik položek jde | ✓ |
+
+## Co nově hlídá robot, aby se to nevrátilo
+
+- **Nadpis nesmí mít dvě značky naráz.** Tvoje pravidlo „ikona, nebo
+  vlasovka, nebo číslo" hlídal do 26. 12. jen komentář v kódu — a
+  přesně proto se stalo, že třináct rádcovských stránek mělo nad
+  každým oddílem vlasovku i číslo zároveň a dva měsíce si toho nikdo
+  nevšiml. Teď to měří zkouška na 134 nadpisech ve 23 stránkách a
+  web se bez ní nenasadí.
 
 ## Pravidla, která z tvých zpráv platí pořád
 

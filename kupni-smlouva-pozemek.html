@@ -39,7 +39,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=dd3e0180">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=435acd3a">
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":"Podklad pro kupní smlouvu na pozemek a návrh na vklad","inLanguage":"cs","description":"Podklad pro kupní smlouvu na pozemek: strany, označení parcely podle katastru, cena slovy, hodnoty do návrhu na vklad a co si ověřit. Vše v prohlížeči.","publisher":{"@type":"Organization","name":"Parcelka"},"mainEntityOfPage":"https://www.parcelaka.cz/kupni-smlouva-pozemek.html"}
@@ -116,9 +116,19 @@
             <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-prodavajici-adresa-1" type="text" autocomplete="off" placeholder="Krátká 1, 257 51 Bystřice"></label>
             <button type="button" id="sml-prodavajici-pridat" class="btn-secondary sml-pridat">Přidat druhého prodávajícího</button>
             <div id="sml-prodavajici-dalsi" class="sml-dalsi" hidden>
-              <label class="sml-pole"><span>Jméno a příjmení</span><input id="sml-prodavajici-jmeno-2" type="text" autocomplete="off"></label>
-              <label class="sml-pole"><span>Datum narození</span><input id="sml-prodavajici-narozeni-2" type="text" autocomplete="off"></label>
-              <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-prodavajici-adresa-2" type="text" autocomplete="off"></label>
+              <!-- KDO JE KDO, A CESTA ZPÁTKY (26. 12.). Odkryté pole
+                   stálo v témž rámečku jako první osoba, takže uvnitř
+                   „Prodávající" byly dvakrát „Jméno a příjmení" bez
+                   jediného slova, které je rozliší. A kdo tlačítko
+                   zmáčkl omylem, neměl jak zpátky — leda načíst
+                   stránku znovu a přijít o všechno vyplněné. -->
+              <div class="sml-dalsi-hlava">
+                <span>Druhý prodávající</span>
+                <button type="button" id="sml-prodavajici-ubrat" class="sml-ubrat">Odebrat</button>
+              </div>
+              <label class="sml-pole"><span>Jméno a příjmení</span><input id="sml-prodavajici-jmeno-2" type="text" autocomplete="off" placeholder="např. Jana Nováková"></label>
+              <label class="sml-pole"><span>Datum narození</span><input id="sml-prodavajici-narozeni-2" type="text" autocomplete="off" placeholder="1. 1. 1972"></label>
+              <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-prodavajici-adresa-2" type="text" autocomplete="off" placeholder="Krátká 1, 257 51 Bystřice"></label>
             </div>
           </fieldset>
 
@@ -129,9 +139,19 @@
             <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-kupujici-adresa-1" type="text" autocomplete="off" placeholder="Dlouhá 2, 602 00 Brno"></label>
             <button type="button" id="sml-kupujici-pridat" class="btn-secondary sml-pridat">Přidat druhého kupujícího</button>
             <div id="sml-kupujici-dalsi" class="sml-dalsi" hidden>
-              <label class="sml-pole"><span>Jméno a příjmení</span><input id="sml-kupujici-jmeno-2" type="text" autocomplete="off"></label>
-              <label class="sml-pole"><span>Datum narození</span><input id="sml-kupujici-narozeni-2" type="text" autocomplete="off"></label>
-              <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-kupujici-adresa-2" type="text" autocomplete="off"></label>
+              <!-- KDO JE KDO, A CESTA ZPÁTKY (26. 12.). Odkryté pole
+                   stálo v témž rámečku jako první osoba, takže uvnitř
+                   „Prodávající" byly dvakrát „Jméno a příjmení" bez
+                   jediného slova, které je rozliší. A kdo tlačítko
+                   zmáčkl omylem, neměl jak zpátky — leda načíst
+                   stránku znovu a přijít o všechno vyplněné. -->
+              <div class="sml-dalsi-hlava">
+                <span>Druhý kupující</span>
+                <button type="button" id="sml-kupujici-ubrat" class="sml-ubrat">Odebrat</button>
+              </div>
+              <label class="sml-pole"><span>Jméno a příjmení</span><input id="sml-kupujici-jmeno-2" type="text" autocomplete="off" placeholder="např. Petra Svobodová"></label>
+              <label class="sml-pole"><span>Datum narození</span><input id="sml-kupujici-narozeni-2" type="text" autocomplete="off" placeholder="1. 1. 1985"></label>
+              <label class="sml-pole sml-siroke"><span>Adresa</span><input id="sml-kupujici-adresa-2" type="text" autocomplete="off" placeholder="Dlouhá 2, 110 00 Praha 1"></label>
             </div>
           </fieldset>
 
@@ -232,7 +252,7 @@
 <script src="js/min/auth.js?v=81b178ea" defer></script>
 <script src="js/min/obsah.js?v=07b6b682" defer></script>
 <script src="js/min/smlouva.js?v=15748132" defer></script>
-<script src="js/min/smlouva-stranka.js?v=d69d57d7" defer></script>
+<script src="js/min/smlouva-stranka.js?v=e0530a16" defer></script>
 <script src="js/min/hlavicka.js?v=2f959fb1" defer></script>
 <script src="js/min/offline.js?v=3759e5ca" defer></script>
 <script src="js/min/mereni.js?v=72436fa9" defer></script>

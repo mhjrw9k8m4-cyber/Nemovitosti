@@ -46,15 +46,28 @@
          odkaz na <use href="#i-kopirovat"> by na data.html ukázal
          do prázdna. Nápis sám říká dost. */
       btn.innerHTML = '<span>Kopírovat</span>';
-      btn.setAttribute('aria-label', 'Zkopírovat adresu ' + text);
       var popis = btn.querySelector('span');
       var casovac = 0;
+      /* JMÉNO PRO ČTEČKU ZAČÍNÁ TÍM, CO JE VIDĚT (26. 12.).
+         Bylo tu „Zkopírovat adresu …", kdežto na tlačítku stálo
+         „Kopírovat" — a to je WCAG 2.5.3: kdo ovládá web hlasem,
+         řekne, co vidí („klikni Kopírovat"), a počítač takové
+         tlačítko nenajde, protože jeho jméno tím slovem nezačíná.
+         Našla to zkouška přístupnosti, ne já. Stejný důvod platí
+         pro stavy: když se nápis změní na „Zkopírováno", musí se
+         s ním změnit i jméno, jinak se rozejdou znovu. */
+      var pojmenuj = function (co) {
+        btn.setAttribute('aria-label', co + ' — adresa ' + text);
+      };
+      pojmenuj('Kopírovat');
       var rekni = function (co) {
         popis.textContent = co;
+        pojmenuj(co);
         btn.classList.toggle('je-hotovo', co === 'Zkopírováno');
         clearTimeout(casovac);
         casovac = setTimeout(function () {
           popis.textContent = 'Kopírovat';
+          pojmenuj('Kopírovat');
           btn.classList.remove('je-hotovo');
         }, 2200);
       };

@@ -11794,6 +11794,16 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .sml-dalsi{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 20px;
   padding-top:12px; border-top:1px solid var(--line);}
 .sml-dalsi .sml-siroke{grid-column:1 / -1;}
+/* Hlavička odkrytého pole: kdo to je, a cesta zpátky. Bez ní stály
+   v jednom rámečku dvakrát „Jméno a příjmení" bez rozlišení. */
+.sml-dalsi-hlava{grid-column:1 / -1; display:flex; align-items:center;
+  justify-content:space-between; gap:12px;}
+.sml-dalsi-hlava span{font-size:13px; font-weight:600; color:var(--muted);}
+.sml-ubrat{min-height:44px; padding:8px 12px; background:none; border:0;
+  color:var(--znacka-svetla); font-family:inherit; font-size:13px; font-weight:600;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  border-radius:var(--r-ovladani); transition:var(--prechod);}
+.sml-ubrat:hover{background:var(--plocha-zapustena);}
 
 .sml-vystup{display:block;}
 .sml-karta{background:var(--plocha-karta); border:1px solid var(--line);

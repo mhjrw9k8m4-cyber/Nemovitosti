@@ -26,15 +26,21 @@
       btn.className = 'dt-kopie';
 
       btn.innerHTML = '<span>Kopírovat</span>';
-      btn.setAttribute('aria-label', 'Zkopírovat adresu ' + text);
       var popis = btn.querySelector('span');
       var casovac = 0;
+
+      var pojmenuj = function (co) {
+        btn.setAttribute('aria-label', co + ' — adresa ' + text);
+      };
+      pojmenuj('Kopírovat');
       var rekni = function (co) {
         popis.textContent = co;
+        pojmenuj(co);
         btn.classList.toggle('je-hotovo', co === 'Zkopírováno');
         clearTimeout(casovac);
         casovac = setTimeout(function () {
           popis.textContent = 'Kopírovat';
+          pojmenuj('Kopírovat');
           btn.classList.remove('je-hotovo');
         }, 2200);
       };

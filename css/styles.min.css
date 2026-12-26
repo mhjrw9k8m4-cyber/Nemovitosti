@@ -2432,6 +2432,10 @@ to{opacity:1;transform:none}
 .sml-pridat{justify-self:start;font-size:13px;padding:8px 12px}
 .sml-dalsi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;padding-top:12px;border-top:1px solid var(--line)}
 .sml-dalsi .sml-siroke{grid-column:1 / -1}
+.sml-dalsi-hlava{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sml-dalsi-hlava span{font-size:13px;font-weight:600;color:var(--muted)}
+.sml-ubrat{min-height:44px;padding:8px 12px;background:none;border:0;color:var(--znacka-svetla);font-family:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:var(--r-ovladani);transition:var(--prechod)}
+.sml-ubrat:hover{background:var(--plocha-zapustena)}
 .sml-vystup{display:block}
 .sml-karta{background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);padding:20px 24px;margin-bottom:20px;box-shadow:var(--e3)}
 .sml-karta h3{font-family:var(--font-display);font-size:20px;line-height:1.2;margin:0 0 8px}
