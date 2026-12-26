@@ -1370,6 +1370,8 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-deska.mjs
 
+      - name: Odkaz na mapu (co slibuje adresu mapy, mapu ukáže)
+        run: node scripts/test-odkaz-na-mapu.mjs
       - name: Značka oddílu (ikona, nebo vlasovka, nebo číslo — nikdy dvě naráz)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-znacka-oddilu.mjs

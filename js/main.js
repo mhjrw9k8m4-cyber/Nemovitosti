@@ -1359,9 +1359,37 @@
     mvBtns.forEach(function (b) {
       b.addEventListener('click', function () { prepni(b.getAttribute('data-mv')); });
     });
+    /* CO SLIBUJE ADRESA, TO SE MUSÍ UKÁZAT.
+       ==================================================================
+       (26. 12.) Pohled se vybíral jen z `sessionStorage`; na adresu se
+       nikdo nepodíval. Na telefonu to znamenalo, že odkaz „Otevřít
+       okres Benešov na mapě" (index.html?okres=…#mapa) skončil na
+       SEZNAMU — naměřeno na 430 × 932 px: po načtení měl `Seznam`
+       aria-pressed="true" a mapa 0 × 0 px. Takhle končil každý odkaz
+       s `#mapa`: dvě pozvánky na každé ze 77 stránek okresů, dvě na
+       každém ze 14 krajů, „Otevřít mapu" pod rádci, „Zpět na mapu
+       všech nabídek" na archivech, „Otevřít mapu pozemků" na 404
+       i „Hledat na mapě" v nabídce. Na monitoru je mapa vidět vedle
+       seznamu, takže se to tam neprojevilo.
+       Bere se jen `#mapa`, tedy značka, kterou ty odkazy nesou. NE
+       `#m=49.8,15.4,9`: ten si do adresy píše sama mapa při každé
+       návštěvě, takže po obnovení stránky by vnutil mapu i tomu, kdo
+       si čte seznam.
+       Záznam do historie se při otevření stránky nedělá (člověk nikam
+       neklepl) — proto `prvni = true`, stejně jako u zapamatovaného
+       pohledu. */
+    var chceMapuZAdresy = function (h) { return /^#mapa$/i.test(String(h || '')); };
     var zapamatovany = null;
     try { zapamatovany = sessionStorage.getItem('pk_pohled_v1'); } catch (e) {}
-    setView(zapamatovany === 'mapa' ? 'mapa' : 'seznam', true);
+    setView((chceMapuZAdresy(location.hash) || zapamatovany === 'mapa') ? 'mapa' : 'seznam', true);
+    /* Klepnutí na „#mapa" UVNITŘ úvodní stránky (nabídka, patička)
+       stránku nenačte — proběhne jen hashchange. Bez tohohle řádku
+       tedy takový odkaz na telefonu neudělal vůbec nic. Tady už jde
+       o klepnutí, takže `prepni` a se záznamem v historii: šipka zpět
+       vrátí seznam. */
+    window.addEventListener('hashchange', function () {
+      if (chceMapuZAdresy(location.hash)) prepni('mapa');
+    });
     /* Šířky polovin se mění i bez přepnutí: otočením telefonu, když
        si vedle sebe sedne tlačítko „Filtry", a hlavně když se dopočítá
        počet nabídek. ResizeObserver na obě poloviny chytí všechno tohle

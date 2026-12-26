@@ -752,9 +752,15 @@
     mvBtns.forEach(function (b) {
       b.addEventListener('click', function () { prepni(b.getAttribute('data-mv')); });
     });
+
+    var chceMapuZAdresy = function (h) { return /^#mapa$/i.test(String(h || '')); };
     var zapamatovany = null;
     try { zapamatovany = sessionStorage.getItem('pk_pohled_v1'); } catch (e) {}
-    setView(zapamatovany === 'mapa' ? 'mapa' : 'seznam', true);
+    setView((chceMapuZAdresy(location.hash) || zapamatovany === 'mapa') ? 'mapa' : 'seznam', true);
+
+    window.addEventListener('hashchange', function () {
+      if (chceMapuZAdresy(location.hash)) prepni('mapa');
+    });
 
     if (typeof ResizeObserver === 'function') {
       var ro = new ResizeObserver(function () { srovnejJezdce(); });
