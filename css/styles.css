@@ -10423,6 +10423,12 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
   margin-bottom:12px;}
 .clanek .rules-sect > p{margin-bottom:12px;}
 .clanek .rules-sect > p + .rule-list, .clanek .rules-sect > p + .rules-note{margin-top:16px;}
+/* A TÁŽ MEZERA OPAČNĚ (26. 12.). Odstup byl jen před seznamem, ne za
+   ním: odstavec, který po seznamu následoval, se lepil na poslední
+   položku a četl se jako její pokračování — na stránce o dražbách
+   tak věta „Pro kupujícího je postup podobný…" vypadala jako součást
+   odrážky o exekučních dražbách. */
+.clanek .rules-sect > .rule-list + p, .clanek .rules-sect > .rules-note + p{margin-top:16px;}
 /* VÝJIMKA S JMÉNEM: poznámka, která patří k odstavci NAD sebou, ne
    k dalšímu bloku (odkaz na podrobnější rádce hned za vysvětlením).
    Dvě stránky to měly v `style=`.

@@ -992,6 +992,34 @@ const VETA_UKONCENO = 'Nabídka už není aktuální.';
    OutOfStock, ne SoldOut: nabídka zmizela ze zdroje, což neznamená,
    že se prodala. `priceValidUntil` je ten den, kdy zmizela — po něm
    už o té ceně nic netvrdíme. */
+/* SHRNUTÍ UKONČENÉ STRÁNKY SI NESMÍ ODPOROVAT S PRUHEM NAD SEBOU.
+ *
+ * (26. 12. 2026) Pruh nahoře říká „Tato nabídka už není aktuální",
+ * a o dvě obrazovky níž stálo v shrnutí „12 500 000 Kč · 774 m² ·
+ * Na prodej" — na jedné stránce dvě tvrzení, z nichž jedno je
+ * nepravdivé. Strojová data se na OutOfStock přepisují od začátku
+ * (migrujUkoncenaData); tohle je totéž pro člověka.
+ *
+ * Mění se jen poslední údaj řádku. Cena a výměra zůstávají: jsou to
+ * poslední známé hodnoty a stránka je archiv, ne nabídka.
+ *
+ * Je to MIGRACE, ne jen krok v ukoncenaStranka(): ukončených stránek
+ * je dnes 10 771 a jejich obsah se znovu nesestavuje. Kdyby se to
+ * opravilo jen při ukončování, všech 10 771 by si „Na prodej" neslo
+ * až do smazání — stejná past, kvůli které sem patří
+ * migrujUkoncenaData.
+ *
+ * Kotví se na <article class="pz-staticky"> a první <p><b>…</p> za
+ * ním, aby se trefil právě ten jeden řádek. Běh podruhé nic nedělá:
+ * „Nabídka ukončena" už mezi jmény typů není. */
+export function migrujUkoncenoShrnuti(h) {
+  if (!/class="pz-konec(?!\s|")/.test(h) && !/class="pz-konec"/.test(h)) return h;
+  if (/class="pz-presun"/.test(h)) return h;   // přestěhovaná dál v nabídce je
+  return h.replace(
+    /(<article class="pz-staticky">[\s\S]*?<p><b>[\s\S]{0,160}?) · (?:Na prodej|Dražba|Exekuce|Od obce|Od majitele)(<\/p>)/,
+    '$1 · Nabídka ukončena$2');
+}
+
 export function migrujUkoncenaData(h, den) {
   return h.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
     (cele, zacatek, telo, konec) => {
@@ -1265,7 +1293,7 @@ export function ukoncenaStranka(obsah, den, podobne) {
     h = h.replace(/(<div id="pz-detail">)/, `$1${pruh}`);
   }
 
-  return migrujUkoncenaData(h, den);
+  return migrujUkoncenoShrnuti(migrujUkoncenaData(h, den));
 }
 
 /* KAM DÁL ZE STRÁNKY POZEMKU.
@@ -2261,10 +2289,10 @@ export function generuj() {
       /* Úklid komentářů patří mezi přepisy, které musí na KAŽDOU stránku:
          ukončené stránky se jinak nepřepisují, takže by si 221 z nich
          komentáře z předlohy neslo až do smazání. */
-      const migrovano = migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
+      const migrovano = migrujUkoncenoShrnuti(migrujMrtvyOdkazOkresu(bezKomentaruVHtml(migrujPopisBezReklamy(migrujPrebytecnyDiv(migrujUkoncenaData(
         migrujGrafCeny(
           migrujZpet(migrujOstrovNahoru(migrujOdlozene(sablona, migrujStyl(sablona, migrujPredvykresleni(sablona, migrujSkripty(sablona, migrujRezDat(migrujLeaflet(obsah)))))))),
-          (CENY && CENY.OKRES_KRAJ) || null), uz[1])))));
+          (CENY && CENY.OKRES_KRAJ) || null), uz[1]))))));
       if (migrovano !== obsah) { fs.writeFileSync(cesta, migrovano); prepsano++; }
       continue;
     }
