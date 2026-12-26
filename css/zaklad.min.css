@@ -1188,9 +1188,12 @@ to{opacity:1;transform:none}
 .por-ukazka{margin-top:28px;padding-top:24px}
 .por-ukazka h3{font-family:var(--font-display);font-size:20px;margin:0 0 4px}
 .por-ukazka .por-pozn:first-of-type{margin-bottom:12px}
-.por-prazdno{max-width:var(--m-sloupec)}
+.por-prazdno{padding:16px;text-align:center;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha)}
+.por-prazdno-ico{width:64px;height:64px;margin:16px auto;border-radius:var(--r-plocha);display:flex;align-items:center;justify-content:center;background:var(--plocha-zapustena)}
+.por-prazdno-ico svg{width:var(--ik-l);height:var(--ik-l);stroke:var(--znacka-svetla);fill:none;stroke-width:var(--ik-l-tah);stroke-linecap:round;stroke-linejoin:round}
 .por-prazdno h2{font-family:var(--font-display);font-size:24px;margin:0 0 8px}
-.por-prazdno p{font-size:14px;color:var(--muted);margin:0 0 16px}
+.por-prazdno p{font-size:14px;color:var(--muted);margin:0 auto 16px;max-width:var(--m-popisek)}
+.por-prazdno p:last-child{margin-bottom:16px}
 .nak-karta{margin-bottom:20px}
 .nak-h{font-family:var(--font-display);font-size:24px;line-height:1.2;margin:0 0 4px}
 .nak-lead{font-size:14px;color:var(--muted);margin:0 0 20px}

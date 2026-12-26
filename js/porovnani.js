@@ -59,8 +59,22 @@
   function ulozene() {
     try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch (e) { return []; }
   }
+  /* PRÁZDNÝ STAV MLUVÍ TÝMŽ JAZYKEM JAKO ZBYTEK WEBU (26. 12.).
+     Recept je `.pz-empty` ze stránky pozemku a `.pf-empty` z účtu:
+     deska, ikona v zaobleném poli, nadpis, věta na čtecí míru,
+     tlačítko. Tady do 26. 12. stál holý nadpis s odstavcem nalevo
+     a napravo od nich 800 px nicoty — jediná část stránky bez tvaru,
+     hned vedle tabulky, která šířku bere celou.
+     Ikona je mapa: dostat se k uloženým pozemkům znamená začít
+     v mapě. Jiná by tu nebyla po ruce — sadu ikon skládá generátor
+     z toho, co stojí ve značkách stránky, a porovnani.html má mapu,
+     cenu, plus, zavřít, menu, šipku vlevo, nahoru, seznam, zvonek,
+     obálku a uživatele. */
   function prazdno(zprava) {
-    host.innerHTML = '<div class="por-prazdno"><h2>' + esc(zprava) + '</h2>'
+    host.innerHTML = '<div class="por-prazdno">'
+      + '<div class="por-prazdno-ico" aria-hidden="true">'
+      + '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mapa"/></svg></div>'
+      + '<h2>' + esc(zprava) + '</h2>'
       + '<p>Pozemek si uložíte záložkou na jeho kartě v mapě nebo ve výpisu. '
       + 'Uložené pak uvidíte tady vedle sebe.</p>'
       + '<p><a class="btn-primary" href="index.html#mapa">Otevřít mapu</a></p></div>';

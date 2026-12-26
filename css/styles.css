@@ -11650,9 +11650,23 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .por-ukazka{margin-top:28px; padding-top:24px;}
 .por-ukazka h3{font-family:var(--font-display); font-size:20px; margin:0 0 4px;}
 .por-ukazka .por-pozn:first-of-type{margin-bottom:12px;}
-.por-prazdno{max-width:var(--m-sloupec);}
+/* PRÁZDNÉ POROVNÁNÍ MÁ PLOCHU, NE JEN TEXT V PRÁZDNU (26. 12.).
+   Na monitoru 1280 px stál nadpis „Zatím nemáte uložený žádný pozemek"
+   s odstavcem a tlačítkem v levém sloupci o šířce 450 px a napravo od
+   nich bylo 800 px nicoty — jediná část stránky bez tvaru, hned vedle
+   tabulky, která šířku bere celou. Je to týž recept jako u prázdné
+   stránky mých dat (.md-prazdno): deska s hranou, uvnitř 16 px jako
+   všude. Sazba uvnitř si čtecí míru drží dál, deska se jen roztáhne
+   přes celou šířku obsahu a stránka přestane působit nedodělaně. */
+.por-prazdno{padding:16px; text-align:center; background:var(--plocha-karta);
+  border:1px solid var(--line); border-radius:var(--r-plocha);}
+.por-prazdno-ico{width:64px; height:64px; margin:16px auto; border-radius:var(--r-plocha);
+  display:flex; align-items:center; justify-content:center; background:var(--plocha-zapustena);}
+.por-prazdno-ico svg{width:var(--ik-l); height:var(--ik-l); stroke:var(--znacka-svetla);
+  fill:none; stroke-width:var(--ik-l-tah); stroke-linecap:round; stroke-linejoin:round;}
 .por-prazdno h2{font-family:var(--font-display); font-size:24px; margin:0 0 8px;}
-.por-prazdno p{font-size:14px; color:var(--muted); margin:0 0 16px;}
+.por-prazdno p{font-size:14px; color:var(--muted); margin:0 auto 16px; max-width:var(--m-popisek);}
+.por-prazdno p:last-child{margin-bottom:16px;}
 
 /* =====================================================================
    KALKULAČKA NÁKLADŮ PŘI KOUPI
