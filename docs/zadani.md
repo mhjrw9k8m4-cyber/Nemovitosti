@@ -12,13 +12,15 @@ na webu vidět.
 
 | # | Zadání | Stav |
 |---|--------|------|
-| 18 | **Neviditelné části webu zviditelnit** | dělá se: „Zobrazit zbylých N nabídek" na 77 okresních stránkách byl podtržený nápis — teď je to tlačítko s plochou a rámem, stejné jako „Zobrazit všechny" v hlídání. Procházím zbytek webu. |
+| 20 | **Tlačítka a části webu bez smyslu a směru** | dělá se: projel jsem 13 stránek robotem, který zmáčkne každé tlačítko a změří, jestli se po něm něco stalo — mrtvé tlačítko se nenašlo ani jedno. Co se našlo a opravilo: druhé tlačítko (rámeček s podtrženým nápisem, nižší než hlavní) má teď tutéž výšku i sazbu; adresa dat na stránce Data byla v rámečku, který vypadal jako políčko, ale nešlo z něj nic vzít — je z ní odkaz s tlačítkem „Kopírovat". |
+| 21 | **Víc si hrát s prostorem, barvami a umístěním** | dělá se: porovnání uložených pozemků je na telefonu karta místo tabulky, která ze tří čtvrtin ležela mimo okno; prázdné porovnání je deska s ikonou jako prázdné stavy v účtu; čísla o webu na stránce pro realitky jsou dlaždice, ne holý text. |
 
 ## Čeká ve frontě
 
 | # | Zadání | Pozn. |
 |---|--------|-------|
 | 15 | Kompozice celého webu do poslední tečky | průběžně, s každou stránkou |
+| 18 | Neviditelné části webu zviditelnit | hlavní nález opraven (viz Hotové); zbývá projít stavy po klepnutí na přihlášených stránkách |
 
 *(Víc ve frontě není — jakmile napíšeš další, přibude sem.)*
 
@@ -26,6 +28,7 @@ na webu vidět.
 
 | # | Zadání | Hotovo |
 |---|--------|--------|
+| 19 | **Mapa — druhé kolo (po tvojí stížnosti)** | ✓ 26. 12. — při pohledu na celou republiku mají tečky jeden tlumený tón místo čtyř barev (byla z toho kaše) a nad mapou stojí titulek s živým počtem. Po klepnutí na kraj se mapa na kraj opravdu přiblíží (dřív zůstala stát a Praha byla tečka uprostřed), vybraný kraj je zelený místo modrého, pod odznakem s počtem se už nekreslí jeho tečky (v Praze jich bylo 654 pod 13 odznaky) a zmizel odznak filtru „Praha ×", který sliboval filtr, co ve výpisu neplatil. Tlačítka mapy jsou na telefonu dole u palce. |
 | 1 | Pryč s tmavým pásem „Proč Parcelka" | ✓ |
 | 2 | Lišta stránkování podle předlohy | ✓ |
 | 3 | Rádce sedí k typu nemovitosti | ✓ |
