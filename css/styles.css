@@ -2616,7 +2616,7 @@ button:disabled:hover, input:disabled:hover, select:disabled:hover,
    Značka zůstává ve stránkách: kdyby se měl nadtitul vrátit, mění se
    jedno pravidlo tady, ne sto jedenáct souborů. */
 .eyebrow{display:none;}
-h1{font-family:var(--font-nadpis); font-weight:700; font-size:var(--h1-stranka); line-height:1.1; letter-spacing:-0.01em; margin-bottom:20px;}
+h1{font-family:var(--font-nadpis); font-weight:700; font-size:var(--h1-stranka); line-height:1.1; letter-spacing:-0.03em; margin-bottom:20px;}
 /* Dřív tu byl modro-fialový přechod obtisknutý do písmen. Vypadalo to jako
    každá druhá technologická stránka a odstín uprostřed navíc vybledal.
    Teď plná hluboká modř a pod ní měděné podtržení — jeden akcent, který si
@@ -4747,7 +4747,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    64 px i s odstupem. Stránky zůstávají, jen z úvodu na ně nevede
    odkaz; co z toho plyne, stojí v index.html u toho místa. */
 h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-weight:700;
-  letter-spacing:-0.01em; line-height:1.3; color:var(--pas-text);
+  letter-spacing:-0.03em; line-height:1.3; color:var(--pas-text);
   max-width:var(--m-wrap); margin:0 auto; padding:0 var(--okraj-stranky);}
 /* ÚVODNÍ DESKA. Bere tutéž sadu tokenů jako hlava ostatních stránek (viz
    „TMAVÁ DESKA" níž), jen bez spodního odstupu: pod ní začíná rovnou
@@ -7721,7 +7721,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .auth-forgot{text-align:center; margin-top:2px;}
 .auth-head{text-align:center; margin-bottom:24px;}
 
-.auth-title{font-family:var(--font-ui); font-size:24px; font-weight:600; letter-spacing:-0.01em; color:var(--text); margin:0 0 8px; line-height:1.2;}
+.auth-title{font-family:var(--font-ui); font-size:24px; font-weight:700; letter-spacing:-0.02em; color:var(--text); margin:0 0 8px; line-height:1.2;}
 .auth-sub{font-size:14px; line-height:1.6; color:var(--muted); margin:0 auto; max-width:var(--m-popisek);}
 .auth-form{display:flex; flex-direction:column; gap:12px;}
 .auth-field{display:flex; flex-direction:column; gap:4px;}
@@ -7770,7 +7770,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .auth-trust{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line);}
 .auth-trust span{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; color:var(--muted);}
 .auth-trust svg{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah); color:var(--c-ok-ink); flex:none;}
-@media (max-width:560px){ .auth-card{padding:28px 20px 20px; border-radius:var(--r-plocha);} .auth-title{font-size:20px;} }
+@media (max-width:560px){ .auth-card{padding:28px 20px 20px; border-radius:var(--r-plocha);} .auth-title{font-size:20px; letter-spacing:-0.01em;} }
 /* PŘIHLAŠOVACÍ KARTA SE STŘEDÍ VE SLOUPCI ÚČTU, AŤ LEŽÍ KDEKOLI.
    `.auth-card` má `margin:0`, takže se řídí tím, co je kolem — a to
    bylo na každé stránce jiné. Na „Můj profil" je karta přímo
@@ -7830,11 +7830,11 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    kousek nad výpisem) — tiše, jako odkaz, ne jako druhé tlačítko:
    zúžení na kraj zůstává tím, co se nabízí první. */
 .acx-akce{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
-.acx-vse{font-size:14px; font-weight:600; color:var(--znacka);
+.acx-vse{font-size:14px; font-weight:600; color:var(--znacka-svetla);
   text-decoration:underline; text-underline-offset:3px;
   /* 44px terč pro palec, aniž by odkaz vypadal jako tlačítko */
   display:inline-flex; align-items:center; min-height:44px;}
-.acx-vse:hover{color:var(--znacka-svetla);}
+.acx-vse:hover{color:var(--znacka);}
 .add-cross{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
   /* Tlumená plocha odliší odbočku od textu sama; rám k ní byl druhé
      oddělení na tutéž práci (9 stránek). */
@@ -7897,7 +7897,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* 24. 12.: bez rámu, jako každá deska na webu od přestavby do stylu
    karty nabídky. */
 .aside-card{background:var(--plocha-karta); border:0; border-radius:var(--r-md); padding:16px;}
-.aside-card > h3{font-size:14px; margin-bottom:16px; letter-spacing:0.01em;}
+.aside-card > h3{font-size:14px; margin-bottom:16px; letter-spacing:0;}
 .benefit{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
 .benefit:last-child{margin-bottom:0;}
 .benefit .rc-ico{flex:none; margin-bottom:0; width:38px; height:38px;}
@@ -8560,7 +8560,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
   border:1px solid var(--obrys-tlacitka); background:var(--plocha-karta);
   color:var(--znacka); font-weight:700;
   font-variant-numeric:tabular-nums;}
-.okr-kraj-h{margin:24px 0 4px; font-family:var(--font-ui); font-size:14px; font-weight:600;
+.okr-kraj-h{margin:24px 0 4px; font-family:var(--font-ui); font-size:14px; font-weight:700;
   text-transform:none; letter-spacing:0; color:var(--text);}
 
 /* ---------- Drobečková navigace na regionálních/rádcových stránkách ---------- */
@@ -9776,7 +9776,11 @@ a.rz-okres:hover{color:var(--znacka-svetla);}
 
 /* Oddíly bez vnější karty — nadpis, linka, obsah. */
 .okr-blok{margin-top:32px; padding-top:24px; border-top:1px solid var(--line);}
-.okr-blok .rules-sect h2{font-size:24px;}
+/* PROSTRKÁNÍ MUSÍ RŮST S PÍSMEM. Nadpis tu povyrostl z 20 na 24 px,
+   ale prostrkání zůstalo na -0.01em, které patří dvacítce — na 48
+   stránkách okresů a krajů. V článcích se to přepsalo
+   (`.clanek .rules-sect h2`), tady se na to zapomnělo. */
+.okr-blok .rules-sect h2{font-size:24px; letter-spacing:-0.02em;}
 
 /* JEDNA KARTA NA CELÝ WEB, NE DVĚ.
    ------------------------------------------------------------------
@@ -11688,7 +11692,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 /* Vlasovku nad ukázkou nahradila zelená čárka nad nadpisem — oddíl
    začíná na celém webu jedním znamením, ne dvěma. */
 .por-ukazka{margin-top:28px; padding-top:24px;}
-.por-ukazka h3{font-family:var(--font-display); font-size:20px; margin:0 0 4px;}
+.por-ukazka h3{font-family:var(--font-display); font-size:20px; letter-spacing:-0.01em; margin:0 0 4px;}
 .por-ukazka .por-pozn:first-of-type{margin-bottom:12px;}
 /* PRÁZDNÉ POROVNÁNÍ MÁ PLOCHU, NE JEN TEXT V PRÁZDNU (26. 12.).
    Na monitoru 1280 px stál nadpis „Zatím nemáte uložený žádný pozemek"
@@ -11704,7 +11708,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
   display:flex; align-items:center; justify-content:center; background:var(--plocha-zapustena);}
 .por-prazdno-ico svg{width:var(--ik-l); height:var(--ik-l); stroke:var(--znacka-svetla);
   fill:none; stroke-width:var(--ik-l-tah); stroke-linecap:round; stroke-linejoin:round;}
-.por-prazdno h2{font-family:var(--font-display); font-size:24px; margin:0 0 8px;}
+.por-prazdno h2{font-family:var(--font-display); font-size:24px; letter-spacing:-0.02em; margin:0 0 8px;}
 .por-prazdno p{font-size:14px; color:var(--muted); margin:0 auto 16px; max-width:var(--m-popisek);}
 .por-prazdno p:last-child{margin-bottom:16px;}
 
@@ -11718,7 +11722,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    tak i odečítač obrazovky, což u součtu peněz není maličkost.
    ------------------------------------------------------------------ */
 .nak-karta{margin-bottom:20px;}
-.nak-h{font-family:var(--font-display); font-size:24px; line-height:1.2; margin:0 0 4px;}
+.nak-h{font-family:var(--font-display); font-size:24px; letter-spacing:-0.02em; line-height:1.2; margin:0 0 4px;}
 .nak-lead{font-size:14px; color:var(--muted); margin:0 0 20px;}
 .nak-pole{display:block; margin:0 0 20px;}
 .nak-k{display:block; font-size:14px; font-weight:600; margin-bottom:4px;}
@@ -11772,7 +11776,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    UPOZORNĚNÍ NAHOŘE JE OBRÁCENĚ BAREVNÉ. Je to jediné místo na stránce,
    které se nesmí dát přeskočit pohledem: říká, že tohle není smlouva. */
 .sml-upozorneni{border-left:3px solid var(--plocha-znacka); margin-bottom:20px;}
-.sml-upozorneni h2{font-family:var(--font-display); font-size:24px; line-height:1.2; margin:0 0 8px;}
+.sml-upozorneni h2{font-family:var(--font-display); font-size:24px; letter-spacing:-0.02em; line-height:1.2; margin:0 0 8px;}
 .sml-upozorneni p{font-size:16px; line-height:1.6; margin:0 0 8px; max-width:var(--m-text);}
 .sml-upozorneni p:last-child{margin-bottom:0;}
 .sml-soukromi{font-size:14px; color:var(--muted);}
@@ -11849,6 +11853,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
 .sml-kde{display:inline-block; margin-top:4px; font-size:13px;}
 
 .sml-chyby{border-left:3px solid var(--znacka);}
+.sml-chyby h3{letter-spacing:-0.01em;}
 .sml-seznam{margin:0; padding-left:20px; display:grid; gap:8px;}
 .sml-seznam li{font-size:14px; line-height:1.6;}
 
@@ -12092,7 +12097,7 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 .md-obsah{padding-bottom:40px;}
 .md-skup{margin-top:24px;}
 .md-skup-h{display:block;}
-.md-skup-h h2{font-size:20px; margin:0;}
+.md-skup-h h2{font-size:20px; letter-spacing:-0.01em; margin:0;}
 /* Značka oddílu je táž zelená čárka jako na zbytku webu. */
 .md-skup-h h2::before{content:""; display:block; width:52px; height:2px;
   border-radius:2px; opacity:0.85; margin-bottom:16px; background:var(--plocha-znacka);}
@@ -12221,7 +12226,7 @@ code, kbd, samp{font-family:var(--font-popisek);}
      výpisu okresu o kus výš (.okr-hero .okr-wrap > .zpet-btn). */
   body:has(.dt-telo) .st-hlava .st-wrap > .zpet-btn{justify-self:start;}
 }
-.dt-sekce h2{font-size:20px; margin:0 0 8px;}
+.dt-sekce h2{font-size:20px; letter-spacing:-0.01em; margin:0 0 8px;}
 .dt-seznam{max-width:var(--m-text); margin:8px 0 0; padding-left:20px; line-height:1.6;}
 .dt-seznam li{margin-top:8px;}
 .dt-tab-obal{overflow-x:auto; margin-top:8px; border:1px solid var(--line);
@@ -12701,7 +12706,7 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    všude jinde 700. Táž role, týž stupeň, dvě sazby — a žádný
    důvod zapsaný u tokenu, který řídí jen velikost. */
 .st-hlava h1,.st-h1{font-size:var(--h1-nastroj); line-height:1.2;
-  letter-spacing:-0.01em; font-weight:700; margin:12px 0 4px; color:var(--pas-text);}
+  letter-spacing:-0.03em; font-weight:700; margin:12px 0 4px; color:var(--pas-text);}
 .st-meta{font-size:14px; line-height:1.5; color:var(--pas-text-mute);
   margin:0; max-width:var(--m-text);}
 
@@ -12932,7 +12937,7 @@ main > .st-hlava + * > :first-child{margin-top:0;}
   font-size:16px; font-weight:700; color:var(--text); text-decoration:none;}
 #pz-detail > .pz-presun > p:first-of-type a::after{content:"→"; color:var(--muted); font-weight:700;}
 #pz-detail > .pz-konec p:last-child a{display:inline-flex; align-items:center;
-  min-height:48px; font-size:16px; font-weight:700; color:var(--znacka-hluboka);}
+  min-height:48px; font-size:16px; font-weight:700; color:var(--znacka-svetla);}
 
 /* ZÁZNAM. Zůstává úplný — kdo si odkaz uložil kvůli číslu parcely nebo
    dražebníkovi, tady to pořád najde. Jen to vypadá jako tabulka, a ne
@@ -12944,7 +12949,8 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    obdélníky hluboko. Teď je deska jedna: tabulka údajů. Odsazení
    drží jen zleva a zprava, aby text nelepil na okraj okna. */
 .pz-staticky{order:2; margin:32px 0 0; padding:0; background:none; border:0;}
-.pz-staticky h1{margin:0; font-size:var(--h1-nastroj); line-height:1.3; letter-spacing:0;}
+.pz-staticky h1{margin:0; font-size:var(--h1-nastroj); line-height:1.3; letter-spacing:-0.03em;}
+.pz-staticky h2{letter-spacing:-0.02em;}
 /* 24. 12.: „Archiv záznamu", ne „ARCHIV ZÁZNAMU". Byl to poslední
    řádek verzálkami na webu, a navíc jediný na stránce, kterou
    člověk otevře z vyhledávače. */
@@ -12979,7 +12985,7 @@ main > .st-hlava + * > :first-child{margin-top:0;}
 .pz-staticky dt:first-of-type, .pz-staticky dd:first-of-type{border-top:0;}
 .pz-staticky > p:not(:first-of-type){margin:12px 0 0;}
 .pz-staticky > p:not(:first-of-type) a{display:inline-flex; align-items:center;
-  min-height:44px; font-size:16px; font-weight:600; color:var(--znacka-hluboka);}
+  min-height:44px; font-size:16px; font-weight:600; color:var(--znacka-svetla);}
 
 /* =====================================================================
    CENOVÝ STUPEŇ U CENY
@@ -12998,7 +13004,7 @@ main > .st-hlava + * > :first-child{margin-top:0;}
 .pz-stupen{display:flex; align-items:center; gap:8px; min-height:44px;
   margin:12px 0 0; text-decoration:none;}
 .pz-stupen-t{font-size:16px; font-weight:700; color:var(--text);}
-.pz-stupen-vic{font-size:13px; font-weight:600; color:var(--znacka-hluboka);
+.pz-stupen-vic{font-size:13px; font-weight:600; color:var(--znacka-svetla);
   text-decoration:underline; text-underline-offset:3px;}
 .pz-stupen:hover .pz-stupen-vic{text-decoration:none;}
 
