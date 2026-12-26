@@ -979,8 +979,8 @@ h1.uvod-nadpis{font-family:var(--font-nadpis);font-size:var(--h1-domu);font-weig
 .rct-copy h2{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px}
 .rct-copy p{font-size:16px;color:var(--muted);line-height:1.6}
 .rct-form{display:flex;flex-direction:column;gap:8px}
-.rct-form input,.rct-form textarea{background:var(--plocha-zapustena);border:1px solid var(--line);border-radius:var(--r-ovladani);padding:12px 12px;font-size:16px;color:var(--text);font-family:inherit;width:100%}
-.rct-form textarea{resize:vertical;min-height:70px}
+.rct-form input,.rct-form textarea{background:var(--plocha-karta);border:1px solid var(--line-ui);border-radius:var(--r-ovladani);min-height:44px;padding:8px 12px;font-size:16px;color:var(--text);font-family:inherit;width:100%;box-sizing:border-box}
+.rct-form textarea{resize:vertical;min-height:96px;padding:12px}
 .rct-form input::placeholder,.rct-form textarea::placeholder{color:var(--text-zastupny)}
 .rct-form input:focus-visible,.rct-form textarea:focus-visible{border-color:var(--znacka-svetla)}
 .rct-form .btn-primary{padding:12px;font-size:16px;text-align:center}
@@ -1351,7 +1351,7 @@ body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,bod
 .add-odjinud{margin:0 0 20px;padding:12px 16px;border:1px solid rgba(var(--znacka-hluboka-rgb),0.3);border-radius:var(--r-plocha);background:rgba(var(--znacka-hluboka-rgb),0.06)}
 .add-odjinud label{display:block;font-size:14px;line-height:1.6;color:var(--text);margin-bottom:8px}
 .odj-radek{display:flex;gap:8px;flex-wrap:wrap}
-.odj-radek input{flex:1 1 220px;min-width:0;min-height:48px;padding:12px;font:inherit;font-size:16px;color:var(--text);background:var(--plocha-zapustena);border:1px solid var(--line);border-radius:var(--r-ovladani);transition:var(--prechod)}
+.odj-radek input{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;color:var(--text);background:var(--plocha-karta);border:1px solid var(--line-ui);border-radius:var(--r-ovladani);transition:var(--prechod)}
 .odj-radek input::placeholder{color:var(--text-zastupny)}
 .odj-radek input:focus-visible{border-color:var(--znacka-svetla)}
 .odj-radek .btn-ghost{flex:none;height:48px;padding:0 16px;white-space:nowrap}
@@ -2661,8 +2661,8 @@ main>.st-hlava + *>:first-child{margin-top:0}
 .st-pole{margin:0 0 16px}
 .st-pole label{display:block;font-size:13px;font-weight:600;margin:0 0 8px;color:var(--text)}
 .st-nep{font-weight:400;color:var(--muted)}
-.st-pole input,.st-pole select,.st-pole textarea{width:100%;min-height:44px;padding:12px 16px;font:inherit;font-size:16px;background:var(--plocha-zapustena);color:var(--text);border:1px solid var(--line-ui);border-radius:var(--r-ovladani)}
-.st-pole textarea{min-height:104px;resize:vertical}
+.st-pole input,.st-pole select,.st-pole textarea{width:100%;min-height:44px;padding:8px 12px;font:inherit;font-size:16px;background:var(--plocha-karta);color:var(--text);border:1px solid var(--line-ui);border-radius:var(--r-ovladani)}
+.st-pole textarea{min-height:96px;padding:12px;resize:vertical}
 .st-pole input:focus-visible,.st-pole select:focus-visible,.st-pole textarea:focus-visible{border-color:var(--znacka-svetla);box-shadow:var(--prstenec-pole)}
 .st-pole input[aria-invalid="true"],.st-pole select[aria-invalid="true"],.st-pole textarea[aria-invalid="true"]{border-color:var(--c-nalehave)}
 .st-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-ovladani);font-family:var(--font-ui);font-size:16px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:var(--prechod)}

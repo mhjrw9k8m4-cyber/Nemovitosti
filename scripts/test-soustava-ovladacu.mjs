@@ -23,6 +23,13 @@
    Zaoblení je vždy --r-ovladani (14 px) nebo pilulka (999 px)
    u kulatých; nic mezi tím.
 
+   A TOTÉŽ PRO POLE. Textové pole, rozbalovátko i textová plocha mají
+   jeden recept: 44 px (plocha víc), písmo 16 px, bílá plocha
+   --plocha-karta, rámeček --line-ui, zaoblení --r-ovladani. Změřeno
+   26. 12.: formuláře na kontakt.html a pro-realitky.html měly pole
+   52 px vysoká na zapuštěné šedi — vedle ostatních to vypadalo jako
+   formulář z jiného webu.
+
    VÝJIMKY, a každá má důvod:
    · „Zpět na nabídky" (.zpet-btn) — majitelův recept, nesahá se na něj.
    · Ovladače bez textu (hamburger, křížek, „Nahoru", „i") — tvar jim
@@ -64,13 +71,14 @@ await ctx.addInitScript((uid) => {
 }, UID);
 
 let ovladacu = 0; const mimo = [], zaoblení = [];
+let poli = 0; const poleMimo = [];
 for (const str of STRANKY) {
   const p = await ctx.newPage();
   try { await p.goto(`${BASE}/${str}`, { waitUntil: 'load' }); }
   catch (e) { await p.close(); continue; }
   await p.waitForTimeout(2500);
   const r = await p.evaluate(() => {
-    const ven = { pocet: 0, mimo: [], zaobleni: [] };
+    const ven = { pocet: 0, mimo: [], zaobleni: [], poli: 0, poleMimo: [] };
     /* Soustava: [výška, písmo, tučnost]. Výška se měří s tolerancí,
        protože dvouřádkový nápis řádek legitimně zvýší — měří se, že
        NENÍ NIŽŠÍ než předpis. */
@@ -106,8 +114,31 @@ for (const str of STRANKY) {
         if (!/^(14px|999px|50%|9999px)$/.test(r0)) ven.zaobleni.push(
           ((e.className || '').toString().split(' ')[0] || e.tagName) + ' ' + r0);
       });
+    /* POLE. Jeden recept: 44 px (textová plocha víc), 16 px, bílá
+       plocha --plocha-karta, rámeček --line-ui, zaoblení --r-ovladani.
+       Změřeno 26. 12.: formulář na kontakt.html a pro-realitky.html
+       měl pole 52 px vysoká a šedivá (zapuštěná plocha), zatímco
+       všude jinde byla 44 px a bílá — dva formuláře ze dvou webů. */
+    document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea')
+      .forEach((e) => {
+        const q = e.getBoundingClientRect();
+        if (q.width < 20 || q.height < 10) return;
+        const c = getComputedStyle(e);
+        ven.poli++;
+        const jeTextovaPlocha = e.tagName === 'TEXTAREA';
+        const v = Math.round(q.height);
+        const vysSedi = jeTextovaPlocha ? v >= 44 : v >= 43 && v <= 48;
+        const bila = /255, 255, 255|253, 254, 253|248, 250, 249/.test(c.backgroundColor);
+        if (!vysSedi || Math.round(parseFloat(c.fontSize)) !== 16 || !bila
+            || c.borderTopLeftRadius !== '14px') {
+          ven.poleMimo.push(((e.id || e.className || e.tagName).toString().split(' ')[0])
+            + ' ' + v + 'px ' + c.fontSize + ' ' + c.backgroundColor + ' r' + c.borderTopLeftRadius);
+        }
+      });
     return ven;
   });
+  poli += r.poli;
+  r.poleMimo.forEach((x) => poleMimo.push(str + ': ' + x));
   ovladacu += r.pocet;
   r.mimo.forEach((x) => mimo.push(str + ': ' + x));
   r.zaobleni.forEach((x) => zaoblení.push(str + ': ' + x));
@@ -120,6 +151,10 @@ pravda(`na dvanácti stránkách se našly ovladače (${ovladacu})`, ovladacu >=
   `jen ${ovladacu} — zkouška by neměřila nic`);
 pravda('každý ovladač sedí do soustavy (výška, písmo, tučnost)', mimo.length === 0,
   `${mimo.length} mimo:\n      ` + [...new Set(mimo)].slice(0, 14).join('\n      '));
+pravda(`a pole se našla taky (${poli})`, poli >= 15, `jen ${poli}`);
+pravda('každé pole má tentýž recept (44 px, 16 px, bílá, --r-ovladani)',
+  poleMimo.length === 0,
+  `${poleMimo.length} mimo:\n      ` + [...new Set(poleMimo)].slice(0, 12).join('\n      '));
 pravda('a zaoblení je buď --r-ovladani, nebo pilulka', zaoblení.length === 0,
   `${zaoblení.length} jinak:\n      ` + [...new Set(zaoblení)].slice(0, 10).join('\n      '));
 

@@ -44,13 +44,18 @@ export const IKONY = {
   mapa: 'M9 4 3.5 6.2v13.3L9 17.3l6 2.2 5.5-2.2V6.2L15 8.4z' +
     `M9 4v13.3M15 8.4v11.1${KOSTKA(12, 11.5, 2)}`,
   zamerit: `M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z${KOSTKA(12, 12, 2.6)}`,
-  okoli: `M12 16.5c2.7-3.3 4-5.6 4-7a4 4 0 0 0-8 0c0 1.4 1.3 3.7 4 7z${KOSTKA(12, 9.5, 1.6)}` +
-    'M5.6 15.5a8 8 0 0 1 0-11.3M18.4 4.2a8 8 0 0 1 0 11.3M8.5 20.5h7',
+  /* Hraniční kámen mezi dvěma oblouky: okolí jednoho místa. Dřív to
+     byl špendlík s kamenem uvnitř a k tomu oblouky a podtržení —
+     pět tvarů na 16 px. */
+  okoli: `${KOSTKA(12, 11, 2.6)}M6.5 17.5a7 7 0 0 1 0-13M17.5 4.5a7 7 0 0 1 0 13`,
   vrstvy: 'M12 3.5 3.5 8 12 12.5 20.5 8zM3.5 12.5 12 17l8.5-4.5M3.5 17 12 21.5l8.5-4.5',
 
   /* ---------- pozemek ---------- */
-  vymera: `${ROHY}M8.5 8.5h7v7h-7z`,
-  druh: `M12 3.5 6.5 13h4l-3.5 5.5h10L13.5 13h4zM12 16.5V20${OBZOR}`,
+  /* Rohy zaměřené plochy a hraniční kámen uprostřed. Uvnitř býval
+     čtverec 7×7; v 16 px se slil s rohy do šmouhy. */
+  vymera: `${ROHY}${KOSTKA(12, 12, 3)}`,
+  /* Strom o dvou patrech místo tří — tři se v 16 px slily. */
+  druh: `M12 4.5 7 12.5h10zM12 9.5 8.5 16h7zM12 16v4${OBZOR}`,
   podil: 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5h-8.5z M12 3.5v8.5h8.5A8.5 8.5 0 0 0 12 3.5z',
   cena: 'M20 13.9 13.9 20a2.2 2.2 0 0 1-3.1 0L4 13.2V4h9.2l6.8 6.8a2.2 2.2 0 0 1 0 3.1z' +
     'M8 8h.01',
@@ -67,8 +72,13 @@ export const IKONY = {
   kanalizace: 'M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z' +
     'M8.8 10h6.4M8.8 14h6.4',
   plyn: 'M12 3.5c2.8 2.9 4.5 5.7 4.5 8.4a4.5 4.5 0 0 1-9 0c0-1 .4-2 1-2.9.5 1.9 1.9 2 1.9 2 0-2 .6-5 1.6-7.5z',
-  oploceni: `M5 20V9.5l2-2.5 2 2.5V20M15 20V9.5l2-2.5 2 2.5V20M3.5 12.5h17M3.5 16h17${OBZOR}`,
-  prijezd: `M9 20 11 4M15 20 13 4M12 7.5v1.5M12 12v1.5M12 16.5V18${OBZOR}`,
+  /* Dva sloupky a dvě ráhna. Čtyři sloupky a dvě ráhna přes celou
+     šířku daly v 16 px černý obdélník. */
+  oploceni: `M6 20V9l2.5-2.5V20M15.5 20V9L18 6.5V20M6 12.5h12M6 16h12${OBZOR}`,
+  /* Cesta, co se k divákovi rozšiřuje, se závorou nahoře a dvěma
+     čárami uprostřed. Dřív to byly dvě čáry do špičky a tři tečky —
+     v malém z toho byl obelisk, ne příjezd. */
+  prijezd: `M8 20 10.5 9h3L16 20M10.5 9h3M12 12.5v2M12 16.5v2${OBZOR}`,
 
   /* ---------- činy ---------- */
   zalozka: 'M6.5 3.5h11v17l-5.5-3.5-5.5 3.5z',
@@ -119,8 +129,12 @@ export const IKONY = {
   vystraha: 'M12 3.5 3.5 20.5h17zM12 9.5V14M12 17.3h.01',
   zvonek: 'M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6.5 2 6.5H4.5s2-2 2-6.5zM10.2 19.5a2 2 0 0 0 3.6 0',
   stit: `M12 3.5 5.5 6v6c0 4 2.8 6.6 6.5 8.5 3.7-1.9 6.5-4.5 6.5-8.5V6z M9.3 11.8l2.2 2.2 3.5-3.5`,
-  sance: `M12 3.5 14 9.5l6 2-6 2-2 6-2-6-6-2 6-2z`,
-  kladivko: 'M14.5 11 6 19.5a2.1 2.1 0 0 1-3-3L11.5 8M17.2 14.3 21.5 10M20.5 11.2 13 3.7M9 7.5l7.5 7.5',
+  /* Stoupající čára nad obzorem. Byla tu čtyřcípá hvězdička —
+     znak, který dnes nosí každá druhá appka, a navíc nic neříkal. */
+  sance: `M4.5 16.5 9.5 11l3.5 3.5 6.5-7M14.5 7.5h5.5V13${OBZOR}`,
+  /* Hlava kladívka, násada a špalek na obzoru. Předchozí kresba měla
+     čtyři tahy přes sebe a v 16 px z ní byla klikatá čára. */
+  kladivko: `M8.5 8.5 13.5 3.5l5 5-5 5zM11 11 5.5 16.5M3.5 20h9`,
 
   /* ---------- účet a zprávy ---------- */
   obalka: 'M3.5 5.5h17v13h-17zM3.5 7.5 12 13.5l8.5-6',
