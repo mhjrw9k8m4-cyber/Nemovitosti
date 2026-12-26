@@ -1308,7 +1308,17 @@
       gate.hidden = on; card.hidden = !on; if (bar) bar.hidden = !on;
       // Živý náhled + síla inzerátu dávají smysl až u vyplňování — ukážeme je jen přihlášeným.
       var pv = document.getElementById('live-preview-card'); if (pv) pv.hidden = !on;
-      var em = document.getElementById('auth-email'); if (em) em.textContent = (window.PKAuth ? PKAuth.email() : '');
+      /* KDYŽ ADRESA NENÍ, NESMÍ ZŮSTAT „Přihlášen: ·" (26. 12.).
+         Pruh je složený natvrdo ve značkách: „Přihlášen:", adresa,
+         oddělovač, kvóta… Adresa ale nemusí dojít (relace z jiného
+         zařízení, výpadek účtu) a pak na stránce stálo holé
+         „Přihlášen: ·" s tečkou, za kterou nic není — vypadá to jako
+         nedokončené vykreslení. Když adresa chybí, schová se
+         i oddělovač a věta začíná rovnou kvótou. */
+      var em = document.getElementById('auth-email');
+      var adr = window.PKAuth ? (PKAuth.email() || '') : '';
+      if (em) em.textContent = adr;
+      if (bar) bar.classList.toggle('bez-adresy', !adr);
       nepotvrzenoPruh(on);
       if (on) loadQuota();
     }

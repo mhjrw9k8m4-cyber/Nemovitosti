@@ -67,7 +67,7 @@
        kdy ve stylu narazí na @font-face, tedy o jedno kolo později. -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-ext.woff2" crossorigin>
-  <link rel="stylesheet" href="css/zaklad.min.css?v=375b1b4f">
+  <link rel="stylesheet" href="css/zaklad.min.css?v=dd3e0180">
   <!-- Seznam jmen tisíce tříd MobileNetu (10,3 kB po gzipu) se nahraje
        teprve s modelem u první fotky — viz pripravTridy v js/fototema.js.
        Adresa je tady, aby jí razítko ?v= doplnilo sestavení. -->
@@ -193,7 +193,7 @@
           </div>
 
           <!-- Lišta „přihlášen jako…" nad formulářem -->
-          <div class="auth-bar" id="auth-bar" hidden>Přihlášen: <b id="auth-email"></b> · <span id="quota-info"></span><a href="muj-inzerat.html">Můj profil</a> · <button type="button" id="au-logout" class="linklike">Odhlásit</button></div>
+          <div class="auth-bar" id="auth-bar" hidden><span class="ab-kdo">Přihlášen: <b id="auth-email"></b> · </span><span id="quota-info"></span><a href="muj-inzerat.html">Můj profil</a> · <button type="button" id="au-logout" class="linklike">Odhlásit</button></div>
 
           <div class="add-card" id="prodej-card" hidden>
             <!-- JEDNA VĚTA, NE ČTYŘI TVRZENÍ. Odstavec říkal čtyři věci
@@ -255,7 +255,13 @@
                    nabídky. Dva seznamy by se rozešly tiše — a nabídka s typem,
                    který web nezná, se nedá ani vykreslit, ani najít. -->
               <div class="add-field">
-                <label for="p-kat">Co prodáváte <span class="req">*</span></label>
+                <!-- „KATEGORIE", NE PODRUHÉ „CO PRODÁVÁTE" (26. 12.).
+                     Nadpis oddílu nad tímhle polem zní „Co prodáváte"
+                     a popisek uvnitř ovladače „Kategorie" — tentýž údaj
+                     měl na jedné obrazovce tři jména pod sebou a dvě
+                     z nich stejná. Zůstává nadpis oddílu a jméno
+                     ovladače; jmenovka nad polem je táž jako v něm. -->
+                <label for="p-kat">Kategorie <span class="req">*</span></label>
                 <select id="p-kat" required data-ikona="druh" data-popisek="Kategorie" data-sipka="sipka-dolu"></select>
                 <p class="hint" id="p-kat-hint"></p>
               </div>
@@ -535,7 +541,7 @@
 <script src="js/min/kategorie.js?v=46b6089e"></script>
 <script src="js/min/predvyplneni.js?v=6b11f275" defer></script>
 <script src="js/min/kontrola.js?v=c57c2aae" defer></script>
-<script src="js/min/pridat.js?v=cc73fbde" defer></script>
+<script src="js/min/pridat.js?v=5e108795" defer></script>
 <script>
 /* Zobrazit/skrýt heslo v přihlašovací kartě */
 document.addEventListener('click', function (e) {

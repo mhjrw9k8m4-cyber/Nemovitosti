@@ -1078,7 +1078,11 @@
       gate.hidden = on; card.hidden = !on; if (bar) bar.hidden = !on;
 
       var pv = document.getElementById('live-preview-card'); if (pv) pv.hidden = !on;
-      var em = document.getElementById('auth-email'); if (em) em.textContent = (window.PKAuth ? PKAuth.email() : '');
+
+      var em = document.getElementById('auth-email');
+      var adr = window.PKAuth ? (PKAuth.email() || '') : '';
+      if (em) em.textContent = adr;
+      if (bar) bar.classList.toggle('bez-adresy', !adr);
       nepotvrzenoPruh(on);
       if (on) loadQuota();
     }

@@ -60,6 +60,7 @@ button,input,select,textarea,optgroup{font-family:inherit}
 html.pk-odhlasen #auth-gate[hidden],html.pk-odhlasen #mi-auth[hidden]{display:block !important}
 html.pk-prihlasen #prodej-card[hidden],html.pk-prihlasen #mi-panel[hidden]{display:block !important}
 .auth-bar{margin:0 0 12px;padding:8px 12px;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);font-size:14px;color:var(--muted)}
+.auth-bar.bez-adresy .ab-kdo{display:none}
 .auth-bar b{color:var(--text)}
 .auth-bar a{color:var(--znacka-svetla);text-decoration:underline;text-underline-offset:2px}
 .linklike{background:none;border:0;padding:0;font:inherit;color:var(--znacka-svetla);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
