@@ -210,6 +210,16 @@ try {
   });
   await p.evaluate(() => window.PK_BARVY.prepni('druh'));
   await p.waitForTimeout(900);
+  /* BARVY DRUHŮ SE MĚŘÍ TAM, KDE SE KRESLÍ (26. 12.).
+     Na přehledu celé republiky nesou tečky od 26. 12. jediný tlumený
+     tón: barva druhu tam neodpovídá na žádnou otázku (klepnutím se
+     vybírá kraj a devět desetin nabídek je stejně „na prodej“), takže
+     by z ní byla jen kaše. Jakmile se přiblíží, barvy druhů se vracejí
+     — a právě tam má smysl se ptát, jestli modrá převažuje. Zkouška
+     proto nejdřív přiblíží; bez toho měřila pravidlo, které na tom
+     místě úmyslně neplatí. */
+  await p.evaluate(() => { try { window.PK_MAPA.setZoom(10, { animate: false }); } catch (e) {} });
+  await p.waitForTimeout(1200);
   const pD = await vzorekPlatna();
   await p.evaluate(() => window.PK_BARVY.prepni('cena'));
   await p.waitForTimeout(900);

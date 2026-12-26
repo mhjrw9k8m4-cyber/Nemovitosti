@@ -928,7 +928,10 @@ h1.uvod-nadpis{font-family:var(--font-nadpis);font-size:var(--h1-domu);font-weig
 .kraj-lock .leaflet-marker-pane{pointer-events:none}
 .kraj-lock .leaflet-marker-icon,.kraj-lock .leaflet-marker-icon *{pointer-events:none !important}
 .kraj-lock .pk-shluk-kraj,.kraj-lock .pk-shluk-kraj *{pointer-events:auto !important}
-.kraj-hint{position:absolute;top:12px;left:12px;z-index:600;display:inline-flex;align-items:center;gap:8px;background:var(--plocha-plovouci);border:1px solid var(--line-plovouci);color:var(--text);font-size:13px;font-weight:600;padding:8px 12px;border-radius:var(--r-plocha);box-shadow:var(--e2);pointer-events:none;max-width:calc(100% - 118px)}
+.kraj-hint{position:absolute;top:12px;left:12px;z-index:600;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;row-gap:2px;background:var(--plocha-plovouci);border:1px solid var(--line-plovouci);color:var(--text);padding:12px 16px;border-radius:var(--r-plocha);box-shadow:var(--e2);pointer-events:none;max-width:calc(100% - 118px)}
+.kraj-hint .kh-t{font-family:var(--font-ui);font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.kraj-hint .kh-p{grid-column:2;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.kraj-hint .kh-p:empty{display:none}
 .kraj-hint[hidden]{display:none}
 .kraj-hint .kh-pin{width:9px;height:9px;border-radius:50%;background:var(--znacka-svetla);box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.22);flex:none}
 .kraj-head{position:absolute;top:12px;left:12px;z-index:600;max-width:calc(100% - 118px);display:inline-flex;align-items:center;gap:8px;background:var(--plocha-plovouci);border:1px solid rgba(var(--znacka-hluboka-rgb),0.3);border-radius:var(--r-md);padding:8px 12px 8px 8px;box-shadow:var(--e2)}
@@ -1170,6 +1173,13 @@ to{opacity:1;transform:none}
 .map-side{order:2;border-right:0;max-height:none}
 .map-holder{order:3;margin-top:16px;height:74vh;height:74dvh;max-height:640px;min-height:460px}
 .map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px);height:calc(100dvh - 212px);max-height:none;min-height:460px}
+.map-tools{top:auto;bottom:14px;right:12px}
+.map-lock{right:auto;left:12px;bottom:34px}
+.kraj-hint,.kraj-head{max-width:calc(100% - 24px)}
+.kraj-head{flex-wrap:wrap;row-gap:8px}
+.kraj-head .kh-txt{flex:1 1 140px}
+.kraj-head .kh-txt span{white-space:normal}
+.kraj-head .kh-uzsi{flex:1 0 100%;justify-content:center}
 .map-canvas{flex:1;min-height:0}
 .mcp-hledani{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 .mcp-hledani .map-search{flex:1 1 100%;min-width:150px}

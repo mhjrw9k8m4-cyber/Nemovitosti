@@ -1690,6 +1690,13 @@
     var kryti = 0.34 + blizko * 0.58;
     var obrys = blizko * 0.34;
     var zmenseni = 0.62 + blizko * 0.38;
+
+    var prehledCR = (typeof dotsLocked !== 'undefined' && dotsLocked) &&
+      !selectedKraj && rezimBarvy !== 'cena' && z < 9;
+    if (prehledCR) {
+      col = '#2E4F3F';
+      kryti = 0.30; obrys = 0; zmenseni = 0.52;
+    }
     var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
     var okraj = (urgent || feat) ? 0.25 + blizko * 0.4 : obrys;
@@ -2573,11 +2580,9 @@
       for (var cj = 0; cj < cs.cleny.length; cj++) lastCleny.push({ d: cs.cleny[cj], s: cs });
     }
 
-    if (cenovkyZap) {
-      for (var cq = 0; cq < lastCleny.length; cq++) {
-        var mc = markers[lastCleny[cq].d._id];
-        if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
-      }
+    for (var cq = 0; cq < lastCleny.length; cq++) {
+      var mc = markers[lastCleny[cq].d._id];
+      if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
     }
     v.shluky.forEach(function (s) { shlukLayer.addLayer(vyrobShluk(s)); });
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
@@ -2758,7 +2763,7 @@
     return userPos ? kmOd(userPos, d) : Infinity;
   }
 
-  function styleSelectedKraj(layer) { layer.setStyle({ weight: 2.6, color: '#2E42B4', fillColor: '#0F5C3B', fillOpacity: 0.07 }); layer.bringToFront(); }
+  function styleSelectedKraj(layer) { layer.setStyle({ weight: 3, color: '#0F5C3B', fillColor: '#0F5C3B', fillOpacity: 0.07 }); layer.bringToFront(); }
 
   function styleKrajMimo() { return { color: 'rgba(30,38,66,0.16)', weight: 1, fill: true, fillColor: '#F4F2ED', fillOpacity: 0.42 }; }
 
@@ -2824,6 +2829,22 @@
       var zoomTed = 7;
       try { zoomTed = map.getZoom(); } catch (e) {}
       krajHintEl.hidden = !!(selectedKraj || okoliAktivni() || zoomTed >= 9);
+
+      var hintP = document.getElementById('kraj-hint-p');
+      if (hintP && !krajHintEl.hidden) {
+        var vid = (typeof lastVis !== 'undefined' && lastVis) ? lastVis : [];
+        var kraju = {}, kolik = 0;
+        for (var hi = 0; hi < vid.length; hi++) {
+          var hk = vid[hi]._gkraj || krajOf(vid[hi]);
+          if (hk && !kraju[hk]) { kraju[hk] = 1; kolik++; }
+        }
+        var F = window.PKFeed;
+        var tvarN = (F && F.mnozne) ? F.mnozne(vid.length, ['nabídka', 'nabídky', 'nabídek']) : 'nabídek';
+        var tvarK = (F && F.mnozne) ? F.mnozne(kolik, ['kraji', 'krajích', 'krajích']) : 'krajích';
+        hintP.textContent = vid.length
+          ? fmt(vid.length) + ' ' + tvarN + (kolik ? ' v ' + kolik + ' ' + tvarK : '')
+          : 'Tomuhle hledání nic neodpovídá';
+      }
     }
   }
   function clearNear() {
@@ -2845,7 +2866,7 @@
     var layer = krajByName[k];
     if (layer) {
 
-      if (!skipFit) map.fitBounds(layer.getBounds(), { maxZoom: 8, padding: [24, 24] });
+      if (!skipFit) map.fitBounds(layer.getBounds(), { maxZoom: 11, padding: [20, 20] });
     }
     setPan(true);
     lockDots(false);
@@ -4234,11 +4255,12 @@
       (function () { var a = activeType, b = d.typ; return function () { activeType = a; d.typ = b; }; }()),
       activeType !== 'all' ? ((TYPE[activeType] || {}).label || '') : '');
 
-    var krajAktivni = (krajFiltr !== 'all' && krajFiltr) || selectedKraj || d.kraj || '';
+    var krajAktivni = (krajFiltr !== 'all' && krajFiltr) || krajProVypis || d.kraj || '';
     pol('kraj', 'kraj', !!krajAktivni,
-      function () { krajFiltr = 'all'; d.kraj = null; if (selectedKraj) clearKraj(); },
-      (function () { var a = krajFiltr, b = d.kraj, c = selectedKraj;
-        return function () { krajFiltr = a; d.kraj = b; if (c && !selectedKraj) selectKraj(c, true); }; }()),
+      function () { krajFiltr = 'all'; d.kraj = null; krajProVypis = null; if (selectedKraj) clearKraj(); },
+      (function () { var a = krajFiltr, b = d.kraj, c = selectedKraj, e = krajProVypis;
+        return function () { krajFiltr = a; d.kraj = b; krajProVypis = e;
+          if (c && !selectedKraj) selectKraj(c, true, !e); }; }()),
       krajAktivni ? (krajAktivni + (krajAktivni === 'Praha' ? '' : ' kraj')) : '');
     pol('cena', 'cenu', !!(maxPrice || minPrice || d.cenaOd || d.cenaDo),
       function () { maxPrice = 0; minPrice = 0; d.cenaOd = null; d.cenaDo = null; },

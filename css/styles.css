@@ -5168,7 +5168,20 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    tahle značka kraj vybírá taky, jen na ni jde zamířit prstem. */
 .kraj-lock .pk-shluk-kraj, .kraj-lock .pk-shluk-kraj *{pointer-events:auto !important;}
 /* Nápověda „vyberte kraj" (fáze 1) */
-.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:inline-flex; align-items:center; gap:8px; background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text); font-size:13px; font-weight:600; padding:8px 12px; border-radius:var(--r-plocha); box-shadow:var(--e2); pointer-events:none; max-width:calc(100% - 118px);}
+.kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:grid;
+  grid-template-columns:auto 1fr; align-items:center; column-gap:8px; row-gap:2px;
+  background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text);
+  padding:12px 16px; border-radius:var(--r-plocha); box-shadow:var(--e2);
+  pointer-events:none; max-width:calc(100% - 118px);}
+/* TITULEK MAPY, NE PILULKA (26. 12.). Dřív to byla jedna řádka
+   „Klepněte na kraj" 13 px. Teď je to dvouřádkový titulek: co se tu dělá
+   a z kolika nabídek se vybírá. Důvod stojí v index.html u prvku — horní
+   pruh mapy je na telefonu prázdná cizina, tak ať tam něco stojí.
+   Číslo má tabulkové číslice, aby neposkakovalo při překreslení. */
+.kraj-hint .kh-t{font-family:var(--font-ui); font-size:16px; font-weight:700; letter-spacing:-0.01em;}
+.kraj-hint .kh-p{grid-column:2; font-size:13px; font-weight:600; color:var(--muted);
+  font-variant-numeric:tabular-nums;}
+.kraj-hint .kh-p:empty{display:none;}
 /* STÍN --e2, NE --e3 (25. 12.): nápověda plave nad mapou, ne nad celou
    stránkou jako šuplík nebo rozbalovač. S --e3 to byl TŘETÍ klidový
    recept stínu na webu a scripts/test-deska.mjs ho právem zachytil:
@@ -6182,6 +6195,34 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      okamžiku; flex ji pak jen dorovná na zbytek obrazovky. */
   .map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 212px); height:calc(100dvh - 212px);
     max-height:none; min-height:460px;}
+
+  /* OVLÁDÁNÍ MAPY DOLŮ K PALCI (26. 12.).
+     ------------------------------------------------------------------
+     Tři tlačítka (Celá ČR, Okolí, Vrstvy) stála ve sloupci u PRAVÉHO
+     HORNÍHO rohu — tedy v rohu, kam se na telefonu nejhůř dosáhne, a
+     přesně tam, kde zároveň stojí titulek mapy a hlavička vybraného
+     kraje. Ty se kvůli nim musely vejít do `calc(100% - 118px)`,
+     takže se v nich text ořezával („654 nem…"). Dole vpravo nic
+     nepřekáží (vysvětlivka Leafletu je vlevo) a palec tam dosáhne.
+     Na monitoru zůstávají nahoře: tam se myší dosáhne kamkoli a nahoře
+     jsou po ruce očím. */
+  .map-tools{top:auto; bottom:14px; right:12px;}
+  /* A ZÁMEK MAPY JDE DOLEVA, aby se s nimi nepral: oboje mířilo do
+     pravého dolního rohu a „Zamknout mapu" leželo přes „Vrstvy".
+     Vlevo dole je jen vysvětlivka Leafletu, a ta je o pár bodů níž. */
+  .map-lock{right:auto; left:12px; bottom:34px;}
+  .kraj-hint, .kraj-head{max-width:calc(100% - 24px);}
+  /* HLAVIČKA KRAJE SE NA TELEFONU SKLÁDÁ NA DVA ŘÁDKY.
+     V jednom řádku stála šipka zpět, název s počtem a tlačítko „Jen
+     tenhle kraj ve výpisu" — na 430 px se to nevešlo a věta se ořízla
+     uprostřed („654 nemovitostí · výpis z…"). Věta přitom říká to
+     podstatné: že výpis pod mapou zůstává za celou republiku.
+     Tlačítko jde proto pod text, přes celou šířku desky. */
+  .kraj-head{flex-wrap:wrap; row-gap:8px;}
+  .kraj-head .kh-txt{flex:1 1 140px;}
+  .kraj-head .kh-txt span{white-space:normal;}
+  .kraj-head .kh-uzsi{flex:1 0 100%; justify-content:center;}
+
   /* „NABÍDKY V OKOLÍ" V MAPĚ ZŮSTÁVAJÍ. Zkusil jsem je 25. 12. v mapovém
      pohledu schovat — tlačítko „Okolí" na mapě otevírá týž výběr, takže
      to vypadalo jako 52 px zadarmo. Jenže výpis i mapa musí začínat na

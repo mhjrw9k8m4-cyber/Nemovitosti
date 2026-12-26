@@ -3056,6 +3056,28 @@
     var kryti = 0.34 + blizko * 0.58;                         // 0,34 → 0,92
     var obrys = blizko * 0.34;                                // 0 → 0,34
     var zmenseni = 0.62 + blizko * 0.38;                      // 0,62 → 1
+    /* PŘEHLED REPUBLIKY JE JEDEN TICHÝ TÓN, NE ČTYŘI BARVY (26. 12.).
+       ----------------------------------------------------------------
+       Zmenšení a ztlumení z 25. 12. kaši zkrotilo jen napůl: tři tisíce
+       SYTĚ MODRÝCH teček pod čtrnácti odznaky pořád přetahovaly
+       pozornost a majitel to na snímku popsal jako „tečkovaná kaše“.
+       Na přehledu republiky se přitom barvou neodpovídá na žádnou
+       otázku: druh se tam nevybírá (klepnutí vybírá kraj) a devět
+       desetin nabídek je stejně „na prodej“, takže ta modř nic
+       nerozlišuje — jen křičí.
+       Tečky proto při pohledu na celou ČR nesou JEDEN tlumený brandový
+       tón a slouží jako hustota: kde je jich víc, je místo tmavší.
+       Figurou se tím stanou odznaky krajů, což je přesně to, na co se
+       tam klepe. Jakmile se vybere kraj nebo se přiblíží, barvy druhů
+       se vracejí — tam už odpovídají na „co to je“.
+       VÝJIMKA: režim barev podle ceny zůstává barevný vždycky. Tam je
+       barva celá zpráva (kde je draho) a hlídá to scripts/test-barva-ceny. */
+    var prehledCR = (typeof dotsLocked !== 'undefined' && dotsLocked) &&
+      !selectedKraj && rezimBarvy !== 'cena' && z < 9;
+    if (prehledCR) {
+      col = '#2E4F3F';
+      kryti = 0.30; obrys = 0; zmenseni = 0.52;
+    }
     var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
     var okraj = (urgent || feat) ? 0.25 + blizko * 0.4 : obrys;
@@ -4548,11 +4570,22 @@
        z Prahy, zoom 16: 23 štítků a asi 150 teček mezi nimi).
        Tečku si nechává jen to, co odznak ani štítek nemá — tedy nabídky,
        na které se štítek nevešel. Pod prahem cenovek se nemění nic. */
-    if (cenovkyZap) {
-      for (var cq = 0; cq < lastCleny.length; cq++) {
-        var mc = markers[lastCleny[cq].d._id];
-        if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
-      }
+    /* ČLEN SHLUKU UŽ SVOU TEČKU NEKRESLÍ (26. 12.).
+       Dosud se tečky členů schovávaly jen tehdy, když svítily cenovky
+       (od zoomu 13). Pod tím prahem se kreslilo OBOJÍ: odznak s počtem
+       A pod ním všechny jeho tečky. Naměřeno na Praze po klepnutí na
+       kraj (zoom 10, mapa 430×600): 13 odznaků a pod nimi 654 teček,
+       z toho 418 s nejbližším sousedem do 8 px. Na snímku je z toho
+       modrá kaše s koláčky navrchu — a majitel na ni ukázal jako na
+       hlavní vadu mapy.
+       Shluk přitom přesně proto vzniká: JEDNA značka za hromádku, na
+       kterou se dá klepnout a která nese počet. Hustotu říká pořád,
+       jen číslem místo skvrny. Co do shluku nespadlo (samotné nabídky),
+       tečku má dál — a po přiblížení se shluky rozpadají, takže teček
+       přibývá přesně tak, jak jich ubývá v odznacích. */
+    for (var cq = 0; cq < lastCleny.length; cq++) {
+      var mc = markers[lastCleny[cq].d._id];
+      if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
     }
     v.shluky.forEach(function (s) { shlukLayer.addLayer(vyrobShluk(s)); });
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
@@ -4864,7 +4897,14 @@
   }
   // Vybraný kraj: silnější obrys a lehké podbarvení, ať je jasně vidět,
   // ve kterém kraji se hledá.
-  function styleSelectedKraj(layer) { layer.setStyle({ weight: 2.6, color: '#2E42B4', fillColor: '#0F5C3B', fillOpacity: 0.07 }); layer.bringToFront(); }
+  /* VYBRANÝ KRAJ JE ZNAČKOVĚ ZELENÝ, NE MODRÝ (26. 12.).
+     Obrys vybraného kraje byl #2E42B4 — sytá modř, která na webu není
+     nikde jinde. Vedle značkové zeleně (obrysy krajů, tlačítka, odznaky)
+     to vypadalo jako cizí prvek z jiné aplikace, a hlavně to říkalo
+     „pozor, chyba" tam, kde se nic nestalo. Výběr se pozná sytější
+     zelenou a tlustší čarou; odlišení od nevybraných krajů dělá závoj
+     přes ně (styleKrajMimo), ne jiná barva. */
+  function styleSelectedKraj(layer) { layer.setStyle({ weight: 3, color: '#0F5C3B', fillColor: '#0F5C3B', fillOpacity: 0.07 }); layer.bringToFront(); }
   // Ostatní kraje, když je nějaký vybraný: překryjeme je světlým závojem.
   // Podklad pod nimi zešedne a oko jde samo tam, kde jsou nabídky.
   function styleKrajMimo() { return { color: 'rgba(30,38,66,0.16)', weight: 1, fill: true, fillColor: '#F4F2ED', fillOpacity: 0.42 }; }
@@ -4943,6 +4983,25 @@
       var zoomTed = 7;
       try { zoomTed = map.getZoom(); } catch (e) {}
       krajHintEl.hidden = !!(selectedKraj || okoliAktivni() || zoomTed >= 9);
+      /* Podtitulek drží krok s filtry: číslo je to, co je na mapě
+         opravdu vidět, ne celá databáze. Kraje se počítají z těch
+         nabídek, ne ze čtrnáctky natvrdo — po zafiltrování jich může
+         být deset a slíbit čtrnáct by byla lež. */
+      var hintP = document.getElementById('kraj-hint-p');
+      if (hintP && !krajHintEl.hidden) {
+        var vid = (typeof lastVis !== 'undefined' && lastVis) ? lastVis : [];
+        var kraju = {}, kolik = 0;
+        for (var hi = 0; hi < vid.length; hi++) {
+          var hk = vid[hi]._gkraj || krajOf(vid[hi]);
+          if (hk && !kraju[hk]) { kraju[hk] = 1; kolik++; }
+        }
+        var F = window.PKFeed;
+        var tvarN = (F && F.mnozne) ? F.mnozne(vid.length, ['nabídka', 'nabídky', 'nabídek']) : 'nabídek';
+        var tvarK = (F && F.mnozne) ? F.mnozne(kolik, ['kraji', 'krajích', 'krajích']) : 'krajích';
+        hintP.textContent = vid.length
+          ? fmt(vid.length) + ' ' + tvarN + (kolik ? ' v ' + kolik + ' ' + tvarK : '')
+          : 'Tomuhle hledání nic neodpovídá';
+      }
     }
   }
   function clearNear() {
@@ -4972,8 +5031,15 @@
     resizeDots();       // a tečky mimo něj se ztiší
     var layer = krajByName[k];
     if (layer) {
-      // Lehké přiblížení ke kraji — nízký strop zoomu, ať se nezanoří moc (jen se přiblíží).
-      if (!skipFit) map.fitBounds(layer.getBounds(), { maxZoom: 8, padding: [24, 24] });
+      /* PŘIBLÍŽIT NA KRAJ, NE „O KOUSEK" (26. 12.).
+         Strop zoomu byl 8 — pro Moravskoslezský kraj tak akorát, pro
+         Prahu k ničemu: naměřeno na 430×590, že po klepnutí na odznak
+         s 654 nabídkami zůstala Praha tečkou uprostřed republiky
+         a mapa vypadala, že se nestalo nic. Strop je teď 11 a rámuje
+         se podle SKUTEČNÉ velikosti kraje: velké kraje stejně skončí
+         kolem osmičky (dřív se tam zarazily), malé se přiblíží tak,
+         aby vyplnily okno. */
+      if (!skipFit) map.fitBounds(layer.getBounds(), { maxZoom: 11, padding: [20, 20] });
     }
     setPan(true);      // po výběru kraje jde s mapou volně hýbat (bez zvláštního tlačítka)
     lockDots(false);   // tečky teď klikací
@@ -7074,11 +7140,22 @@
        jenže v hlavičce UVNITŘ MAPY, a na telefonu je výchozí pohled
        seznam, takže mělo nulovou velikost a nikdo ho neviděl.
        Odznak stojí nad oběma pohledy, takže platí pro obojí. */
-    var krajAktivni = (krajFiltr !== 'all' && krajFiltr) || selectedKraj || d.kraj || '';
+    /* ODZNAK MLUVÍ O VÝPISU, NE O MAPĚ (26. 12.).
+       Stálo tu `|| selectedKraj`, takže po klepnutí na kraj NA MAPĚ
+       naskočil nad výpisem odznak „Praha" a k němu „Zrušit filtry" —
+       zatímco ve výpisu dál stálo 3 281 nabídek z celé republiky
+       a hlavička v mapě sama říkala „výpis zůstává celá ČR". Web si
+       tím ve dvou místech odporoval: odznak sliboval filtr, který
+       nebyl. Teď odznak nese to, co opravdu filtruje karty —
+       `krajFiltr` (panel, odkaz ?kraj=), `krajProVypis` (když si ho
+       člověk pustí tlačítkem „Jen tenhle kraj ve výpisu") nebo kraj
+       z napsané věty. Výběr na mapě má svoji hlavičku se šipkou zpět. */
+    var krajAktivni = (krajFiltr !== 'all' && krajFiltr) || krajProVypis || d.kraj || '';
     pol('kraj', 'kraj', !!krajAktivni,
-      function () { krajFiltr = 'all'; d.kraj = null; if (selectedKraj) clearKraj(); },
-      (function () { var a = krajFiltr, b = d.kraj, c = selectedKraj;
-        return function () { krajFiltr = a; d.kraj = b; if (c && !selectedKraj) selectKraj(c, true); }; }()),
+      function () { krajFiltr = 'all'; d.kraj = null; krajProVypis = null; if (selectedKraj) clearKraj(); },
+      (function () { var a = krajFiltr, b = d.kraj, c = selectedKraj, e = krajProVypis;
+        return function () { krajFiltr = a; d.kraj = b; krajProVypis = e;
+          if (c && !selectedKraj) selectKraj(c, true, !e); }; }()),
       krajAktivni ? (krajAktivni + (krajAktivni === 'Praha' ? '' : ' kraj')) : '');
     pol('cena', 'cenu', !!(maxPrice || minPrice || d.cenaOd || d.cenaDo),
       function () { maxPrice = 0; minPrice = 0; d.cenaOd = null; d.cenaDo = null; },
