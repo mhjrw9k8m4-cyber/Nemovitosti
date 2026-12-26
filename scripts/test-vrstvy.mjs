@@ -44,6 +44,7 @@ export const VRSTVY = [
   [590, 'měřítko mapy'],
   [600, 'nástroje a nápovědy nad mapou'],
   [900, 'tlačítko „nahoru"'],
+  [1000, 'celoobrazovkové filtry na telefonu: nad mapou i nad tlačítkem nahoru, pod hlavičkou'],
   [1100, 'hlavička'],
   [1200, 'vysouvací vrstva (rychlý výběr)'],
   [1300, 'vrstva nad vysouvací vrstvou (poloha, vývoz)'],

@@ -169,6 +169,9 @@ body.vm-otevreno{overflow:hidden}
 .pk-shluk{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--plocha-karta);border:3px solid var(--sh);box-shadow:var(--e2);color:var(--text);font-family:var(--font-ui);font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;cursor:pointer;transition:var(--prechod)}
 .pk-shluk b{font-size:inherit;line-height:1}
 .leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08)}
+.map-canvas.ceny-sviti .pk-shluk{border-width:2px;box-shadow:none;color:var(--popisek);background:var(--plocha-karta)}
+.map-canvas.ceny-sviti .pk-shluk b{font-size:0.86em}
+.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{box-shadow:var(--e1);color:var(--text)}
 .leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla);outline-offset:2px}
 .pk-misto{display:block;width:18px;height:18px;border-radius:50%;background:var(--c-warn);border:3px solid #fff;box-shadow:var(--e2)}
 .pk-me{display:block;width:16px;height:16px;border-radius:50%;background:var(--znacka);border:3px solid #fff;box-shadow:var(--e1);position:relative}
@@ -1112,8 +1115,11 @@ to{opacity:1;transform:none}
 .map-controls-panel:not(.mc-hledani):not(:has(.mcf-zrusit:not([hidden]))) .mc-rada{display:none}
 .ms-filters{border:0;background:none;overflow:visible}
 .ms-filters .msf-summary{border:1px solid var(--line-strong);border-radius:var(--r-ovladani);background:var(--plocha-karta);padding:12px 12px}
-.ms-filters[open] .msf-summary{border-color:var(--znacka-svetla);border-bottom-width:1px;background:var(--plocha-zapustena)}
+.ms-filters[open] .msf-summary{border-color:var(--znacka-svetla);border-bottom-width:1px}
 .ms-filters>.map-controls{position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:45;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:16px;background:var(--plocha-karta);border:1px solid var(--line);border-radius:var(--r-plocha);box-shadow:var(--e3);display:grid;grid-template-columns:minmax(0,1fr);gap:16px 20px}
+.ms-filters[open]{position:fixed;top:var(--vyska-hlavicky,85px);left:0;right:0;bottom:0;z-index:1000;margin:0;display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--plocha-vypis)}
+.ms-filters[open] .msf-summary{position:sticky;top:0;z-index:2;border:0;border-radius:0;border-bottom:1px solid var(--line);background:var(--plocha-karta);padding:16px 16px;box-shadow:var(--e1)}
+.ms-filters[open]>.map-controls{position:static;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;background:var(--plocha-vypis);padding:16px 16px 96px}
 .map-app{display:flex;flex-direction:column;grid-template-columns:1fr;height:auto;gap:0}
 .hero-map .map-wide{margin-top:0}
 .map-controls-panel{order:0;border-right:0;border-bottom:0;background-color:var(--bg)}
@@ -1122,8 +1128,12 @@ to{opacity:1;transform:none}
 .map-holder{order:3;margin-top:16px;height:74vh;height:74dvh;max-height:640px;min-height:460px}
 .map-app:not(.mv-seznam) .map-search,.map-app:not(.mv-seznam) .map-okoli,.map-app:not(.mv-seznam) .ms-filters{display:none}
 .map-app:not(.mv-seznam) .map-holder{height:calc(100vh - 148px);height:calc(100dvh - 148px);max-height:none;min-height:460px;margin-top:8px}
-.map-tools{top:auto;bottom:14px;right:12px}
-.map-lock{right:auto;left:12px;bottom:34px}
+.map-tools{top:auto;bottom:12px;left:12px;right:12px;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;max-width:none;background:var(--plocha-plovouci);border:1px solid var(--obrys-tlacitka);border-radius:var(--r-md);box-shadow:var(--shadow);padding:4px}
+.map-tools .map-nastroj{flex:1 1 0;width:auto;min-height:44px;border:0;border-radius:var(--r-sm);box-shadow:none;background:none}
+.map-tools .map-nastroj + .map-nastroj{box-shadow:-1px 0 0 0 var(--line)}
+.map-tools .map-nastroj[aria-pressed="true"],.map-tools .map-nastroj[aria-expanded="true"]{background:var(--plocha-znacka);color:#fff;box-shadow:none}
+.map-lock{right:auto;left:12px;bottom:76px}
+.map-canvas .leaflet-bottom{bottom:60px}
 .kraj-hint,.kraj-head{max-width:calc(100% - 24px)}
 .kraj-head{flex-wrap:wrap;row-gap:8px}
 .kraj-head .kh-txt{flex:1 1 140px}

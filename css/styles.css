@@ -1320,6 +1320,7 @@ button, input, select, textarea, optgroup{ font-family:inherit; }
         590    měřítko mapy
         600    nástroje a nápovědy nad mapou
         900    tlačítko „nahoru"
+       1000    celoobrazovkové filtry na telefonu (nad mapou, pod hlavičkou)
        1100    hlavička
        1200    vysouvací vrstva (rychlý výběr)
        1300    vrstva nad vysouvací vrstvou (poloha, vývoz)
@@ -1773,6 +1774,20 @@ body.vm-otevreno{overflow:hidden;}
   cursor:pointer; transition:var(--prechod);}
 .pk-shluk b{font-size:inherit; line-height:1;}
 .leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08);}
+/* KDYŽ SVÍTÍ CENY, SHLUK USTOUPÍ (26. 12.).
+   ------------------------------------------------------------------
+   Od přiblížení 11 se jednotlivé nabídky ukazují cenovkou. Dokud měl
+   shluk týž hlas jako dřív — třípixelový prsten, stín, osmnáctkové
+   číslo —, přetahoval si pozornost: na Praze v přiblížení 12 bylo
+   třináct cenovek a pětadvacet bílých koleček, a oko šlo po kolečkách.
+   Cenovka je přitom to, kvůli čemu se na mapu kouká; shluk jen říká
+   „tady je toho víc, přibliž si". Dostane tedy tenčí prsten, menší
+   a tišší číslo a žádný stín. Zvětšit se dá pořád klepnutím.
+   Samotný průměr zůstává (sahá se na něj prstem). */
+.map-canvas.ceny-sviti .pk-shluk{border-width:2px; box-shadow:none;
+  color:var(--popisek); background:var(--plocha-karta);}
+.map-canvas.ceny-sviti .pk-shluk b{font-size:0.86em;}
+.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{box-shadow:var(--e1); color:var(--text);}
 /* TŘI PIXELY, NE DVA — jediné místo, kde je obrys silnější. Shluk
    leží na mapových dlaždicích, tedy na pestrém a proměnlivém podkladu;
    dvoupixelový obrys se v něm ztratí. */
@@ -6077,13 +6092,48 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
   .ms-filters{border:0; background:none; overflow:visible;}
   .ms-filters .msf-summary{border:1px solid var(--line-strong); border-radius:var(--r-ovladani);
     background:var(--plocha-karta); padding:12px 12px;}
-  .ms-filters[open] .msf-summary{border-color:var(--znacka-svetla); border-bottom-width:1px;
-    background:var(--plocha-zapustena);}
+  /* Pozadí otevřeného otvírače řeší až pravidlo plachty níž (od
+     26. 12. je otevřený panel celoobrazovkový a otvírač je jeho
+     hlavička), proto tu zůstává jen barva rámečku. */
+  .ms-filters[open] .msf-summary{border-color:var(--znacka-svetla); border-bottom-width:1px;}
   .ms-filters > .map-controls{position:absolute; top:calc(100% + 1px); left:0; right:0;
     z-index:45; max-height:min(60vh, 520px); overflow-y:auto; overscroll-behavior:contain;
     padding:16px; background:var(--plocha-karta); border:1px solid var(--line);
     border-radius:var(--r-plocha); box-shadow:var(--e3);
     display:grid; grid-template-columns:minmax(0,1fr); gap:16px 20px;}
+
+  /* OTEVŘENÉ FILTRY ZABEROU CELOU OBRAZOVKU (26. 12.).
+     ==================================================================
+     Majitel poslal snímek rozbalených filtrů: „koukni, jak se vše
+     překrývá, má se mi zobrazit jen to, na co kliknu."
+     Co na něm bylo vidět a proč: panel visel pod otvíračem jako
+     rozbalovačka s vlastním rolováním (max-height 60 vh). Na 430 px
+     z toho zbylo okno vysoké asi 500 px, uvnitř kterého se rolovalo
+     — takže nahoře byl uříznutý půlřádek voleb, dole přes něj leželo
+     zelené „Zobrazit 3 270 nemovitostí" a za tím vším prosvítal
+     výpis. Tři vrstvy přes sebe, z nichž ani jedna nebyla celá.
+     Filtry jsou na telefonu samostatná práce: člověk si je nastaví
+     a pak se vrátí k výsledkům. Otevřené tedy dostanou celou
+     obrazovku — otvírač zůstane nahoře jako hlavička (šipka se
+     otočí a zavírá), volby se rolují pod ním a zelené potvrzení drží
+     spodní hranu. Nic neprosvítá, nic se neořezává.
+     Na monitoru zůstává rozbalovačka: tam je místa dost a celá
+     obrazovka na čtyři sloupce voleb by byla zbytečná rána. */
+  /* JEDEN ROLOVACÍ SLOUPEC, NE OKNO V OKNĚ. Zkusil jsem nejdřív
+     svislý flex s rolujícím tělem — jenže prvek <details> se chová
+     jako blok a tělo se z kontejneru vyvléklo (naměřeno 1 554 px
+     obsahu v 852px okně). Celá plachta se proto roluje sama a nadpis
+     v ní drží `sticky`. Jedno rolování znamená taky jedno chování
+     pod prstem: nic se nikde „nezasekne" o vnitřní okraj. */
+  .ms-filters[open]{position:fixed; top:var(--vyska-hlavicky, 85px); left:0; right:0; bottom:0;
+    z-index:1000; margin:0; display:block; overflow-y:auto; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch; background:var(--plocha-vypis);}
+  .ms-filters[open] .msf-summary{position:sticky; top:0; z-index:2; border:0; border-radius:0;
+    border-bottom:1px solid var(--line); background:var(--plocha-karta);
+    padding:16px 16px; box-shadow:var(--e1);}
+  .ms-filters[open] > .map-controls{position:static; max-height:none; overflow:visible;
+    border:0; border-radius:0; box-shadow:none;
+    background:var(--plocha-vypis); padding:16px 16px 96px;}
   /* ZELENÉ „ZOBRAZIT N" SE S ŘADOU NEUKAZUJE. Zkusil jsem to a dvě
      pravidla pro to tu chvíli stála — prohrávala vahou se skrývacím
      předpisem výš a hlavně: majitel to tlačítko nechce vidět vůbec
@@ -6226,11 +6276,35 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      nepřekáží (vysvětlivka Leafletu je vlevo) a palec tam dosáhne.
      Na monitoru zůstávají nahoře: tam se myší dosáhne kamkoli a nahoře
      jsou po ruce očím. */
-  .map-tools{top:auto; bottom:14px; right:12px;}
-  /* A ZÁMEK MAPY JDE DOLEVA, aby se s nimi nepral: oboje mířilo do
-     pravého dolního rohu a „Zamknout mapu" leželo přes „Vrstvy".
-     Vlevo dole je jen vysvětlivka Leafletu, a ta je o pár bodů níž. */
-  .map-lock{right:auto; left:12px; bottom:34px;}
+  /* OVLÁDÁNÍ MAPY JE JEDNA LIŠTA, NE TŘI PLOVOUCÍ VĚCI (26. 12.).
+     ------------------------------------------------------------------
+     Majitel poslal snímek: „koukni, jak je tam vše přes sebe a je to
+     úplně na piču." Měl pravdu — u pravého okraje stál sloupec tří
+     bílých tlačítek (3 × 52 px na výšku, tedy 172 px přes mapu),
+     vlevo dole „Zamknout mapu" těsně nad vysvětlivkou Leafletu
+     a k tomu nahoře nápověda kraje. Čtyři samostatné plovoucí věci
+     na jedné obrazovce vypadají jako nepořádek, i když se žádné dvě
+     doopravdy nepřekrývají.
+     Teď je to JEDEN předmět: lišta u spodní hrany mapy, tři díly
+     vedle sebe, mezi nimi vlasovka. Popisek pod ikonou zůstává (na
+     tomhle webu samotná ikona nikdy nestačí). Zabere 52 px místo 172
+     a oko ji přečte jako ovládání mapy, ne jako tři nálepky.
+     Zámek i vysvětlivka Leafletu se nad ni posunou, takže si nic
+     neleze do cesty. */
+  .map-tools{top:auto; bottom:12px; left:12px; right:12px; flex-direction:row;
+    align-items:stretch; justify-content:stretch; gap:0; max-width:none;
+    background:var(--plocha-plovouci); border:1px solid var(--obrys-tlacitka);
+    border-radius:var(--r-md); box-shadow:var(--shadow); padding:4px;}
+  .map-tools .map-nastroj{flex:1 1 0; width:auto; min-height:44px;
+    border:0; border-radius:var(--r-sm); box-shadow:none; background:none;}
+  /* Vlasovka mezi díly: že jsou to tři ovladače, a ne jeden dlouhý. */
+  .map-tools .map-nastroj + .map-nastroj{box-shadow:-1px 0 0 0 var(--line);}
+  .map-tools .map-nastroj[aria-pressed="true"],
+  .map-tools .map-nastroj[aria-expanded="true"]{background:var(--plocha-znacka); color:#fff; box-shadow:none;}
+  .map-lock{right:auto; left:12px; bottom:76px;}
+  /* Vysvětlivka Leafletu nad lištu — jinak by ji lišta překryla
+     a uvedení zdroje dlaždic na mapě být musí. */
+  .map-canvas .leaflet-bottom{bottom:60px;}
   .kraj-hint, .kraj-head{max-width:calc(100% - 24px);}
   /* HLAVIČKA KRAJE SE NA TELEFONU SKLÁDÁ NA DVA ŘÁDKY.
      V jednom řádku stála šipka zpět, název s počtem a tlačítko „Jen

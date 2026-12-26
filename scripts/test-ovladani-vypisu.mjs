@@ -79,7 +79,7 @@ try {
     const p = await ctx.newPage();
     await p.goto(`${BASE}/index.html`, { waitUntil: 'load' });
     await naSeznam(p);
-    await p.waitForSelector('#mc-vyvoz', { timeout: 25000 }).catch(() => {});
+    await p.waitForSelector('#mc-rychly', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(1200);
 
     const v = await p.evaluate(() => {
@@ -92,7 +92,7 @@ try {
            (.map-search je jen pozicovací krabička pro lupu). */
         hledani: q('.mcp-hledani #map-search'), prepinac: q('.mcp-hledani .mv-toggle'),
         ulozene: q('#map-fav'),
-        rychly: q('#mc-rychly'), vyvoz: q('#mc-vyvoz'),
+        rychly: q('#mc-rychly'),
         /* VŠECHNO NÁŘADÍ UPROSTŘED, ne jen ty dva kusy, které tu byly
            jmenovitě. Kolik jich je, rozhodují DATA: „Dražby po termínu"
            se vykreslí, jen když v nabídce nějaké skončené jsou — a 13. 11.
@@ -155,26 +155,29 @@ try {
           'přepínač': ik('.mv-toggle .mvt-btn.active svg'),
           'Uložené': ik('#map-fav svg'),
           'Procházet po jednom': ik('#mc-rychly .mcn-ic svg'),
-          'Stáhnout výběr': ik('#mc-vyvoz .mcn-ic svg'),
         },
-        plochy: { rychly: plocha('#mc-rychly'), vyvoz: plocha('#mc-vyvoz'), ulozene: plocha('#map-fav') },
-      obrysy: { rychly: obrys('#mc-rychly'), vyvoz: obrys('#mc-vyvoz'), ulozene: obrys('#map-fav') },
+        plochy: { rychly: plocha('#mc-rychly'), ulozene: plocha('#map-fav') },
+      obrysy: { rychly: obrys('#mc-rychly'), ulozene: obrys('#map-fav') },
         napis, vnitrni,
       };
     });
 
-    const jsou = ['hledani', 'prepinac', 'ulozene', 'rychly', 'vyvoz', 'razeni'].filter((k) => v[k]);
+    /* PĚT, NE ŠEST. „Stáhnout výběr" (#mc-vyvoz) šlo 26. 12. pryč na
+       přání majitele — „tyto dvě políčka úplně smaž" —, a s ním i okno
+       s volbou formátu. Zbývá hledání, přepínač, Uložené, Procházet
+       po jednom a řazení. */
+    const jsou = ['hledani', 'prepinac', 'ulozene', 'rychly', 'razeni'].filter((k) => v[k]);
     // PŘEDPOKLAD: bez vykreslených ovladačů by kontroly níž prošly naprázdno
-    pravda(`${sirka} px: všech šest ovladačů se vykreslilo`, jsou.length === 6,
+    pravda(`${sirka} px: všech pět ovladačů se vykreslilo`, jsou.length === 5,
       'našly se jen: ' + jsou.join(', '));
-    if (jsou.length !== 6) { await ctx.close(); continue; }
+    if (jsou.length !== 5) { await ctx.close(); continue; }
 
-    const vse = [v.hledani, v.prepinac, v.ulozene, v.rychly, v.vyvoz];
+    const vse = [v.hledani, v.prepinac, v.ulozene, v.rychly];
     const vysky = [...new Set(vse.map((x) => x.h))];
     pravda(`${sirka} px: všechno v té sestavě je stejně vysoké`, vysky.length === 1 && vysky[0] === 44,
       'výšky: ' + JSON.stringify(vse.map((x) => x.h)));
 
-    const radiusy = [...new Set([v.hledani, v.ulozene, v.rychly, v.vyvoz].map((x) => x.r))];
+    const radiusy = [...new Set([v.hledani, v.ulozene, v.rychly].map((x) => x.r))];
     pravda(`${sirka} px: a má jedno zaoblení`, radiusy.length === 1,
       'zaoblení: ' + JSON.stringify(radiusy));
 
@@ -207,8 +210,8 @@ try {
        Měří se POLOHA, ne třídy: pořadí dělá `order` v mřížce, takže
        strom o něm nic neříká a číst z něj by nic nedokazovalo. */
     pravda(`${sirka} px: „Procházet po jednom" je úplně nahoře`,
-      v.rychly.y < v.ulozene.y && v.rychly.y < v.vyvoz.y && v.rychly.y < v.razeni.y,
-      `rychlý ${v.rychly.y} px, uložené ${v.ulozene.y} px, vývoz ${v.vyvoz.y} px, řazení ${v.razeni.y} px`);
+      v.rychly.y < v.ulozene.y && v.rychly.y < v.razeni.y,
+      `rychlý ${v.rychly.y} px, uložené ${v.ulozene.y} px, řazení ${v.razeni.y} px`);
     /* CELÝ ŘÁDEK SE MĚŘÍ PROTI ŘÁDKU, NE PROTI SOUSEDOVI (17. 12.).
        Stálo tu „rychlý je o 20 px širší než Uložené" — což dokazovalo
        celý řádek jen tak dlouho, dokud byl soused půlka. Od 17. 12.
@@ -221,9 +224,8 @@ try {
       v.rychly.w >= v.razeni.w - 1,
       `„Procházet po jednom" ${v.rychly.w} px, celý řádek je ${v.razeni.w} px`);
     pravda(`${sirka} px: „Uložené" i „Stáhnout výběr" stojí uprostřed`,
-      v.ulozene.y > v.rychly.y && v.vyvoz.y > v.rychly.y
-      && v.ulozene.y < v.razeni.y && v.vyvoz.y < v.razeni.y,
-      `rychlý ${v.rychly.y}, uložené ${v.ulozene.y}, vývoz ${v.vyvoz.y}, řazení ${v.razeni.y} px`);
+      v.ulozene.y > v.rychly.y && v.ulozene.y < v.razeni.y,
+      `rychlý ${v.rychly.y}, uložené ${v.ulozene.y}, řazení ${v.razeni.y} px`);
     /* ŘÁDKY UPROSTŘED SE DĚLÍ BEZE ZBYTKU — ať jsou nástroje dva, tři
        nebo čtyři. Nástroje se seskupí podle svislé polohy a od každého
        řádku se chce dvojí: kdo na něm stojí, má stejnou šířku, a ty
@@ -246,7 +248,7 @@ try {
       krive.map((r) => r.kusy.map((k) => `${k.jm} ${k.w}`).join(' + ')
         + ` + mezery ${v.mezera * (r.kusy.length - 1)} proti řádku ${v.rychly.w} px`).join('; '));
     pravda(`${sirka} px: řazení („Doporučené") je úplně dole`,
-      v.razeni.y > v.ulozene.y && v.razeni.y > v.vyvoz.y,
+      v.razeni.y > v.ulozene.y,
       `řazení ${v.razeni.y} px, dvojice na ${v.ulozene.y} px`);
     /* Majitel 30. 10.: „to řazení udělej stejně velké jako pozemky po
        jednom." Jsou to dva terče přes celý řádek na opačných koncích
@@ -263,7 +265,7 @@ try {
        360 px skládá do jednoho sloupce. */
     const vysyp = await p.evaluate(() => {
       const out = [];
-      ['#map-fav', '#mc-rychly', '#mc-vyvoz'].forEach((s) => {
+      ['#map-fav', '#mc-rychly'].forEach((s) => {
         const e = document.querySelector(s); if (!e) return;
         if (e.scrollWidth > e.clientWidth + 1) out.push(s + ': text ' + e.scrollWidth + ' px v ' + e.clientWidth + ' px');
       });
@@ -285,7 +287,7 @@ try {
     await p.waitForTimeout(1500);
     const poHledani = await p.evaluate(() => {
       const out = { chybi: [], vysyp: [], pretek: false, krizek: null };
-      ['#mc-podobne', '#map-fav', '#mc-rychly', '#mc-vyvoz'].forEach((sel) => {
+      ['#mc-podobne', '#map-fav', '#mc-rychly'].forEach((sel) => {
         const e = document.querySelector(sel);
         if (!e) { out.chybi.push(sel); return; }
         if (e.scrollWidth > e.clientWidth + 1) out.vysyp.push(sel + ': text ' + e.scrollWidth + ' px v ' + e.clientWidth + ' px');
@@ -353,7 +355,7 @@ try {
     const okraje = await p.evaluate(() => {
       const out = {};
       [['hledání', '.mcp-hledani'], ['Procházet po jednom', '#mc-rychly'],
-       ['Uložené', '#map-fav'], ['Stáhnout výběr', '#mc-vyvoz'],
+       ['Uložené', '#map-fav'],
        ['řazení', '.ms-vysledky > .cdd > .cdd-btn']].forEach(([jm, sel]) => {
         const e = document.querySelector(sel); if (!e) return;
         const r = e.getBoundingClientRect();
@@ -363,7 +365,7 @@ try {
     });
     const klice = Object.keys(okraje);
     // PŘEDPOKLAD: bez naměřených okrajů by kontrola níž prošla naprázdno
-    pravda(`${sirka} px: okraje ovládání se naměřily`, klice.length === 5, JSON.stringify(okraje));
+    pravda(`${sirka} px: okraje ovládání se naměřily`, klice.length === 4, JSON.stringify(okraje));
     /* U dvojice uprostřed se měří jen ta hrana, která k okraji
        obrazovky opravdu míří: „Uložené" má vlevo kraj řádku a vpravo
        mezeru k sousedovi, „Stáhnout výběr" obráceně. Žádat 16 px na
@@ -403,8 +405,8 @@ try {
        výběr". Měří se proto, že všechna tři tlačítka té sestavy mají
        TUTÉŽ plochu; zeleň zůstává jediné hlavní akci. */
     pravda(`${sirka} px: ovladače výpisu mají jednu plochu`,
-      !!z.plochy.rychly && z.plochy.rychly === z.plochy.vyvoz && z.plochy.rychly === z.plochy.ulozene,
-      `rychlý ${z.plochy.rychly}, vývoz ${z.plochy.vyvoz}, uložené ${z.plochy.ulozene}`);
+      !!z.plochy.rychly && z.plochy.rychly === z.plochy.ulozene,
+      `rychlý ${z.plochy.rychly}, uložené ${z.plochy.ulozene}`);
     /* A TA SESTAVA MUSÍ BÝT VIDĚT — jen už ne výplní.
        ZMĚNA ROZHODNUTÍ, NE POVOLENÁ MEZ. Do 12. 11. se tu žádala
        „plná barva, ne průhledno", a důvod byl správný: průhledné
@@ -422,7 +424,7 @@ try {
        proč se obrys nedá nahradit světlou výplní: --plocha-jemna má
        na bílé 1,11 : 1. */
     for (const [jm, o] of [['Procházet po jednom', z.obrysy.rychly],
-      ['Stáhnout výběr', z.obrysy.vyvoz], ['Uložené', z.obrysy.ulozene]]) {
+      ['Uložené', z.obrysy.ulozene]]) {
       pravda(`${sirka} px: „${jm}" je vidět — má obrys`,
         !!o && o.sirka > 0 && !/rgba\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*0\s*\)/.test(o.barva)
           && o.barva !== 'transparent',
@@ -462,14 +464,14 @@ try {
         const st = getComputedStyle(e);
         return { px: Math.round(parseFloat(st.fontSize)), vaha: st.fontWeight,
           verzalky: st.textTransform, barva: st.color }; };
-      return { rychly: c('#mc-rychly'), vyvoz: c('#mc-vyvoz'), ulozene: c('#map-fav'),
+      return { rychly: c('#mc-rychly'), ulozene: c('#map-fav'),
         hodnota: c('.ms-vysledky > .cdd > .cdd-btn .cdd-lbl'), popisek: c('.ms-vysledky > .cdd > .cdd-btn .cdd-k') };
     });
     if (sirka > 360) {
-      const velikosti = [hlas.rychly, hlas.vyvoz, hlas.ulozene, hlas.hodnota]
+      const velikosti = [hlas.rychly, hlas.ulozene, hlas.hodnota]
         .filter(Boolean).map((x) => x.px);
       pravda(`${sirka} px: ovladače mluví 16 px jako tlačítka jinde na webu`,
-        velikosti.length === 4 && velikosti.every((x) => x === 16),
+        velikosti.length === 3 && velikosti.every((x) => x === 16),
         'naměřeno: ' + velikosti.join(', '));
     }
     pravda(`${sirka} px: popisek řazení není psaný verzálkami`,
@@ -502,9 +504,16 @@ try {
       await new Promise((r) => setTimeout(r, 500));
       return { predY, mapaY, predScroll, poScroll, zpetScroll: Math.round(window.scrollY) };
     });
-    pravda(`${sirka} px: mapa začíná tam, kde začínal výpis`,
+    /* MAPA ZAČÍNÁ VÝŠ NEŽ VÝPIS — A TAK TO MÁ BÝT (26. 12.).
+       Do té doby se tu měřilo, že obojí začíná na témže pixelu: pod
+       hledáním, „Nabídkami v okolí" a otvíračem filtrů. Jenže majitel:
+       „když rozkliknu mapu, nic jiného než mapa tam nemá být", takže
+       se v pohledu na mapu to ovládání schová a mapa vyjede nahoru
+       pod přepínač. Měří se tedy nový slib: mapa začíná VÝŠ než
+       výpis, a mezi ní a přepínačem není nic. */
+    pravda(`${sirka} px: v pohledu na mapu je nad mapou jen přepínač`,
       !!prep && prep.predY !== null && prep.mapaY !== null
-        && Math.abs(prep.mapaY - prep.predY) <= 2,
+        && prep.mapaY < prep.predY && prep.mapaY > 0,
       prep ? `výpis začínal na ${prep.predY} px, mapa na ${prep.mapaY} px` : 'přepínač se nenašel');
     pravda(`${sirka} px: a přepnutí stránkou neposune`,
       !!prep && prep.poScroll === prep.predScroll && prep.zpetScroll === prep.predScroll,

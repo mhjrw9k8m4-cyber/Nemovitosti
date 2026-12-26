@@ -2114,6 +2114,11 @@
   function oznamCenovky(zap) {
     if (cenovkyZap === zap) return;
     cenovkyZap = zap;
+
+    try {
+      var ob = document.querySelector('.map-canvas') || document.getElementById('map');
+      if (ob) ob.classList.toggle('ceny-sviti', !!zap);
+    } catch (e) {}
     if (typeof prekresliLegendu === 'function') prekresliLegendu();
   }
 

@@ -3865,6 +3865,19 @@
   function oznamCenovky(zap) {
     if (cenovkyZap === zap) return;
     cenovkyZap = zap;
+    /* KDYŽ SVÍTÍ CENY, SHLUKY ZTIŠÍ (26. 12.).
+       Naměřeno na Praze v přiblížení 12: třináct cenovek a k tomu
+       pětadvacet bílých koleček s počty. Dvě různé řeči na jedné
+       mapě — a ta hlasitější (bílý kotouč s tlustým prstencem
+       a stínem) říká to méně zajímavé. Předloha, kterou majitel
+       posílá, má na mapě JEN ceny. Shluky nemizí (bez nich by se
+       tisíc nabídek nedalo ukázat), ale ustoupí do pozadí: tenčí
+       prsten, menší písmo, žádný stín. Dělá to třída na obalu mapy,
+       ať se nemusí překreslovat každá značka. */
+    try {
+      var ob = document.querySelector('.map-canvas') || document.getElementById('map');
+      if (ob) ob.classList.toggle('ceny-sviti', !!zap);
+    } catch (e) {}
     if (typeof prekresliLegendu === 'function') prekresliLegendu();
   }
 

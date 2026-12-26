@@ -175,8 +175,11 @@ for (const [jmeno, w] of [['telefon 320', 320], ['telefon 390', 390], ['tablet 7
     const akce = document.getElementById('mcf-akce');
     const hot = document.getElementById('mcf-hotovo');
     const ar = akce ? akce.getBoundingClientRect() : null;
+    const rd = d.getBoundingClientRect();
     return { poli, otevreny: d.open,
       vyska: Math.round(r.height), dole: Math.round(r.bottom), okno: innerHeight,
+      plachtaDole: Math.round(rd.bottom), plachtaNahore: Math.round(rd.top),
+      plachtaRoluje: d.scrollHeight > d.clientHeight + 4,
       akceVidno: !!akce && akce.checkVisibility(),
       akceDole: ar ? Math.round(ar.bottom) : -1,
       hotovoVyska: hot ? Math.round(hot.getBoundingClientRect().height) : -1,
@@ -192,8 +195,16 @@ for (const [jmeno, w] of [['telefon 320', 320], ['telefon 390', 390], ['tablet 7
      (1 139 px na 1280), roluje se s ním celá stránka a otvírač nad ním
      zůstává na svém místě — tam tedy ta mez smysl nedává. */
   if (telefonniSirka) {
-    pravda(`${jmeno}: otevřený panel se vejde do okna`, z.dole <= z.okno + 1,
-      `dolní hrana na ${z.dole} px, okno ${z.okno} px`);
+    /* OD 26. 12. SE MĚŘÍ PLACHTA, NE PANEL. Otevřené filtry zabírají
+       na telefonu celou obrazovku pod hlavičkou (majitel: „má se mi
+       zobrazit jen to, na co kliknu") a volby se v nich rolují. Panel
+       uvnitř je tedy schválně vyšší než okno; co se do okna vejít
+       musí, je ta plachta — a ta nesmí přetéct přes spodní hranu. */
+    pravda(`${jmeno}: otevřené filtry se vejdou do okna`,
+      z.plachtaDole <= z.okno + 1 && z.plachtaNahore >= 0,
+      `plachta ${z.plachtaNahore}–${z.plachtaDole} px, okno ${z.okno} px`);
+    pravda(`${jmeno}: a volby se v nich rolují`, z.plachtaRoluje || z.dole <= z.okno + 1,
+      `obsah ${z.vyska} px v plachtě do ${z.okno} px, ale neroluje`);
     pravda(`${jmeno}: a lišta s „Zobrazit N" je u něj vidět`,
       z.akceVidno && z.hotovoVyska > 20 && /Zobrazit/.test(z.hotovoText), JSON.stringify(z));
   }

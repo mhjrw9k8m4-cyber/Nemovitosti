@@ -1042,6 +1042,17 @@ for (const [jm, sirka, vyska, mob, strop] of [
     kliknuto ? 'nic se neotevřelo' : 'na tlačítko se nedalo ani kliknout');
   await po.keyboard.press('Escape');
   await po.waitForTimeout(900);
+  /* ZPÁTKY DO SEZNAMU. Od 26. 12. je v pohledu na mapu vidět jen mapa
+     (majitel: „když rozkliknu mapu, nic jiného než mapa tam nemá
+     být"), takže „Nabídky v okolí" nad výpisem je v tu chvíli skryté
+     — a na skryté tlačítko se neklepe. Měří se pořád totéž: že obě
+     cesty otevřou touž věc, jen se k té druhé musí přepnout. */
+  await po.evaluate(() => {
+    const b = [...document.querySelectorAll('.mvt-btn')]
+      .find((e) => /seznam/i.test(e.textContent || ''));
+    if (b) b.click();
+  });
+  await po.waitForTimeout(900);
   await po.click('#map-near').catch(() => {});
   await po.waitForTimeout(1200);
   const zVypisu = await coJeOtevrene();

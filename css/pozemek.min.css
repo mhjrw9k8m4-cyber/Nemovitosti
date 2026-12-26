@@ -70,6 +70,7 @@ h1 em::after{position:absolute;left:0;right:0;bottom:-1px;height:6px;border-radi
 
 
 .leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08)}
+.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{box-shadow:var(--e1);color:var(--text)}
 .leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla);outline-offset:2px}
 @keyframes mePulse{0%{transform:scale(1);opacity:0.7}
 70%{transform:scale(3);opacity:0}
@@ -361,7 +362,8 @@ to{opacity:1;transform:none}
 .mc-rada>.mf:last-of-type .mf-panel{left:auto;right:0}
 .mf-panel.map-controls{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
 }
-@media (max-width:1040px){
+@media (max-width:1040px){.map-canvas .leaflet-bottom{bottom:60px}
+
 .opp-badge{top:auto;bottom:9px;left:9px;font-size:13px;padding:4px 8px 4px 8px;gap:4px}
 .opp-badge::before{width:7px;height:7px}
 .opp-count{display:inline-flex;left:auto;right:9px;bottom:9px}
