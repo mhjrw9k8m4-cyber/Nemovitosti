@@ -477,10 +477,11 @@ to{opacity:1;transform:none}
 .rule-list{list-style:none;display:flex;flex-direction:column;gap:8px}
 .rule-list li{position:relative;padding-left:28px;font-size:16px}
 .rule-list li b{color:var(--text)}
-.rule-list li::before{content:"";position:absolute;left:0;top:2px;width:19px;height:19px;border-radius:50%;border:0;background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat}
+.rule-list li::before{content:"";position:absolute;left:6px;top:8px;width:7px;height:7px;border-radius:50%;border:0;background:var(--plocha-znacka)}
+.rule-list.ano li::before{left:0;top:2px;width:19px;height:19px;background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat}
 .rule-list.kroky{counter-reset:krok}
-.rule-list.kroky li::before{counter-increment:krok;content:counter(krok);background:var(--plocha-znacka);color:#fff;display:grid;place-items:center;font-family:var(--font-popisek);font-size:12px;font-weight:700;line-height:1}
-.rule-list.no li::before{background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat}
+.rule-list.kroky li::before{counter-increment:krok;content:counter(krok);left:0;top:2px;width:19px;height:19px;background:var(--plocha-znacka);color:#fff;display:grid;place-items:center;font-family:var(--font-popisek);font-size:12px;font-weight:700;line-height:1}
+.rule-list.no li::before{left:0;top:2px;width:19px;height:19px;background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat}
 .rules-note,.okr-more,.gc-pozn,.dt-cisla,.md-pozn,.rules-sect>p,.rule-list>li,.sml-seznam>li,.por-prazdno p,.wrap>p{max-width:var(--m-text)}
 .rules-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
 .rules-note a{color:var(--znacka-svetla)}
@@ -611,7 +612,7 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
 .clanek{background:none;background-image:none;border:0;box-shadow:none;border-radius:0;padding:0;animation:none}
 .clanek::before{content:none}
 .section:has(.clanek){counter-reset:pk-oddil}
-.clanek .rules-sect{position:relative;margin:0 0 32px;padding-top:24px;border-top:1px solid var(--line)}
+.clanek .rules-sect{position:relative;margin:0 0 32px;padding-top:32px}
 .clanek .rules-sect + .rules-sect{margin-top:0}
 .clanek .rules-sect::before{counter-increment:pk-oddil;content:counter(pk-oddil,decimal-leading-zero);display:block;margin-bottom:8px;font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:0.04em;color:var(--plocha-znacka);font-variant-numeric:tabular-nums}
 .clanek .rules-sect h2{font-size:24px;line-height:1.2;letter-spacing:-0.02em;margin-bottom:12px}

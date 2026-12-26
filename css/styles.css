@@ -7922,16 +7922,32 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .rule-list{list-style:none; display:flex; flex-direction:column; gap:8px;}
 .rule-list li{position:relative; padding-left:28px; font-size:16px;}
 .rule-list li b{color:var(--text);}
-.rule-list li::before{content:""; position:absolute; left:0; top:2px; width:19px; height:19px; border-radius:50%; border:0;
-  background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat;}
+/* ZNAČKA SEZNAMU JE TEČKA, NE ZELENÁ FAJFKA (26. 12.).
+   ---------------------------------------------------------------------
+   Fajfka v zeleném kolečku stála u KAŽDÉ položky každého seznamu
+   v rádcích — 41 seznamů na 13 stránkách. Jenže fajfka něco tvrdí:
+   „ano, tohle platí / je hotovo". Přepočítáno po položkách: ve 22 ze
+   41 seznamů stála u věty, která říká pravý opak („Plochy zemědělské
+   — stavět běžně nelze", „pozemek bez legálního přístupu", „Zatím se
+   neprodává"). Zelené odškrtnutí u „stavět nelze" je přesně ten druh
+   nesmyslu, na který majitel ukazoval.
+   Seznamy v rádcích nejsou odškrtávátka, ale výčty — značka tedy nic
+   netvrdí a jen drží řádek: tečka v barvě značky. Kdo chce říct „ano",
+   má na to .rule-list.ano (zelená fajfka), „ne" .rule-list.no
+   (červený křížek) a návod .rule-list.kroky (pořadová čísla). */
+.rule-list li::before{content:""; position:absolute; left:6px; top:8px; width:7px; height:7px; border-radius:50%; border:0;
+  background:var(--plocha-znacka);}
 /* Číslované kroky: značka nese pořadí, ne fajfku. Fajfka na návodu tvrdí
    „hotovo" u něčeho, co člověk teprve bude dělat, a k tomu se u každé
    položky číslo psalo ještě jednou rukou do textu. */
+.rule-list.ano li::before{left:0; top:2px; width:19px; height:19px;
+  background:var(--c-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 12px no-repeat;}
 .rule-list.kroky{counter-reset:krok;}
 .rule-list.kroky li::before{counter-increment:krok; content:counter(krok);
+  left:0; top:2px; width:19px; height:19px;
   background:var(--plocha-znacka); color:#fff; display:grid; place-items:center;
   font-family:var(--font-popisek); font-size:12px; font-weight:700; line-height:1;}
-.rule-list.no li::before{background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat;}
+.rule-list.no li::before{left:0; top:2px; width:19px; height:19px; background:var(--c-exekuce) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/11px 11px no-repeat;}
 /* =====================================================================
    ČTECÍ SLOUPEC — kde se text láme, aby se dal číst
    ---------------------------------------------------------------------
@@ -10376,9 +10392,16 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
    zaoblené kartě s rámečkem a stínem. Text není widget — krabice kolem
    něj nic neříká, jen ho odděluje od stránky a přidává další hranu.
    Karta proto mizí a text leží přímo na stránce.
-   Členění drží vlasová linka nad oddílem a číslo. Ruční „1." v nadpisu
-   bylo odstraněno ze značek — číslo teď počítá prohlížeč, takže se
-   nerozejde s pořadím, když se oddíl přidá nebo přesune.
+   Členění drží ČÍSLO oddílu. Ruční „1." v nadpisu bylo odstraněno ze
+   značek — číslo teď počítá prohlížeč, takže se nerozejde s pořadím,
+   když se oddíl přidá nebo přesune.
+   VLASOVKA NAD ODDÍLEM ODSUD ZMIZELA (26. 12.). Na webu platí, že
+   oddíl značí IKONA, NEBO VLASOVKA, NEBO ČÍSLO — nikdy dvě naráz
+   (majitel 24. 12.; totéž pravidlo výš u .rules-sect > h2.s-ik).
+   Rádcovské stránky byly poslední místo, kde nad nadpisem stály
+   obě značky zároveň: vlasovka přes celý sloupec A číslo nad ní.
+   Zůstává číslo — nese navíc pořadí, na které se odkazuje rozcestník
+   oddílů vlevo. Odstup nad oddílem drží mezeru, kterou dělala linka.
    ------------------------------------------------------------------ */
 .clanek{background:none; background-image:none; border:0; box-shadow:none;
   border-radius:0; padding:0; animation:none;}
@@ -10386,8 +10409,7 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
 /* Číslování běží přes celou sekci, ne přes jednu kartu — text bývá
    rozdělený do dvou bloků a číslování musí pokračovat. */
 .section:has(.clanek){counter-reset:pk-oddil;}
-.clanek .rules-sect{position:relative; margin:0 0 32px; padding-top:24px;
-  border-top:1px solid var(--line);}
+.clanek .rules-sect{position:relative; margin:0 0 32px; padding-top:32px;}
 .clanek .rules-sect + .rules-sect{margin-top:0;}
 .clanek .rules-sect::before{counter-increment:pk-oddil;
   content:counter(pk-oddil, decimal-leading-zero);
@@ -12700,15 +12722,27 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    ŠÍŘKA JE OMEZENÁ NA --m-text (62ch) i na monitoru: je to text ke
    čtení, ne tabulka. Bez toho vyšlo na 1440px okně 150 znaků na
    řádek proti stropu 90 (scripts/test-mira.mjs). */
-.st-odkazy{list-style:none; margin:0; padding:0; max-width:var(--m-text);}
-/* Linka na KAŽDÉ položce, ne jen mezi nimi. Mezi nimi stačila, dokud byl
-   seznam jeden sloupec; ve dvou (viz níž) by první položka pravého sloupce
-   měla linku nahoře a levého ne — dva sloupce, které nezačínají stejně. */
-.st-odkazy li{border-top:1px solid var(--line-ui);}
-.st-odkazy a{display:block; padding:12px 0; text-decoration:none; color:var(--text);}
+/* RÁDCE JSOU KARTY, NE ŘÁDKY S LINKOU (26. 12.).
+   ---------------------------------------------------------------------
+   Rozcestník rádců byl jediná stránka, kde se na odkazy klepe a přitom
+   nemají plochu: devět nadpisů s popiskem oddělených vlasovkou. Na webu
+   postaveném z karet to působilo jako nedodělaný seznam — a majitel
+   přesně tohle psal („části webu nedávají smysl nebo jim chybí směr").
+   Navíc se sloupce dělaly přes `columns:2`, což je SAZBA DO SLOUPCŮ:
+   položky se lámaly, kde to vyšlo, takže pravý sloupec začínal o kus
+   níž a nad jeho první položkou visela vlasovka bez ničeho nad sebou
+   (vidět na snímku u „Dražby"). Mřížka staví řádky vedle sebe, takže
+   obě poloviny začínají na jedné čáře.
+   Karta má týž recept jako všude: bílá plocha, hrana, 16 px uvnitř,
+   zaoblení --r-plocha; pod myší se zvedne a hrana zezelená. */
+.st-odkazy{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
+.st-odkazy a{display:block; padding:16px; text-decoration:none; color:var(--text);
+  background:var(--plocha-karta); border:1px solid var(--line);
+  border-radius:var(--r-plocha); transition:var(--prechod);}
 .st-odkazy b{display:block; font-size:16px; font-weight:600; line-height:1.4;}
 .st-odkazy span{display:block; margin-top:4px; font-size:13px; line-height:1.5;
   color:var(--muted); max-width:var(--m-text);}
+.st-odkazy a:hover{border-color:var(--znacka-svetla); transform:translateY(-2px);}
 .st-odkazy a:hover b{color:var(--znacka);}
 
 /* --- mřížka karet: jeden sloupec na telefonu, dva od 720 px --------- */
@@ -12734,8 +12768,7 @@ main > .st-hlava + * > :first-child{margin-top:0;}
      1 805 → 1 415 px a devět odkazů je vidět naráz. Sloupec má
      548 px, tedy pořád čtecí míru — není to zhuštění, je to využití
      šířky, která tam stejně byla. */
-  .st-odkazy{max-width:none; columns:2; column-gap:40px;}
-  .st-odkazy li{break-inside:avoid;}
+  .st-odkazy{max-width:none; grid-template-columns:1fr 1fr; gap:12px;}
   /* Formulář vlevo, vedlejší karty vpravo místo pod ním. Naměřeno na
      kontakt.html: 1 342 → 1 123 px. Pod 1040 px se nic nemění — tam je
      pod sebou správně. */
