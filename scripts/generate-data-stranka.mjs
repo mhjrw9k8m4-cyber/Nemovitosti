@@ -119,7 +119,12 @@ export function spust() {
      dat je nejdelší text na webu (4 850 px, sedm oddílů) a jako
      jediná z dlouhých stránek ho neměla — říkala si o něj stavbou
      (`.dt-sekce`), kterou skript do 27. 10. neznál. */
-  const PRO_DATA = ['js/min/ceny.js', 'js/min/porovnani.js', 'js/min/obsah.js'];
+  /* `kopie.js` dělá z adresy souboru odkaz s tlačítkem „Kopírovat".
+     Rámeček kolem adresy do 26. 12. vypadal jako políčko, ale nešlo
+     z něj nic vzít — na telefonu zbývalo označovat text prstem po
+     písmenech. Skript si hledá [data-pk-kopie] a jinde na webu takový
+     prvek není, takže patří jen sem. */
+  const PRO_DATA = ['js/min/ceny.js', 'js/min/porovnani.js', 'js/min/obsah.js', 'js/min/kopie.js'];
   const pata = (() => {
     let p = sablona.slice(sablona.indexOf('<footer'));
     const znacky = PRO_DATA
@@ -168,7 +173,7 @@ export function spust() {
   <section class="dt-hlava">
     <p class="dt-uvod">Všechny nabídky jsou v <b>jednom souboru</b>. Není k němu potřeba klíč,
       registrace ani domluva — stačí si ho stáhnout. Obnovuje se ${esc(popis.obnova)}.</p>
-    <p class="dt-adresa"><code>https://www.parcelaka.cz/${esc(popis.soubor)}</code></p>
+    <p class="dt-adresa" data-pk-kopie><a href="https://www.parcelaka.cz/${esc(popis.soubor)}"><code>https://www.parcelaka.cz/${esc(popis.soubor)}</code></a></p>
     <p class="dt-cisla">Teď je v něm <b>${fmt(nabidek)}</b> nabídek a má
       <b>${(velikost / 1024).toFixed(0)}&nbsp;kB</b>.${duplicit ? ` Z toho je <b>${fmt(duplicit)}</b>`
       + ' duplicit — tentýž pozemek vypsaný dvakrát; web i řezy po okresech je odstraňují,'
@@ -256,7 +261,7 @@ ${pole}
     <p class="dt-uvod">Celý soubor má ${fmt(Math.round(velikostCelku / 1024))}&nbsp;kB. Komu jde
       o jeden okres, tomu stačí jeho řez — a ten má ${fmt(Math.round(nejvetsiRez / 1024))}&nbsp;kB
       v nejhorším případě.</p>
-    <p class="dt-adresa"><code>https://www.parcelaka.cz/data/okres/benesov.json</code></p>
+    <p class="dt-adresa" data-pk-kopie><a href="https://www.parcelaka.cz/data/okres/benesov.json"><code>https://www.parcelaka.cz/data/okres/benesov.json</code></a></p>
     <ul class="dt-seznam">
       <li><b>Tvar je stejný jako u celku</b> — tatáž hlavička, tatáž pole u nabídky. Navíc je
         tam <code>rez</code> s tím, čí výběr to je, aby se řez nedal splést s celkem.</li>
@@ -293,7 +298,7 @@ ${pole}
     <p class="dt-uvod">Tohle je jediná část našich dat, která se nikde jinde nedá vzít:
       zapisujeme si nabídky den po dni, takže u ${fmt(zlevneniPocet)} ${zlevneniPocet === 1 ? 'nabídky' : 'nabídek'}
       víme, jak se u nich cena měnila.</p>
-    <p class="dt-adresa"><code>https://www.parcelaka.cz/data/zlevneni.json</code></p>
+    <p class="dt-adresa" data-pk-kopie><a href="https://www.parcelaka.cz/data/zlevneni.json"><code>https://www.parcelaka.cz/data/zlevneni.json</code></a></p>
     <ul class="dt-seznam">
       <li><b>Tvar</b> je <code>{ den, nabidky: { "&lt;klíč&gt;": [[den, cena], …] } }</code>.
         Dvojice jdou odpředu a den u každé znamená, kdy ta cena <b>začala</b> platit.</li>
@@ -323,7 +328,7 @@ ${pole}
       soubor je seznam těch, které už nejsou aktuální. Web z něj v „Uložených" pozná,
       že pozemek, který si člověk uložil nebo si k němu něco napsal, z nabídky odešel —
       jinak by mu ze seznamu jen tiše vypadl.</p>
-    <p class="dt-adresa"><code>https://www.parcelaka.cz/data/zmizele.json</code></p>
+    <p class="dt-adresa" data-pk-kopie><a href="https://www.parcelaka.cz/data/zmizele.json"><code>https://www.parcelaka.cz/data/zmizele.json</code></a></p>
     <ul class="dt-seznam">
       <li><b>Tvar</b> je <code>{ updated, dni, zmizele: [{ klic, vymera, cena, kdy, soubor }] }</code>.
         Řadí se od nejnovějšího; <code>kdy</code> je den, kdy jsme nabídku naposledy viděli

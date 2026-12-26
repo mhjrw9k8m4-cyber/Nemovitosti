@@ -87,18 +87,18 @@
           + '<span>' + esc(d.okres || '') + '</span>'
           + (poznamka(d) ? '<span class="por-moje-pozn" title="Moje poznámka">' + esc(poznamka(d)) + '</span>' : '')
           + '</th>'
-        + '<td>' + (d.price ? fmt(d.price) + ' Kč' : '—') + '</td>'
-        + '<td' + (nejPlocha != null && d.area === nejPlocha ? ' class="por-nej"' : '') + '>'
+        + '<td data-s="Cena"' + (d.price ? '' : ' class="por-prazdne"') + '>' + (d.price ? fmt(d.price) + ' Kč' : '—') + '</td>'
+        + '<td data-s="Výměra" class="' + (nejPlocha != null && d.area === nejPlocha ? 'por-nej' : (d.area ? '' : 'por-prazdne')) + '">'
           + (d.area ? fmt(d.area) + ' m²' : '—') + '</td>'
-        + '<td' + (nejM2 != null && m2 === nejM2 ? ' class="por-nej"' : '') + '>'
+        + '<td data-s="Cena za m²" class="' + (nejM2 != null && m2 === nejM2 ? 'por-nej' : (m2 != null ? '' : 'por-prazdne')) + '">'
           + (m2 != null ? fmt(m2) + ' Kč' : '—') + '</td>'
-        + '<td>' + esc(d.druh || '—') + '</td>'
+        + '<td data-s="Druh"' + (d.druh ? '' : ' class="por-prazdne"') + '>' + esc(d.druh || '—') + '</td>'
 
-        + '<td>' + esc(TYPY[d.type] || d.type || '—')
+        + '<td data-s="Kategorie">' + esc(TYPY[d.type] || d.type || '—')
           + ((window.PK_CENY && window.PK_CENY.spravniCena && window.PK_CENY.spravniCena(d))
             ? ' <b class="por-urad" title="Cenu stanovil úřad podle § 12 zákona o Státním pozemkovém úřadu, ne trh — za tuhle cenu prodává SPÚ oprávněné osobě. S cenami na trhu se neporovnává.">úřední cena (§ 12)</b>'
             : '') + '</td>'
-        + '<td>' + (dni == null ? '—' : (dni < 0 ? 'proběhlo' : (dni === 0 ? 'dnes' : dni === 1 ? 'zítra' : 'za ' + dni + (dni >= 2 && dni <= 4 ? ' dny' : ' dní')))) + '</td>'
+        + '<td data-s="Termín"' + (dni == null ? ' class="por-prazdne"' : '') + '>' + (dni == null ? '—' : (dni < 0 ? 'proběhlo' : (dni === 0 ? 'dnes' : dni === 1 ? 'zítra' : 'za ' + dni + (dni >= 2 && dni <= 4 ? ' dny' : ' dní')))) + '</td>'
         + '</tr>';
     }).join('');
 

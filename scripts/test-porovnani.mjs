@@ -328,11 +328,15 @@ pravda('uložený pozemek, který už v nabídce není, stránku neshodí',
   /uložen/i.test(zmizely) && chyby.length === 0, `${zmizely} | ${chyby.join(' ')}`);
 pravda('a při ničem z toho stránka nespadla', chyby.length === 0, chyby.join(' | '));
 
-/* --- 4) NA TELEFONU SE TABULKA NEVEJDE A MUSÍ JÍT ČÍST ---------------
- * Sedm sloupců má v 350px okně 769 px: „Cena za m²", kvůli které se
- * porovnává a kterou tabulka zeleně značí, začíná 87 px ZA okrajem.
- * Posouvat se dá odjakživa — jenže po dvou švihnutích prstem už se
- * nedalo poznat, čí číslo je čí. První sloupec proto zůstává na místě.
+/* --- 4) NA TELEFONU UŽ TO NENÍ TABULKA, ALE KARTY -------------------
+ * Sedm sloupců mělo v 390px okně 769 px: „Cena za m²", kvůli které se
+ * porovnává a kterou tabulka zeleně značí, začínala 87 px ZA okrajem.
+ * Lepil se proto první sloupec a vpravo byla maska „jede se dál".
+ * Od 26. 12. se na úzkém okně nejede nikam: každý řádek je karta
+ * s dvojicemi „název údaje — hodnota" pod sebou, jako nabídky na webu.
+ * Zkouška tedy měří opak toho, co měřila dřív — že se NEPOSOUVÁ a že
+ * jsou všechny údaje vidět naráz. Posouvání a maska se měří dál, ale
+ * na šířce tabletu (760 px), kde tabulka zůstává tabulkou.
  */
 {
   const mob = await prohlizec.newContext({ bypassCSP: true,  serviceWorkers: 'block', viewport: { width: 390, height: 844 },
@@ -361,10 +365,65 @@ pravda('a při ničem z toho stránka nespadla', chyby.length === 0, chyby.join(
   if (v) {
     /* Pojistka: kdyby se tabulka na telefon vešla, nebylo by co lepit
        a kontrola pod tím by prošla naprázdno. */
-    pravda('a nevejde se do šířky (jinak by se neměla o čem posouvat)',
-      v.presahuje > 100, `přesah ${v.presahuje} px`);
+    pravda('a nic se v ní neposouvá do strany', v.presahuje <= 1,
+      `přesah ${v.presahuje} px`);
     pravda('název pozemku je vidět hned', v.pred, `„${v.nazev}" mimo okno`);
-    pravda('a zůstane vidět i po posunutí na druhý konec tabulky', v.po,
+  }
+  /* VŠECHNY ÚDAJE NARÁZ. Karta má smysl jen tehdy, když v ní opravdu
+     stojí i to, co dřív leželo za okrajem — především cena za metr. */
+  const karta = await pm.evaluate(() => {
+    const r = document.querySelector('.por-tab tbody tr');
+    if (!r) return null;
+    const o = r.getBoundingClientRect();
+    const vidi = [];
+    r.querySelectorAll('td').forEach((td) => {
+      const q = td.getBoundingClientRect();
+      if (!q.width || getComputedStyle(td).display === 'none') return;
+      if (q.left >= o.left - 1 && q.right <= o.right + 1) vidi.push(td.getAttribute('data-s'));
+    });
+    return { vidi, popisek: getComputedStyle(r.querySelector('td'), '::before').content };
+  });
+  pravda('v kartě stojí cena, výměra i cena za m² naráz',
+    !!karta && ['Cena', 'Výměra', 'Cena za m²'].every((x) => karta.vidi.indexOf(x) >= 0),
+    karta ? karta.vidi.join(', ') : 'karta nenalezena');
+  pravda('a u každého čísla stojí, co znamená',
+    !!karta && /\w/.test(karta.popisek || '') && karta.popisek !== 'none',
+    karta ? `::before = ${karta.popisek}` : '—');
+  await mob.close();
+}
+
+/* 4a) A NA TABLETU ZŮSTÁVÁ TABULKA, KTERÁ SE POSOUVÁ.
+   Od 701 px výš je srovnání vedle sebe silnější než karty, jen se
+   pořád nevejde celé (sedm sloupců má 769 px) — proto se tam měří
+   lepicí první sloupec a maska u pravé hrany, tedy to, co se do
+   700 px měřilo na telefonu. Měří se těsně nad hranicí, na 710 px. */
+{
+  const mob = await prohlizec.newContext({ bypassCSP: true,  serviceWorkers: 'block', viewport: { width: 710, height: 900 },
+    isMobile: true, hasTouch: true });
+  const pm = await mob.newPage();
+  await pm.goto(`${BASE}/porovnani.html`, { waitUntil: 'domcontentloaded' });
+  await pm.evaluate(() => localStorage.removeItem('pk_fav_v1'));
+  await pm.reload({ waitUntil: 'domcontentloaded' });
+  await domUtichlo(pm, 350);
+  const v = await pm.evaluate(() => {
+    const o = document.querySelector('.por-tab-obal');
+    if (!o) return null;
+    const prvni = o.querySelector('tbody th');
+    const zaOkrajem = (el, r) => {
+      const q = el.getBoundingClientRect();
+      return q.left >= r.left - 1 && q.right <= r.right + 1;
+    };
+    const pred = zaOkrajem(prvni, o.getBoundingClientRect());
+    o.scrollLeft = o.scrollWidth;
+    const po = zaOkrajem(prvni, o.getBoundingClientRect());
+    return { presahuje: o.scrollWidth - o.clientWidth, pred, po,
+      lepi: getComputedStyle(prvni).position,
+      nazev: (prvni.textContent || '').trim().slice(0, 30) };
+  });
+  pravda('na tabletu se tabulka nevejde do šířky', !!v && v.presahuje > 20,
+    v ? `přesah ${v.presahuje} px` : 'obal tabulky nenalezen');
+  if (v) {
+    pravda('a název pozemku zůstává vidět i po posunutí na druhý konec', v.po,
       `po posunu je „${v.nazev}" mimo okno (position: ${v.lepi})`);
   }
 
