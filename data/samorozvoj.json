@@ -244,6 +244,11 @@
    "prokazanych": 33,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-26": {
+   "prokazanych": 33,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1500,7 +1505,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-klic-ulozenych.mjs": {
-   "kdy": "2026-11-11",
+   "kdy": "2026-12-26",
    "hlidá": 4,
    "chytila": 0,
    "nechytila": 0,
@@ -1510,7 +1515,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "33909ec8407d",
+   "otisk": "b7f1afd9a9c5",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-komentare-v-strankach.mjs": {
@@ -3720,13 +3725,13 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
    "trida": "hlídač",
    "tiha": 1,
-   "dukaz": "291 z 341 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-adresa-na-mape.mjs, test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs",
+   "dukaz": "294 z 344 zkoušek nemá ani jednu chycenou sabotáž; na řadě: test-adresa-na-mape.mjs, test-afordance.mjs, test-anon-zapis.mjs, test-aria-cile.mjs, test-barva-ceny.mjs",
    "co": "Zkouška, která nikdy nic nechytila, je slib, ne důkaz (§369)."
   }
  ],
