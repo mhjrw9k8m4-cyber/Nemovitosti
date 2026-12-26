@@ -87,28 +87,34 @@ function stav() {
     /* Panel se hledá podle aria-controls. Když ho tlačítko nemá (tak to bylo
        dřív), vezme se náhradní cestou ten viditelný — ať zkouška ohlásí, co
        je špatně, místo aby spadla na null. */
-    const panel = document.getElementById(btn.getAttribute('aria-controls') || '')
-      || Array.prototype.slice.call(document.querySelectorAll('.cdd-panel'))
-        .find((x) => getComputedStyle(x).display !== 'none')
-      || document.querySelector('.cdd-panel');
-    if (!panel) return { chybiPanel: true };
-    const v = Array.prototype.slice.call(panel.children);
+    /* Od 26. 12. je `aria-controls` na SEZNAMU (role="listbox"), ne na
+       panelu: panel nese nahoře hlavičku plachty, a listbox smí mít
+       jen volby. Zkouška proto drží obojí — seznam kvůli volbám
+       a rolování, panel kvůli tomu, jestli je vidět a kde stojí. */
+    const seznam = document.getElementById(btn.getAttribute('aria-controls') || '')
+      || Array.prototype.slice.call(document.querySelectorAll('.cdd-list'))
+        .find((x) => getComputedStyle(x.closest('.cdd-panel') || x).display !== 'none')
+      || document.querySelector('.cdd-list');
+    if (!seznam) return { chybiPanel: true };
+    const panel = seznam.closest('.cdd-panel') || seznam;
+    const v = Array.prototype.slice.call(seznam.children);
     const a = document.activeElement;
     const pr = panel.getBoundingClientRect();
     const posl = v[v.length - 1] ? v[v.length - 1].getBoundingClientRect() : null;
     return {
       otevren: getComputedStyle(panel).display !== 'none',
       rozbaleno: btn.getAttribute('aria-expanded'),
-      roleP: panel.getAttribute('role'),
+      roleP: seznam.getAttribute('role'),
       voleb: v.length,
       znacka: v[0] ? v[0].tagName : '',
       roleV: v[0] ? v[0].getAttribute('role') : '',
-      scrollHeight: panel.scrollHeight, clientHeight: panel.clientHeight,
-      scrollTop: panel.scrollTop,
+      scrollHeight: seznam.scrollHeight, clientHeight: seznam.clientHeight,
+      scrollTop: seznam.scrollTop,
       fokusVPanelu: panel.contains(a),
       fokusNaTlacitku: a === btn,
       fokusIndex: v.indexOf(a),
       poslednividet: posl ? (posl.top >= pr.top - 1 && posl.bottom <= pr.bottom + 1) : false,
+      jePlachta: panel.classList.contains('cdd-plachta'),
       odsazeniOdTlacitka: (() => {
         const pr = panel.getBoundingClientRect(), br = btn.getBoundingClientRect();
         return Math.round(pr.top - br.bottom);
@@ -138,10 +144,10 @@ pravda('po rozbalení stojí fokus na právě vybrané volbě', s.fokusVPanelu &
 const predIndex = s.fokusIndex;
 await p.evaluate(() => {
   const btn = document.querySelector('#map-sort').closest('.cdd').querySelector('.cdd-btn');
-  const panel = document.getElementById(btn.getAttribute('aria-controls') || '')
-    || Array.prototype.slice.call(document.querySelectorAll('.cdd-panel'))
-      .find((x) => getComputedStyle(x).display !== 'none');
-  if (panel) panel.scrollTop = panel.scrollHeight;   // dolistovat až na konec
+  const seznam = document.getElementById(btn.getAttribute('aria-controls') || '')
+    || Array.prototype.slice.call(document.querySelectorAll('.cdd-list'))
+      .find((x) => getComputedStyle(x.closest('.cdd-panel') || x).display !== 'none');
+  if (seznam) seznam.scrollTop = seznam.scrollHeight;   // dolistovat až na konec
 });
 await p.waitForTimeout(350);
 s = await stav();
@@ -241,6 +247,75 @@ pravda('rolování stránky seznam zavře (je připíchnutý, s obsahem by se ro
   'zůstal otevřený, i když stránka odrolovala');
 
 await ctx.close();
+
+/* ---------- NA TELEFONU PLACHTA, NE VISÍCÍ SEZNAM ----------------
+   Majitel 26. 12.: „má se mi zobrazit jen to, na co kliknu." Rozbalené
+   „Řazení" na 430×932 viselo přes výpis od 416 do 696 px, poslední
+   volba byla uříznutá a kolem prosvítaly karty. Pod 640 px se proto
+   panel roztáhne pod hlavičku přes celou obrazovku a nese řádek
+   s tím, co se vybírá, a křížek — jinak by nebylo kam klepnout,
+   když si to člověk rozmyslí (klepnutí vedle zavírá jen dokud vedle
+   něco je). */
+{
+  const ctxM = await prohlizec.newContext({ bypassCSP: true, serviceWorkers: 'block',
+    viewport: { width: 430, height: 932 }, isMobile: true, hasTouch: true });
+  const pm = await ctxM.newPage();
+  await pm.goto(`${BASE}/index.html`, { waitUntil: 'load' });
+  await pm.waitForFunction(() => document.querySelectorAll('#opp-list .opp-item').length > 0,
+    null, { timeout: 60000 }).catch(() => {});
+  await pm.waitForTimeout(1500);
+  await pm.evaluate(() => {
+    const b = [...document.querySelectorAll('.cdd-btn')].find((e) => e.getBoundingClientRect().height > 8);
+    if (b) b.click();
+  });
+  await pm.waitForTimeout(700);
+  const m = await pm.evaluate(() => {
+    const pa = [...document.querySelectorAll('.cdd-panel')]
+      .find((x) => getComputedStyle(x).display !== 'none');
+    if (!pa) return { chybi: true };
+    const r = pa.getBoundingClientRect();
+    const volby = [...pa.querySelectorAll('.cdd-opt')];
+    const posl = volby[volby.length - 1];
+    const pr = posl ? posl.getBoundingClientRect() : null;
+    const hl = pa.querySelector('.cdd-hlava');
+    const hr = hl ? hl.getBoundingClientRect() : null;
+    /* Prosvítá něco zpod plachty? Karta výpisu v pásu, který plachta
+       zabírá, by byla vidět jen tehdy, kdyby plachta nesahala kraj
+       od kraje nebo byla průhledná. */
+    const kryje = r.left <= 0 && r.right >= innerWidth && r.bottom >= innerHeight - 1;
+    return { plachta: pa.classList.contains('cdd-plachta'), top: Math.round(r.top),
+      dole: Math.round(r.bottom), okno: innerHeight, kryje,
+      pruhledna: /rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(pa).backgroundColor),
+      voleb: volby.length,
+      poslednividet: pr ? (pr.bottom <= innerHeight + 1 && pr.top >= 0) : false,
+      hlavicka: !!hl && !!hr && hr.height > 8,
+      hlavickaText: hl ? (hl.textContent || '').trim().slice(0, 20) : '',
+      krizek: !!pa.querySelector('.cdd-hlava-x') };
+  });
+  pravda('na telefonu se seznam otevře jako plachta přes celou obrazovku',
+    m.plachta && m.kryje && !m.pruhledna,
+    `plachta ${m.plachta}, kryje ${m.kryje}, průhledná ${m.pruhledna}, ${m.top}–${m.dole} v okně ${m.okno}`);
+  pravda('a všechny volby jsou celé, i ta poslední',
+    m.voleb > 6 && m.poslednividet, `voleb ${m.voleb}, poslední vidět: ${m.poslednividet}`);
+  pravda('a nahoře stojí, co se vybírá, a křížek zpátky',
+    m.hlavicka && m.krizek && m.hlavickaText.length > 1,
+    `hlavička ${m.hlavicka} („${m.hlavickaText}"), křížek ${m.krizek}`);
+  /* A křížek opravdu zavírá — jinak by to byla ozdoba. Klepne se do
+     TOHO otevřeného panelu: každé rozbalovátko na stránce má vlastní
+     panel i hlavičku a ty zavřené mají nulovou velikost. */
+  await pm.evaluate(() => {
+    const pa = [...document.querySelectorAll('.cdd-panel')]
+      .find((x) => getComputedStyle(x).display !== 'none');
+    const x = pa && pa.querySelector('.cdd-hlava-x');
+    if (x) x.click();
+  });
+  await pm.waitForTimeout(500);
+  const zavreno = await pm.evaluate(() => ![...document.querySelectorAll('.cdd-panel')]
+    .some((x) => getComputedStyle(x).display !== 'none'));
+  pravda('a křížek plachtu zavře', zavreno, 'po klepnutí na křížek zůstala otevřená');
+  await ctxM.close();
+}
+
 await prohlizec.close();
 
 console.log('\nRozbalovací seznam — myší i klávesou');

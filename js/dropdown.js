@@ -118,7 +118,23 @@
     });
     }
 
+    /* NA TELEFONU PLACHTA PŘES CELOU OBRAZOVKU, NE VISÍCÍ SEZNAM.
+       Majitel 26. 12.: „má se mi zobrazit jen to, na co kliknu."
+       Naměřeno na 430×932: rozbalené „Řazení" viselo přes výpis
+       od 416 do 696 px, poslední volba („Nejdřív končící dražba")
+       byla uříznutá a kolem seznamu prosvítaly karty. Pod 640 px
+       proto panel přepne na plachtu pod hlavičkou — tytéž volby,
+       ale samy na obrazovce a celé. Polohu pak řídí CSS, takže se
+       inline hodnoty musí smazat, jinak by zůstala stará. */
+    var PRAH_PLACHTY = 640;
     function place(btn, panel) {
+      if (window.innerWidth <= PRAH_PLACHTY) {
+        panel.classList.add('cdd-plachta');
+        panel.style.width = ''; panel.style.left = '';
+        panel.style.top = ''; panel.style.bottom = ''; panel.style.maxHeight = '';
+        return;
+      }
+      panel.classList.remove('cdd-plachta');
       var r = btn.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, MAXH = 280;
       panel.style.width = r.width + 'px';
       panel.style.left = Math.max(8, Math.min(r.left, vw - r.width - 8)) + 'px';
@@ -130,6 +146,23 @@
         panel.style.bottom = (vh - r.top + 6) + 'px'; panel.style.top = 'auto';
         panel.style.maxHeight = Math.min(MAXH, Math.max(120, above)) + 'px';
       }
+      /* A TEĎ SE PODÍVAT, JESTLI SE TO OPRAVDU VEŠLO. Výpočet výš bere
+         místo pod tlačítkem, jenže `max-height` je jen strop: když má
+         panel vlastní odsazení a rámeček, vyjde vyšší, než kolik se mu
+         napsalo. Naměřeno 26. 12. na 1280×900 u řazení v panelu filtrů:
+         panel sahal od 688 do 950, tedy 50 px pod spodní hranu okna,
+         a poslední volba nebyla vidět. Proto se po postavení změří
+         doopravdy a v případě přetečení se posune nahoru. */
+      var vys = panel.getBoundingClientRect().height;
+      var t = parseFloat(panel.style.top);
+      if (!isNaN(t) && t + vys > vh - 8) {
+        panel.style.top = Math.max(8, vh - 8 - vys) + 'px';
+      }
+      /* A totéž zespodu: když tlačítko leží pod spodní hranou okna
+         (třeba v odrolovaném panelu filtrů), vyjde `bottom` záporně
+         a panel se postaví mimo obrazovku — naměřeno bottom: -50 px. */
+      var dol = parseFloat(panel.style.bottom);
+      if (!isNaN(dol) && dol < 8) panel.style.bottom = '8px';
     }
 
     function enhance(sel) {
@@ -195,17 +228,46 @@
         if (document.activeElement === sel) btn.focus();
       });
 
-      var panel = document.createElement('div'); panel.className = 'cdd-panel'; panel.setAttribute('role', 'listbox');
+      /* PANEL JE OBAL, SEZNAM JE UVNITŘ. Do 26. 12. nesl role="listbox"
+         sám panel, jenže plachta na telefonu má nahoře ještě řádek
+         s nápisem a křížkem — a listbox smí obsahovat jen volby.
+         Role proto sedí na vnitřním .cdd-list a hlavička je mimo ni. */
+      var panel = document.createElement('div'); panel.className = 'cdd-panel';
+      var seznam = document.createElement('div'); seznam.className = 'cdd-list';
+      seznam.setAttribute('role', 'listbox');
       /* SEZNAM MUSÍ MÍT JMÉNO. `role="listbox"` bez jména se ohlásí
          jako „seznam" a není z čeho poznat, čeho se volby týkají. */
-      if (pop || popisAria) panel.setAttribute('aria-label', pop || popisAria);
+      if (pop || popisAria) seznam.setAttribute('aria-label', pop || popisAria);
       panel.id = 'cdd-panel-' + (++poradiPanelu);
-      btn.setAttribute('aria-controls', panel.id);
+      seznam.id = panel.id + '-list';
+      btn.setAttribute('aria-controls', seznam.id);
       panel.style.display = 'none';
       document.body.appendChild(panel); // do body → karta ho neořízne
 
+      /* HLAVIČKA PLACHTY. Když panel vyplní obrazovku, nemá kam
+         klepnout ten, kdo si to rozmyslel — klepnutí vedle zavíralo
+         seznam jen dokud vedle něco bylo. Plachta proto nese řádek
+         s tím, co se vybírá, a křížek. Na širší obrazovce je skrytý
+         (CSS), protože tam se zavírá klepnutím vedle jako dřív. */
+      var hlava = document.createElement('div');
+      hlava.className = 'cdd-hlava';
+      var hlavaJmeno = document.createElement('span');
+      hlavaJmeno.className = 'cdd-hlava-jmeno';
+      hlavaJmeno.textContent = pop || popisAria || 'Vyberte';
+      var hlavaX = document.createElement('button');
+      hlavaX.type = 'button';
+      hlavaX.className = 'cdd-hlava-x';
+      hlavaX.setAttribute('aria-label', 'Zavřít');
+      hlavaX.innerHTML = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">'
+        + '<use href="#i-zavrit"></use></svg>';
+      hlavaX.addEventListener('click', function (e) { e.stopPropagation(); close(true); });
+      hlava.appendChild(hlavaJmeno); hlava.appendChild(hlavaX);
+
       function buildOptions() {
         panel.innerHTML = '';
+        seznam.innerHTML = '';
+        panel.appendChild(hlava);
+        panel.appendChild(seznam);
         Array.prototype.forEach.call(sel.options, function (o) {
           /* Dřív to byly <button>. role="option" na tlačítku přebije jeho
              vlastní roli, takže odečítač obrazovky ohlásil volbu, ale přišel
@@ -218,13 +280,13 @@
           it.setAttribute('data-value', o.value); it.textContent = o.textContent;
           if (o.value === sel.value) { it.classList.add('sel'); it.setAttribute('aria-selected', 'true'); }
           it.addEventListener('click', function (e) { e.stopPropagation(); pick(o.value); });
-          panel.appendChild(it);
+          seznam.appendChild(it);
         });
       }
       function syncLabel() {
         var o = sel.options[sel.selectedIndex];
         lbl.textContent = o ? o.textContent : '';
-        Array.prototype.forEach.call(panel.children, function (it) {
+        Array.prototype.forEach.call(seznam.children, function (it) {
           var on = it.getAttribute('data-value') === sel.value;
           it.classList.toggle('sel', on); it.setAttribute('aria-selected', on ? 'true' : 'false');
         });
@@ -233,7 +295,7 @@
         if (sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); }
         syncLabel(); close(); try { btn.focus(); } catch (e) {}
       }
-      function volby() { return Array.prototype.slice.call(panel.children); }
+      function volby() { return Array.prototype.slice.call(seznam.children); }
       function zamer(i) {
         var v = volby(); if (!v.length) return;
         if (i < 0) i = v.length - 1; else if (i >= v.length) i = 0;
@@ -271,7 +333,7 @@
       });
       function otevri() {
         close(); buildOptions(); syncLabel();
-        panel.style.display = 'block'; place(btn, panel);
+        panel.style.display = 'flex'; place(btn, panel);
         root.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
         opened = { root: root, btn: btn, panel: panel, kdy: Date.now(),
           presun: function () { place(btn, panel); } };

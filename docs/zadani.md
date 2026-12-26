@@ -66,7 +66,7 @@ na webu vidět.
 | 31 | „Web má být čitelnější, hlavně na mapě zapracuj a věnuj se jí nejvíc" | — dělám: zatím ztišené shluky, když svítí ceny, a jedna lišta místo tří tlačítek |
 | 32 | „Proč nejde jezdit na obě strany" (fotky na detailu pozemku) | ✓ galerie se cyklí, obě šipky jsou vidět pořád |
 | 33 | „Víc si hraj s designem těch webů, najdi si prompt a předělej podle toho web" | — dělám |
-| 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důleżité“ | — dělám: pryč je mrtvý vývoz (378 řádků v main.js, js/vyvoz.js a dvě zkoušky) |
+| 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důleżité“ | — dělám: pryč je mrtvý vývoz (378 řádků v main.js, js/vyvoz.js, který už v repozitáři není, a dvě zkoušky) |
 
 ## Co nově hlídá robot, aby se to nevrátilo
 

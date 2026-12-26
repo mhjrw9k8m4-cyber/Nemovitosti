@@ -273,10 +273,23 @@ to{opacity:1;transform:none}
 .cdd-btn{display:flex;align-items:center;gap:8px;text-align:left}
 .cdd-btn .cdd-lbl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cdd.open>.cdd-btn{border-color:var(--znacka-svetla);background:var(--plocha-tlumena,var(--plocha-karta))}
-.cdd-panel{position:fixed;z-index:2500;display:none;padding:4px;background:var(--plocha-zapustena);border:1px solid var(--line-strong);border-radius:var(--r-plocha);box-shadow:var(--e3);max-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:cddIn var(--cas-rychly) ease both}
+.cdd-panel{position:fixed;z-index:2500;display:none;flex-direction:column;padding:4px;background:var(--plocha-zapustena);border:1px solid var(--line-strong);border-radius:var(--r-plocha);box-shadow:var(--e3);max-height:280px;animation:cddIn var(--cas-rychly) ease both}
+.cdd-list{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0}
 @keyframes cddIn{from{opacity:0;transform:translateY(-4px)}
 to{opacity:1;transform:none}
 }
+.cdd-panel.cdd-plachta{top:var(--vyska-hlavicky,85px);left:0;right:0;bottom:0;width:auto;max-height:none;padding:8px 16px 0;border:0;border-radius:0;box-shadow:none;background:var(--plocha-vypis);animation:none}
+.cdd-panel.cdd-plachta .cdd-list{padding-bottom:96px}
+.cdd-panel.cdd-plachta .cdd-opt{min-height:44px;font-size:16px;font-weight:700;padding:8px 12px;border-radius:var(--r-ovladani)}
+.cdd-panel.cdd-plachta .cdd-opt + .cdd-opt{box-shadow:0 -1px 0 0 var(--line)}
+.cdd-panel.cdd-plachta .cdd-opt.sel{background:var(--plocha-zapustena)}
+.cdd-panel.cdd-plachta .cdd-opt.sel::after{width:18px;height:18px}
+.cdd-hlava{display:none}
+.cdd-panel.cdd-plachta .cdd-hlava{position:sticky;top:-8px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px -16px 8px;padding:16px;min-height:44px;background:var(--plocha-karta);border-bottom:1px solid var(--line);box-shadow:var(--e1)}
+.cdd-hlava-jmeno{font-size:16px;font-weight:700;color:var(--text);letter-spacing:0}
+.cdd-hlava-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -8px -8px 0;flex:none;background:none;border:0;border-radius:var(--r-ovladani);color:var(--popisek);cursor:pointer;transition:var(--prechod)}
+.cdd-hlava-x:hover{background:var(--plocha-zapustena);color:var(--text)}
+.cdd-hlava-x .ik{width:var(--ik-s);height:var(--ik-s);stroke-width:var(--ik-s-tah);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .cdd-opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;cursor:pointer;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;padding:8px 8px;border-radius:var(--r-sm);line-height:1.2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cdd-opt:hover{background:var(--plocha-karta)}
 .cdd-opt:active{background:var(--plocha-tlumena,var(--plocha-karta))}
