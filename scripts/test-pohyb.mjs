@@ -115,6 +115,19 @@ async function kontext(pohybVypnut) {
      nespolehlivé (a taky se to tak chovalo: jednou to trefilo, podruhé ne).
      Tečky se kreslí do plátna, takže se v něm dají NAJÍT: hledá se bod
      v barvě kategorie. To je přesně to, co na mapě vidí člověk. */
+  /* A JEŠTĚ SE PŘIBLÍŽÍ. Od 26. 12. nekreslí člen shluku vlastní
+     tečku — odznak s počtem je za celou hromádku jeden, aby z mapy
+     nebyla kaše puntíků. Na pohledu, kam se mapa po výběru kraje
+     postaví, je proto většina nabídek v odznacích a jednotlivých
+     teček je pár. Tahle zkouška je o tom, že tečka pod kurzorem
+     odpoví, ne o tom, kolik jich je vidět na přehledu kraje — takže
+     se napřed přiblíží tam, kde se shluky rozpadají na tečky. Strop
+     12 je pod prahem cenovek (13), aby se měřily tečky, ne štítky. */
+  await p.evaluate(() => {
+    const m = window.PK_MAPA;
+    if (m) m.setZoom(Math.min(12, m.getZoom() + 3), { animate: false });
+  });
+  await p.waitForTimeout(1500);
   await p.evaluate(() => document.getElementById('leaflet-map').scrollIntoView({ block: 'center' }));
   await p.waitForTimeout(600);
   const body = await p.evaluate(() => {
