@@ -3477,11 +3477,21 @@
   function krajKrytí(k) {
     var o = krajCounts[k];
     var n = o ? o.total : 0;
-    if (!n) return 0.015;
+    if (!n) return 0.02;
     var max = 0;
     for (var x in krajCounts) if (krajCounts[x].total > max) max = krajCounts[x].total;
-    if (max <= 0) return 0.015;
-    return 0.03 + 0.14 * Math.sqrt(n / max);
+    if (max <= 0) return 0.02;
+    /* SYTOST TEĎ NESE CELOU ZPRÁVU (27. 12.). Rozsah byl 0,03 až
+       0,17 — čtrnáct skoro stejně bledých ploch, mezi nejprázdnějším
+       a nejbohatším krajem rozdíl, který oko nepozná. Dokud nad
+       mapou stála kolečka s počty, nevadilo to; teď, když na
+       přehledu žádné odznaky nejsou („nechci tam nápisy krajů, má to
+       být čisté"), je barva jediné, co o rozložení nabídek mluví.
+       Rozsah je proto 0,08 až 0,46: nejsvětlejší kraj je pořád
+       jen nádech, přes nejtmavší je vidět podklad i hranice, ale
+       mezi nimi je pět rozlišitelných stupňů. Odmocnina zůstává —
+       bez ní by Středočeský kraj utekl všem ostatním. */
+    return 0.08 + 0.38 * Math.sqrt(n / max);
   }
   /* OBRYS MUSÍ BÝT VIDĚT, JINAK ČESKO NENÍ TVAR, ALE SKVRNA.
      Naměřeno 26. 10. na telefonu 390×844: republika zabírá 94 %
@@ -4587,9 +4597,55 @@
         for (var i = 0; i < cl.length; i++) { sl += cl[i].lat; sn += cl[i].lng; }
         return { kraj: kn, cleny: cl, lat: sl / cl.length, lng: sn / cl.length };
       });
-      rozestrcKraje(znacky);
+      /* PŘEHLED REPUBLIKY NENESE ŽÁDNÉ ODZNAKY (27. 12.).
+         Vývoj téhle jedné plochy za jediný den: tmavá kolečka
+         s počtem („660", „567") → majitel: „ty číslice nad tím tam
+         nechci, je to hnus" → pilulky se jmény krajů → ty se na
+         telefonu překrývaly do hromady („Liberecký" uříznutý
+         „Ústeckým", „Moravskoslezský" z půlky mimo obrazovku), což
+         není vada rozestrkávání, ale počtů: republika zabírá na
+         displeji 390 px asi 390 × 200 px, tedy 78 000 px², a čtrnáct
+         pilulek potřebuje přes 37 000 px² → majitel: „nechci tam
+         nápisy krajů, má to být čisté."
+         Čisté to tedy je. Na přehledu republiky nestojí nad mapou
+         nic: kde jsou nabídky, říká SYTOST PLOCHY kraje (viz
+         krajKrytí), jak se kraj jmenuje, ukáže popisek při klepnutí,
+         a co je v něm, se dozví ten, kdo ho vybere. Shluky se
+         odznakem se kreslí až po výběru kraje, tedy od přiblížení,
+         kde je na ně místo.
+         `rozestrcKraje` se tím nepoužije — zůstává pro shluky
+         v přiblížení, kde se odznaky kreslí dál. */
+      /* JEDNA VÝJIMKA: PRAHA (a každý kraj, který je na displeji
+         menší než prst). Naměřeno na 390 px: pražský obrys má
+         11 × 9 px. Dokud nad ní stál odznak, měla Praha terč 48 px;
+         bez odznaku by se na přehledu nedala vybrat vůbec.
+         Dostane tedy neviditelný terč 44 px — nic se nekreslí
+         (krytí 0,001 je pod prahem vidění, ale plocha zůstane
+         klikatelná), takže přehled je pořád čistý a Praha se dá
+         trefit. Měří se v pixelech, ne podle jména: až se mapa bude
+         kreslit menší nebo větší, pravidlo platí dál. */
       znacky.forEach(function (z) {
-        shlukLayer.addLayer(vyrobKrajovyShluk(z.kraj, z.cleny, z.lat, z.lng));
+        var vrstva = krajByName[z.kraj];
+        if (!vrstva || !vrstva.getBounds) return;
+        var bb;
+        try { bb = vrstva.getBounds(); } catch (e) { return; }
+        var hr = map.latLngToContainerPoint(bb.getNorthEast());
+        var dl = map.latLngToContainerPoint(bb.getSouthWest());
+        var sir = Math.abs(hr.x - dl.x), vys = Math.abs(hr.y - dl.y);
+        if (Math.min(sir, vys) >= 44) return;
+        var terc = L.circleMarker([z.lat, z.lng], {
+          radius: 22, weight: 0, opacity: 0, fillOpacity: 0.001,
+          fillColor: '#0F5C3B', className: 'pk-kraj-terc',
+          interactive: true, bubblingMouseEvents: false
+        });
+        terc.bindTooltip(krajTitul(z.kraj), { sticky: true, direction: 'top', className: 'kraj-tip' });
+        terc.on('click', function (e) {
+          if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
+          if (probudMapu()) return;
+          if (selectedKraj !== z.kraj) krajJustSelected = true;
+          selectKraj(z.kraj, false, true);
+        });
+        shlukLayer.addLayer(terc);
       });
       if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
       try {
@@ -4673,7 +4729,22 @@
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
     try {
       window.PK_SHLUKY = {
-        shluky: v.shluky.map(function (x) { return { lat: x.lat, lng: x.lng, n: x.cleny.length }; }),
+        /* ROZPAD PO DRUZÍCH I TADY (27. 12.). Barva odznaku musí
+           odpovídat tomu, co je pod ním, a hlídá to
+           scripts/test-shluky.mjs. Dřív to měřil na krajových
+           odznacích na přehledu republiky — jenže tam od 27. 12.
+           žádné odznaky nejsou („nechci tam nápisy krajů, má to
+           být čisté"), takže se totéž měří na shlucích
+           v přiblížení. Bez tohohle rozpadu by to z DOM nešlo:
+           odznak nese jen číslo. */
+        shluky: v.shluky.map(function (x) {
+          var t = {};
+          for (var i = 0; i < x.cleny.length; i++) {
+            var ty = x.cleny[i].type || 'sale';
+            t[ty] = (t[ty] || 0) + 1;
+          }
+          return { lat: x.lat, lng: x.lng, n: x.cleny.length, typy: t };
+        }),
         /* v.samotne, NE lastSingles: v lastSingles jsou i tečky mimo
            vybraný kraj, které se při klepnutí odfiltrují stejně jako
            u shlukování. Sonda je počítala jako „nedosažitelné" a hlásila
@@ -6646,6 +6717,16 @@
   function prekresliRadar() {
     if (!radarVrstva) return;   // dokud nestojí mapa, není kam puls kreslit
     radarVrstva.clearLayers();
+    /* PŘEHLED REPUBLIKY ZŮSTÁVÁ ČISTÝ (27. 12.). Na mapě celé ČR
+       bylo po odchodu krajských odznaků posledních pár tvarů právě
+       tohle: hrstka oranžových kruhů rozsetých po zemi, které
+       z dálky vypadaly jako šmouhy. Majitel: „nechci tam nápisy
+       krajů, má to být čisté."
+       Puls proto na přehledu nesvítí — leda když si člověk sám
+       zapne filtr „blížící se termín", protože pak je urgence to
+       jediné, na co se ptá. Jakmile vybere kraj (tedy přiblíží),
+       kreslí se zas: tam o umístění v čase jde a je na něj místo. */
+    if (!selectedKraj && !urgentOnly) return;
     for (var i = 0; i < DATA.length; i++) {
       var d = DATA[i];
       if (!isUrgent(d) || !visible(d)) continue;

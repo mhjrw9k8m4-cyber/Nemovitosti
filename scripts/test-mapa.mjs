@@ -271,65 +271,43 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
  *     (48 px) se překrývat smějí, ale kdyby nahoře ležela cizí, vybral
  *     by se jiný kraj, než na který člověk mířil.
  */
+/* PŘEPSÁNO 27. 12.: PŘEHLED NEMÁ ZNAČKY, MÁ PLOCHY.
+   Blok výš popisuje, jak se z tečkované kaše staly krajové značky —
+   nejdřív kolečka s počtem, pak pilulky se jménem. Dnes nad mapou
+   republiky nestojí nic: majitel zrušil čísla („ty číslice nad tím
+   tam nechci, je to hnus") i jména („nechci tam nápisy krajů, má to
+   být čisté"), protože čtrnáct pilulek se na displeji 390 px fyzicky
+   nemá kam vejít — republika tam zabírá asi 78 000 px² a pilulky
+   potřebují přes 37 000.
+   Cíl zůstal týž: na přehledu musí být na co mířit a nesmí být
+   pochyb, kam se míří. Nese to PLOCHA kraje, takže se měří ona:
+   čtrnáct klikacích ploch, žádný odznak nad nimi, a sytost plochy
+   odpovídá tomu, kolik je v kraji nabídek (bez toho by mapa byla
+   jednolitá skvrna a nedalo by se poznat, kde se něco děje). */
 {
   const z = await p.evaluate(() => {
-    const zn = [...document.querySelectorAll('.pk-shluk-kraj')];
-    const kolecka = zn.map((e) => (e.querySelector('.pk-shluk') || e).getBoundingClientRect());
-    let prekryv = 0;
-    const zakryto = kolecka.map(() => 0);
-    for (let i = 0; i < kolecka.length; i++) {
-      for (let j = i + 1; j < kolecka.length; j++) {
-        const ox = Math.max(0, Math.min(kolecka[i].right, kolecka[j].right) - Math.max(kolecka[i].left, kolecka[j].left));
-        const oy = Math.max(0, Math.min(kolecka[i].bottom, kolecka[j].bottom) - Math.max(kolecka[i].top, kolecka[j].top));
-        if (ox * oy > 0) { prekryv++; zakryto[i] += ox * oy; zakryto[j] += ox * oy; }
-      }
-    }
-    const podily = zn.map((e, i) => ({
-      t: (e.getAttribute('title') || '').split('—')[0].trim(),
-      p: Math.round(zakryto[i] / Math.max(1, kolecka[i].width * kolecka[i].height) * 100) }));
-    podily.sort((a, c) => c.p - a.p);
-    let cizi = 0;
-    zn.forEach((e, i) => {
-      const r = kolecka[i];
-      const pod = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      const cil = pod && pod.closest ? pod.closest('.pk-shluk-kraj') : null;
-      if (cil !== e) cizi++;
+    const plochy = [...document.querySelectorAll('.leaflet-overlay-pane path.leaflet-interactive:not(.pk-kraj-terc)')];
+    const kryti = plochy.map((c) => parseFloat(c.getAttribute('fill-opacity') || '0'));
+    const velke = plochy.filter((c) => {
+      const r = c.getBoundingClientRect();
+      return r.width >= 10 && r.height >= 10;
     });
     const tecek = (() => { let n = 0; window.PK_MAPA.eachLayer((l) => { if (l._d) n++; }); return n; })();
-    return { znacek: zn.length, soucet: zn.reduce((a, e) => a + (parseInt(e.textContent, 10) || 0), 0),
-      tecek: tecek, prekryv: prekryv, cizi: cizi,
-      nejZakryto: podily[0] || { t: '—', p: 0 },
-      prehledZakryti: podily.filter((x) => x.p > 0).map((x) => x.t + ' ' + x.p + ' %').join(', '),
-      nejmensiPlocha: Math.min(...zn.map((e) => Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height))),
-      popis: (zn[0] && zn[0].getAttribute('title')) || '' };
+    return { ploch: plochy.length, velkych: velke.length, tecek: tecek,
+      odznaku: document.querySelectorAll('.pk-shluk-obal').length,
+      kryciMin: Math.min.apply(null, kryti), kryciMax: Math.max.apply(null, kryti),
+      ruznych: new Set(kryti.map((x) => Math.round(x * 100))).size };
   });
-  /* Pojistka: bez jediné značky by kontroly níž prošly, ať se děje cokoli. */
-  pravda(`na přehledu je značka s počtem u každého kraje (${z.znacek})`,
-    z.znacek >= 10, `značek ${z.znacek}`);
-  pravda('a nese jméno kraje i počet (jinak je to jen kolečko s číslem)',
-    new RegExp('—.*' + SLOVO).test(z.popis), `popis: „${z.popis}" (čekalo se „${SLOVO}")`);
-  pravda(`žádná nabídka nezůstala mimo značky (${z.soucet} z ${z.tecek})`,
-    z.soucet === z.tecek, `ve značkách ${z.soucet}, teček na mapě ${z.tecek}`);
-  /* NA TELEFONU SE NEMĚŘÍ „ŽÁDNÝ PŘEKRYV", ALE KOLIK JE ZAKRYTO.
-     Kontext výš je široký 390 px a republika se do něj vejde na zhruba
-     350. Čtrnáct chytacích ploch po 48 px je 32 000 px² terčů na pruh
-     350×190 — bez doteku se to nevejde, ať se rozestrkají jakkoli
-     (ověřeno: zvednout strop posunu z 26 na 32, 38 ani 44 px nezmění
-     nic). Dokud to tu stálo jako „nula dvojic", procházelo to náhodou:
-     stačila nová dávka dat od robota a hlídač spadl na něčem, co se
-     opravit nedá.
-     Měří se tedy to, co prstu opravdu vadí: kolik procent značky
-     zakrývá soused. Naměřeno 26. 10., než se rozestrkání začalo počítat
-     s chytací plochou místo s kolečkem — Praha 34 %, Pardubický 27 %,
-     Královéhradecký 25 %, Ústecký 21 %. Po opravě je nejhorší 9 %.
-     Patnáct je strop: nad naměřeným stavem (takže hlídá), pod čtvrtinou
-     (od které už to není dotek rohů). Úplné rozestrčení se hlídá na
-     monitoru, kde na ně místo je — viz blok 3 dole. */
-  pravda(`žádnou značku nezakrývá soused víc než z 8 % (nejhorší ${z.nejZakryto.t} ${z.nejZakryto.p} %)`,
-    z.nejZakryto.p <= 8, z.prehledZakryti || 'nic');
-  pravda('klepnutí doprostřed kolečka trefí svou značku', z.cizi === 0,
-    `${z.cizi} značek má uprostřed cizí`);
-  pravda('a plocha na chytání je aspoň 44 px', z.nejmensiPlocha >= 44, `nejmenší ${z.nejmensiPlocha} px`);
+  pravda(`na přehledu je klikací plocha každého kraje (${z.ploch})`,
+    z.ploch >= 14, `ploch ${z.ploch}`);
+  pravda('a všechny jsou na obrazovce vidět',
+    z.velkych >= 14, `dost velkých ${z.velkych} z ${z.ploch}`);
+  pravda('nad mapou republiky nestojí žádný odznak',
+    z.odznaku === 0, `${z.odznaku} odznaků`);
+  pravda(`sytost ploch rozlišuje, kde je nabídek víc (${Math.round(z.kryciMin * 100)}–${Math.round(z.kryciMax * 100)} %, ${z.ruznych} stupňů)`,
+    z.ruznych >= 5 && z.kryciMax - z.kryciMin >= 0.15,
+    `nejsvětlejší ${z.kryciMin}, nejtmavší ${z.kryciMax}, různých ${z.ruznych}`);
+  pravda(`a tečky nabídek na mapě jsou (${z.tecek})`, z.tecek > 0, `teček ${z.tecek}`);
 
   /* A klepnutí na značku musí kraj VYBRAT, ne jen přiblížit.
      Přes podmínku: když značky nejsou (a to je vada, kterou hlásí
@@ -354,11 +332,23 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
          značka, jejíž střed je pod hlavičkou a uvnitř okna mapy. */
       const hl = document.querySelector('header').getBoundingClientRect().bottom;
       const okno = document.querySelector('.map-holder').getBoundingClientRect();
-      for (const e of document.querySelectorAll('.pk-shluk-kraj')) {
-        const b = (e.querySelector('.pk-shluk') || e).getBoundingClientRect();
-        const x = Math.round(b.left + b.width / 2), y = Math.round(b.top + b.height / 2);
-        if (y > hl + 8 && y < Math.min(okno.bottom, innerHeight) - 8 &&
-            x > okno.left + 4 && x < okno.right - 4) return { x: x, y: y };
+      /* 27. 12.: klepe se na PLOCHU kraje, ne na odznak — ten nad
+         přehledem republiky už nestojí. Bere se největší plocha,
+         jejíž střed leží pod hlavičkou a uvnitř okna mapy; u kraje
+         složitého tvaru nemusí střed obdélníku padnout dovnitř, tak
+         se zkouší i body kolem něj. */
+      const cesty = [...document.querySelectorAll('.leaflet-overlay-pane path.leaflet-interactive:not(.pk-kraj-terc)')]
+        .map((c) => ({ c: c, r: c.getBoundingClientRect() }))
+        .sort((u, v2) => v2.r.width * v2.r.height - u.r.width * u.r.height);
+      for (const { c, r: b } of cesty) {
+        for (const [dx, dy] of [[0, 0], [0, -0.18], [0, 0.18], [-0.18, 0], [0.18, 0]]) {
+          const x = Math.round(b.left + b.width * (0.5 + dx));
+          const y = Math.round(b.top + b.height * (0.5 + dy));
+          if (!(y > hl + 8 && y < Math.min(okno.bottom, innerHeight) - 8
+            && x > okno.left + 4 && x < okno.right - 4)) continue;
+          const pod = document.elementFromPoint(x, y);
+          if (pod === c) return { x: x, y: y };
+        }
       }
       return null;
     });
@@ -366,25 +356,30 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
     await p.mouse.click(r.x, r.y);
     return true;
   })();
-  pravda('je na co klepnout (jinak zkouška nic neměří)', klepnuto, 'žádná .pk-shluk-kraj');
+  pravda('je na co klepnout (jinak zkouška nic neměří)', klepnuto, 'žádná plocha kraje');
   await p.waitForTimeout(1400);
   const po = await p.evaluate(() => {
     const h = document.getElementById('kraj-head');
     return { kraj: (h && !h.hidden) ? (h.textContent || '').trim() : '',
       znacekKraju: document.querySelectorAll('.pk-shluk-kraj').length,
+      shluku: document.querySelectorAll('.pk-shluk-obal').length,
       zamek: document.getElementById('leaflet-map').classList.contains('kraj-lock') };
   });
-  pravda('klepnutí na značku vybere kraj', po.kraj.length > 0 && po.kraj.indexOf('kraj') > 0,
+  pravda('klepnutí na plochu kraje ho vybere', po.kraj.length > 0 && po.kraj.indexOf('kraj') > 0,
     `hlavička: „${po.kraj}"`);
   pravda('a tečky se tím odemknou (dají se rozklikávat)', po.zamek === false, 'mapa zůstala zamčená');
-  pravda('značky krajů ustoupí shlukům uvnitř kraje', po.znacekKraju === 0,
-    `zůstalo ${po.znacekKraju} značek kraje`);
+  pravda('a objeví se shluky uvnitř kraje', po.znacekKraju === 0 && po.shluku > 0,
+    `krajových značek ${po.znacekKraju}, shluků ${po.shluku}`);
 
-  // „Celá ČR" musí přehled vrátit i se značkami.
+  // „Celá ČR" musí přehled vrátit — tedy plochy krajů a nic nad nimi.
   await p.evaluate(() => { const b = document.getElementById('map-reset'); if (b) b.click(); });
   await p.waitForTimeout(1800);
-  const zpet = await p.evaluate(() => document.querySelectorAll('.pk-shluk-kraj').length);
-  pravda('„Celá ČR" přehled i se značkami vrátí', zpet === z.znacek, `${zpet} místo ${z.znacek}`);
+  const zpet = await p.evaluate(() => ({
+    ploch: document.querySelectorAll('.leaflet-overlay-pane path.leaflet-interactive:not(.pk-kraj-terc)').length,
+    odznaku: document.querySelectorAll('.pk-shluk-obal').length }));
+  pravda('„Celá ČR" vrátí čistý přehled s plochami krajů',
+    zpet.ploch >= 14 && zpet.odznaku === 0,
+    `ploch ${zpet.ploch}, odznaků ${zpet.odznaku}`);
   await priprav();
   s = await stav();
 }
@@ -933,52 +928,64 @@ for (const [jm, sirka, vyska, mob, strop] of [
   await p3.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded', timeout: 40000 });
   await p3.waitForTimeout(1500);
   if (mob) await p3.click('.mvt-btn[data-mv="mapa"]').catch(() => {});
-  await p3.waitForSelector('.pk-shluk-kraj', { timeout: 30000 }).catch(() => {});
+  await p3.waitForSelector('.leaflet-overlay-pane path.leaflet-interactive', { timeout: 30000 }).catch(() => {});
   await p3.waitForTimeout(2500);
+  /* MĚŘÍ SE PLOCHY KRAJŮ, NE ODZNAKY (přepsáno 27. 12.).
+     Tenhle blok hlídal, aby si čtrnáct krajových značek neleželo přes
+     sebe — otázka, která zmizela s nimi: nad přehledem republiky
+     odznaky nejsou („nechci tam nápisy krajů, má to být čisté").
+     Beze změny zůstala otázka, na kterou to celé bylo: dá se na
+     přehledu bez omylu vybrat kraj? Terčem je teď plocha, tak se měří
+     ona — jestli je vidět, jestli je dost velká na prst a jestli
+     klepnutí doprostřed trefí ji a ne souseda. */
   const t = await p3.evaluate(() => {
-    const zn = [...document.querySelectorAll('.pk-shluk-kraj')];
-    const r = zn.map((e) => e.getBoundingClientRect());
-    const zakryto = zn.map(() => 0);
-    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
-      const ox = Math.min(r[i].right, r[j].right) - Math.max(r[i].left, r[j].left);
-      const oy = Math.min(r[i].bottom, r[j].bottom) - Math.max(r[i].top, r[j].top);
-      if (ox > 0 && oy > 0) { zakryto[i] += ox * oy; zakryto[j] += ox * oy; }
+    const cesty = [...document.querySelectorAll('.leaflet-overlay-pane path.leaflet-interactive:not(.pk-kraj-terc)')];
+    let male = 0, cizi = 0, netrefene = 0;
+    const kryti = [];
+    for (const c of cesty) {
+      const r = c.getBoundingClientRect();
+      kryti.push(parseFloat(c.getAttribute('fill-opacity') || '0'));
+      /* Kraj menší než prst (Praha má na 390 px jedenáct pixelů)
+         má místo sebe neviditelný terč 44 px — viz js/main.js.
+         Počítá se tedy jako malý jen tehdy, když terč chybí. */
+      if (Math.min(r.width, r.height) < 24 && !document.querySelector('.pk-kraj-terc')) male++;
+      /* Kraje mají tvar, do kterého střed obdélníku padnout nemusí
+         (Středočeský má uprostřed díru po Praze). Hledá se první
+         bod z malé mřížky, který do plochy opravdu padne. */
+      let trefa = false, cizak = false, terc = false;
+      for (const dx of [0.5, 0.3, 0.7, 0.4, 0.6, 0.22, 0.78]) {
+        for (const dy of [0.5, 0.32, 0.68, 0.24, 0.76]) {
+          const pod = document.elementFromPoint(
+            Math.round(r.left + r.width * dx), Math.round(r.top + r.height * dy));
+          if (pod === c) { trefa = true; break; }
+          /* Neviditelný terč malého kraje (Praha) leží uvnitř
+             Středočeského: klepnutí tam patří Praze a je to záměr,
+             ne vada. Taková plocha se nepočítá jako netrefená —
+             musí se ale trefit jinde, a to zajišťuje hustší mřížka. */
+          if (pod && pod.classList && pod.classList.contains('pk-kraj-terc')) terc = true;
+          if (pod && pod.closest && pod.closest('.pk-shluk-obal')) cizak = true;
+        }
+        if (trefa) break;
+      }
+      if (!trefa && !terc) netrefene++;
+      if (cizak) cizi++;
     }
-    let cizi = 0;
-    zn.forEach((e, i) => {
-      const pod = document.elementFromPoint(r[i].left + r[i].width / 2, r[i].top + r[i].height / 2);
-      const cil = pod && pod.closest ? pod.closest('.pk-shluk-kraj') : null;
-      if (cil !== e) cizi++;
-    });
-    /* A TOTÉŽ PRO KOLEČKA, NE JEN PRO ČTVERCE. Značka je kruh uvnitř
-       průhledného čtverce: čtverec je chytací plocha (co trefí prst),
-       kruh je to, co člověk vidí. Dva kruhy se můžou minout a jejich
-       čtverce se přesto rohy překrývat — a to není nic, co by šlo
-       vidět. Měří se proto obojí a každé si drží vlastní mez. */
-    let kruhy = 0;
-    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
-      const ri = Math.min(r[i].width, r[i].height) / 2, rj = Math.min(r[j].width, r[j].height) / 2;
-      const dx2 = (r[i].left + r[i].width / 2) - (r[j].left + r[j].width / 2);
-      const dy2 = (r[i].top + r[i].height / 2) - (r[j].top + r[j].height / 2);
-      if (Math.sqrt(dx2 * dx2 + dy2 * dy2) < ri + rj - 0.5) kruhy++;
-    }
-    const podily = zn.map((e, i) => ({
-      t: (e.getAttribute('title') || '').split('—')[0].trim(),
-      p: Math.round(zakryto[i] / Math.max(1, r[i].width * r[i].height) * 100) }));
-    podily.sort((a, c) => c.p - a.p);
-    return { znacek: zn.length, cizi, kruhy, nej: podily[0] || { t: '—', p: 0 },
-      prehled: podily.filter((x) => x.p > 0).map((x) => x.t + ' ' + x.p + ' %').join(', ') };
+    return { ploch: cesty.length, male: male, cizi: cizi, netrefene: netrefene,
+      odznaku: document.querySelectorAll('.pk-shluk-obal').length,
+      stupnu: new Set(kryti.map((x) => Math.round(x * 100))).size };
   });
-  pravda(`${jm}: značka u každého kraje (${t.znacek})`, t.znacek >= 10,
-    `značek ${t.znacek}`);
-  pravda(`${jm}: nejvíc zakrytá chytací plocha je na ${t.nej.p} % (strop ${strop} %)`,
-    t.nej.p <= strop, t.prehled || 'nic');
-  /* NAKRESLENÁ KOLEČKA SE NESMÍ PŘEKRÝT NIKDY, ani na telefonu:
-     překryté kolečko je to, co člověk VIDÍ jako chybu. */
-  pravda(`${jm}: a žádná dvě kolečka neleží přes sebe (${t.kruhy})`, t.kruhy === 0,
-    `dvojic přes sebe: ${t.kruhy} · ${t.prehled || 'nic'}`);
-  pravda(`${jm}: klepnutí doprostřed značky trefí svou značku`, t.cizi === 0,
-    `${t.cizi} značek má uprostřed cizí`);
+  pravda(`${jm}: plocha každého kraje je na mapě (${t.ploch})`, t.ploch >= 14,
+    `ploch ${t.ploch}`);
+  pravda(`${jm}: nad mapou republiky nestojí žádný odznak`, t.odznaku === 0,
+    `${t.odznaku} odznaků`);
+  pravda(`${jm}: každá plocha unese prst (aspoň 24 px)`, t.male === 0,
+    `${t.male} ploch je menších`);
+  pravda(`${jm}: klepnutí do plochy kraje ji opravdu trefí`, t.netrefene === 0,
+    `${t.netrefene} ploch se netrefilo`);
+  pravda(`${jm}: a nic nad nimi neleží (${t.cizi})`, t.cizi === 0,
+    `${t.cizi} ploch má nad sebou odznak`);
+  pravda(`${jm}: sytost ploch rozlišuje, kde je nabídek víc (${t.stupnu} stupňů)`,
+    t.stupnu >= 5, `stupňů ${t.stupnu}`);
   await ctx3.close();
 }
 

@@ -83,25 +83,59 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
   await p.evaluate(() => { const m = document.querySelector('.leaflet-container'); if (m) m.scrollIntoView({ block: 'center' }); });
   await p.waitForTimeout(3000);
 
+  /* PŘEHLED REPUBLIKY MUSÍ BÝT PRÁZDNÝ (27. 12.).
+     Do té doby se celá tahle zkouška měřila právě tam: čtrnáct
+     krajových odznaků a u každého otázka, jestli jeho barva sedí
+     s tím, co je pod ním. Majitel ty odznaky zrušil — nejdřív
+     čísla („ty číslice nad tím tam nechci"), pak i jména („nechci
+     tam nápisy krajů, má to být čisté") — takže přehled nenese
+     nic a barvu tam drží plocha kraje.
+     Měří se proto obojí: že přehled je opravdu čistý, a že v
+     PŘIBLÍŽENÍ, kde odznaky zůstaly, pořád platí všechno, co
+     platilo dřív. */
+  const prazdny = await p.evaluate(() => document.querySelectorAll('.pk-shluk-obal').length);
+  pravda(`${W} px: na přehledu republiky nejsou nad mapou žádné odznaky`,
+    prazdny === 0, `nalezeno ${prazdny}`);
+
+  /* Do přiblížení se jde výběrem kraje — klepnutím na jeho plochu.
+     První dotek mapu na telefonu jen probudí (viz probudMapu
+     v js/main.js), takže se klepne dvakrát. */
+  for (let pokus = 0; pokus < 2; pokus++) {
+    await p.evaluate(() => {
+      const cesty = [...document.querySelectorAll('.leaflet-overlay-pane path.leaflet-interactive')];
+      /* Největší plocha = největší kraj na obrazovce; malý kraj by se
+         mohl celý schovat pod nápovědou nebo lištou. */
+      let nej = null, nejP = 0;
+      for (const c of cesty) {
+        const r = c.getBoundingClientRect();
+        if (r.width * r.height > nejP) { nejP = r.width * r.height; nej = c; }
+      }
+      if (nej) nej.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 0, clientY: 0 }));
+    });
+    await p.waitForTimeout(1800);
+  }
+  await p.waitForTimeout(2200);
+
   const v = await p.evaluate(() => {
     const data = window.PK_SHLUKY || null;
-    const odz = [...document.querySelectorAll('.pk-shluk-kraj')].map((obal) => {
+    const odz = [...document.querySelectorAll('.pk-shluk-obal')].map((obal) => {
       const span = obal.querySelector('.pk-shluk');
+      if (!span) return null;
       const q = span.getBoundingClientRect();
       return { popis: obal.getAttribute('title') || obal.getAttribute('alt') || '',
         n: parseInt(span.textContent.trim(), 10),
         barva: getComputedStyle(span).getPropertyValue('--sh').trim().toUpperCase(),
         x: q.left + q.width / 2, y: q.top + q.height / 2, r: q.width / 2 };
-    });
+    }).filter(Boolean);
     return { data, odz };
   });
 
   /* Pojistka proti průchodu na prázdnu: bez odznaků a bez dat by všechna
      tvrzení níž byla pravdivá o prázdné množině. */
-  pravda(`${W} px: na přehledu republiky jsou krajové odznaky`,
-    v.odz.length >= 10, `nalezeno ${v.odz.length}`);
+  pravda(`${W} px: po výběru kraje se objeví odznaky shluků`,
+    v.odz.length >= 1, `nalezeno ${v.odz.length}`);
   pravda(`${W} px: a ke každému známe rozpad po druzích`,
-    !!(v.data && v.data.krajove && v.data.shluky && v.data.shluky.length >= 10
+    !!(v.data && v.data.shluky && v.data.shluky.length
        && v.data.shluky.every((s) => s.typy && Object.keys(s.typy).length)),
     JSON.stringify(v.data && v.data.shluky && v.data.shluky.slice(0, 2)));
   if (!v.odz.length || !(v.data && v.data.shluky)) { await ctx.close(); continue; }
@@ -136,7 +170,7 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
 
   const lzi = [];
   for (const o of v.odz) {
-    const jmeno = (o.popis.split('—')[0] || '').trim();
+    const jmeno = (o.popis.split('—')[0] || '').trim() || (o.n + ' nabídek');
     const s = v.data.shluky.find((x) => x.kraj === jmeno) || v.data.shluky.find((x) => x.n === o.n);
     if (!s) { lzi.push(`${o.popis.slice(0, 30)}: k odznaku se nenašla data`); continue; }
     const druh = paleta[o.barva];

@@ -1885,11 +1885,12 @@
   function krajKrytí(k) {
     var o = krajCounts[k];
     var n = o ? o.total : 0;
-    if (!n) return 0.015;
+    if (!n) return 0.02;
     var max = 0;
     for (var x in krajCounts) if (krajCounts[x].total > max) max = krajCounts[x].total;
-    if (max <= 0) return 0.015;
-    return 0.03 + 0.14 * Math.sqrt(n / max);
+    if (max <= 0) return 0.02;
+
+    return 0.08 + 0.38 * Math.sqrt(n / max);
   }
 
   function styleKraj(k) {
@@ -2491,9 +2492,29 @@
         for (var i = 0; i < cl.length; i++) { sl += cl[i].lat; sn += cl[i].lng; }
         return { kraj: kn, cleny: cl, lat: sl / cl.length, lng: sn / cl.length };
       });
-      rozestrcKraje(znacky);
+
       znacky.forEach(function (z) {
-        shlukLayer.addLayer(vyrobKrajovyShluk(z.kraj, z.cleny, z.lat, z.lng));
+        var vrstva = krajByName[z.kraj];
+        if (!vrstva || !vrstva.getBounds) return;
+        var bb;
+        try { bb = vrstva.getBounds(); } catch (e) { return; }
+        var hr = map.latLngToContainerPoint(bb.getNorthEast());
+        var dl = map.latLngToContainerPoint(bb.getSouthWest());
+        var sir = Math.abs(hr.x - dl.x), vys = Math.abs(hr.y - dl.y);
+        if (Math.min(sir, vys) >= 44) return;
+        var terc = L.circleMarker([z.lat, z.lng], {
+          radius: 22, weight: 0, opacity: 0, fillOpacity: 0.001,
+          fillColor: '#0F5C3B', className: 'pk-kraj-terc',
+          interactive: true, bubblingMouseEvents: false
+        });
+        terc.bindTooltip(krajTitul(z.kraj), { sticky: true, direction: 'top', className: 'kraj-tip' });
+        terc.on('click', function (e) {
+          if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
+          if (probudMapu()) return;
+          if (selectedKraj !== z.kraj) krajJustSelected = true;
+          selectKraj(z.kraj, false, true);
+        });
+        shlukLayer.addLayer(terc);
       });
       if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
       try {
@@ -2539,7 +2560,15 @@
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
     try {
       window.PK_SHLUKY = {
-        shluky: v.shluky.map(function (x) { return { lat: x.lat, lng: x.lng, n: x.cleny.length }; }),
+
+        shluky: v.shluky.map(function (x) {
+          var t = {};
+          for (var i = 0; i < x.cleny.length; i++) {
+            var ty = x.cleny[i].type || 'sale';
+            t[ty] = (t[ty] || 0) + 1;
+          }
+          return { lat: x.lat, lng: x.lng, n: x.cleny.length, typy: t };
+        }),
 
         samotne: v.samotne.map(function (x) { return { lat: x.lat, lng: x.lng }; }),
 
@@ -3790,6 +3819,8 @@
   function prekresliRadar() {
     if (!radarVrstva) return;
     radarVrstva.clearLayers();
+
+    if (!selectedKraj && !urgentOnly) return;
     for (var i = 0; i < DATA.length; i++) {
       var d = DATA[i];
       if (!isUrgent(d) || !visible(d)) continue;
