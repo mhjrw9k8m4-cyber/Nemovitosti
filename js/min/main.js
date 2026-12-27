@@ -4733,14 +4733,34 @@
           favBtn.classList.add('prave');
           setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
         }
-        if (favOnly) renderList();
+
+        if (favOnly) {
+          var bezPoh = false;
+          try { bezPoh = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+          catch (eP) { bezPoh = false; }
+          if (!on && !bezPoh && li && li.classList) {
+            li.classList.add('odchazi');
+            setTimeout(function () { renderList(); }, 200);
+          } else {
+            renderList();
+          }
+        }
       });
       var skrytBtn = li.querySelector('.opp-skryt');
       if (skrytBtn) skrytBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var bylSkryty = jeSkryty(d);
+
         prepniSkryty(d);
-        renderList();
+        var bezPohybu = false;
+        try { bezPohybu = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+        catch (ePoh) { bezPohybu = false; }
+        if (!bylSkryty && !bezPohybu && li && li.classList) {
+          li.classList.add('odchazi');
+          setTimeout(function () { renderList(); }, 200);
+        } else {
+          renderList();
+        }
 
         if (!bylSkryty) {
           showToast('Pozemek skrytý z výpisu', { text: 'Vrátit', fn: function () {

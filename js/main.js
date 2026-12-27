@@ -8629,14 +8629,46 @@
           favBtn.classList.add('prave');
           setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
         }
-        if (favOnly) renderList();
+        /* VE VÝPISU ULOŽENÝCH KARTA PO ODEBRÁNÍ ODEJDE STEJNĚ JAKO
+           PŘI SKRYTÍ (27. 12. 2026) — scvrkne se a vyblédne, teprve
+           pak se výpis překreslí. Jinak by zmizela v jednom snímku
+           a nebylo by poznat, která to byla. Platí jen při odebrání:
+           uložení ve výpisu uložených kartu nikam neposílá. */
+        if (favOnly) {
+          var bezPoh = false;
+          try { bezPoh = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+          catch (eP) { bezPoh = false; }
+          if (!on && !bezPoh && li && li.classList) {
+            li.classList.add('odchazi');
+            setTimeout(function () { renderList(); }, 200);
+          } else {
+            renderList();
+          }
+        }
       });
       var skrytBtn = li.querySelector('.opp-skryt');
       if (skrytBtn) skrytBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var bylSkryty = jeSkryty(d);
+        /* ZÁPIS HNED, PŘEKRESLENÍ AŽ ZA KARTOU (27. 12. 2026).
+           Skrytí bylo skok: karta byla, a v dalším snímku nebyla —
+           nebylo poznat, která z deseti zmizela ani kam se poděla.
+           Teď se karta scvrkne a odejde (0,2 s) a výpis se překreslí
+           po ní. Do paměti se ale skrytí zapisuje OKAMŽITĚ, ještě před
+           animací: kdyby se odkládalo, stačilo by během té pětiny
+           vteřiny zavřít list a pozemek by zůstal ve výpisu.
+           Kdo má v systému vypnutý pohyb, nečeká — překreslí se rovnou
+           (totéž pravidlo má css u @keyframes oppOdchod). */
         prepniSkryty(d);
-        renderList();
+        var bezPohybu = false;
+        try { bezPohybu = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+        catch (ePoh) { bezPohybu = false; }
+        if (!bylSkryty && !bezPohybu && li && li.classList) {
+          li.classList.add('odchazi');
+          setTimeout(function () { renderList(); }, 200);
+        } else {
+          renderList();
+        }
         /* Vrácení se nabídne jen při SKRÝVÁNÍ. Při vracení do seznamu je
            výsledek vidět rovnou — karta se objeví — a hláška s tlačítkem
            „Vrátit" by u ní znamenala pravý opak toho, co by člověk čekal. */

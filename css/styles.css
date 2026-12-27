@@ -13544,6 +13544,20 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    nedostane ani jedno (blok níž). */
 @keyframes favSkok{0%{transform:scale(1);} 45%{transform:scale(1.14);} 100%{transform:scale(1);}}
 @keyframes favPrsten{from{transform:scale(0.75); opacity:0.55;} to{transform:scale(1.5); opacity:0;}}
+/* SKRYTÁ KARTA ODEJDE, NEZMIZÍ (27. 12. 2026). Mezi deseti kartami
+   nebylo poznat, která z výpisu vypadla — v jednom snímku byla,
+   v dalším ne. Scvrkne se tedy a vyblédne za 0,2 s a teprve pak se
+   výpis překreslí (js/main.js u tlačítka .opp-skryt). Zápis do paměti
+   na animaci nečeká. */
+@keyframes oppOdchod{
+  from{opacity:1; transform:scale(1);}
+  to{opacity:0; transform:scale(0.96);}
+}
+.opp-item.odchazi{animation:oppOdchod var(--cas-zakladni) var(--ease) forwards;
+  pointer-events:none;}
+@media (prefers-reduced-motion:reduce){
+  .opp-item.odchazi{animation:none; opacity:0;}
+}
 .opp-fav.prave{animation:favSkok var(--cas-zakladni) var(--ease);}
 .opp-fav.prave::after{content:""; position:absolute; inset:0;
   border-radius:inherit; border:2px solid var(--znacka-svetla);

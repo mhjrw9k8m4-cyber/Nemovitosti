@@ -1690,6 +1690,12 @@ header{transition:padding var(--cas-zakladni) var(--ease),transform var(--cas-za
 @keyframes favPrsten{from{transform:scale(0.75);opacity:0.55}
 to{transform:scale(1.5);opacity:0}
 }
+@keyframes oppOdchod{from{opacity:1;transform:scale(1)}
+to{opacity:0;transform:scale(0.96)}
+}
+.opp-item.odchazi{animation:oppOdchod var(--cas-zakladni) var(--ease) forwards;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.opp-item.odchazi{animation:none;opacity:0}
+}
 .opp-fav.prave{animation:favSkok var(--cas-zakladni) var(--ease)}
 .opp-fav.prave::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--znacka-svetla);animation:favPrsten var(--cas-pomaly) var(--ease) forwards;pointer-events:none}
 .ulozit.prave{position:relative;animation:favSkok var(--cas-zakladni) var(--ease)}

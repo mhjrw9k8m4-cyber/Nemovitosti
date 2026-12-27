@@ -789,6 +789,10 @@ code,kbd,samp{font-family:var(--font-popisek)}
 @keyframes favPrsten{from{transform:scale(0.75);opacity:0.55}
 to{transform:scale(1.5);opacity:0}
 }
+@keyframes oppOdchod{from{opacity:1;transform:scale(1)}
+to{opacity:0;transform:scale(0.96)}
+}
+
 
 @keyframes oppPriplouti{from{opacity:0;transform:translateY(10px)}
 to{opacity:1;transform:none}
