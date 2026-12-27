@@ -788,8 +788,9 @@
   function postavMapu() {
     if (map || mapaVzdana || !mapEl) return;
     if (typeof L === 'undefined' || !L.map) { mapaNedojela(); return; }
+
     map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false, boxZoom: false,
-      zoomSnap: 0.25, zoomDelta: 1 }).setView([49.82, 15.47], 7);
+      zoomSnap: 0, zoomDelta: 1 }).setView([49.82, 15.47], 7);
 
     try { window.PK_MAPA = map; } catch (e) {}
 
@@ -1957,6 +1958,8 @@
         layer.on('tooltipclose', function () { clearTimeout(layer._tipTimer); });
       }
     });
+
+    if (!selectedKraj && typeof fitAllCZ === 'function') fitAllCZ();
   }
   });
 
@@ -2127,6 +2130,31 @@
     return mk;
   }
 
+  var _mericCtx = null, _mericFont = '700 12px system-ui', _mericOkraj = 26;
+  function sirkaStitku(text) {
+    try {
+      if (!_mericCtx) {
+        var pl = document.createElement('canvas');
+        _mericCtx = pl.getContext('2d');
+        var zk = document.createElement('span');
+        zk.className = 'pk-cenovka';
+        zk.style.position = 'absolute';
+        zk.style.visibility = 'hidden';
+        zk.textContent = '0';
+        document.body.appendChild(zk);
+        var st = getComputedStyle(zk);
+        _mericFont = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+        _mericOkraj = (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0)
+          + 2 * (parseFloat(st.borderLeftWidth) || 0) + 6;
+        document.body.removeChild(zk);
+      }
+      _mericCtx.font = _mericFont;
+      return Math.ceil(_mericCtx.measureText(text).width) + _mericOkraj;
+    } catch (e) {
+      return text.length * 7.2 + 24;
+    }
+  }
+
   function renderCenovky(singles, shluky) {
     if (!cenovkyLayer) return [];
     cenovkyLayer.clearLayers();
@@ -2206,7 +2234,7 @@
       var k = kandidati[j];
       var bod;
       try { bod = map.latLngToContainerPoint([k.d.lat, k.d.lng]); } catch (e) { continue; }
-      var sir = k.text.length * 6.4 + 18, vys = 22;
+      var sir = sirkaStitku(k.text), vys = 24;
 
       function boxVe(nahore, posun) {
         var x = bod.x + (posun || 0);
@@ -2617,7 +2645,7 @@
 
       var okno = Math.max(120, map.getSize().x - 16);
       zc = siroko > 0 ? 8 + Math.log(okno / siroko) / Math.LN2 : 7;
-      czBounds = ram;
+
     } catch (e) { zc = 7; }
     zc = Math.max(6, Math.min(9, zc));
     map.setView(czBounds.getCenter(), zc, { animate: false });

@@ -1489,8 +1489,16 @@
   function postavMapu() {
     if (map || mapaVzdana || !mapEl) return;
     if (typeof L === 'undefined' || !L.map) { mapaNedojela(); return; }
+    /* zoomSnap 0 = ŽÁDNÉ ZAOKROUHLOVÁNÍ PŘIBLÍŽENÍ (27. 12.).
+       Se čtvrtstupňovým krokem Leaflet každé setView zaokrouhlil na
+       nejbližší čtvrtinu — a to republiku na přehledu buď zmenšilo,
+       nebo uřízlo: naměřeno na 1 280 px, že spočítané 7,427 se
+       změnilo na 7,5 a země přetekla rámec o 13 px na každé straně.
+       Kroky nepotřebujeme k ničemu: prstem se přibližuje plynule,
+       tlačítka +/− mají vlastní zoomDelta a výřez si počítáme sami.
+       Bez snapu sedne republika do rámce na pixel. */
     map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: false, boxZoom: false,
-      zoomSnap: 0.25, zoomDelta: 1 }).setView([49.82, 15.47], 7);
+      zoomSnap: 0, zoomDelta: 1 }).setView([49.82, 15.47], 7);
     // Úchyt na mapu pro automatické testy a ruční prohlédnutí v konzoli.
     // Web sám ho nikde nepoužívá — čte se jen zvenčí (poloha teček, přiblížení),
     // aby se dalo strojově ověřit, že se mapa chová, jak má.
@@ -3645,6 +3653,13 @@
         layer.on('tooltipclose', function () { clearTimeout(layer._tipTimer); });
       }
     });
+    /* OBRYSY DORAZILY — SROVNAT VÝŘEZ ZNOVU.
+       fitAllCZ počítá měřítko z toho, co má po ruce: dokud nejsou
+       obrysy krajů, bere polohy nabídek, a ty republiku nevyplňují
+       (v Aši ani na Jablunkovsku nemusí být ani jedna). Vrstva krajů
+       se staví později, takže se v té chvíli měřítko přepočítá —
+       jinak zůstane to užší a země z rámce přeteče. */
+    if (!selectedKraj && typeof fitAllCZ === 'function') fitAllCZ();
   }
   });
   // České skloňování: 1 pozemek · 2–4 pozemky · 5+ pozemků
@@ -4035,6 +4050,41 @@
     return mk;
   }
 
+  /* ŠÍŘKA ŠTÍTKU SE MĚŘÍ, NEODHADUJE (27. 12.).
+     Stálo tu „délka textu × 6,4 px + 18" — a to je u tučného písma
+     s tabulkovými číslicemi málo: „440 tis. Kč" vyšlo na 88 px,
+     ve skutečnosti má 96. Rozmisťování si proto myslelo, že je mezi
+     štítky místo, a dva se na 1 280 px překryly (chytila to
+     scripts/test-cenovky.mjs).
+     Měří se tedy doopravdy — přes plátno, což nic nekreslí
+     a nevyvolá přepočet stránky. Písmo a odsazení se přečtou
+     z jednoho skutečného štítku jednou za život stránky; kdyby
+     se stylopis změnil, změří se podle něj samo. */
+  var _mericCtx = null, _mericFont = '700 12px system-ui', _mericOkraj = 26;
+  function sirkaStitku(text) {
+    try {
+      if (!_mericCtx) {
+        var pl = document.createElement('canvas');
+        _mericCtx = pl.getContext('2d');
+        var zk = document.createElement('span');
+        zk.className = 'pk-cenovka';
+        zk.style.position = 'absolute';
+        zk.style.visibility = 'hidden';
+        zk.textContent = '0';
+        document.body.appendChild(zk);
+        var st = getComputedStyle(zk);
+        _mericFont = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+        _mericOkraj = (parseFloat(st.paddingLeft) || 0) + (parseFloat(st.paddingRight) || 0)
+          + 2 * (parseFloat(st.borderLeftWidth) || 0) + 6;   // 6 px rezerva na stín a vlas
+        document.body.removeChild(zk);
+      }
+      _mericCtx.font = _mericFont;
+      return Math.ceil(_mericCtx.measureText(text).width) + _mericOkraj;
+    } catch (e) {
+      return text.length * 7.2 + 24;   // kdyby plátno nebylo, raději o kus víc
+    }
+  }
+
   /* Které nabídky dostanou štítek. Vrací pole těch, které ho dostaly —
      volající jim pak nekreslí tečku, ať pod štítkem nesvítí puntík. */
   function renderCenovky(singles, shluky) {
@@ -4152,7 +4202,7 @@
       var k = kandidati[j];
       var bod;
       try { bod = map.latLngToContainerPoint([k.d.lat, k.d.lng]); } catch (e) { continue; }
-      var sir = k.text.length * 6.4 + 18, vys = 22;
+      var sir = sirkaStitku(k.text), vys = 24;
       /* DVĚ MÍSTA, KAM SE ŠTÍTEK VEJDE: nad bod (výchozí) a pod něj.
          S jedinou možností zbylo z 42 nabídek na obrazovce jen 6
          štítků — odznaky shluků místo nad body prostě zabraly. Druhá
@@ -4910,7 +4960,13 @@
          až o 16 %, nahoru zas uřízlo Aš i Ostravu. */
       var okno = Math.max(120, map.getSize().x - 16);
       zc = siroko > 0 ? 8 + Math.log(okno / siroko) / Math.LN2 : 7;
-      czBounds = ram;
+      /* Nekešovat: dokud nestojí vrstva krajů, rozhodují polohy
+         nabídek a ty jsou užší než republika. Kdyby se tahle užší
+         míra uložila do czBounds, zůstala by tam napořád a země by
+         z rámce přetékala — naměřeno na 1 280 px: mapa 845 px
+         široká, republika 871, tedy 13 px uříznutých na každé
+         straně. Při dalším volání (viz obnovRamec) se spočítá
+         znovu, už z obrysů. */
     } catch (e) { zc = 7; }
     zc = Math.max(6, Math.min(9, zc));
     map.setView(czBounds.getCenter(), zc, { animate: false });
