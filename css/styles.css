@@ -10039,21 +10039,37 @@ a.rz-okres:hover{color:var(--znacka-svetla);}
    Teď je vlevo kraj, vpravo obvyklá cena velkým písmem a pod ní
    drobně rozpětí. Co která hodnota znamená, stojí jednou nad tabulkou
    a podrobně v metodice dole — ne třináctkrát v každém řádku. */
-.cenk-radek{display:grid; grid-template-columns:minmax(0,1fr) auto;
-  align-items:center; column-gap:16px; row-gap:0;
+/* ŽEBŘÍČEK KRAJŮ MLUVÍ TOUTÉŽ ŘEČÍ JAKO ŽEBŘÍČEK DRUHŮ (27. 12. 2026).
+   Na jedné stránce stály dva žebříčky cen a každý vypadal jinak:
+   u druhů jméno, číslo s jednotkou, pásek a rozpětí větou; u krajů
+   holé „39" a „33–50" bez jednotky i bez pásku, k tomu o čtyři body
+   větší číslo a o tři větší jméno. Teď je rozvržení i velikosti
+   společné (.drh-radek výš), přibyl pásek a jednotka; kraje si
+   nechávají jen to, co druhy nemají — linku mezi řádky, protože
+   čtrnáct řádků pod sebou potřebuje vodítko, a to, že jsou odkazy. */
+.cenk-radek{display:grid; column-gap:12px; row-gap:2px; align-items:center;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"jmeno cislo" "pas pas" "pasmo pasmo";
   padding:12px 0; border-top:1px solid var(--line);
   min-height:44px; text-decoration:none; color:inherit;}
+@media (min-width:600px){
+  .cenk-radek{grid-template-columns:132px minmax(80px,1fr) 132px;
+    grid-template-areas:"jmeno pas cislo" "jmeno pasmo pasmo";}
+}
 .cenk-radek:first-child{border-top:0;}
 .cenk-radek:hover .cenk-kraj{color:var(--znacka-svetla);}
-.cenk-kraj{grid-column:1; grid-row:1 / span 2; font-size:16px; font-weight:600;
-  color:var(--text);}
+.cenk-kraj{grid-area:jmeno; font-size:13px; font-weight:600; color:var(--text);}
 /* Tabulková šířka číslic: sloupec se čte shora dolů, je seřazený. */
-.cenk-med{grid-column:2; grid-row:1; justify-self:end;
-  font-family:var(--font-display); font-weight:700; font-size:24px;
-  line-height:1.2; letter-spacing:-0.02em; color:var(--text);
+.cenk-med{grid-area:cislo; justify-self:end;
+  font-family:var(--font-display); font-weight:700; font-size:20px;
+  line-height:1.1; letter-spacing:-0.03em; color:var(--text);
   font-variant-numeric:tabular-nums; white-space:nowrap;}
-.cenk-pasmo{grid-column:2; grid-row:2; justify-self:end;
-  font-size:13px; color:var(--muted);
+.cenk-pas{grid-area:pas; position:relative; display:block; height:8px;
+  border-radius:var(--r-pill);
+  background:var(--plocha-jemna); box-shadow:inset 0 0 0 1px var(--line);}
+.cenk-pas > i{position:absolute; left:0; top:0; bottom:0; border-radius:var(--r-pill);
+  background:var(--plocha-znacka); opacity:0.55;}
+.cenk-pasmo{grid-area:pasmo; font-size:12px; color:var(--muted);
   font-variant-numeric:tabular-nums; white-space:nowrap;}
 
 /* Metodika sbalená: odpověď napřed, podmínky na vyžádání. */

@@ -2423,6 +2423,12 @@ ${kOvereni.slice(0, STROP_ZMEN).map(radekZmeny).join('\n')}
     .map((k) => ({ k, s: priceByKraj[k] && priceByKraj[k][key] }))
     .filter((x) => x.s)
     .sort((a, b) => a.s.med - b.s.med);
+  /* NEJDRAŽŠÍ KRAJ DÁVÁ PÁSKŮM MĚŘÍTKO. Pásek není ozdoba: třináct
+     čísel pod sebou (39, 40, 41, 42, 42, 43…) vypadá jako jedna řada
+     skoro stejných hodnot, dokud je něco nepostaví vedle sebe.
+     Od nuly, ne od nejlevnějšího kraje — jinak by pásek u Zlínského
+     kraje byl nulový a tvrdil by, že tam je půda zadarmo. */
+  const krajMax = krajeData.reduce((m, x) => Math.max(m, x.s.med || 0), 0) || 1;
   const krajeRadky = krajeData.map((x) => {
     const disp = (KRAJ_META[x.k] || {}).disp || (x.k + ' kraj');
     const link = hasKrajPage.has(x.k) ? krajFile(x.k)
@@ -2431,10 +2437,18 @@ ${kOvereni.slice(0, STROP_ZMEN).map(radekZmeny).join('\n')}
        velká čísla vedle sebe, každé s vlastním popiskem — třináctkrát
        pod sebou z toho byla zeď textu a nebylo poznat, které z těch tří
        je ta cena. Obvyklá cena je odpověď; rozpětí je poznámka k ní. */
+    /* TATÁŽ PODOBA JAKO U „CENY PODLE DRUHU" O ODDÍL VÝŠ (27. 12. 2026).
+       Na jedné stránce stály dva žebříčky cen a každý vypadal jinak:
+       druhy měly u čísla jednotku a pod ním pásek, kraje holé „39"
+       a „33–50" bez jednotky i bez pásku. Táž věc se má na webu
+       vyjadřovat týmž způsobem, takže kraje dostaly jméno, číslo
+       s jednotkou, pásek a rozpětí přesně jako druhy. */
+    const sir = Math.max(2, Math.round((x.s.med / krajMax) * 1000) / 10);
     return `        <a class="cenk-radek" href="${link}">
           <span class="cenk-kraj">${esc(disp)}</span>
-          <b class="cenk-med">${fmt(x.s.med)}</b>
-          <span class="cenk-pasmo">${fmt(x.s.lo)}\u2013${fmt(x.s.hi)}</span>
+          <b class="cenk-med">${fmt(x.s.med)}\u00a0Kč/m²</b>
+          <span class="cenk-pas" aria-hidden="true"><i style="width:${sir.toFixed(1)}%"></i></span>
+          <span class="cenk-pasmo">${fmt(x.s.lo)}\u2013${fmt(x.s.hi)}\u00a0Kč/m²</span>
         </a>`;
   }).join('\n');
   /* KTERÝ KRAJ V ŽEBŘÍČKU NENÍ A PROČ.
@@ -2470,7 +2484,7 @@ ${kOvereni.slice(0, STROP_ZMEN).map(radekZmeny).join('\n')}
       <div class="add-card">
         <div class="rules-sect">
           <h2 class="s-ik" id="cenk-nadpis"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mapa"/></svg>Ceny po krajích</h2>
-          <p class="rules-note cenk-uvod">Zemědělská půda, od nejlevnějšího kraje. Velké číslo je obvyklá cena za metr, pod ním rozpětí, ve kterém je polovina nabídek.</p>
+          <p class="rules-note cenk-uvod">Zemědělská půda, od nejlevnějšího kraje. Mezi krajem nejlevnějším a nejdražším je rozdíl ${(krajMax / (krajeData[0] ? krajeData[0].s.med : krajMax)).toFixed(1).replace('.', ',')}\u00d7 — vedle rozdílu mezi druhy pozemku (96\u00d7 mezi stavební parcelou a lesem) je to málo. Pod každým číslem je rozpětí, ve kterém leží polovina nabídek kraje.</p>
           <div class="cenk-tab" aria-labelledby="cenk-nadpis">
 ${krajeRadky}
           </div>${krajeChybiVeta}

@@ -191,8 +191,9 @@ pravda('stránka cen počítá jen z běžných nabídek k prodeji',
   const RADEK = new RegExp(
     '<a class="cenk-radek" href="[^"]*">\\s*'
     + '<span class="cenk-kraj">([^<]+)</span>\\s*'
-    + '<b class="cenk-med">([\\d\\s\\u00a0]+)</b>\\s*'
-    + '<span class="cenk-pasmo">([\\d\\s\\u00a0]+)\\u2013([\\d\\s\\u00a0]+)</span>', 'g');
+    + '<b class="cenk-med">([\\d\\s\\u00a0]+)\\u00a0Kč/m²</b>\\s*'
+    + '<span class="cenk-pas"[^>]*><i style="width:[\\d.]+%"></i></span>\\s*'
+    + '<span class="cenk-pasmo">([\\d\\s\\u00a0]+)\\u2013([\\d\\s\\u00a0]+)\\u00a0Kč/m²</span>', 'g');
   const c = (x) => +String(x).replace(/[\s\u00a0]/g, '');
   const radky = [...stranka.matchAll(RADEK)]
     .map((m) => ({ kraj: m[1].trim(), med: c(m[2]), lo: c(m[3]), hi: c(m[4]) }));
