@@ -16,6 +16,7 @@
 // a to číslo musí být pravdivé, jinak je ta stránka past.
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { vMapeWebu } from './adresa-v-mape.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -253,7 +254,7 @@ pravda('stránky se navzájem liší: počet s rostoucím stropem roste',
 const sm = readFileSync(U('sitemap.xml'), 'utf8');
 for (const s of STROPY) {
   if (!existsSync(U(s.soubor))) continue;
-  pravda(`sitemap.xml zná ${s.soubor}`, sm.includes('/' + s.soubor));
+  pravda(`sitemap.xml zná ${s.soubor}`, vMapeWebu(sm, s.soubor));
 }
 const rozc = readFileSync(U('pozemky-podle-okresu.html'), 'utf8');
 pravda('rozcestník okresů má oddíl podle rozpočtu', /<h2>Podle rozpočtu<\/h2>/.test(rozc));

@@ -47,12 +47,29 @@
   /* Z klidných řad pro dané místo vybere tu NEJLÉPE DOLOŽENOU: nejvíc
      naměřených dnů, při shodě větší vzorek. Není to vkus — řada s dírami
      by v grafu dělala skoky, které v datech nejsou. */
-  function vyberRadu(H, uroven, nazev) {
+  /* ŘADA MUSÍ BÝT O TOM, CO JE NA STRÁNCE (26. 12.).
+     Do téhle chvíle se brala NEJLÉPE DOLOŽENÁ řada okresu, ať byla
+     o čemkoli — a to je u jedné konkrétní nabídky nesmysl. Spočítáno
+     na ostrých datech: ze 760 nabídek, jejichž okres vůbec nějakou
+     klidnou řadu má, by jich 627 dostalo graf JINÉHO druhu, než samy
+     jsou (stavební pozemek v Kondraci → „louka / travní porost",
+     ostatní plocha v Počátkách → „orná půda"). U bytů a domů to bylo
+     ještě horší: celostátních řad je osm a všechny jsou pozemkové,
+     takže pod bytem v Praze stála cena luk za metr.
+     Od teď se skupina požaduje (`skupina`, počítá ji PK_CENY.
+     skupinaNabidky). Když ji okres nemá, zkusí se kraj a pak celá ČR
+     — a když ji nemá nikdo, nekreslí se NIC a sekce zůstane schovaná.
+     To je o 2 033 nabídek méně grafů; každý z nich ale tvrdil cenu
+     něčeho jiného, než co si člověk prohlíží.
+     Stránky okresů a krajů skupinu neposílají (graf je tam o území,
+     ne o jedné nabídce), takže tam platí původní pravidlo. */
+  function vyberRadu(H, uroven, nazev, skupina) {
     var nej = null;
     for (var k in H.rady) {
       if (!Object.prototype.hasOwnProperty.call(H.rady, k)) continue;
       var c = k.split('|');
       if (c[0] !== uroven || c[1] !== nazev) continue;
+      if (skupina && c[2] !== skupina) continue;
       var r = H.rady[k];
       if (!r.klidna) continue;
       var bodu = 0, vzorek = 0;
@@ -465,6 +482,9 @@
     /* Stránka si řekne o stručnou poznámku sama (data-strucne);
        okresní a krajské stránky ji nemají, takže tam zůstane celá. */
     var strucne = el.hasAttribute('data-strucne');
+    /* Skupina nemovitosti, o které stránka je („Byt", „Orná půda", …).
+       Prázdná na stránkách okresů a krajů — tam je graf o území. */
+    var skupina = el.getAttribute('data-skupina') || '';
 
     return nacti().then(function (H) {
       if (!H || !H.rady) return false;
@@ -473,7 +493,7 @@
         /* Celá ČR jméno nemá (klíč `cr||Orná půda`); u ostatních úrovní
            je jméno povinné, jinak by se hledala řada bez místa. */
         if (m.uroven !== 'cr' && !m.nazev) continue;
-        var v = vyberRadu(H, m.uroven, m.nazev);
+        var v = vyberRadu(H, m.uroven, m.nazev, skupina);
         // Žádná klidná řada → zkusí se další záloha.
         if (!v) continue;
         try {

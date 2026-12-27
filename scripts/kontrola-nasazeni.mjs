@@ -171,7 +171,13 @@ if (uvod.stav === 200) {
     else if (domeny.length > 1) NE('mapa webu', `adresy ukazují na ${domeny.length} různých domén (${domeny.join(', ')})`);
     else ANO(`adresy v mapě webu jsou absolutní a na jedné doméně (${domeny[0]})`);
 
-    const pozemky = adresy.filter((a) => /\/pozemek-[\w-]+\.html$/.test(a));
+    /* S KONCOVKOU I BEZ NÍ. Od 26. 12. stojí v mapě webu čisté adresy
+       (`/pozemek-...` místo `/pozemek-....html`), protože Vercel je tak
+       podává a dvě adresy na jednu stránku si vyhledávač přebere sám —
+       špatně (bod A4 z rozboru webu). Kontrola musí umět obojí, aby
+       nehlásila „v mapě webu nejsou žádné stránky pozemků" tam, kde
+       jich jsou tři tisíce. */
+    const pozemky = adresy.filter((a) => /\/pozemek-[\w-]+(\.html)?$/.test(a));
     if (!pozemky.length) {
       NEVIM('generovaná stránka pozemku', 'v nasazené mapě webu nejsou žádné stránky pozemků');
     } else {
@@ -184,7 +190,10 @@ if (uvod.stav === 200) {
          serveru a dostala „fetch failed" z ostré domény. */
       const vzorek = pozemky[Math.floor(Math.random() * pozemky.length)];
       const jmeno = vzorek.replace(/^https?:\/\/[^/]+\//, '');
-      const p = await stahni('/' + jmeno);
+      /* Čistou adresu podává Vercel, obyčejný statický server na ní
+         vrátí 404 — tak se zkusí i soubor s koncovkou. */
+      let p = await stahni('/' + jmeno);
+      if (p.stav === 404 && !/\.html$/.test(jmeno)) p = await stahni('/' + jmeno + '.html');
       if (p.stav !== 200) NE('generovaná stránka pozemku', `${jmeno} odpověděla ${p.stav || p.chyba}`);
       else if (!/<html lang="cs"/.test(p.telo)) NE('generovaná stránka pozemku', `${jmeno} nevypadá jako naše`);
       else ANO(`generovaná stránka pozemku odpovídá (${jmeno})`);

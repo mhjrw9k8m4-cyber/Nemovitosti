@@ -1,0 +1,29 @@
+# CO SE NEMÁ NASAZOVAT NA WEB (26. 12. 2026)
+#
+# Vercel nasazuje celý obsah repozitáře, takže všechno, co tu leží,
+# je pak veřejně ke stažení — včetně věcí, které na web nepatří:
+# vnitřní poznámky, zkoušky, generátory, obsluha databáze. Rozbor
+# webu to našel jako bod B6 („interní soubory jsou veřejně na webu").
+#
+# POZOR, CO TU NESMÍ BÝT: data/, js/, css/, fonts/, vendor/, assets/,
+# api/ a *.html jsou samotný web. Složky níž web k běhu nepotřebuje
+# (ověřeno: žádná stránka ani skript si z nich nic nestahuje; zmínky
+# „docs/optimalizace.md" v index.html a hlidani.html jsou poznámky
+# v komentářích, ne odkazy).
+
+# Vnitřní dokumentace a zápisky
+docs/
+CLAUDE.md
+README.md
+
+# Nástroje, generátory a zkoušky — běží u nás, ne u návštěvníka
+scripts/
+supabase/
+.github/
+node_modules/
+
+# Pracovní a dočasné věci
+scratchpad/
+snimky/
+.pk-mezipamet/
+*.log

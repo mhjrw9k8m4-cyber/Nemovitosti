@@ -7,8 +7,14 @@ U každého je důvod; bez důvodu by se stejně neudržela.
 ## Co to je
 
 Statický web (žádný server, žádný build-step kromě vlastních skriptů),
-hostovaný na GitHub Pages. Data sbírá robot v GitHub Actions každých
-6 hodin a commituje je do repozitáře.
+hostovaný na **Vercelu** (`vercel.json` v kořeni: `cleanUrls`, hlavičky,
+mezipaměť). Data sbírá robot v GitHub Actions každých 6 hodin
+a commituje je do repozitáře; Vercel nasazuje, co je v něm.
+
+> **Pozor na starší poznámky.** Web začínal na GitHub Pages a spousta
+> zápisků v `docs/` s tím ještě počítá — hlavně věty typu „hlavičku
+> nejde nastavit, protože Pages". Dnes JDE: nastavuje se ve
+> `vercel.json`. Našel to rozbor webu 26. 12. (bod B4).
 
 - **jazyk**: JavaScript (prohlížeč, ES5-kompatibilní styl bez transpilace)
   a Node pro skripty. **Žádný Python**, žádný bundler, žádný framework.
@@ -67,7 +73,7 @@ Tenhle web má spoustu optimalizací, které se **neudělaly**, protože měřen
 ukázalo, že nepomáhají — a je to u nich napsané. Než sáhneš na výkon nebo
 rozvržení, změř to za stejných podmínek a prostříhaně (A/B v jednom běhu).
 Pozor: místní server bez komprese nadhodnocuje velikosti 3–8×, protože
-GitHub Pages gzipuje.
+hosting (dnes Vercel, dřív GitHub Pages) komprimuje.
 
 A pozor na práh naměřený „na jednom vzorku": 20. 10. spadly v CI dvě
 kontroly, které lokálně procházely, a obojí mělo tentýž kořen — číslo

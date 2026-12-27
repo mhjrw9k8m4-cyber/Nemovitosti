@@ -379,6 +379,31 @@ pravda('a když se nabídky pustí, robot to vypíše jako POZOR',
   je('nulová cena neprojde', F.procNeplatna({ ...dobra, price: 0 }), 'cenaMimoRozsah');
   je('nesmyslná cena za metr má jméno',
     F.procNeplatna({ ...dobra, price: 90000000, area: 100 }), 'cenaZaMetrPrilisVysoka');
+  /* OPAČNÁ CHYBA: CENA ZA METR VYDÁVANÁ ZA CELKOVOU (26. 12.).
+     Dvě skutečné nabídky z dat — „Kondrac, stavební pozemek, 1 104 m²,
+     3 800 Kč" a „Jihlava, 860 m², 7 800 Kč" — nesly v ceně to, co je
+     na Bezrealitky napsané za metr. Jako celková cena z toho byl
+     stavební pozemek za cenu oběda, tedy nejvýhodnější nabídka na
+     webu. Spolu s tím se hlídá, co se zahodit NESMÍ: levná louka,
+     levný les, velká levná parcela a zbytkové plochy od státu. */
+  je('cena za metr vydávaná za celkovou se pozná (Kondrac)',
+    F.procNeplatna({ ...dobra, druh: 'stavební pozemek', price: 3800, area: 1104 }),
+    'cenaVypadaJakoZaMetr');
+  je('a Jihlava taky',
+    F.procNeplatna({ ...dobra, druh: 'stavební pozemek', price: 7800, area: 860 }),
+    'cenaVypadaJakoZaMetr');
+  pravda('ale levná louka projde (11,5 Kč/m² je skutečná cena)',
+    F.procNeplatna({ ...dobra, druh: 'trvalý travní porost', price: 13500, area: 1170 }) === null,
+    String(F.procNeplatna({ ...dobra, druh: 'trvalý travní porost', price: 13500, area: 1170 })));
+  pravda('a levný les taky (12,4 Kč/m²)',
+    F.procNeplatna({ ...dobra, druh: 'lesní pozemek', price: 28840, area: 2322 }) === null,
+    String(F.procNeplatna({ ...dobra, druh: 'lesní pozemek', price: 28840, area: 2322 })));
+  pravda('a velká levná parcela taky (Sedliště, 97,5 Kč/m²)',
+    F.procNeplatna({ ...dobra, druh: 'stavební pozemek', price: 550000, area: 5642 }) === null,
+    String(F.procNeplatna({ ...dobra, druh: 'stavební pozemek', price: 550000, area: 5642 })));
+  pravda('a zastavěná plocha od státu taky (16 Kč/m²)',
+    F.procNeplatna({ ...dobra, druh: 'zastavěná plocha', price: 302000, area: 18786 }) === null,
+    String(F.procNeplatna({ ...dobra, druh: 'zastavěná plocha', price: 302000, area: 18786 })));
 
   /* ---- STROP NA Kč/m² PLATÍ PODLE TOHO, CO SE PRODÁVÁ -------------
    *

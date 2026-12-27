@@ -561,6 +561,49 @@ pravda('každá nabídka ví, kdy ji robot viděl poprvé', bezData.length === 0
 }
 
 console.log('\nIntegrita datového souboru');
+/* ---- SÍDLO OKRESU LEŽÍ TAM, KDE MÁ (26. 12. 2026) ----
+   Rozbor webu (bod A1): v mezipaměti geokodéru stál pro „Praha|Praha"
+   bod 17 km východně od středu Prahy a 150 nabídek z toho mělo na mapě
+   špatné místo. Kontrola hlídá obojí — nezkažený záznam v mezipaměti
+   i to, že nabídky v sídle okresu leží poblíž jeho středu. */
+{
+  const C = JSON.parse(readFileSync(new URL('../data/geocode-cache.json', import.meta.url), 'utf8'));
+  const O = JSON.parse(readFileSync(new URL('../data/okresy.json', import.meta.url), 'utf8')).okresy;
+  const kmOd = (a, b, c, d) => {
+    const R = 6371, r = Math.PI / 180;
+    const dLat = (c - a) * r, dLng = (d - b) * r;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  };
+  const n = (x) => String(x || '').trim().toLowerCase().replace(/-(město|venkov)$/, '');
+  const zatoulana = [];
+  for (const [k, v] of Object.entries(C)) {
+    if (!Array.isArray(v) || v.length !== 2) continue;
+    const [place, okres] = k.split('|');
+    const jm = Object.keys(O).find((x) => x.toLowerCase() === okres);
+    if (!jm || n(place) !== n(okres)) continue;
+    const d = kmOd(O[jm][0], O[jm][1], v[0], v[1]);
+    if (d > 8) zatoulana.push(`${k} ${Math.round(d)} km`);
+  }
+  pravda('v mezipaměti geokodéru neleží sídlo okresu dál než 8 km od jeho středu',
+    zatoulana.length === 0, zatoulana.slice(0, 5).join(', '));
+
+  /* JEN TAM, KDE POLOHU POČÍTÁME MY (`pz` je 'o' nebo 'u'). Dražební
+     portály posílají souřadnice samy a občas uvedou sídlo soudu místo
+     nemovitosti („České Budějovice" 24 km na sever); to je vada
+     zdroje, ne našeho geokódování, a opravit ji odsud nejde. */
+  const daleko = [];
+  for (const o of nabidky) {
+    if (o.pz !== 'o' && o.pz !== 'u') continue;
+    if (!o.okres || !O[o.okres] || n(o.place) !== n(o.okres)) continue;
+    if (!isFinite(o.lat) || !isFinite(o.lng)) continue;
+    const d = kmOd(O[o.okres][0], O[o.okres][1], o.lat, o.lng);
+    if (d > 20) daleko.push(`${o.place} (${o.okres}) ${Math.round(d)} km`);
+  }
+  pravda('a nabídka v sídle okresu leží poblíž něj (do 20 km)',
+    daleko.length === 0, `${daleko.length}: ` + daleko.slice(0, 5).join(', '));
+}
+
 console.log(zpravy.join('\n'));
 console.log(`\n${ok} v pořádku, ${chyb} chyb\n`);
 if (chyb) {

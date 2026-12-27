@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { vMapeWebu, naSoubor } from './adresa-v-mape.mjs';
 import { souborPro, souborProDalsi, pkey, textyPro, slug, mapaSouboru, nabidky, pripravRozliseni, pripravRozliseniPopisu,
   ukoncenaStranka, migrujSkripty, migrujPredvykresleni, migrujRezDat, migrujLeaflet, migrujUkoncenaData } from './generate-parcel-pages.mjs';
 
@@ -284,7 +285,7 @@ pravda('každý okres má náhledový obrázek pro sdílení', bezNahledu.length
   pravda(`seznam ručních stránek se ve zdroji generátoru našel (${rucni.length})`,
     rucni.length >= 10, 'staticUrls se nenašlo — kontrola níž by nic neměřila');
   const mapa = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  const chybi = rucni.filter((u) => mapa.indexOf(`/${u}</loc>`) < 0);
+  const chybi = rucni.filter((u) => !vMapeWebu(mapa, u));
   pravda('a všechny jsou v mapě webu', chybi.length === 0,
     `v sitemap.xml chybí: ${chybi.join(', ')}`);
 }
@@ -391,7 +392,9 @@ pravda('každý okres má náhledový obrázek pro sdílení', bezNahledu.length
     const cesta = path.join(ROOT, soubor);
     if (!fs.existsSync(cesta)) continue;      // chybějící soubory hlásí kontrola výš
     const h = fs.readFileSync(cesta, 'utf8');
-    const mistni = (x) => String(x || '').replace(/^https?:\/\/[^/]+\//, '');
+    /* Adresa na webu je bez koncovky (cleanUrls, bod A4), soubor na
+       disku s koncovkou — tak se jedno převede na druhé. */
+    const mistni = (x) => naSoubor(String(x || '').replace(/^https?:\/\/[^/]+\//, ''));
     const kan = /<link rel="canonical" href="([^"]*)"/.exec(h);
     const og = /<meta property="og:url" content="([^"]*)"/.exec(h);
     const ld = /"url":"([^"]*)"/.exec(h);
@@ -505,7 +508,7 @@ pravda('každý okres má náhledový obrázek pro sdílení', bezNahledu.length
     if (!bc) { bez.push(f); continue; }
     sDrobecky++;
     for (const p of bc.itemListElement || []) {
-      const u = String(p.item || '').replace(/^https?:\/\/[^/]+\//, '') || 'index.html';
+      const u = naSoubor(String(p.item || '').replace(/^https?:\/\/[^/]+\//, ''));
       if (!fs.existsSync(path.join(ROOT, u))) { mrtve++; if (bez.length < 6) bez.push(`${f} → ${u}`); }
     }
   }

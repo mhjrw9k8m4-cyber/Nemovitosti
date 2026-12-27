@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import { otisk } from './generate-parcel-pages.mjs';
+import { naSoubor } from './adresa-v-mape.mjs';
 
 /* PRACUJE SE V KOPII, NE V ŽIVÉM ADRESÁŘI.
    ==================================================================
@@ -105,7 +106,7 @@ const vzor = readdirSync(KOREN)
     if (t.indexOf('window.PK_POZEMEK=') < 0) return false;
     if (/content="noindex/.test(t)) return false;
     const kan = /rel="canonical" href="[^"]*\/([^"\/]+)"/.exec(t);
-    return !kan || kan[1] === f;
+    return !kan || naSoubor(kan[1]) === f;
   });
 const ZKOUSKA = 'pozemek-benesov-zkouskatestu-9q7k2x.html';
 const cesta = path.join(KOREN, ZKOUSKA);

@@ -27,12 +27,13 @@
     });
   }
 
-  function vyberRadu(H, uroven, nazev) {
+  function vyberRadu(H, uroven, nazev, skupina) {
     var nej = null;
     for (var k in H.rady) {
       if (!Object.prototype.hasOwnProperty.call(H.rady, k)) continue;
       var c = k.split('|');
       if (c[0] !== uroven || c[1] !== nazev) continue;
+      if (skupina && c[2] !== skupina) continue;
       var r = H.rady[k];
       if (!r.klidna) continue;
       var bodu = 0, vzorek = 0;
@@ -243,13 +244,15 @@
 
     var strucne = el.hasAttribute('data-strucne');
 
+    var skupina = el.getAttribute('data-skupina') || '';
+
     return nacti().then(function (H) {
       if (!H || !H.rady) return false;
       for (var i = 0; i < seznam.length; i++) {
         var m = seznam[i];
 
         if (m.uroven !== 'cr' && !m.nazev) continue;
-        var v = vyberRadu(H, m.uroven, m.nazev);
+        var v = vyberRadu(H, m.uroven, m.nazev, skupina);
 
         if (!v) continue;
         try {

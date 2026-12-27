@@ -807,6 +807,19 @@ function kanalNazevKraje(kraj){
    kterou nemají. (Cenová mapa okresů tu bývala taky; nahradil ji
    vyhledávač lokality, takže na stránce cen už se Leaflet nenačítá
    vůbec.) */
+/* ADRESA PRO VYHLEDÁVAČ BEZ „.html" (26. 12. 2026).
+   vercel.json má `cleanUrls: true`, takže server na „/x.html" odpoví
+   přesměrováním (308) na „/x". V sitemapě i v canonicalu přitom
+   stálo „/x.html" — 3 398 z 3 399 adres —, takže každá adresa, kterou
+   jsme vyhledávači sami nabídli, byla přesměrování, a canonical
+   ukazoval na adresu, která se vzápětí přesměruje jinam. Našel to
+   rozbor webu (bod A4).
+   Odkazy UVNITŘ webu zůstávají s „.html": vedou na tytéž stránky přes
+   jedno přesměrování a přepsat je by znamenalo sáhnout na 17 tisíc
+   vygenerovaných stránek i na směrování v JS. Tohle řeší to, co čte
+   vyhledávač. */
+const proVyhledavac = (f) => String(f || '').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+
 function head(title, desc, canonicalPath, ld, crumbs, ogSoubor, kanal, kanalNazev, sMapou){
   // ld může být objekt nebo pole; přidáme BreadcrumbList, je-li předán.
   let ldArr = Array.isArray(ld) ? ld.slice() : (ld ? [ld] : []);
@@ -823,14 +836,14 @@ function head(title, desc, canonicalPath, ld, crumbs, ogSoubor, kanal, kanalNaze
   <meta name="description" content="${attr(desc)}">
   <meta name="theme-color" content="#F2F4F3">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://www.parcelaka.cz/${canonicalPath}">
+  <link rel="canonical" href="https://www.parcelaka.cz/${proVyhledavac(canonicalPath)}">
 <link rel="alternate" type="application/rss+xml" title="${attr(kanalNazev || 'Parcelka — nové pozemky')}" href="${kanal || 'novinky.xml'}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${attr(title)}">
   <meta property="og:description" content="${attr(desc)}">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:site_name" content="Parcelka">
-  <meta property="og:url" content="https://www.parcelaka.cz/${canonicalPath}">
+  <meta property="og:url" content="https://www.parcelaka.cz/${proVyhledavac(canonicalPath)}">
   <meta property="og:image" content="${attr(ogObrazek(ogSoubor))}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -3129,7 +3142,7 @@ for(const u of staticUrls){
   /* Úvodní stránka a výpisy se mění s daty, i když je soubor v gitu
      starý: vypisují nabídky. Ostatní ruční stránky jdou podle gitu. */
   const podleDat = u.loc === '' || /^(index|nove-pozemky|pozemky-|drazby-pozemku|exekuce-pozemku|data|cena-pozemku|na-co-mam-pozemek)/.test(u.loc);
-  sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${u.loc}</loc>\n`
+  sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${proVyhledavac(u.loc)}</loc>\n`
     + lm(podleDat ? DAVKA : lastmodRucni(u.loc))
     + `    <changefreq>${u.cf}</changefreq>\n    <priority>${u.pr}</priority>\n  </url>\n`;
 }
@@ -3139,15 +3152,15 @@ for(const u of staticUrls){
    řekne „kanonická je jiná". Jedna věc řečená dvakrát a jinak. */
 for(const p of krajPages){
   if(p.kanon && p.kanon !== p.file) continue;
-  sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${p.file}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+  sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${proVyhledavac(p.file)}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
 }
-for(const p of okresPages) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${p.file}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+for(const p of okresPages) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${proVyhledavac(p.file)}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
 /* Stránky podle druhu pozemku. Priorita jako u krajů: je to vstup
    z vyhledávače („les na prodej"), ne odbočka. */
-for(const p of druhStranky) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${p.soubor}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+for(const p of druhStranky) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${proVyhledavac(p.soubor)}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
 /* Stránky podle rozpočtu („pozemky do 500 tisíc"). Taky vstup z vyhledávače,
    proto táž priorita jako kraje a druhy. */
-for(const p of rozpocetStranky) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${p.soubor}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+for(const p of rozpocetStranky) sm+=`  <url>\n    <loc>https://www.parcelaka.cz/${proVyhledavac(p.soubor)}</loc>\n`+lm(DAVKA)+`    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
 sm+='</urlset>\n';
 dopisZmeny();
 write('sitemap.xml', sm);

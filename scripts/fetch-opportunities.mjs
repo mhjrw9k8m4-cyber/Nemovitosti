@@ -721,9 +721,46 @@ async function geocodeName(place, okres) {
       if (coord) break;
     }
   }
+  /* SÍDLO OKRESU SE NESMÍ ZATOULAT (26. 12. 2026).
+   * Rozbor webu (bod A1) našel nabídky na mapě ve špatném městě a tahle
+   * je jejich největší hromádka: v mezipaměti stálo
+   * `praha|praha → 50.10897, 14.64947`, tedy bod 17 km východně od
+   * středu Prahy, kousek za Klánovicemi. Geokodér ho vrátil na dotaz
+   * „Praha, okres Praha, Česko" a prošel všemi sítěmi: v nějakém
+   * okrese leží, od Prahy je blíž než deset kilometrů za hranicí.
+   * Na mapě z toho bylo 150 pražských nabídek posazených do polí
+   * u Úval.
+   * Proti tomu stojí tahle pojistka: když se obec jmenuje jako svůj
+   * okres (tedy je to jeho sídlo) a odpověď je dál než osm kilometrů
+   * od jeho známého středu, odpověď se zahodí a platí ten střed.
+   * Střed okresu je ruční, prověřený údaj (data/okresy.json), kdežto
+   * tohle je odpověď cizí služby na nejednoznačné jméno.
+   * Osm kilometrů: žádné české okresní město není tak velké, aby jeho
+   * střed ležel dál od zapsaného středu okresu. Změřeno na celé
+   * mezipaměti (3 132 dvojic obec|okres): mez překračuje jediný
+   * záznam, a je to ten pražský. */
+  if (coord && stred && jeSidloOkresu(place, okres) && kmOd(coord[0], coord[1], stred[0], stred[1]) > 8) {
+    coord = [stred[0], stred[1]];
+  }
   if (geoZapis(GEO_CACHE, key, coord, odp.odpovedel)) geoCacheDirty = true;
   await sleep(1100); // Nominatim: max ~1 dotaz/s
   return coord;
+}
+
+/* Jmenuje se obec jako svůj okres? („Praha|Praha", „Brno|Brno-město") */
+export function jeSidloOkresu(place, okres) {
+  const n = (x) => String(x || '').trim().toLowerCase()
+    .replace(/-(město|venkov)$/, '');
+  return !!place && !!okres && n(place) === n(okres);
+}
+
+/* Vzdálenost dvou bodů v kilometrech (haversine). */
+export function kmOd(lat1, lng1, lat2, lng2) {
+  const R = 6371, r = Math.PI / 180;
+  const dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+  const x = Math.sin(dLat / 2) ** 2
+    + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
 }
 
 /* ---------- OBEC, KTEROU SLOVNÍK NEZNÁ ---------------------------
@@ -4567,6 +4604,16 @@ async function fetchBezrealitky() {
     /* Ulice musí ležet v TÉMŽ okrese jako obec — jinak geokodér našel
        stejnojmennou ulici jinde a bod by se zhoršil, ne zpřesnil. */
     if (maHranice() && okresPodleHranice(coord[0], coord[1]) !== a.okres) { uliceMimoOkres++; continue; }
+    /* A MUSÍ LEŽET I U TÉ OBCE, NEJEN V OKRESE (26. 12. 2026).
+       Okres je velký: „Na Aleji, Frýdek-Místek" skončila 21 km od
+       Frýdku-Místku (u Jablunkova), protože stejnojmenná ulice je
+       i tam a okres je týž, takže kontrola nad tímhle řádkem ji
+       pustila. Dvacet kilometrů od středu obce je mez, pod kterou se
+       vejde i Praha (nejdelší české město má od středu k okraji
+       ~18 km); dál od svého města ulice neleží. Změřeno na datech:
+       mez překročí jediná nabídka, a je to ta frýdecká. */
+    if (isFinite(a.obecLat) && isFinite(a.obecLng)
+        && kmOd(coord[0], coord[1], a.obecLat, a.obecLng) > 20) { uliceMimoOkres++; continue; }
     a.obecLat = coord[0]; a.obecLng = coord[1]; a.pz = 'u'; naUlici++;
   }
   console.log(`  Bezrealitky (poloha): na ulici posunuto ${naUlici}`
@@ -5111,6 +5158,39 @@ export function procNeplatna(o) {
   const jePozemkova = !o.kat || o.kat === 'pozemek';
   const strop = jePozemkova ? 25000 : 500000;
   if (isFinite(area) && area > 0 && price / area > strop) return 'cenaZaMetrPrilisVysoka';
+  /* A OPAČNÁ CHYBA: CENA ZA METR VYDÁVANÁ ZA CELKOVOU (26. 12. 2026).
+   * Rozbor webu (bod A2) ukázal nabídky, kde `price` není cena celku,
+   * ale cena za metr opsaná z inzerátu — „Kondrac, stavební pozemek,
+   * 1 104 m², 3 800 Kč" (3,4 Kč/m²) a „Jihlava, stavební pozemek,
+   * 860 m², 7 800 Kč" (9,1 Kč/m²). Obojí je ve skutečnosti 3 800
+   * a 7 800 Kč ZA METR; jako celková cena to dává stavební pozemek
+   * za cenu oběda, tedy přesně tu „výhodnou nabídku", kvůli které na
+   * web lidi chodí.
+   *
+   * MEZ PLATÍ JEN U STAVEBNÍCH A ZASTAVĚNÝCH POZEMKŮ, a to schválně.
+   * Louka za 11 Kč/m² nebo les za 12 Kč/m² jsou skutečné ceny (ověřeno
+   * na datech: 145 nabídek pod 50 Kč/m², drtivá většina pravých), takže
+   * plošná spodní mez by zahodila poctivé nabídky. U stavebního pozemku
+   * je ale pátý percentil 287 Kč/m² a medián 2 720 — pod stovkou
+   * nestojí v Česku stavební parcela nikde a jde tedy o chybu čtení.
+   * Změřeno 26. 12. na 189 stavebních pozemcích: pod mezí jsou právě
+   * ty dvě nabídky výš.
+   *
+   * MEZ JE 50, NE 100, A „ZASTAVĚNÁ PLOCHA" SE NEPOČÍTÁ. Napoprvé jsem
+   * dal stovku a vzal i zastavěné plochy — a síto zahodilo tři poctivé
+   * nabídky: „Sedliště, stavební pozemek, 5 642 m², 550 000 Kč"
+   * (97,5 Kč/m², velká parcela na kraji republiky, cena nízká, ale
+   * skutečná) a dvě zastavěné plochy od ÚZSVM za 16 a 74 Kč/m² — stát
+   * prodává zbytkové plochy pod stavbami levně a je to pravda, ne
+   * chyba čtení. Padesátka je pořád pětkrát pod pátým percentilem
+   * stavebních parcel (287 Kč/m²), takže chybu čtení chytí, ale
+   * poctivou levnou parcelu pustí. */
+  const STAVEBNI_NEJMENE = 50;   // Kč/m²
+  const dr = String(o.druh || '').toLowerCase();
+  const jeStavebni = dr.indexOf('stavebn') >= 0;
+  if (jeStavebni && isFinite(area) && area > 0 && price / area < STAVEBNI_NEJMENE) {
+    return 'cenaVypadaJakoZaMetr';
+  }
   /* Jen pozemky v ČR — souřadnice musí padnout do hranic republiky.
      TŘI RŮZNÉ DŮVODY, TŘI RŮZNÁ JMÉNA (§471). Stála tu jedna podmínka
      a vracela `souradniceMimoCR` pro všechny tři případy naráz:

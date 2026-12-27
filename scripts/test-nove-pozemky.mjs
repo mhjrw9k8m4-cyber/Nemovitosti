@@ -17,6 +17,7 @@
 // nejsnáz — proto se tu měří, že na stránce opravdu je.
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { vMapeWebu, bezKoncovky } from './adresa-v-mape.mjs';
 
 let ok = 0, chyb = 0;
 const zpravy = [];
@@ -339,12 +340,12 @@ if (/index\.html\?zlevnene=1#mapa/.test(h)) {
 
 // --- 9) Prolinkování a sitemap --------------------------------------
 const sm = readFileSync(U('sitemap.xml'), 'utf8');
-pravda('sitemap zná nove-pozemky.html', sm.includes('/' + SOUBOR));
+pravda('sitemap zná nove-pozemky.html', vMapeWebu(sm, SOUBOR));
 pravda('a hlásí ji jako denně se měnící',
   /* Mezi <loc> a <changefreq> smí stát <lastmod> (přidané 14. 10.).
      Zkouška hlídá, že je stránka ohlášená jako denně se měnící, ne že
      ty dvě značky stojí hned za sebou. */
-  new RegExp('/' + SOUBOR + '</loc>(?:\\s*<lastmod>[^<]*</lastmod>)?\\s*<changefreq>daily').test(sm),
+  new RegExp('/' + bezKoncovky(SOUBOR) + '</loc>(?:\\s*<lastmod>[^<]*</lastmod>)?\\s*<changefreq>daily').test(sm),
   'robot ji obchází čtyřikrát denně — weekly by znamenalo, že si pro novinky nikdo nepřijde');
 for (const odkud of ['pozemky-podle-okresu.html', 'pozemky-do-500-tisic.html', 'pozemky-okres-kolin.html']) {
   if (!existsSync(U(odkud))) continue;

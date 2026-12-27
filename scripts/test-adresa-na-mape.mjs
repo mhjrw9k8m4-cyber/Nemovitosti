@@ -58,7 +58,7 @@ pravda(`každá nabídka s uvedenou ulicí stojí na ní (${r.sedi} z ${r.sedi +
     .map((x) => `${x.o.ul}, ${x.o.place} o ${(x.metru / 1000).toFixed(1)} km`).join(', ')
   + ' — spusťte node scripts/poloha-adresy.mjs --zapsat');
 zpravy.push(`  · bez ulice ${r.bezUlice}, ulici geokodér nezná ${r.neznama},`
-  + ` bod z paměti mimo okres ${r.mimoOkres}`);
+  + ` bod z paměti mimo okres ${r.mimoOkres}, mimo obec ${r.mimoObec}`);
 
 /* --- 2. Štítek přesnosti nelže --------------------------------------- */
 let uJinde = 0, uBezUlice = 0, naUlici = 0, naObci = 0, bezStitku = 0;

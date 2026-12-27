@@ -384,8 +384,11 @@ Hotové je všechno ostatní: migrace, service worker, strana prohlížeče,
 - `APIFY_TOKEN` + `APIFY_SREALITY_ACTOR` — přidá Sreality jako zdroj
   nabídek. Bez klíče se zdroj přeskočí, nic se nerozbije.
 
-- **Až kdyby web běžel jinde než na GitHub Pages: tři hlavičky,
-  které jde nastavit jen ze serveru.** Od 23. 10. nese každá stránka
+- **HOTOVO 26. 12.: web běží na Vercelu a hlavičky jsou nastavené**
+  (`vercel.json`, sekce `headers`: nosniff, X-Frame-Options SAMEORIGIN,
+  Referrer-Policy, Permissions-Policy, HSTS, COOP). Zbývá tři hlavičky,
+  které `<meta>` neumí — poznámka níž platí dál jako popis toho, proč
+  tam jsou.** Od 23. 10. nese každá stránka
   CSP v `<meta>` (viz `docs/optimalizace.md`, oddíl 112), ale
   prohlížeč v `<meta>` ignoruje `frame-ancestors`, `report-uri`
   a `sandbox`. Na vlastním hostingu tedy přibude:

@@ -437,6 +437,11 @@
     return { cls: 'mid', badge: 'Průměrná cena' };
   }
 
+  function pzSkupina(d) {
+    var C = global.PK_CENY;
+    return (C && C.skupinaNabidky) ? (C.skupinaNabidky(d) || '') : '';
+  }
+
   function pzZalohyGrafu(d) {
     var C = global.PK_CENY;
     var ven = [];
@@ -453,6 +458,8 @@
 
       + '<div class="pz-vyvoj-karta" data-graf-cen data-strucne data-uroven="okres"'
         + ' data-nazev="' + esc(d.okres) + '" data-kde="v okrese ' + esc(d.okres) + '"'
+
+        + ' data-skupina="' + esc(pzSkupina(d)) + '"'
 
         + ' data-zalohy="' + esc(pzZalohyGrafu(d)) + '"></div>'
 

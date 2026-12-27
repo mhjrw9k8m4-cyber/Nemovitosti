@@ -69,6 +69,8 @@ export const ROZPTYL_ULICE = 0.0012;
 
 /** Jak daleko od ulice ještě bod „sedí na ní" (rozptyl + zaokrouhlení). */
 export const MEZ_ULICE_M = 250;
+/* Jak daleko od středu obce smí ještě ležet její ulice (viz rozborPoloh). */
+export const MEZ_OBEC_M = 20000;
 
 /* KOLIK SMÍ BOD PŘEČNÍVAT Z OKRESU, KTERÝ NABÍDKA UVÁDÍ.
    Robot už jednu takovou mez má — OKRES_VEN_KM = 10 km — a je široká
@@ -88,7 +90,7 @@ export const MEZ_OKRES_KM = 1;
  */
 export function rozborPoloh(nabidky, cache) {
   const opravy = [];
-  let sedi = 0, bezUlice = 0, mimoOkres = 0, neznama = 0;
+  let sedi = 0, bezUlice = 0, mimoOkres = 0, mimoObec = 0, neznama = 0;
   for (const o of nabidky || []) {
     if (typeof o.lat !== 'number' || typeof o.lng !== 'number') continue;
     if (!o.ul || !o.place) { bezUlice++; continue; }
@@ -99,12 +101,26 @@ export function rozborPoloh(nabidky, cache) {
       mimoOkres++;
       continue;
     }
+    /* A STEJNĚ TAK ULICE NA DRUHÉM KONCI OKRESU (26. 12. 2026).
+       Okres je velký: „Na Aleji, Frýdek-Místek" ležela 21 km od
+       Frýdku-Místku, u Jablunkova — stejnojmenná ulice v témže
+       okrese, takže kontrola nad tímhle řádkem ji pustila a tenhle
+       skript ji chtěl zapsat jako zpřesnění. Bod obce máme v téže
+       paměti, tak se změří vzdálenost od něj. Dvacet kilometrů se
+       vejde i na Prahu (od středu k okraji ~18 km).
+       Souvisí s bodem A1 z rozboru webu. */
+    const obec = cache[(String(o.place || '') + '|' + String(o.okres || '')).toLowerCase()];
+    if (Array.isArray(obec) && obec.length === 2
+        && metru(bod[0], bod[1], obec[0], obec[1]) > MEZ_OBEC_M) {
+      mimoObec++;
+      continue;
+    }
     if (metru(o.lat, o.lng, bod[0], bod[1]) <= MEZ_ULICE_M) { sedi++; continue; }
     const j = jitterVCesku(bod[0], bod[1], (o.url || '') + '|ulice', ROZPTYL_ULICE);
     opravy.push({ o, lat: j.lat, lng: j.lng, bylo: [o.lat, o.lng],
       metru: Math.round(metru(o.lat, o.lng, bod[0], bod[1])) });
   }
-  return { opravy, sedi, bezUlice, mimoOkres, neznama };
+  return { opravy, sedi, bezUlice, mimoOkres, mimoObec, neznama };
 }
 
 /**
@@ -193,7 +209,7 @@ export function opravPolohy(nabidky, cache, stredy) {
   }
   for (const k of sporne) prejmenovat.delete(k);
   return { prejmenovat, sporne: sporne.size, opraveno: r.opravy.length, sedi: r.sedi, bezUlice: r.bezUlice,
-    mimoOkres: r.mimoOkres, neznama: r.neznama,
+    mimoOkres: r.mimoOkres, mimoObec: r.mimoObec, neznama: r.neznama,
     naStred: z.opravy.length,
     naStredPriklady: z.opravy.slice().sort((a, b) => b.km - a.km).slice(0, 3)
       .map((x) => `${x.o.place} (${x.o.okres}) o ${x.km.toFixed(1)} km`),
@@ -273,7 +289,7 @@ if (process.argv[1] && process.argv[1].endsWith('poloha-adresy.mjs')) {
   const v = opravPolohy(pole, cache, stredy);
   console.log(`Na své ulici už bylo ${v.sedi}, posunuto ${v.opraveno}.`);
   console.log(`  bez ulice ${v.bezUlice}, ulici geokodér nezná ${v.neznama},`
-    + ` bod z paměti mimo okres ${v.mimoOkres}.`);
+    + ` bod z paměti mimo okres ${v.mimoOkres}, mimo obec ${v.mimoObec}.`);
   if (v.nejhorsi.length) console.log('  nejdál bylo: ' + v.nejhorsi.join(' | '));
   console.log(`Mimo svůj okres bylo ${v.naStred}, ty jdou na střed okresu`
     + (v.naStredPriklady.length ? ': ' + v.naStredPriklady.join(' | ') : '.'));

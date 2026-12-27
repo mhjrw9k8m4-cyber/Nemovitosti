@@ -1089,6 +1089,19 @@
       if (stav === 'vypnuto') {
         text = 'nezapojený'; trida = ' src-zle';
         popis = 'Zdroj zatím není zapojený' + (nalez.chyba ? ' (' + nalez.chyba + ')' : '');
+      } else if (stav === 'nenabizi') {
+        /* „TEĎ NENABÍZÍ" NENÍ „NEDOSTUPNÝ" (26. 12.).
+           Sběr tenhle stav rozlišuje od začátku (viz nenabizi()
+           v scripts/fetch-opportunities.mjs) a do dat ho zapisuje
+           i s důvodem — „z 3 běžících kampaní není prodejní ani
+           jedna". Výpis ho ale neznal a spadl do větve `!pocet`,
+           kde se píše „nedostupný" a „zdroj při poslední kontrole
+           neodpověděl". To je nepravda dvakrát: zdroj odpověděl
+           a čtečka je v pořádku, jen zrovna není co číst. Barva je
+           proto teplá (upozornění), ne červená (chyba). */
+        text = 'teď nenabízí'; trida = ' src-slabe';
+        popis = 'Zdroj odpověděl, ale teď nic nenabízí'
+          + (nalez.chyba ? ' — ' + nalez.chyba : '');
       } else if (!pocet) {
         var odpovedel = stav === 'ok' || stav === 'prazdno';
         text = odpovedel ? 'bez záznamů' : 'nedostupný'; trida = ' src-zle';

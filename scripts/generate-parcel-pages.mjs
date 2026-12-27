@@ -190,6 +190,12 @@ const POPISY = (() => {
 const POCTY_VET = pocetnostVet(Object.values(POPISY));
 const WEB = 'https://www.parcelaka.cz';
 
+/* ADRESA PRO VYHLEDÁVAČ BEZ „.html" — viz táž poznámka v
+   scripts/generate-region-pages.mjs (rozbor, bod A4): server má
+   cleanUrls, takže „/x.html" je přesměrování na „/x". */
+const proVyhledavac = (f) => String(f || '').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+
+
 /* Adresy stránek i únik do HTML drží jedno místo pro celý web
    (scripts/text.mjs). Re-export `slug` tu zůstává: bere si ho odtud
    generátor kanálu novinek i zkoušky. */
@@ -850,6 +856,12 @@ export function migrujGrafCeny(h, okresKraj) {
      odkazem na okresní stránku. */
   const m = h.match(/<dt>Okres<\/dt><dd>(?:<a[^>]*>)?([^<]+)/);
   const okres = m ? m[1].trim() : '';
+  /* SKUPINA ZE STRÁNKY (26. 12.). Nabídka v datech není, ale její
+     článek druh nese („<dt>Druh</dt><dd>orná půda"). Bez něj se
+     atribut nepíše a graf se zachová jako dřív — na ukončené stránce
+     je to menší zlo než graf o něčem jiném. */
+  const md = h.match(/<dt>Druh<\/dt><dd>(?:<a[^>]*>)?([^<]+)/);
+  const skupina = (md && CENY && CENY.druhGroup) ? (CENY.druhGroup(md[1].trim()) || '') : '';
   const kraj = okres && okresKraj ? (okresKraj[okres] || '') : '';
   if (!okres) return h;
   /* DVĚ KOTVY, NE JEDNA. Rozcestník „Kam dál" nemá každá stránka:
@@ -866,6 +878,7 @@ export function migrujGrafCeny(h, okresKraj) {
     + `<h2 class="pz-sect-h">Vývoj ceny v okolí</h2>`
     + `<div class="pz-vyvoj-karta" data-graf-cen data-strucne data-uroven="okres"`
       + ` data-nazev="${e(okres)}" data-kde="v okrese ${e(okres)}"`
+      + (skupina ? ` data-skupina="${e(skupina)}"` : '')
       + ` data-zalohy="${e(zalohy)}"></div>`
     + `<p class="pz-vyvoj-dal"><a href="cena-pozemku.html">Ceny pozemků v celé ČR</a></p>`
     + `</section>`;
@@ -1269,7 +1282,7 @@ export function prestehovanaStranka(obsah, novySoubor, noveMisto, den) {
   } else {
     h = h.replace(/(<\/title>)/, '$1\n  <meta name="robots" content="noindex,follow">');
   }
-  const novaAdresa = `https://www.parcelaka.cz/${esc(novySoubor)}`;
+  const novaAdresa = `https://www.parcelaka.cz/${esc(proVyhledavac(novySoubor))}`;
   const kan = `<link rel="canonical" href="${novaAdresa}">`;
   if (/<link rel="canonical"[^>]*>/.test(h)) h = h.replace(/<link rel="canonical"[^>]*>/, kan);
   else h = h.replace(/(<meta name="robots" content="[^"]*">)/, '$1\n  ' + kan);
@@ -1605,7 +1618,8 @@ function zapisPokudJine(cesta, obsah) {
 
 export function stranka(sablona, d, soubor = souborPro(d)) {
   const { titul, nadpis, popis, cena, zaM2, vym, druh } = textyPro(d);
-  const url = `${WEB}/${soubor}`;
+  /* Adresa bez koncovky: server s cleanUrls by ji jinak presmeroval. */
+  const url = `${WEB}/${proVyhledavac(soubor)}`;
   const og = `${WEB}/assets/og/okres-${slug(d.okres)}.png`;
   let h = sablona;
 
@@ -1917,6 +1931,9 @@ export function stranka(sablona, d, soubor = souborPro(d)) {
         + `<h2 class="pz-sect-h">Vývoj ceny v okolí</h2>`
         + `<div class="pz-vyvoj-karta" data-graf-cen data-strucne data-uroven="okres"`
           + ` data-nazev="${esc(d.okres)}" data-kde="v okrese ${esc(d.okres)}"`
+          /* SKUPINA (26. 12.): graf musí být o témže druhu nemovitosti,
+             jaký je na stránce — viz vyberRadu() v js/graf-cen.js. */
+          + ((CENY && CENY.skupinaNabidky) ? ` data-skupina="${esc(CENY.skupinaNabidky(d) || '')}"` : '')
           + ` data-zalohy="${esc((krajGrafu ? `kraj|${krajGrafu}|v kraji ${krajGrafu};` : '') + 'cr||v celé ČR')}"></div>`
         + `<p class="pz-vyvoj-dal"><a href="cena-pozemku.html">Ceny pozemků v celé ČR</a></p>`
         + `</section>`
@@ -2597,13 +2614,16 @@ export function doMapyWebu(soubory) {
      z pěti dalších a ve vyhledávači o ní nikdo neví. Vzor je teď týž,
      podle kterého se výš poznávají soubory ke smazání: jméno stránky
      pozemku končí otiskem klíče. */
-  sm = sm.replace(/  <url>\s*<loc>https:\/\/www\.parcelaka\.cz\/pozemek-(?!od-obce\.html<)[^<]*-[0-9a-z]{4,8}\.html<\/loc>[\s\S]*?<\/url>\n/g, '');
+  /* Vzor snese obě podoby adresy: starší sitemapy mají „.html",
+     nové (od 26. 12.) čistou adresu. Bez toho by se staré záznamy
+     neuklidily a mapa webu by rostla o dvojníky. */
+  sm = sm.replace(/  <url>\s*<loc>https:\/\/www\.parcelaka\.cz\/pozemek-(?!od-obce(\.html)?<)[^<]*-[0-9a-z]{4,8}(\.html)?<\/loc>[\s\S]*?<\/url>\n/g, '');
   const bloky = soubory.map((z) => {
     /* Snese i prosté jméno souboru — kdyby tuhle funkci zavolal někdo
        jiný bez data, nesmí z toho být `<lastmod>undefined</lastmod>`. */
     const f = typeof z === 'string' ? z : z.soubor;
     const lm = typeof z === 'string' ? null : z.lastmod;
-    return `  <url>\n    <loc>${WEB}/${f}</loc>\n`
+    return `  <url>\n    <loc>${WEB}/${proVyhledavac(f)}</loc>\n`
       + (lm ? `    <lastmod>${lm}</lastmod>\n` : '')
       + `    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>\n`;
   }).join('');

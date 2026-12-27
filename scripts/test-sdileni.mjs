@@ -28,6 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import * as META from './regiony-meta.mjs';
+import { naSoubor } from './adresa-v-mape.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, chyb = 0;
@@ -84,8 +85,15 @@ const uzel = (u) => String(u || '').replace(/[?#].*$/, '').replace(/\/+$/, '').s
    Dnes je taková jedna: `pozemky-praha-kraj.html` ukazuje na okresní
    stránku Prahy, protože Praha je kraj i okres naráz a obě stránky
    popisují totéž území. */
+/* ADRESY JSOU OD 26. 12. BEZ „.html". Server má cleanUrls, takže
+   „/x.html" je přesměrování na „/x" — a adresa, kterou web sám nabízí
+   vyhledávači nebo do náhledu, nemá být přesměrování (rozbor, bod A4).
+   Soubor se proto porovnává bez koncovky. Snese i starou podobu:
+   kdyby někde „.html" zůstalo, kontrola to NEPUSTÍ, protože porovnává
+   proti tvaru bez koncovky. */
+const bezHtml = (f) => String(f || '').replace(/\.html$/, '');
 const jinam = vse.filter((z) => z.ogUrl
-  && uzel(z.ogUrl) !== (z.f === 'index.html' ? 'www.parcelaka.cz' : z.f)
+  && uzel(z.ogUrl) !== (z.f === 'index.html' ? 'www.parcelaka.cz' : bezHtml(z.f))
   && !(z.canonical && uzel(z.canonical) === uzel(z.ogUrl)));
 pravda('og:url každé stránky ukazuje na ni samu',
   jinam.length === 0,
@@ -170,7 +178,7 @@ const VMAPE_NE = new Map([
 {
   const mapa = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const vMape = new Set([...mapa.matchAll(/<loc>https:\/\/www\.parcelaka\.cz\/([^<]*)<\/loc>/g)]
-    .map((m) => m[1] || 'index.html'));
+    .map((m) => naSoubor(m[1])));
   pravda(`mapa webu se přečetla (${vMape.size} adres)`, vMape.size > 100, `adres ${vMape.size}`);
   const chybi = rucni
     .filter((z) => !/noindex/.test(z.robots))

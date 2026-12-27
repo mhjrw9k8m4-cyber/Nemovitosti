@@ -777,6 +777,14 @@
   /* Řetěz záloh pro graf vývoje ceny: kraj pozemku a celá ČR.
      Vrací „úroveň|název|kde" oddělené středníkem — tvar, kterému
      rozumí js/graf-cen.js. */
+  /* Skupina, podle které se nabídka srovnává — u pozemku druh,
+     u bydlení kategorie. Jedno místo pro celou stránku; když modul
+     cen ještě není, vrátí se prázdno a graf se prostě nenakreslí. */
+  function pzSkupina(d) {
+    var C = global.PK_CENY;
+    return (C && C.skupinaNabidky) ? (C.skupinaNabidky(d) || '') : '';
+  }
+
   function pzZalohyGrafu(d) {
     var C = global.PK_CENY;
     var ven = [];
@@ -798,6 +806,10 @@
            i nadpis jí přidá třída .ma-graf, až čára opravdu vznikne. */
       + '<div class="pz-vyvoj-karta" data-graf-cen data-strucne data-uroven="okres"'
         + ' data-nazev="' + esc(d.okres) + '" data-kde="v okrese ' + esc(d.okres) + '"'
+        /* SKUPINA TÉHLE NABÍDKY (26. 12.) — graf musí být o tomtéž
+           druhu nemovitosti, jaký je na stránce. Proč, stojí
+           u vyberRadu() v js/graf-cen.js. */
+        + ' data-skupina="' + esc(pzSkupina(d)) + '"'
 
         /* ZÁLOHY: KRAJ, A KDYŽ ANI TEN, TAK CELÁ ČR. Klidnou řadu má
            21 okresů ze 48, takže bez záloh neměla většina nabídek graf

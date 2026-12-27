@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { naSoubor } from './adresa-v-mape.mjs';
 
 const KOREN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let ok = 0, chyb = 0;
@@ -35,7 +36,7 @@ function pravda(popis, vyslo, proc) {
 const sm = fs.existsSync(path.join(KOREN, 'sitemap.xml'))
   ? fs.readFileSync(path.join(KOREN, 'sitemap.xml'), 'utf8') : '';
 pravda('sitemap.xml se přečetla', sm.length > 1000, `${sm.length} B`);
-const vSitemapu = [...sm.matchAll(/<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => m[1] || 'index.html');
+const vSitemapu = [...sm.matchAll(/<loc>https?:\/\/[^/]+\/([^<]*)<\/loc>/g)].map((m) => naSoubor(m[1]));
 pravda(`a jsou v ní adresy (${vSitemapu.length})`, vSitemapu.length > 100, `jen ${vSitemapu.length}`);
 
 const strany = fs.readdirSync(KOREN).filter((f) => f.endsWith('.html'));
@@ -76,7 +77,7 @@ for (const f of strany) {
   const h = fs.readFileSync(path.join(KOREN, f), 'utf8');
   if (/name="robots"[^>]*noindex|content="noindex/.test(h)) neindexovat.add(f);
   const k = /<link rel="canonical" href="https:\/\/www\.parcelaka\.cz\/([^"]*)"/.exec(h);
-  if (k && k[1] && k[1] !== f) kanonJinam.add(f);
+  if (k && naSoubor(k[1]) !== f) kanonJinam.add(f);
 }
 pravda(`neindexované stránky jsou poznat (${neindexovat.size})`, neindexovat.size > 0,
   'bez nich by další kontrola hlásila falešné chybějící');
@@ -86,7 +87,7 @@ const vSitemapuSet = new Set(vSitemapu);
 const osirelyKanon = [...kanonJinam].filter((f) => {
   const h = fs.readFileSync(path.join(KOREN, f), 'utf8');
   const k = /<link rel="canonical" href="https:\/\/www\.parcelaka\.cz\/([^"]*)"/.exec(h);
-  return k && !vSitemapuSet.has(k[1]) && !neindexovat.has(f);
+  return k && !vSitemapuSet.has(naSoubor(k[1])) && !neindexovat.has(f);
 });
 pravda(`stránka ukazující kanonickou jinam ji má v sitemapě (${kanonJinam.size} takových)`,
   osirelyKanon.length === 0,
@@ -130,7 +131,7 @@ if (rozcesti.length) {
   const bezKanonu = rozcesti.filter((f) => {
     const t = fs.readFileSync(path.join(KOREN, f), 'utf8');
     const m = /<link rel="canonical" href="https:\/\/www\.parcelaka\.cz\/([^"]+)"/.exec(t);
-    return !m || m[1] === f || !fs.existsSync(path.join(KOREN, m[1]));
+    return !m || naSoubor(m[1]) === f || !fs.existsSync(path.join(KOREN, naSoubor(m[1])));
   });
   pravda(`rozcestí (${rozcesti.length}) se neindexují a ukazují na existující novou adresu`,
     bezKanonu.length === 0 && rozcesti.every((f) => /noindex/.test(robots(f) || '')),

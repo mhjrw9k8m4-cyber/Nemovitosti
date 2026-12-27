@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import * as META from './regiony-meta.mjs';
 import { mapaSouboru } from './generate-parcel-pages.mjs';
 import { pricinaChyb } from './chyby-hlaska.mjs';
+import { vMapeWebu } from './adresa-v-mape.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const req = createRequire(import.meta.url);
@@ -119,7 +120,7 @@ for (const d of definice) {
   }
   // 5) je v sitemap
   const sm = readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  if (sm.indexOf('/' + d.soubor) < 0) spatne.push(`${d.soubor}: není v sitemap.xml`);
+  if (!vMapeWebu(sm, d.soubor)) spatne.push(`${d.soubor}: není v sitemap.xml`);
 }
 pravda('stránky podle druhu se vygenerovaly', stranek >= 5, `${stranek} stránek`);
 pravda('a všechna čísla na nich sedí s daty', spatne.length === 0, spatne.slice(0, 5).join('; '));

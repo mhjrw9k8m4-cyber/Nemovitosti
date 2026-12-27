@@ -621,6 +621,11 @@
       if (stav === 'vypnuto') {
         text = 'nezapojený'; trida = ' src-zle';
         popis = 'Zdroj zatím není zapojený' + (nalez.chyba ? ' (' + nalez.chyba + ')' : '');
+      } else if (stav === 'nenabizi') {
+
+        text = 'teď nenabízí'; trida = ' src-slabe';
+        popis = 'Zdroj odpověděl, ale teď nic nenabízí'
+          + (nalez.chyba ? ' — ' + nalez.chyba : '');
       } else if (!pocet) {
         var odpovedel = stav === 'ok' || stav === 'prazdno';
         text = odpovedel ? 'bez záznamů' : 'nedostupný'; trida = ' src-zle';
