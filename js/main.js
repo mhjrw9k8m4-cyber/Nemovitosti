@@ -9440,6 +9440,53 @@
      rychlého výběru už uložené nabídky vynechává. Porovnání tedy nic
      nehlídalo a šlo pryč, viz docs/optimalizace.md §314. */
   var rvFavZPoznamky = false;
+
+  /* ČÍM SE ROZHODUJE, MUSÍ BÝT I NA KARTĚ PROCHÁZENÍ (27. 12. 2026).
+     Karta ve výpisu nese pod cenou řádek odznaků — „Dražba za 1 měs.",
+     „Zlevněno o 10 %", „−46 % proti okolí", „podíl", „ověřit cenu" —
+     a právě podle nich se člověk rozhoduje, jestli nabídku otevře.
+     Na kartě procházení po jednom nestál ani jeden: byl tam druh,
+     místo, cena a Kč/m². Jenže procházení po jednom je místo, kde se
+     rozhoduje NEJRYCHLEJI, jedním mávnutím prstu — a rozhodovalo se
+     tam s nejmenším počtem údajů z celého webu. U té dražby bytu
+     v Mostě za 1 950 000 Kč zůstalo schované, že je o 46 % pod
+     obvyklou cenou a že se draží za měsíc.
+     Odznaky skládá táž úvaha i týmiž třídami jako výpis (.opp-cd,
+     .opp-zlevneno, .opp-deal, .opp-overit, .opp-podil), takže obě
+     karty mluví jedním jazykem a nemůžou si odporovat. Dvě věci
+     z výpisu tu nejsou schválně: „Doporučujeme" a „Zvýrazněno" se
+     počítají z toho, co je zrovna ve výpisu vidět — tady se prochází
+     balíček, ne obrazovka, a číslo by nesedělo. */
+  function rvFakta(d) {
+    var f = [];
+    try {
+      var dny = daysUntil(d.extra);
+      if (dny != null) f.push('<span class="opp-cd' + countdownClass(dny) + '">'
+        + (dny < 0 ? 'Dražba proběhla' : 'Dražba ' + countdownText(dny)) + '</span>');
+    } catch (e) {}
+    try {
+      var zm = window.PKZlevneni ? window.PKZlevneni.zmena(d) : null;
+      if (zm) f.push('<span class="' + (zm.podezrela ? 'opp-overit'
+        : (zm.dolu ? 'opp-zlevneno' : 'opp-zdrazeno')) + '">'
+        + esc(window.PKZlevneni.text(zm)) + '</span>');
+    } catch (e) {}
+    try {
+      var ur = !!(MODEL && MODEL.spravniCena && MODEL.spravniCena(d));
+      var od = (MODEL && !ur) ? MODEL.odhad(d) : null;
+      /* Tytéž tři větve a tytéž meze jako ve výpisu — kdyby se rozešly,
+         tvrdila by jedna karta „výhodná cena" tam, kde druhá říká
+         „ověřit cenu". */
+      if (ur) f.push('<span class="opp-urad">úřední cena (§\u00a012)</span>');
+      else if (od && od.podleVelikosti && od.pochybna) f.push('<span class="opp-overit">ověřit cenu</span>');
+      else if (od && od.podleVelikosti && od.nejisty && od.podOdhadem >= 25 && !od.podil)
+        f.push('<span class="opp-overit">cena k\u00a0ověření</span>');
+      else if (od && od.podleVelikosti && od.podOdhadem >= 25 && !od.podil)
+        f.push('<span class="opp-deal">−' + od.podOdhadem + '\u00a0% proti okolí</span>');
+    } catch (e) {}
+    if (d.podil) f.push('<span class="opp-podil">' + (d.zlomek ? 'podíl ' + esc(d.zlomek) : 'podíl') + '</span>');
+    return f.length ? '<div class="rv-fakta opp-chips">' + f.join('') + '</div>' : '';
+  }
+
   function rvPrvek(id) { return document.getElementById(id); }
   /* Kdo si vypnul pohyb v nastavení systému, nemá na co čekat — karta se
      vymění rovnou. Stejné pravidlo drží i css (prefers-reduced-motion),
@@ -9612,6 +9659,17 @@
       + ' data-druh="' + esc(String(d.druh == null ? '' : d.druh)) + '">'
       + '<div class="rv-obraz">' + obraz
         + '<span class="opp-badge ' + d.type + '">' + esc((TYPE[d.type] || {}).label || '') + '</span>'
+        /* CESTA K CELÉMU INZERÁTU PŘÍMO Z PROCHÁZENÍ (27. 12. 2026).
+           Dosud odsud nevedla žádná: kdo narazil na pozemek, který ho
+           zaujal, musel ho uložit, dojet dávku do konce, najít ho mezi
+           uloženými a teprve odtamtud otevřít. Odkaz stojí v rohu
+           snímku jako „Uložit" na kartě ve výpisu a otevírá se
+           v novém listu — rozdělaná dávka tím nepřijde vniveč.
+           Prstu nepřekáží: posunutí kartou začíná tahem, ne klepnutím,
+           a odkaz si tah nebere (zastaví se jen klepnutí). */
+        + '<a class="rv-otevrit" href="' + esc(inzeratUrl(d)) + '" target="_blank" rel="noopener"'
+          + ' aria-label="Otevřít celý inzerát v novém listu">'
+          + 'Otevřít inzerát</a>'
         + '<span class="rv-razitko ano" aria-hidden="true">Uloženo</span>'
         + '<span class="rv-razitko ne" aria-hidden="true">Tenhle ne</span></div>'
       /* POŘADÍ KARTY NABÍDKY (24. 12. 2026). Karta rychlého procházení
@@ -9636,6 +9694,7 @@
         + '<div class="rv-cenarad"><div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
           + (zaM2 != null ? '<span class="rv-zam2">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
         + '</div>'
+        + rvFakta(d)
         /* POZNÁMKA ROVNOU NA KARTĚ. Při třídění po jedné je právě ta
            chvíle, kdy člověk ví, proč si pozemek nechává — a dosud to
            neměl kam napsat; musel ho uložit, dojet dávku, najít ho ve

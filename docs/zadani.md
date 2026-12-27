@@ -136,10 +136,31 @@ Co se tím našlo a spravilo:
 
 ## Hotovo 27. prosince
 
-- **Mapa bez číslic.** Krajské odznaky jsou pilulky se jménem kraje,
-  ne tmavá kolečka s počtem („ty číslice nad tím tam nechci, je to
-  hnus"). Cizina je vybledlá do mlíka, republika vyplní rámec,
-  tečky na přehledu jsou jen nádech hustoty.
+- **Mapa je bílá, čistá a bez koleček.** Tohle se za jeden den
+  přepsalo třikrát, pokaždé podle toho, co přišlo:
+  1. tmavá kolečka s počtem → *„ty číslice nad tím tam nechci, je to
+     hnus"* → pilulky se jménem kraje;
+  2. pilulky se na telefonu překrývaly do hromady (čtrnáct jich
+     potřebuje přes 37 000 px² z 78 000, které republika na displeji
+     390 px zabírá) → *„nechci tam nápisy krajů, má to být čisté"* →
+     přehled bez jakéhokoli odznaku;
+  3. *„nechci to zelené, ať je to normálně bílé a nejsou tam žádné
+     počty, nechci tam ty kruhy"* → bílé plochy krajů s tenkou šedou
+     hranicí, zelená sytost podle počtu nabídek zrušena, odznaky
+     shluků zrušeny i v přiblížení.
+
+  Jak mapa vypadá teď: **přehled republiky** nemá podkladové dlaždice
+  (OpenStreetMap si při tom přiblížení sám vypisuje „Ústecký kraj",
+  „Liberecký kraj" a k tomu Lipsko, Vídeň a Bratislavu), je to plochá
+  kresba — tvar země, hranice krajů, tečky nabídek. Republika sedí
+  v rámci na pixel (zoomSnap 0). Praha má neviditelný terč 44 px,
+  jinak by na telefonu nešla vybrat. **Po výběru kraje** se dlaždice
+  vrátí a místo koleček s počty svítí **cenovky** — štítek s cenou
+  podle předlohy, jejich šířka se měří přes plátno, aby se
+  nepřekrývaly. Puls u dražeb končících do 14 dní svítí až po výběru
+  kraje (nebo když si člověk zapne filtr „blížící se termín").
+  Zkoušky: `test-shluky` přejmenovaný na `test-cenovky`, `test-mapa`
+  přepsaný z odznaků na plochy krajů.
 - **Mapa se už neotevírá sama.** Jakmile sis ji jednou otevřel,
   vracela se při každém načtení úvodu — i po šipce zpět.
 - **Položka v nabídce** se jmenuje „Nabídky" a vede na výpis, ne

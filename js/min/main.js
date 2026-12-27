@@ -5200,6 +5200,35 @@
   var rvStav = null, rvVrstva = null, rvOdlet = null;
 
   var rvFavZPoznamky = false;
+
+  function rvFakta(d) {
+    var f = [];
+    try {
+      var dny = daysUntil(d.extra);
+      if (dny != null) f.push('<span class="opp-cd' + countdownClass(dny) + '">'
+        + (dny < 0 ? 'Dražba proběhla' : 'Dražba ' + countdownText(dny)) + '</span>');
+    } catch (e) {}
+    try {
+      var zm = window.PKZlevneni ? window.PKZlevneni.zmena(d) : null;
+      if (zm) f.push('<span class="' + (zm.podezrela ? 'opp-overit'
+        : (zm.dolu ? 'opp-zlevneno' : 'opp-zdrazeno')) + '">'
+        + esc(window.PKZlevneni.text(zm)) + '</span>');
+    } catch (e) {}
+    try {
+      var ur = !!(MODEL && MODEL.spravniCena && MODEL.spravniCena(d));
+      var od = (MODEL && !ur) ? MODEL.odhad(d) : null;
+
+      if (ur) f.push('<span class="opp-urad">úřední cena (§\u00a012)</span>');
+      else if (od && od.podleVelikosti && od.pochybna) f.push('<span class="opp-overit">ověřit cenu</span>');
+      else if (od && od.podleVelikosti && od.nejisty && od.podOdhadem >= 25 && !od.podil)
+        f.push('<span class="opp-overit">cena k\u00a0ověření</span>');
+      else if (od && od.podleVelikosti && od.podOdhadem >= 25 && !od.podil)
+        f.push('<span class="opp-deal">−' + od.podOdhadem + '\u00a0% proti okolí</span>');
+    } catch (e) {}
+    if (d.podil) f.push('<span class="opp-podil">' + (d.zlomek ? 'podíl ' + esc(d.zlomek) : 'podíl') + '</span>');
+    return f.length ? '<div class="rv-fakta opp-chips">' + f.join('') + '</div>' : '';
+  }
+
   function rvPrvek(id) { return document.getElementById(id); }
 
   function rvBezPohybu() {
@@ -5328,6 +5357,10 @@
       + ' data-druh="' + esc(String(d.druh == null ? '' : d.druh)) + '">'
       + '<div class="rv-obraz">' + obraz
         + '<span class="opp-badge ' + d.type + '">' + esc((TYPE[d.type] || {}).label || '') + '</span>'
+
+        + '<a class="rv-otevrit" href="' + esc(inzeratUrl(d)) + '" target="_blank" rel="noopener"'
+          + ' aria-label="Otevřít celý inzerát v novém listu">'
+          + 'Otevřít inzerát</a>'
         + '<span class="rv-razitko ano" aria-hidden="true">Uloženo</span>'
         + '<span class="rv-razitko ne" aria-hidden="true">Tenhle ne</span></div>'
 
@@ -5345,6 +5378,7 @@
         + '<div class="rv-cenarad"><div class="rv-cena">' + fmt(d.price) + '\u00a0Kč</div>'
           + (zaM2 != null ? '<span class="rv-zam2">' + fmt(Math.round(zaM2)) + '\u00a0Kč/m²</span>' : '')
         + '</div>'
+        + rvFakta(d)
 
         + (window.PKPoznamky ? ('<div class="rv-pozn-box">'
             + '<button type="button" class="rv-pozn-vyzva" id="rv-pozn-vyzva"'

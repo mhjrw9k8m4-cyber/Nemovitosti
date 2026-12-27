@@ -4622,6 +4622,20 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 .rv-karta.chystam-ano .rv-razitko.ano, .rv-karta.chystam-ne .rv-razitko.ne{opacity:1;}
 
 .rv-telo{flex:none; padding:12px 16px 16px;}
+/* Řádek rozhodovacích údajů na kartě procházení po jednom. Odznaky
+   samotné nosí třídy z výpisu (.opp-cd, .opp-deal, …), ať obě karty
+   mluví jedním jazykem; tady se řeší jen odstup od ceny. */
+.rv-fakta{margin-top:8px;}
+/* Cesta k celému inzerátu z rohu snímku. Tvar i tmavá ploška jsou
+   tytéž jako u „Uložit" na kartě ve výpisu — jiný roh, jiná věta,
+   ale týž prvek, takže se nemusí učit podruhé. */
+.rv-otevrit{position:absolute; top:12px; right:12px; z-index:2;
+  display:inline-flex; align-items:center; min-height:36px; padding:0 12px;
+  border-radius:var(--r-pill); background:rgba(24,30,28,0.85);
+  color:#fff; font-size:13px; font-weight:700; text-decoration:none;
+  transition:background var(--cas-rychly) var(--ease);}
+.rv-otevrit:hover,.rv-otevrit:focus-visible{background:rgba(24,30,28,0.92); color:#fff;}
+@media (hover:none){ .rv-otevrit{min-height:44px;} }
 /* TÁŽ SAZBA JAKO NA KARTĚ NABÍDKY (24. 12. 2026). Hodnoty nejsou
    opsané od oka: jsou to též číslice jako u .okr-item — název 16/600
    se záporným prokladem, místo 14 tlumeně se špendíkem, cena 24/700

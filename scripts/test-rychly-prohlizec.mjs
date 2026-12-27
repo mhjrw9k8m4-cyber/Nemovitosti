@@ -320,6 +320,53 @@ pravda('a nabízená karta není ani jeden z nich', nevraci.kolize === 0,
      a kontrola níž by prošla na náhodě. */
   pravda('karta ukazuje výměru, ze které se klíč skládá', karta.vymera > 0,
     `karta ${karta.pk}, výměra ${karta.vymera}`);
+  /* ROZHODOVACÍ ÚDAJE A CESTA K INZERÁTU (27. 12. 2026).
+     Karta procházení nesla jen druh, místo a cenu; odznaky, podle
+     kterých se rozhoduje („Dražba za 1 měs.", „−46 % proti okolí",
+     „Zlevněno o 10 %"), zůstávaly ve výpisu. Zkouška neměří, že je
+     odznak na KAŽDÉ kartě — u nabídky bez termínu, bez historie ceny
+     a bez spolehlivého odhadu tam po právu žádný není. Měří, že se
+     kreslí vůbec: projde se šest karet a aspoň jedna musí nějaký nést.
+     ŠEST ROZHODNUTÍ SE PAK VRÁTÍ ZPĚT. „Tenhle ne" schovává nabídku
+     z výpisu doopravdy a napořád — kdyby to tu zůstalo, měřily by
+     další kontroly jinou dávku, než jakou vidí člověk. Tlačítko
+     „Zpět" je od toho, že obojí jde vrátit; zkouška ho tím zároveň
+     prověří. */
+  const faktaDavka = await p.evaluate(async () => {
+    let s_fakta = 0, s_karet = 0, s_odkazu = 0, prvni = '', prvniPk = '';
+    const dej = () => document.querySelector('.rv-karta');
+    prvniPk = (dej() || {}).dataset ? dej().dataset.pk : '';
+    for (let i = 0; i < 6; i++) {
+      const k = dej();
+      if (!k) break;
+      s_karet++;
+      const f = k.querySelector('.rv-fakta');
+      if (f) { s_fakta++; if (!prvni) prvni = f.textContent.trim(); }
+      const a = k.querySelector('a.rv-otevrit');
+      if (a && /pozemek\.html\?p=/.test(a.getAttribute('href') || '')
+        && a.getAttribute('target') === '_blank') s_odkazu++;
+      const ne = document.getElementById('rv-ne');
+      if (!ne) break;
+      ne.click();
+      await new Promise((r) => setTimeout(r, 220));
+    }
+    for (let i = 0; i < s_karet; i++) {
+      const z = document.getElementById('rv-zpet');
+      if (!z || z.disabled) break;
+      z.click();
+      await new Promise((r) => setTimeout(r, 220));
+    }
+    const zpatky = (dej() || {}).dataset ? dej().dataset.pk : '';
+    return { s_fakta, s_karet, s_odkazu, prvni, vraceno: zpatky === prvniPk };
+  });
+  pravda('karty procházení nesou odznaky, podle kterých se rozhoduje',
+    faktaDavka.s_fakta > 0,
+    `ze ${faktaDavka.s_karet} karet nemá odznak žádná`);
+  pravda('a z každé karty vede cesta na celý inzerát (nový list)',
+    faktaDavka.s_karet > 0 && faktaDavka.s_odkazu === faktaDavka.s_karet,
+    `odkaz má ${faktaDavka.s_odkazu} ze ${faktaDavka.s_karet} karet`);
+  pravda('„Zpět" vrátí dávku do původního stavu (nic nezůstane schované)',
+    faktaDavka.vraceno === true, JSON.stringify(faktaDavka));
   const start = await p.evaluate(() => ({
     vyzva: !!document.getElementById('rv-pozn-vyzva'),
     skryte: (document.getElementById('rv-pozn') || {}).hidden,
