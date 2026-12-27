@@ -85,7 +85,11 @@
       /* Panáček místo iniciál je o něco větší než písmena — dvě
          velká písmena mají výšku 14 px, ikona by se v 20 px ztrácela. */
       box-shadow:0 0 0 4px rgba(var(--znacka-hluboka-rgb),0.16), var(--glow);}
-    .pf-avatar .ik{width:26px; height:26px; stroke-width:1.7;}
+    /* 24 px je stupeň --ik-m, ne vymyšlených 26. Jediná ikona na webu
+       mimo stupnici (našla ji scripts/obhlidka-vzhledu.mjs); dva pixely
+       nikdo nepozná, ale „skoro stejná velikost" je přesně to, z čeho
+       je web složený z několika návrhů. */
+    .pf-avatar .ik{width:var(--ik-m); height:var(--ik-m); stroke-width:var(--ik-m-tah);}
     .pf-id{min-width:0; flex:1;}
     /* POZDRAV NAHLAS, ADRESA POTICHU — obráceně, než to bylo.
        Verzálkový štítek „PŘIHLÁŠENO JAKO" a pod ním adresa v 16/700:

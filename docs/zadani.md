@@ -161,6 +161,28 @@ Co se tím našlo a spravilo:
   kraje (nebo když si člověk zapne filtr „blížící se termín").
   Zkoušky: `test-shluky` přejmenovaný na `test-cenovky`, `test-mapa`
   přepsaný z odznaků na plochy krajů.
+- **Procházení po jednom dostalo to, podle čeho se rozhoduje.**
+  Karta nesla jen druh, místo, cenu a Kč/m² — odznaky „Dražba za
+  1 měs.", „−46 % proti okolí", „Zlevněno o 10 %", „podíl" zůstávaly
+  ve výpisu, ačkoli právě tady se rozhoduje nejrychleji, jedním
+  mávnutím prstu. Teď je nese i tahle karta, týmiž slovy i barvami
+  jako výpis. A z rohu snímku vede odkaz **Otevřít inzerát** do nového
+  listu: dosud odsud nevedla žádná cesta — kdo narazil na pozemek,
+  který ho zaujal, musel ho uložit, dojet dávku, najít ho mezi
+  uloženými a teprve odtamtud otevřít.
+- **Stránka nabídky, která nemá svou vlastní stránku, už nemá v
+  nadpisu obec.** Nad dražbou bytu v Mostě stálo „tř. Budovatelů",
+  ačkoli karta, ze které se kleplo, nese „Dražba bytu · 76 m²". Teď
+  skládá nadpis touž cestou jako karta; obec se přesunula o řádek níž.
+- **Oba žebříčky cen na stránce „Kolik stojí pozemek" vypadají
+  stejně.** U druhů pozemku bylo číslo s jednotkou, pásek a rozpětí;
+  u krajů holé „39" a „33–50" bez jednotky i bez pásku. Teď mají
+  kraje totéž, a úvodní věta říká, co je z pásků vidět: mezi
+  nejlevnějším a nejdražším krajem je rozdíl 1,4×, vedle 96× mezi
+  stavební parcelou a lesem je to málo.
+- **Skrytá karta odejde, nezmizí.** Mezi deseti kartami nebylo
+  poznat, která z výpisu vypadla. Teď se scvrkne a vyblédne (0,2 s)
+  a teprve pak se výpis překreslí; totéž při odebrání z uložených.
 - **Mapa se už neotevírá sama.** Jakmile sis ji jednou otevřel,
   vracela se při každém načtení úvodu — i po šipce zpět.
 - **Položka v nabídce** se jmenuje „Nabídky" a vede na výpis, ne
