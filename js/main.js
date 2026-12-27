@@ -7737,6 +7737,9 @@
     dej(document.getElementById('mc-skryte'));
   }
 
+  /* Odpočet, po kterém se shodí třída příjezdu karet — drží se mimo
+     renderList, aby se při rychlém překreslování nehromadil. */
+  var prijezdCas = null;
   function renderList() {
     /* POČITADLO PRO ZKOUŠKU. Web ho sám nepoužívá. Je tu proto, že
        zbytečné druhé překreslení celého výpisu se na obrazovce nepozná
@@ -8432,6 +8435,18 @@
            popisek „Odebrat z uložených". */
         var slovo = favBtn.querySelector('.os-t');
         if (slovo) slovo.textContent = on ? 'Uloženo' : 'Uložit';
+        /* A ŤUKNUTÍ MUSÍ BÝT VIDĚT (26. 12.). Majitel: „často chybí
+           animace, třeba přidávání do oblíbených." Třída se shodí
+           sama, jakmile animace doběhne — jinak by druhé klepnutí
+           na týž knoflík už nic nespustilo. */
+        if (on) {
+          favBtn.classList.remove('prave');
+          /* Vynucené přepočítání: bez něj prohlížeč obě změny třídy
+             v jednom snímku slije dohromady a animace se nespustí. */
+          void favBtn.offsetWidth;
+          favBtn.classList.add('prave');
+          setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
+        }
         if (favOnly) renderList();
       });
       var skrytBtn = li.querySelector('.opp-skryt');
@@ -8454,6 +8469,20 @@
       listEl.appendChild(li);
     });
     try { window.PK_KARTY = karticky; } catch (e) {}
+
+    /* KARTY PŘIPLUJÍ (26. 12.). Majitel: „často chybí animace […]
+       všude zkontroluj tyto chyby, kde nejsou animace." Výměna
+       celého výpisu (stránka, filtr, řazení) byla do téhle chvíle
+       skok v jednom snímku. Třída se po doběhnutí shazuje, jinak by
+       se animace podruhé nespustila; recept je v css/styles.css
+       u @keyframes oppPriplouti. */
+    try {
+      listEl.classList.remove('prijizdi');
+      void listEl.offsetWidth;
+      listEl.classList.add('prijizdi');
+      if (prijezdCas) clearTimeout(prijezdCas);
+      prijezdCas = setTimeout(function () { listEl.classList.remove('prijizdi'); }, 600);
+    } catch (e) {}
 
     /* TLAČÍTKO „VÍC" JEN TAM, KDE SE POZNÁMKA OPRAVDU NEVEŠLA.
        Odhadovat to podle počtu znaků nejde: „Příjezd je přes sousedův

@@ -4467,6 +4467,7 @@
     dej(document.getElementById('mc-skryte'));
   }
 
+  var prijezdCas = null;
   function renderList() {
 
     try { window.PK_VYKRESLENI = (window.PK_VYKRESLENI || 0) + 1; } catch (e) {}
@@ -4739,6 +4740,14 @@
 
         var slovo = favBtn.querySelector('.os-t');
         if (slovo) slovo.textContent = on ? 'Uloženo' : 'Uložit';
+
+        if (on) {
+          favBtn.classList.remove('prave');
+
+          void favBtn.offsetWidth;
+          favBtn.classList.add('prave');
+          setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
+        }
         if (favOnly) renderList();
       });
       var skrytBtn = li.querySelector('.opp-skryt');
@@ -4759,6 +4768,14 @@
       listEl.appendChild(li);
     });
     try { window.PK_KARTY = karticky; } catch (e) {}
+
+    try {
+      listEl.classList.remove('prijizdi');
+      void listEl.offsetWidth;
+      listEl.classList.add('prijizdi');
+      if (prijezdCas) clearTimeout(prijezdCas);
+      prijezdCas = setTimeout(function () { listEl.classList.remove('prijizdi'); }, 600);
+    } catch (e) {}
 
     var poznRadky = listEl.querySelectorAll('.opp-pozn-radek');
     if (poznRadky.length) {

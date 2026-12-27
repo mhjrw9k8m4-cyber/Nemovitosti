@@ -69,23 +69,23 @@ na webu vidět.
 | 34 | „Zbavíme se zbytečných věcí a necháme tam jen ty důleżité“ | — dělám: pryč je mrtvý vývoz (378 řádků v main.js, js/vyvoz.js, který už v repozitáři není, a dvě zkoušky) |
 | 35 | „Víc si hraj s tou mapou, za mě to není hotové" | — dělám |
 | 36 | „Ještě tě poprosím o předělání tohoto panelu" (boční menu) | — v řadě |
-| 37 | „Dáme pryč ty tvary a necháme tam jen barvy — zelená, oranžová, červená — a najdi lepší místo pro to" (legenda mapy) | — dělám |
-| 38 | „Když mám zapnuté řazení, nejde vidět, že je zapnuté" | — v řadě |
+| 37 | „Dáme pryč ty tvary a necháme tam jen barvy — zelená, oranžová, červená — a najdi lepší místo pro to" (legenda mapy) | ✓ |
+| 38 | „Když mám zapnuté řazení, nejde vidět, že je zapnuté" | ✓ |
 | 39 | „Pohraj si líp s tím rušením filtru" | — v řadě |
 | 40 | „Zapracuj na přidávání inzerátů a kontrolách" | — v řadě |
 | 41 | „Víc si hraj s těmi kompozicemi" | — v řadě |
-| 42 | „Když člověk klikne na Uložené / Skryté, měly by se mu zobrazit přímo ty inzeráty, ne někde náhodně, kde byl předtím" | — v řadě |
-| 43 | „Ukazují se mi i inzeráty, co vypršely, ve skrytých a uložených — a nejdou zrušit, takže by se neměly zobrazovat" | — v řadě |
-| 44 | „S tou mapou si víc hraj, teď je to fakt špatné — ty shluky, ta průhlednost, jak jsou malé. Převezmi to z velkých zahraničních stránek" | — dělám |
+| 42 | „Když člověk klikne na Uložené / Skryté, měly by se mu zobrazit přímo ty inzeráty, ne někde náhodně, kde byl předtím" | ✓ |
+| 43 | „Ukazují se mi i inzeráty, co vypršely, ve skrytých a uložených — a nejdou zrušit, takže by se neměly zobrazovat" | ✓ |
+| 44 | „S tou mapou si víc hraj, teď je to fakt špatné — ty shluky, ta průhlednost, jak jsou malé. Převezmi to z velkých zahraničních stránek" | ✓ |
 | 45 | „Co byste měli vědět" ke každému inzerátu zvlášť — a hezké a čitelné, ne přehlcené malými písmeny | — v řadě |
 | 46 | „A ten graf udělat přehlednější" (vývoj ceny v okolí na detailu) | — v řadě |
 | 47 | „Celkově by to chtělo udělat větší text v inzerátech, a tučný a více stručný" | — v řadě |
-| 48 | „Zpět na nabídky" má pokrývat celý horní řádek — velké tlačítko, a udělat ho tak po celém webu | — v řadě |
-| 49 | Když přidám poznámku, má být jasně vidět a bít do očí — ne schovaná dole | — v řadě |
+| 48 | „Zpět na nabídky" má pokrývat celý horní řádek — velké tlačítko, a udělat ho tak po celém webu | ✓ |
+| 49 | Když přidám poznámku, má být jasně vidět a bít do očí — ne schovaná dole | ✓ |
 | 50 | „Celou stránku hezky zaoblit, víc spojit a udělat živější" | — v řadě |
 | 51 | „Z funkce Procházet po jednom by sis měl hodně pohrát a dát jí jiný level" | — v řadě |
-| 52 | „To zelené Uloženo působí hnusně, dej tam jinou barvu" | — dělám |
-| 53 | Horní ovládání výpisu (hledání, Seznam/Mapa, Okolí, Po jednom, Uložené, Skryté, Řazení) působí neprofesionálně — chce to změnu (vizuál, NE přeskládání) | — v řadě |
+| 52 | „To zelené Uloženo působí hnusně, dej tam jinou barvu" | ✓ |
+| 53 | Horní ovládání výpisu (hledání, Seznam/Mapa, Okolí, Po jednom, Uložené, Skryté, Řazení) působí neprofesionálně — chce to změnu (vizuál, NE přeskládání) | ✓ |
 | 54 | Chybí animace — třeba přidání do oblíbených v inzerátech; projít celý web a doplnit je všude, kde chybí | — v řadě |
 | 55 | Rozbor A1: nabídky na mapě ve špatném městě nebo okrese (13 doložených) — geokódování z adresy | — v řadě |
 | 56 | Rozbor A2: cena za m² se tváří jako kupní cena (4 doložené) | — v řadě |

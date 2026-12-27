@@ -93,13 +93,20 @@
         '<circle class="gc-tec" cx="' + x(i).toFixed(1) + '" cy="' + y(b.cena).toFixed(1) + '" r="4.5"></circle></g>';
     }).join('');
 
+    var stredOsy = (nahoru + dolu) / 2;
     var osaY = '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (P + 4) + '" text-anchor="end">'
         + cislo(nahoru) + '\u00a0Kč/m²</text>'
+      + '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (y(stredOsy) + 4).toFixed(1) + '" text-anchor="end">'
+        + cislo(stredOsy) + '\u00a0Kč/m²</text>'
       + '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (Hh - D + 4) + '" text-anchor="end">'
         + cislo(dolu) + '\u00a0Kč/m²</text>';
 
     var linky = '<line class="gc-vodici" x1="' + L + '" y1="' + P + '" x2="' + (W - P) + '" y2="' + P + '"></line>'
+      + '<line class="gc-vodici gc-vodici-stred" x1="' + L + '" y1="' + y((nahoru + dolu) / 2).toFixed(1)
+        + '" x2="' + (W - P) + '" y2="' + y((nahoru + dolu) / 2).toFixed(1) + '"></line>'
       + '<line class="gc-vodici" x1="' + L + '" y1="' + (Hh - D) + '" x2="' + (W - P) + '" y2="' + (Hh - D) + '"></line>';
+
+    var konec = '<circle class="gc-konec" cx="' + x(body.length - 1).toFixed(1) + '" cy="' + y(posledni.cena).toFixed(1) + '" r="4"></circle>';
     var kdyIndexy = [0, Math.round((body.length - 1) / 3), Math.round((body.length - 1) * 2 / 3), body.length - 1]
       .filter(function (v, i, p2) { return p2.indexOf(v) === i; });
     var osaX = kdyIndexy.map(function (i, poradi) {
@@ -127,7 +134,7 @@
             'aria-label="' + esc(nadpis + ': od ' + cislo(prvni.cena) + ' do ' + cislo(posledni.cena) + '\u00a0Kč za metr čtvereční') + '">' +
 
             linky + osaY + osaX +
-            '<path class="gc-cara" d="' + d + '"></path>' +
+            '<path class="gc-cara" d="' + d + '"></path>' + konec +
             '<line class="gc-kriz" x1="0" y1="' + P + '" x2="0" y2="' + (Hh - D) + '" hidden></line>' +
             terce +
           '</svg>' +
@@ -135,7 +142,7 @@
         '</div>' +
 
         '<p class="gc-pozn">Medián <b>nabídkové</b> ceny z <b>' + vyber.vzorek + '</b> nabídek ' +
-          esc(kde) + (strucne ? ' — ne ceny, za které se prodaly. '
+          esc(kde) + (strucne ? '. '
             : ' — ne ceny, za které se pozemky prodaly; ty ve veřejných zdrojích nejsou. ') +
 
           maloVzorku(H, vyber.vzorek, vyber.uroven) +

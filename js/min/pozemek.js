@@ -1516,6 +1516,13 @@
       if (on === null) { toast('Nepovedlo se uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.'); return; }
       favBtn.classList.toggle('on', on);
       favBtn.querySelector('span').textContent = on ? 'Uloženo' : 'Uložit';
+
+      if (on) {
+        favBtn.classList.remove('prave');
+        void favBtn.offsetWidth;
+        favBtn.classList.add('prave');
+        setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
+      }
       toast(on ? 'Uloženo mezi oblíbené' : 'Odebráno z oblíbených');
     });
 

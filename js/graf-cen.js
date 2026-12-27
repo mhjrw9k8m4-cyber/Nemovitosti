@@ -181,14 +181,35 @@
        tvrdil, že se dotýká. Dole čtyři data rozprostřená po řadě; víc
        jich na telefon nejde čitelně dát, míň už neříká, jak je řada
        dlouhá. Krajní dva se zarovnávají dovnitř, aby je neuřízl okraj. */
+    /* TŘI ČÍSLA, NE DVĚ (26. 12.). Majitel: „a ten graf udělat
+       přehlednější." Se dvěma mezemi se poloha čáry odhaduje od oka
+       mezi vzdálenými okraji; prostřední hodnota dá oku kam stoupnout
+       a je to táž mez, u které se čára nejčastěji drží. */
+    var stredOsy = (nahoru + dolu) / 2;
     var osaY = '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (P + 4) + '" text-anchor="end">'
         + cislo(nahoru) + '\u00a0Kč/m²</text>'
+      + '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (y(stredOsy) + 4).toFixed(1) + '" text-anchor="end">'
+        + cislo(stredOsy) + '\u00a0Kč/m²</text>'
       + '<text class="gc-popisek" x="' + (L - 8) + '" y="' + (Hh - D + 4) + '" text-anchor="end">'
         + cislo(dolu) + '\u00a0Kč/m²</text>';
     /* Dvě vodicí linky u mezí osy. Mřížka to není — dvě čáry jen říkají,
        kde ta dvě čísla vlevo platí. */
     var linky = '<line class="gc-vodici" x1="' + L + '" y1="' + P + '" x2="' + (W - P) + '" y2="' + P + '"></line>'
+      + '<line class="gc-vodici gc-vodici-stred" x1="' + L + '" y1="' + y((nahoru + dolu) / 2).toFixed(1)
+        + '" x2="' + (W - P) + '" y2="' + y((nahoru + dolu) / 2).toFixed(1) + '"></line>'
       + '<line class="gc-vodici" x1="' + L + '" y1="' + (Hh - D) + '" x2="' + (W - P) + '" y2="' + (Hh - D) + '"></line>';
+    /* ČÁRU „TATO NABÍDKA" JSEM ZKUSIL A ZAHODIL (26. 12.).
+       Nápad byl dobrý — ukázat v grafu, kde proti okolí stojí TAHLE
+       nabídka —, jenže spočítáno na ostrých datech: do rozsahu osy
+       nepadne ANI JEDNA z 3 301 nabídek. Osa je totiž utažená kolem
+       mediánu okresu (±5 % hladiny), kdežto jedna konkrétní nabídka
+       se od mediánu liší skoro vždycky o desítky procent. Rozšířit
+       osu kvůli ní by zplacatilo křivku, o kterou v grafu jde.
+       Srovnání s okolím proto zůstává tam, kde pro něj je místo:
+       v kartě verdiktu pod grafem („−46 % proti okolí").
+       POSLEDNÍ BOD ANO: bez něj končila čára kdesi u pravého okraje
+       a oko nemělo kde zastavit. */
+    var konec = '<circle class="gc-konec" cx="' + x(body.length - 1).toFixed(1) + '" cy="' + y(posledni.cena).toFixed(1) + '" r="4"></circle>';
     var kdyIndexy = [0, Math.round((body.length - 1) / 3), Math.round((body.length - 1) * 2 / 3), body.length - 1]
       .filter(function (v, i, p2) { return p2.indexOf(v) === i; });
     var osaX = kdyIndexy.map(function (i, poradi) {
@@ -225,7 +246,7 @@
                plocha ukazovala množství, které graf vůbec neměří. Čára
                popisuje průběh a to je přesně to, o co jde. */
             linky + osaY + osaX +
-            '<path class="gc-cara" d="' + d + '"></path>' +
+            '<path class="gc-cara" d="' + d + '"></path>' + konec +
             '<line class="gc-kriz" x1="0" y1="' + P + '" x2="0" y2="' + (Hh - D) + '" hidden></line>' +
             terce +
           '</svg>' +
@@ -242,8 +263,14 @@
            to je metodika, kdežto „na cenu okresu je to málo" je
            tvrzení o TOMHLE grafu. Na okresní stránce, kde je graf
            hlavní obsah, zůstává věta celá. */
+        /* 26. 12.: ve stručném režimu bez „— ne ceny, za které se
+           prodaly". Slovo <b>nabídkové</b> je ve větě tučně a nad
+           grafem stojí nadpis „Nabídková cena za m²", takže ta vsuvka
+           říkala potřetí totéž a stála řádek pod grafem. Majitel:
+           „ne přehlcené malými písmeny." Na okresní stránce, kde je
+           graf hlavní obsah, zůstává celá. */
         '<p class="gc-pozn">Medián <b>nabídkové</b> ceny z <b>' + vyber.vzorek + '</b> nabídek ' +
-          esc(kde) + (strucne ? ' — ne ceny, za které se prodaly. '
+          esc(kde) + (strucne ? '. '
             : ' — ne ceny, za které se pozemky prodaly; ty ve veřejných zdrojích nejsou. ') +
           /* VÝHRADA O MALÉM VZORKU PLATÍ I NA INZERÁTU. Stručný režim
              zahazoval celý tenhle blok, a tím i jedinou větu, která se

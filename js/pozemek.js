@@ -798,6 +798,7 @@
            i nadpis jí přidá třída .ma-graf, až čára opravdu vznikne. */
       + '<div class="pz-vyvoj-karta" data-graf-cen data-strucne data-uroven="okres"'
         + ' data-nazev="' + esc(d.okres) + '" data-kde="v okrese ' + esc(d.okres) + '"'
+
         /* ZÁLOHY: KRAJ, A KDYŽ ANI TEN, TAK CELÁ ČR. Klidnou řadu má
            21 okresů ze 48, takže bez záloh neměla většina nabídek graf
            vůbec — a právě to majitel hlásil. Kraj se bere z téže
@@ -2906,6 +2907,14 @@
       if (on === null) { toast('Nepovedlo se uložit — paměť prohlížeče je plná. Uvolněte ji v Moje data.'); return; }
       favBtn.classList.toggle('on', on);
       favBtn.querySelector('span').textContent = on ? 'Uloženo' : 'Uložit';
+      /* Týž poskok jako ve výpisu (26. 12.) — viz css/styles.css,
+         „Uložení má být vidět". */
+      if (on) {
+        favBtn.classList.remove('prave');
+        void favBtn.offsetWidth;
+        favBtn.classList.add('prave');
+        setTimeout(function () { favBtn.classList.remove('prave'); }, 500);
+      }
       toast(on ? 'Uloženo mezi oblíbené' : 'Odebráno z oblíbených');
     });
     /* A STÁHNOUT, CO JE NA ÚČTU. Bez tohohle by pozemek uložený na

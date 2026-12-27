@@ -173,10 +173,9 @@
 
   /* --- Na co si dát pozor u stavby ----------------------------------- */
   function pozorBudovy(k, d) {
-    var zaklad = 'Cena v inzerátu je <b>nabídková</b>, ne odhad ani cena, za kterou se prodalo. '
-      + 'Před koupí si na <b>listu vlastnictví</b> ověřte, kdo je vlastník a jestli na nemovitosti '
-      + 'neváznou <b>zástavy, exekuce nebo věcná břemena</b> — list vlastnictví má přednost před tím, '
-      + 'co stojí v inzerátu.';
+    var zaklad = 'Cena v inzerátu je <b>nabídková</b>, ne cena, za kterou se prodalo. '
+      + 'Na <b>listu vlastnictví</b> si ověřte vlastníka a <b>zástavy, exekuce a věcná břemena</b> — '
+      + 'list má přednost před inzerátem.';
     if (k === 'byt') {
       return zaklad + ' U bytu k tomu patří ještě dvě věci, které v katastru nejsou: '
         + '<b>dluhy předchozího majitele vůči SVJ</b> (přecházejí na vás) a jestli v bytě '
@@ -262,7 +261,7 @@
     }
     switch (g) {
       case 'Stavební / zastavěná':
-        return { lvl: 'ok', txt: 'V katastru vedeno jako <b>stavební pozemek</b>. Není to totéž co územní plán: ten teprve rozhoduje, <b>co a jak velké</b> se tu smí postavit. Ověřte si ho na stavebním úřadě obce — a k tomu, jestli jsou v dosahu <b>sítě a příjezd</b>. Ze zápisu v katastru se ani jedno nepozná.' };
+        return { lvl: 'ok', txt: 'V katastru vedeno jako <b>stavební pozemek</b> — <b>co a jak velké</b> se tu smí postavit, ale rozhoduje až územní plán. Ověřte si ho na stavebním úřadě obce, a k tomu <b>sítě a příjezd</b>.' };
       case 'Orná půda':
         return { lvl: 'warn', txt: '<b>Zemědělská půda.</b> Pro stavbu je nutná změna územního plánu a <b>vynětí ze zemědělského půdního fondu</b>, za které se platí odvod. Bývá to zdlouhavé a není na to nárok.' + zVymery };
       case 'Louka / travní porost':
@@ -362,9 +361,9 @@
            jestli cesta patří obci, nebo sousedovi. Stejně to rozlišují
            i otázky na prodávajícího o pár řádků níž. */
         var pristup = ((d.site || []).indexOf('cesta') >= 0)
-          ? 'a u <b>příjezdu</b>, který inzerát zmiňuje, si v katastrální mapě ověřte, jestli vede po <b>veřejné komunikaci</b>, nebo přes cizí pozemek — z popisu se to nepozná.'
+          ? 'a u <b>příjezdu</b> si v katastrální mapě ověřte, jestli vede po <b>veřejné komunikaci</b>, nebo přes cizí pozemek.'
           : 'a zjistěte si <b>přístup z veřejné cesty</b> — ten se z inzerátu pozná nejhůř a chybí nejčastěji.';
-        return 'Cena v inzerátu je <b>nabídková</b>, ne odhad ani cena obvyklá. Před koupí ověřte na <b>listu vlastnictví</b>, kdo je vlastník a jestli na pozemku nevázne <b>zástava nebo věcné břemeno</b>, ' + pristup;
+        return 'Cena v inzerátu je <b>nabídková</b>, ne cena obvyklá. Na <b>listu vlastnictví</b> ověřte vlastníka a <b>zástavy a věcná břemena</b>, ' + pristup;
     }
   }
 

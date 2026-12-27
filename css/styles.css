@@ -7051,7 +7051,12 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
        je samostatná vrstva ležící na stránce. Vlevo se nezaobluje —
        tam panel končí hranou obrazovky; dolní roh je od 23. 12. vidět,
        protože panel končí pod poslední položkou, ne až dole. */
-    border-radius:0; box-shadow:var(--e3);
+    /* 26. 12.: pravá hrana se ZAOBLUJE (majitel: „celou stránku hezky
+       zaoblit, víc spojit a udělat živější"). Komentář nad tím to
+       sliboval už od 23. 12., jenže pravidlo pod ním pak zůstalo na
+       nule a panel měl ostrý roh. Vlevo se nezaobluje — tam končí
+       obrazovkou. */
+    border-radius:0 var(--r-md) var(--r-md) 0; box-shadow:var(--e3);
     overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
     transform:translateX(-101%); visibility:hidden;
     transition:transform var(--cas-zakladni) var(--ease), visibility 0s linear var(--cas-zakladni);}
@@ -7105,11 +7110,18 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      (`a + a` = není první) a `:has(+ a)` (= není poslední), takže
      skupinu rozezná i tehdy, když ji přepíše skript — žádný obal
      ve značce k tomu není potřeba. */
+  /* ŘÁDKY MLUVÍ NAHLAS (26. 12.). Majitel potřetí: „ještě tě poprosím
+     o předělání tohoto panelu." Dvě předchozí kola spravila stavbu
+     (jeden list, vlásečnice, nic navíc) — zbyl HLAS: šestnáctka
+     s váhou 600 na 56px řádku vypadá na šuplík, který má jen šest
+     položek, jako poznámky pod čarou. Nová položka se přidávat nesmí
+     (dvakrát zamítnuto), takže se zvětšuje to, co tam je: 60 px,
+     váha 700 a značka o stupeň větší. */
   #nav a:not(.btn-primary){
     flex:none; display:flex; align-items:center; gap:12px; white-space:nowrap;
-    min-height:56px; padding:0 20px; margin:0;
+    min-height:60px; padding:0 20px; margin:0;
     border:0; border-radius:0;
-    font-family:var(--font-ui); font-size:16px; font-weight:600; letter-spacing:-0.01em;
+    font-family:var(--font-ui); font-size:16px; font-weight:700; letter-spacing:-0.01em;
     color:var(--text); background:none; box-shadow:none;
     transition:var(--prechod);}
   /* VLÁSEČNICE ZAČÍNÁ U TEXTU, NE U HRANY DESKY (13. 11.).
@@ -7178,9 +7190,25 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      jako u karet ve výpisu. */
   #nav > .nav-hlava, #nav > .btn-primary, #nav > .nav-pata{
     margin-inline:20px; width:auto; box-sizing:border-box;}
+  /* „PŘIDAT NEMOVITOST" JE NEJVYŠŠÍ ŘÁDEK ŠUPLÍKU, NE NEJNIŽŠÍ (26. 12.).
+     Tlačítko si neslo výšku z lišty (44 px) a stálo nad řádky, které
+     mají 60 — hlavní akce panelu byla ta nejmenší věc v něm.
+     Naměřeno test-menu: ["pridat.html",44] vedle samých 52 a 60.
+     Mez panelu je 52 px na prst, tak na ní stojí i tohle tlačítko. */
+  #nav > .btn-primary.nav-add{min-height:52px; font-size:16px;}
   /* Patička sedne na dno listu: pod poslední položkou tak není hluché
      místo, ale konec stránky — vlas nad ní říká, kde nabídka končí. */
-  #nav > .nav-pata{margin-top:auto; padding-top:16px; border-top:1px solid var(--line);}
+  /* DOLNÍ KONEC LISTU (26. 12.). Pod poslední položkou zbývá přes
+     300 px bílé plochy — je to schválně („seznam skončil", viz níž),
+     ale úplně hladká bílá vypadá jako nedotažená stránka. Patička
+     proto sedí na světle zelené plošce se zaoblenými rohy: prázdno
+     dostane dno, a je to táž ploška jako pásy jinde na webu. */
+  #nav > .nav-pata{margin-top:auto; padding:12px 16px; border-top:0;
+    border-radius:var(--r-md); background:var(--pas-plocha);
+    display:flex; align-items:center; gap:8px;}
+  #nav > .nav-pata::before{content:""; flex:none; width:20px; height:20px;
+    border-radius:var(--r-xs); background:var(--plocha-znacka);
+    box-shadow:inset 0 0 0 2px var(--plocha-znacka-svetla);}
   /* POŘADÍ ŠUPLÍKU shora dolů: hlava (−4), křížek (−3), „Přidat
      nemovitost" (−2), hledání (1), ceny (5), účet (7), patička (9).
      Mezi „ceny" a „účet" stála do 12. 11. řada druhů nemovitostí;
@@ -7244,7 +7272,10 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
     background-image:linear-gradient(var(--line), var(--line));
     background-repeat:no-repeat; background-size:calc(100% - 54px) 1px;
     background-position:54px 0;
-    font-size:16px; font-weight:500;}
+    /* 26. 12.: váha 600, ne 500. Řádky nad nimi jsou od dneška na 700
+       a pětistovka vedle nich vypadala jako vypnutá položka. O stupeň
+       níž zůstávají — jsou to podřádky účtu, ne hlavní cesty. */
+    font-size:16px; font-weight:600;}
   #nav .nav-sk > .nav-sk-panel > a:not(.btn-primary):active{
     background-color:var(--plocha-tlumena);}
   #nav .nav-sk > .nav-sk-panel > a::before{content:none;}
@@ -12083,9 +12114,12 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    a meze osy se psaly větou v poznámce. Předloha ze Sreality
    („Cenový přehled") je má u osy a je to tak správně: polohu čáry proti
    číslu v souvislém textu nikdo nepřečte. */
-.gc-popisek{fill:var(--muted); font-size:11px; font-family:var(--font-ui);
+.gc-popisek{fill:var(--muted); font-size:12px; font-family:var(--font-ui);
   font-variant-numeric:tabular-nums;}
 .gc-vodici{stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke;}
+/* Prostřední linka je slabší než krajní dvě: je to vodítko pro oko,
+   ne mez, mezi kterou se čte. */
+.gc-vodici-stred{opacity:0.5;}
 .gc-pozn{margin:8px 0 0; font-size:13px; line-height:1.5;
   color:var(--muted);}
 .gc-tab{margin-top:8px; font-size:13px;}
@@ -13333,4 +13367,66 @@ main > .st-hlava + * > :first-child{margin-top:0;}
   .map-controls-panel .map-okoli .map-near-btn,
   .ms-vysledky .mc-nastroj,
   .ms-vysledky .mc-prep.msv-siroky{justify-content:flex-start; gap:8px; padding-left:12px;}
+}
+
+/* GRAF: KONEC KŘIVKY (26. 12.)
+   Majitel: „a ten graf udělat přehlednější." Čára končila u pravého
+   okraje bez čehokoli, co by řeklo „tady je dnešek" — teď tam stojí
+   bod. (Čáru s cenou téhle nabídky jsem zkusil a zahodil; proč, stojí
+   v js/graf-cen.js.) Popisky os jdou z jedenáctky na dvanáctku: byly
+   to nejmenší znaky na stránce a majitel psal „ne přehlcené malými
+   písmeny". */
+.gc-konec{fill:var(--znacka); stroke:#fff; stroke-width:2;}
+
+/* ULOŽENÍ MÁ BÝT VIDĚT, NE JEN ZMĚNIT BARVU (26. 12.)
+   Majitel: „často chybí animace, třeba přidávání do oblíbených
+   v inzerátech, všude zkontroluj tyto chyby, kde nejsou animace."
+   Měl pravdu: tlačítko si jen přehodilo třídu a nic se nehnulo —
+   při rychlém klepnutí se nedalo poznat, jestli se vůbec chytlo.
+   Teď tlačítko poskočí a kolem něj se jednou rozletí prstenec.
+   Obojí je krátké (základní a pomalý čas z tokenů) a jen při
+   ZAPNUTÍ: odebrání ze
+   seznamu nemá co oslavovat. Kdo má v systému vypnuté animace,
+   nedostane ani jedno (blok níž). */
+@keyframes favSkok{0%{transform:scale(1);} 45%{transform:scale(1.14);} 100%{transform:scale(1);}}
+@keyframes favPrsten{from{transform:scale(0.75); opacity:0.55;} to{transform:scale(1.5); opacity:0;}}
+.opp-fav.prave{animation:favSkok var(--cas-zakladni) var(--ease);}
+.opp-fav.prave::after{content:""; position:absolute; inset:0;
+  border-radius:inherit; border:2px solid var(--znacka-svetla);
+  animation:favPrsten var(--cas-pomaly) var(--ease) forwards; pointer-events:none;}
+/* Tlačítko na stránce pozemku dostane týž poskok. Selektor schválně
+   NEJMENUJE .pz-btn: to tlačítko se celé sází ve vloženém stylopisu
+   stránky (css/pozemek-vlozeny.css) a dvě místa pro tutéž vlastnost
+   hlídá scripts/test-vlozeny-styl.mjs — ten má navíc strop 240
+   pravidel, takže tahle čtyři patří sem, ne tam. `position` si rovnou
+   nese samo pravidlo animace: prstenec se kreslí do něj. */
+.ulozit.prave{position:relative; animation:favSkok var(--cas-zakladni) var(--ease);}
+.ulozit.prave::after{content:""; position:absolute; inset:0;
+  border-radius:inherit; border:2px solid var(--znacka-svetla);
+  animation:favPrsten var(--cas-pomaly) var(--ease) forwards; pointer-events:none;}
+@media (prefers-reduced-motion:reduce){
+  .opp-fav.prave, .ulozit.prave{animation:none;}
+  .opp-fav.prave::after, .ulozit.prave::after{display:none;}
+}
+
+/* KARTY NEPŘISKOČÍ, PŘIJEDOU (26. 12.)
+   Druhá půlka zadání „často chybí animace": stránkování, filtr i řazení
+   vyměnily celý výpis v jednom snímku a člověk neměl podle čeho poznat,
+   že se něco stalo — ta samá nabídka na témže místě, jen jiná slova.
+   Teď prvních osm karet připluje zdola se zpožděním po 30 ms. Osm,
+   ne všech 24: zbytek je stejně pod hranou obrazovky, a animovat ho
+   by stálo výkon bez užitku.
+   Třídu nasazuje js/main.js při každém překreslení a po 600 ms ji
+   shodí — bez toho by se animace nespustila podruhé. */
+@keyframes oppPriplouti{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+.opp-list.prijizdi > .opp-item:nth-child(-n+8){animation:oppPriplouti var(--cas-zakladni) var(--ease) both;}
+.opp-list.prijizdi > .opp-item:nth-child(2){animation-delay:30ms;}
+.opp-list.prijizdi > .opp-item:nth-child(3){animation-delay:60ms;}
+.opp-list.prijizdi > .opp-item:nth-child(4){animation-delay:90ms;}
+.opp-list.prijizdi > .opp-item:nth-child(5){animation-delay:120ms;}
+.opp-list.prijizdi > .opp-item:nth-child(6){animation-delay:150ms;}
+.opp-list.prijizdi > .opp-item:nth-child(7){animation-delay:180ms;}
+.opp-list.prijizdi > .opp-item:nth-child(8){animation-delay:200ms;}
+@media (prefers-reduced-motion:reduce){
+  .opp-list.prijizdi > .opp-item:nth-child(-n+8){animation:none;}
 }

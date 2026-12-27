@@ -312,10 +312,18 @@ async function otevri(okres, sirka) {
       const cis = (t) => parseFloat(String(t).replace(/[\s\u00a0]/g, '').replace(',', '.'));
       /* Popisky s korunou jsou ty u svislé osy; vodorovná osa nese data.
          Horní je ten s menším y (SVG počítá odshora). */
+      /* OD 26. 12. JSOU POPISKY TŘI: k mezím přibyla prostřední
+         hodnota, aby se poloha čáry nemusela odhadovat mezi
+         vzdálenými okraji (majitel: „a ten graf udělat
+         přehlednější"). Kontrola se tedy dívá na PRVNÍ a POSLEDNÍ
+         popisek, ne na to, že jsou dva; že prostřední sedí doprostřed,
+         hlídá kontrola hned pod ní. */
       const uOsy = (v.popisky || []).filter((t) => /K\u010d/.test(t.t)).sort((a, b) => a.y - b.y);
-      pravda('u svislé osy jsou její meze napsané', uOsy.length === 2,
+      pravda('u svislé osy jsou její meze napsané', uOsy.length >= 2,
         `popisků s korunou ${uOsy.length}`);
-      if (uOsy.length === 2) {
+      if (uOsy.length >= 2) {
+        const uKraju = [uOsy[0], uOsy[uOsy.length - 1]];
+        uOsy.length = 0; uOsy.push(uKraju[0], uKraju[1]);
         /* Mez 0,15 Kč: body na čáře jsou zaokrouhlené na desetinu pixelu
            a při natažení na celou osu se ta chyba násobí. Na nepravdu,
            kvůli které kontrola vznikla (osa opsaná z dat), je to málo
