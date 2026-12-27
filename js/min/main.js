@@ -757,9 +757,8 @@
     });
 
     var chceMapuZAdresy = function (h) { return /^#mapa$/i.test(String(h || '')); };
-    var zapamatovany = null;
-    try { zapamatovany = sessionStorage.getItem('pk_pohled_v1'); } catch (e) {}
-    setView((chceMapuZAdresy(location.hash) || zapamatovany === 'mapa') ? 'mapa' : 'seznam', true);
+
+    setView(chceMapuZAdresy(location.hash) ? 'mapa' : 'seznam', true);
 
     window.addEventListener('hashchange', function () {
       if (chceMapuZAdresy(location.hash)) prepni('mapa');
@@ -925,6 +924,8 @@
     podkladVrstva = L.tileLayer(def.url, {
       attribution: def.uvedeni, subdomains: 'abc', maxZoom: def.max || 19,
       detectRetina: ostre, maxNativeZoom: def.max || 19,
+
+      updateWhenZooming: false, keepBuffer: 1,
       className: def.id === 'zakladni' ? 'pk-basemap' : 'pk-basemap-foto'
     }).addTo(map);
     podkladVrstva.bringToBack();
@@ -1647,8 +1648,9 @@
     var prehledCR = (typeof dotsLocked !== 'undefined' && dotsLocked) &&
       !selectedKraj && rezimBarvy !== 'cena' && z < 9;
     if (prehledCR) {
+
       col = '#2E4F3F';
-      kryti = 0.30; obrys = 0; zmenseni = 0.52;
+      kryti = 0.16; obrys = 0; zmenseni = 0.40;
     }
     var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
@@ -1923,7 +1925,7 @@
     var svet = [[-89, -179.9], [-89, 179.9], [89, 179.9], [89, -179.9]];
     return L.polygon([svet].concat(diry), {
 
-      stroke: false, fill: true, fillColor: '#12241A', fillOpacity: 0.22,
+      stroke: false, fill: true, fillColor: '#EDF2EE', fillOpacity: 0.94,
       fillRule: 'evenodd', interactive: false, className: 'pk-maska'
     });
   }
@@ -2390,7 +2392,8 @@
   function krajUzka() { try { return map.getSize().x < 520; } catch (e) { return false; } }
 
   function krajVelikost(n) {
-    var z = n >= 300 ? 62 : (n >= 150 ? 54 : (n >= 60 ? 45 : (n >= 20 ? 38 : 33)));
+
+    var z = n >= 300 ? 56 : (n >= 150 ? 51 : (n >= 60 ? 46 : (n >= 20 ? 43 : 40)));
     return krajUzka() ? Math.round(z * 0.82) : z;
   }
 
@@ -2437,13 +2440,14 @@
   function vyrobKrajovyShluk(nazev, cleny, lat, lng) {
     var n = cleny.length;
     var velikost = krajVelikost(n);
-    var plocha = Math.max(48, velikost);
+    var plocha = Math.max(44, velikost);
     var pismo = krajUzka() ? 12 : 13;
     var popis = nazev + ' — ' + n + ' ' + plPozemek(n) + ', vybrat kraj';
+
     var ikona = L.divIcon({
       className: 'pk-shluk-obal pk-shluk-kraj',
-      html: '<span class="pk-shluk" style="--sh:' + shlukBarva(cleny) + '; width:' + velikost
-        + 'px; height:' + velikost + 'px; font-size:' + pismo + 'px"><b>' + n + '</b></span>',
+      html: '<span class="pk-shluk pk-shluk-nazev" style="--sh:' + shlukBarva(cleny)
+        + '; font-size:' + pismo + 'px">' + nazev + '</span>',
       iconSize: [plocha, plocha], iconAnchor: [plocha / 2, plocha / 2]
     });
     var mk = L.marker([lat, lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
@@ -2694,7 +2698,16 @@
   function fitAllCZ() {
     if (!map) return;
     if (!czBounds) czBounds = L.latLngBounds(DATA.map(function (d) { return [d.lat, d.lng]; }));
-    if (czBounds.isValid()) map.fitBounds(czBounds, { padding: [12, 12], maxZoom: 9 });
+    if (!czBounds.isValid()) return;
+
+    var sirkovy = L.latLngBounds(
+      [czBounds.getCenter().lat - 0.02, czBounds.getWest()],
+      [czBounds.getCenter().lat + 0.02, czBounds.getEast()]);
+    var zc = 7;
+
+    try { zc = map.getBoundsZoom(sirkovy, false, L.point(-15, -15)); } catch (e) { zc = 7; }
+    zc = Math.max(6, Math.min(9, zc));
+    map.setView(czBounds.getCenter(), zc, { animate: false });
   }
   azBudeMapa(fitAllCZ);
 
@@ -3014,7 +3027,8 @@
       zoomControl: false, attributionControl: false, preferCanvas: true,
       zoomSnap: 0.25, zoomDelta: 1,
     }).setView([start.lat, start.lng], zoomStart);
-    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(m);
+
+    L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(m);
 
     try { window.PK_VM_MAPA = m; } catch (e) {}
 
@@ -3042,8 +3056,8 @@
       if (!visibleBezOkoli(d)) return;
 
       vrstvaTecek.addLayer(L.circleMarker([d.lat, d.lng], {
-        radius: 2.2, weight: 0, fillColor: '#2F6B4F',
-        fillOpacity: 0.4, interactive: false
+        radius: 2, weight: 0, fillColor: '#2F6B4F',
+        fillOpacity: 0.2, interactive: false
       }));
     });
 
@@ -3066,7 +3080,8 @@
     }).addTo(m);
 
     var meritko = L.polyline([[start.lat, start.lng], [start.lat, start.lng]], {
-      renderer: L.svg(), color: '#8A5512', weight: 2.5, opacity: 0.95, interactive: false
+
+      renderer: L.svg(), color: barvaOkruhu(), weight: 2.5, opacity: 0.95, interactive: false
     }).addTo(m);
     var stitek = L.marker([start.lat, start.lng], {
       interactive: false, keyboard: false,
@@ -3739,8 +3754,13 @@
 
     return Math.max(3.6, Math.min(16, 3.6 + (z - 8) * 1.5));
   }
+  var posledniPolomer = -1, posledniRezim = null;
   function resizeDots() {
     var r = dotRadiusForZoom();
+
+    if (r === posledniPolomer && rezimBarvy === posledniRezim
+        && selMarkerId == null) return;
+    posledniPolomer = r; posledniRezim = rezimBarvy;
     DOT_R = r; DOT_R_SEL = r + 2.6;
     for (var i = 0; i < markers.length; i++) {
       var m = markers[i]; if (!m || !m._d || !m.setRadius) continue;
@@ -3758,7 +3778,16 @@
   }
 
   azBudeMapa(function () {
-    map.on('zoomend', function () { resizeDots(); prekresliRadar(); renderDots(lastVis); });
+
+    var zoomUkol = null;
+    function poZoomu() {
+      if (zoomUkol) clearTimeout(zoomUkol);
+      zoomUkol = setTimeout(function () {
+        zoomUkol = null;
+        resizeDots(); prekresliRadar(); renderDots(lastVis);
+      }, 90);
+    }
+    map.on('zoomend', poZoomu);
     resizeDots();
   });
 

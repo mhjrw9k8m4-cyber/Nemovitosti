@@ -817,7 +817,15 @@
      desky přešly na 14, drobnosti na 10 a pilulkovité prvky na 999.
      Nechávat v žebříku hodnotu, kterou nic nepoužívá, je pozvánka
      k tomu, aby se jí zase něco chytlo. */
-  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-pill:999px;
+  /* ZAOBLIT VŠECHNO (27. 12., majitel: „řekl jsem ti zaoblit vše",
+     „celou stránku hezky zaoblit a víc spojit a udělej živější").
+     Celý žebřík jde o stupeň výš — 6→8, 10→12, 14→18 — takže se
+     zaoblí CELÝ web naráz a pořadí zůstane: drobnost je pořád
+     oblejší než nic a deska pořád oblejší než drobnost.
+     Osmnáctka je nejvyšší hodnota, která ještě drží tvar: od 20 px
+     výš začíná karta se 44px tlačítkem uvnitř vypadat jako nafouklá
+     pilulka a rohy ukusují z fotky. */
+  --r-xs:8px; --r-sm:12px; --r-md:18px; --r-pill:999px;
 
   /* ŽEBŘÍK ŠÍŘEK. Po písmu, odstupech, zaoblení a krytí poslední
      rozsypaná stupnice — a ta nejvíc vidět, protože rozhoduje o tom,
@@ -1806,15 +1814,30 @@ body.vm-otevreno{overflow:hidden;}
    bílý prstenec kolem a měkký stín pod ní. Takový odznak drží na
    leteckém snímku i na světlé mapě a jde po něm číst počet, ne obrys.
    Průměr dodává js/main.js (velikostOdznaku), ať roste s počtem. */
+/* ODZNAK MÁ BÝT Z TÉŽE RODINY JAKO CENOVKA (27. 12.).
+   ------------------------------------------------------------------
+   Majitel: „chápeš, jak má ta mapa vypadat, chápeš, co je design,
+   styling?" Měl pravdu a tohle je to místo. Na jedné mapě stály dvě
+   různé řeči: přiblížená mapa mluví PILULKAMI (nízká pilulka, bílý
+   vlas kolem, náš stín --e1, písmo 12/700) — tak si to majitel
+   vyžádal podle předlohy 24. 12. — a oddálená mapa KOLEČKY (kruh
+   s dvoupixelovým bílým prstencem a stínem --e2). Dvě řeči na jedné
+   ploše jsou přesně ten „několikerý design", na který si stěžuje.
+   Odznak je proto odteď pilulka: stejný poloměr, stejný bílý vlas,
+   stejný stín, stejné písmo jako cenovka. Kruhový tvar drží jen tam,
+   kde je v pilulce samotné číslo a vyjde čtvercová — o to se postará
+   min-width a stejné odsazení z obou stran.
+   Co se tím NEMĚNÍ: barva (nese druh nabídky), velikost podle počtu
+   ani chování při klepnutí. */
 .pk-shluk{display:flex; align-items:center; justify-content:center;
-  border-radius:50%; background:var(--sh);
-  border:2px solid #fff; box-shadow:var(--e2);
-  color:#fff; font-family:var(--font-ui); font-weight:700; letter-spacing:-0.02em;
+  border-radius:var(--r-pill); background:var(--sh);
+  border:1px solid var(--plocha-karta); box-shadow:var(--e1);
+  color:var(--text-ondeep); font-family:var(--font-ui); font-weight:700; letter-spacing:-0.01em;
   font-variant-numeric:tabular-nums;
   cursor:pointer; transition:var(--prechod);}
 .pk-shluk b{font-size:inherit; line-height:1;}
-.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08);
-  box-shadow:var(--e3);}
+.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.06);
+  box-shadow:var(--e2);}
 /* KDYŽ SVÍTÍ CENY, SHLUK ZESVĚTLÁ — ALE ZŮSTANE PLNÝ.
    ------------------------------------------------------------------
    Od přiblížení 11 jsou jednotlivé nabídky cenovkami a ty jsou to,
@@ -1827,6 +1850,23 @@ body.vm-otevreno{overflow:hidden;}
 .map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{opacity:1;
   box-shadow:var(--e2);}
 .leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla); outline-offset:2px;}
+/* JMÉNO KRAJE POD ODZNAKEM (27. 12.).
+   Popisek mapy, ne součást tlačítka: visí pod kolečkem, nic nezabírá
+   (pointer-events:none, absolutně umístěný mimo tok) a čte se i nad
+   lesem díky bílé svatozáři ze čtyř stínů. Proč vůbec: odznaky nesly
+   jen číslo a majitel právem namítl, že „565" nic neříká.
+   Celá značka se kreslí jako sloupec — kolečko a pod ním jméno —
+   takže se jméno drží svého kraje i po rozestrčení odznaků. */
+.pk-shluk-obal.pk-shluk-kraj{display:flex; align-items:center; justify-content:center;}
+/* PILULKA SE JMÉNEM KRAJE. Šířka podle textu, výška pevná — čtrnáct
+   odznaků tak tvoří jednu řadu, ne čtrnáct různě velkých koleček.
+   Rozestrkání (rozestrcKraje v js/main.js) počítá s pevnou velikostí
+   ikony, proto pilulka přetéká na obě strany symetricky. */
+.pk-shluk.pk-shluk-nazev{width:auto; height:auto; min-height:36px;
+  padding:0 12px; white-space:nowrap; letter-spacing:-0.01em;}
+/* (Popisek pod odznakem tu stál jen pár hodin 27. 12.: nejdřív
+   kolečko s počtem a jméno pod ním, pak si majitel vyžádal jméno
+   samo — nese ho přímo pilulka .pk-shluk-nazev výš.) */
 /* (Záložní pravidlo pro prohlížeče bez color-mix už není potřeba —
    nemíchá se vůbec.) */
 .pk-misto{display:block; width:18px; height:18px; border-radius:50%;
@@ -2726,6 +2766,10 @@ h1 em{ color:var(--znacka-svetla);
    zůstávají. */
 .zdr-nadpis{font-family:var(--font-nadpis); font-weight:700; font-size:clamp(32px, 2.8vw, 40px);
   line-height:1.2; letter-spacing:-0.03em; color:var(--text); margin:0;}
+/* Odkaz „Odkud data bereme" na konci věty o zdrojích: od 27. 12.
+   nahrazuje devítiřádkovou tabulku, která z úvodní stránky zmizela. */
+.zdr-odkaz{white-space:nowrap; font-weight:700; color:var(--znacka-svetla);
+  text-underline-offset:3px;}
 .zdr-lead{max-width:var(--m-text); margin:12px 0 0; font-size:16px;
   line-height:1.6; color:var(--muted);}
 .zdr-tab{list-style:none; margin:32px 0 0; padding:0; max-width:var(--m-sloupec);}
@@ -2746,8 +2790,6 @@ h1 em{ color:var(--znacka-svetla);
   transform:translateY(-4px);}
 .zdr-n{flex:none; font-weight:700; font-size:20px; color:var(--text);
   font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
-.zdr-soucet{margin:20px 0 0; font-size:16px; color:var(--muted);}
-.zdr-soucet b{color:var(--text); font-weight:700; font-variant-numeric:tabular-nums;}
 /* Na telefonu se popisek zdroje schová: dva řádky krát osm je sloupec
    textu, ve kterém se čísla ztratí. Jméno a číslo stačí. */
 @media (max-width:560px){
@@ -2877,7 +2919,14 @@ main > section > .wrap > :last-child{margin-bottom:0;}
 .map-controls-panel{grid-column:1 / -1; grid-row:1; position:relative;
   background-color:var(--bg); color:var(--pas-text);
   border:0; border-bottom:1px solid var(--line); border-radius:0;
-  padding:20px 16px 24px;}
+  /* MÉNĚ PRÁZDNA NAD VÝPISEM (27. 12., majitel: „proč je všude tolik
+     místa"). Naměřeno na telefonu 390×844: od spodní hrany lišty
+     k první kartě bylo 368 px, tedy 44 % první obrazovky samé
+     ovládání a mezery mezi nimi. Samotný tenhle panel měl nahoře
+     20 a dole 24 px vzduchu navíc ke každému řádku v něm.
+     Ovládání se nepřeskládalo ani neubylo — jen se mezi ním nesedí
+     tak daleko od sebe. */
+  padding:12px 16px 16px;}
 /* POLE HLEDÁNÍ ZŮSTÁVÁ BÍLÉ. Do pole se píše, a bílá plocha je to
    jediné znamení, které se nedá přečíst špatně — průsvitná výplň na
    desce vypadá jako vypnutý ovladač.
@@ -2909,7 +2958,7 @@ main > section > .wrap > :last-child{margin-bottom:0;}
 /* Druhové pilulky v pásu tu měly vlastní plochu a vlastní zelenou.
    Od 29. 10. jsou uvnitř panelu mezi ostatními filtry a berou si
    jejich recept (.filter-chip výš), takže pás do nich nemá co mluvit. */
-.map-side{grid-column:1; grid-row:2; display:flex; flex-direction:column; border:0; border-right:1px solid var(--line); border-radius:0; padding:16px 16px; min-height:0;}
+.map-side{grid-column:1; grid-row:2; display:flex; flex-direction:column; border:0; border-right:1px solid var(--line); border-radius:0; padding:8px 16px 16px; min-height:0;}
 .map-holder{grid-column:2; grid-row:2;}
 .map-controls-panel .map-search{margin-top:0;}
 /* LUPA A VĚTŠÍ PÍSMO. Pole říkalo, co do něj jde psát, dlouhou větou
@@ -3599,7 +3648,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    („Stáhnout výběr") a první kartou bylo osm pixelů, takže nářadí
    a nabídky splývaly v jeden chuchvalec — na snímku od majitele je to
    ta nejhustší část stránky. */
-.ms-vysledky{display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;}
+.ms-vysledky{display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;}
 /* Zůstal v něm jen počet; jeho vlastní odsazení dolů by se s odsazením
    skupiny sčítalo na 22 px. */
 .ms-vysledky .map-count{margin-bottom:0;}
@@ -5332,17 +5381,24 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 .kraj-lock .pk-shluk-kraj, .kraj-lock .pk-shluk-kraj *{pointer-events:auto !important;}
 /* Nápověda „vyberte kraj" (fáze 1) */
 .kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:grid;
-  grid-template-columns:auto 1fr; align-items:center; column-gap:8px; row-gap:2px;
+  align-items:center; row-gap:2px;
   background:var(--plocha-plovouci); border:1px solid var(--line-plovouci); color:var(--text);
-  padding:16px; border-radius:var(--r-plocha); box-shadow:var(--e2);
+  /* JEDNA ŘÁDKA, NE DESKA (27. 12.). Nápověda zabírala na telefonu
+     roh 420 × 150 px, tedy desetinu mapy, a stála přesně tam, kam
+     člověk kouká první. Od chvíle, kdy krajské odznaky nesou jméno
+     kraje, není co vysvětlovat dvěma řádky — stačí proužek, který
+     řekne, že se vybírá kraj, a z kolika nabídek. */
+  padding:8px 12px; border-radius:var(--r-pill); box-shadow:var(--e1);
+  grid-template-columns:auto auto auto; column-gap:8px;
   pointer-events:none; max-width:calc(100% - 118px);}
+
 /* TITULEK MAPY, NE PILULKA (26. 12.). Dřív to byla jedna řádka
    „Klepněte na kraj" 13 px. Teď je to dvouřádkový titulek: co se tu dělá
    a z kolika nabídek se vybírá. Důvod stojí v index.html u prvku — horní
    pruh mapy je na telefonu prázdná cizina, tak ať tam něco stojí.
    Číslo má tabulkové číslice, aby neposkakovalo při překreslení. */
-.kraj-hint .kh-t{font-family:var(--font-ui); font-size:16px; font-weight:700; letter-spacing:-0.01em;}
-.kraj-hint .kh-p{grid-column:2; font-size:13px; font-weight:600; color:var(--muted);
+.kraj-hint .kh-t{font-family:var(--font-ui); font-size:13px; font-weight:700; letter-spacing:-0.01em;}
+.kraj-hint .kh-p{grid-column:auto; font-size:13px; font-weight:600; color:var(--muted);
   font-variant-numeric:tabular-nums;}
 .kraj-hint .kh-p:empty{display:none;}
 /* STÍN --e2, NE --e3 (25. 12.): nápověda plave nad mapou, ne nad celou
@@ -6865,7 +6921,10 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      panelem hledání je mezera, kterou oko nevidí jako oddělení dvou
      bloků, ale jako nedotažení. Šestnáct je tatáž hodnota, jakou má
      sloupec po stranách — mřížka tím sedí na jednom čísle. */
-  .map-side{padding:16px 16px 12px;
+  /* 16 → 8 px nad prvním nástrojem (27. 12., „proč je všude tolik
+     místa"): nad řádkem s nástroji už stojí celý panel hledání
+     s vlastním odsazením, takže se vzduch sčítal. */
+  .map-side{padding:8px 16px 12px;
      min-height:calc(100vh - var(--vyska-hlavicky, 65px));
      min-height:calc(100dvh - var(--vyska-hlavicky, 65px));}
   .opp-item::after{display:none;}      /* rohová značka by se bila se srdíčkem */
@@ -11411,7 +11470,14 @@ body > footer{flex:none;}
   opacity:0; transition:var(--prechod);}
 .opp-skryt .os-ic{font-size:12px; line-height:1;}
 .opp-item:hover .opp-skryt, .opp-item:focus-within .opp-skryt{opacity:1;}
-.opp-skryt:hover{background:var(--c-exekuce-ink);}
+/* ŽÁDNÁ ČERVENÁ NA FOTCE (27. 12., majitel: „proč všude jebeš ty
+   barevný věci, je to na picu" — na snímku cihlová pilulka „Skrýt"
+   vedle bílé „Uloženo"). Dvě tlačítka na jedné fotce teď mají jednu
+   rodinu: tmavý průsvit, a při doteku jen TMAVŠÍ, ne jiný.
+   Barva na webu něco znamená (zelená prodej, oranžová dražba, červená
+   exekuce) a na ovládacím prvku ji rozbíjí. Co tlačítko dělá, říká
+   křížek a slovo. */
+.opp-skryt:hover{background:rgba(var(--text-rgb),0.88);}
 .opp-skryt:focus-visible{opacity:1; outline:2px solid var(--znacka-svetla); outline-offset:2px;}
 /* PRST NENÍ MYŠ. Na dotykovém zařízení se obě tlačítka nad fotkou zvětší
    na 44×44 px a dostanou mezi sebe mezeru.
@@ -11475,7 +11541,7 @@ body > footer{flex:none;}
 /* Skrytý pozemek, když si ho člověk nechá zobrazit: ztlumený, ať je jasné,
    že do seznamu normálně nepatří. */
 .opp-item.je-skryty{opacity:0.55;}
-.opp-item.je-skryty .opp-skryt{opacity:1; background:var(--accent-warm); color:#fff;}
+.opp-item.je-skryty .opp-skryt{opacity:1; background:rgba(var(--text-rgb),0.88); color:#fff;}
 
 /* STAŽENÍ VÝBĚRU — ZRUŠENO 26. 12. Okno s volbou formátu (CSV,
    GeoJSON, které sloupce, kolik bodů) a jeho tlačítko „Stáhnout

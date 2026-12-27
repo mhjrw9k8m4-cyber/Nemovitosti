@@ -1390,9 +1390,20 @@
        neklepl) — proto `prvni = true`, stejně jako u zapamatovaného
        pohledu. */
     var chceMapuZAdresy = function (h) { return /^#mapa$/i.test(String(h || '')); };
-    var zapamatovany = null;
-    try { zapamatovany = sessionStorage.getItem('pk_pohled_v1'); } catch (e) {}
-    setView((chceMapuZAdresy(location.hash) || zapamatovany === 'mapa') ? 'mapa' : 'seznam', true);
+    /* MAPA SE NEOTEVÍRÁ SAMA (27. 12.).
+       Majitel: „oprav to, jak se mi tam sama pořád objevuje mapa"
+       a „proč mě to pořád hází na mapu, když dám šipku zpět."
+       Příčina byla tady: jakmile si někdo jednou mapu otevřel, uložil
+       se pohled do sessionStorage a KAŽDÉ další načtení úvodní
+       stránky v té záložce začínalo mapou. Šipka zpět z pozemku tedy
+       nevrátila seznam, ze kterého člověk odešel, ale mapu — a stejně
+       tak obnovení stránky nebo příchod z vyhledávače.
+       Mapa se teď otevře jen tehdy, když si o ni člověk řekne:
+       odkazem s `#mapa` nebo přepínačem nad výpisem. Výchozí je
+       seznam, protože web stojí na výpisu a mapa je jeho pohled.
+       Paměť pohledu se dál zapisuje (jinde ji čte přepínač), jen
+       už neurčuje, čím stránka začne. */
+    setView(chceMapuZAdresy(location.hash) ? 'mapa' : 'seznam', true);
     /* Klepnutí na „#mapa" UVNITŘ úvodní stránky (nabídka, patička)
        stránku nenačte — proběhne jen hashchange. Bez tohohle řádku
        tedy takový odkaz na telefonu neudělal vůbec nic. Tady už jde
@@ -1759,6 +1770,17 @@
     podkladVrstva = L.tileLayer(def.url, {
       attribution: def.uvedeni, subdomains: 'abc', maxZoom: def.max || 19,
       detectRetina: ostre, maxNativeZoom: def.max || 19,
+      /* DLAŽDICE SE NEHONÍ BĚHEM ZOOMU (27. 12.). Po odlehčení našich
+         vlastních výpočtů zbyla nejdražší položka Leafletu samotnému:
+         _updateLevels, tedy stavba a úklid vrstev dlaždic, 99 ms na
+         čtyři přiblížení. Leaflet totiž ve výchozím stavu načítá
+         a zahazuje dlaždice i uprostřed animace a drží v záloze dva
+         prstence kolem výřezu.
+         updateWhenZooming:false — během animace se nic nenačítá, až
+         když se mapa zastaví; keepBuffer:1 — jeden prstenec v záloze
+         místo dvou (pětina dlaždic navíc místo poloviny). Na pomalém
+         telefonu je to právě ten rozdíl mezi „plynule" a „skáče to". */
+      updateWhenZooming: false, keepBuffer: 1,
       className: def.id === 'zakladni' ? 'pk-basemap' : 'pk-basemap-foto'
     }).addTo(map);
     podkladVrstva.bringToBack();
@@ -3064,8 +3086,16 @@
     var prehledCR = (typeof dotsLocked !== 'undefined' && dotsLocked) &&
       !selectedKraj && rezimBarvy !== 'cena' && z < 9;
     if (prehledCR) {
+      /* NA PŘEHLEDU REPUBLIKY JSOU TEČKY JEN STÍN HUSTOTY (27. 12.).
+         Majitel poslal snímek: pod krajskými kolečky ležela šedozelená
+         kaše z 3 255 teček a vypadala jako špína na mapě. Zmizet
+         nesmějí — je z nich vidět, kde se co prodává, a to je půlka
+         důvodu, proč mapa je. Ale mají být POZADÍ, ne druhá vrstva
+         značek: krytí 0,30 → 0,16 a velikost 0,52 → 0,40 z běžné.
+         Výsledek je nádech, nad kterým čtrnáct kraj. odznaků drží
+         pozornost. Na zoomu 9 a výš se tečky vracejí v plné síle. */
       col = '#2E4F3F';
-      kryti = 0.30; obrys = 0; zmenseni = 0.52;
+      kryti = 0.16; obrys = 0; zmenseni = 0.40;
     }
     var polomer = (urgent ? DOT_R + 0.6 : (feat ? DOT_R + 0.9 : DOT_R)) * zmenseni;
     var sila = urgent ? 1.2 + blizko * 0.8 : (feat ? 1.0 + blizko * 0.7 : blizko * 0.9);
@@ -3527,7 +3557,19 @@
          krajů: republika má být tvar, ne skvrna.
 
          Odstín je tmavý brandový tón, tentýž jako tmavý pás na stránce. */
-      stroke: false, fill: true, fillColor: '#12241A', fillOpacity: 0.22,
+      /* 27. 12.: 0,22 ZTMAVENÍ NESTAČILO. Na snímku z telefonu se nad
+         republikou pořád četlo Potsdam, Leipzig, Wien, Bratislava
+         a „województwo kujawsko-pomorskie" — a protože těch jmen je
+         víc než našich, mapa vypadala jako mapa střední Evropy, na
+         které někdo omylem nechal české odznaky.
+         Velké realitní weby to řeší jinak než ztmavením: okolí je
+         u nich JEDNOLITÁ SVĚTLÁ PLOCHA bez popisků a země, kterou
+         hledáš, je jediné místo s kresbou. Závoj je proto světlý
+         a hustý (plocha stránky na 0,88): cizí jména pod ním zmizí
+         do mléka, hranice zůstane ostrá a Česko je tvar, ne skvrna.
+         Měřeno na výřezu 390×608: jas v rozích 243 proti 214 uvnitř,
+         takže uvnitř je kresba a venku klid — obráceně než dřív. */
+      stroke: false, fill: true, fillColor: '#EDF2EE', fillOpacity: 0.94,
       fillRule: 'evenodd', interactive: false, className: 'pk-maska'
     });
   }
@@ -4343,7 +4385,13 @@
      Rozestrčení (rozestrcKraje níž) počítá s touhle velikostí, takže
      větší kolečka se o sebe neopřou — hlídá to scripts/test-mapa.mjs. */
   function krajVelikost(n) {
-    var z = n >= 300 ? 62 : (n >= 150 ? 54 : (n >= 60 ? 45 : (n >= 20 ? 38 : 33)));
+    /* UŽŠÍ ROZSAH (27. 12.). Kolečka šla od 33 do 62 px, tedy skoro
+       dvojnásobek — a protože každé stálo jinde, vypadala ta řada
+       náhodně, ne jako stupnice. Velké realitní weby drží odznaky
+       skoro stejné a rozdíl nechávají na čísle v nich. 40–56 px je
+       pořád vidět (největší kraj je o třetinu větší než nejmenší),
+       ale řada už působí jako jedna sada. */
+    var z = n >= 300 ? 56 : (n >= 150 ? 51 : (n >= 60 ? 46 : (n >= 20 ? 43 : 40)));
     return krajUzka() ? Math.round(z * 0.82) : z;
   }
 
@@ -4421,13 +4469,25 @@
   function vyrobKrajovyShluk(nazev, cleny, lat, lng) {
     var n = cleny.length;
     var velikost = krajVelikost(n);
-    var plocha = Math.max(48, velikost);
+    var plocha = Math.max(44, velikost);
     var pismo = krajUzka() ? 12 : 13;
     var popis = nazev + ' — ' + n + ' ' + plPozemek(n) + ', vybrat kraj';
+    /* NA PŘEHLEDU REPUBLIKY JMÉNO KRAJE, ŽÁDNÁ ČÍSLA (27. 12.).
+       Nejdřív tu byla tmavá kolečka s počtem (660, 567, 480…) a pod
+       nimi drobný popisek se jménem kraje. Majitel to utnul: „ty
+       číslice nad tím tam nechci, je to hnus."
+       Má pravdu i věcně: na přehledu republiky se nikdo nerozhoduje
+       podle toho, jestli je v kraji 480 nebo 567 nabídek — vybírá si
+       KRAJ, ve kterém chce hledat, a číslo tam jen dělalo hluk nad
+       jménem. Odznak je proto pilulka se jménem kraje, jedna velikost
+       pro všechny, a počet se dozví ten, kdo kraj vybere (stojí nad
+       výpisem a v nápovědě mapy).
+       Pilulka unese i „Královéhradecký": jméno je jediné, co v ní je,
+       takže není s čím soupeřit o šířku. */
     var ikona = L.divIcon({
       className: 'pk-shluk-obal pk-shluk-kraj',
-      html: '<span class="pk-shluk" style="--sh:' + shlukBarva(cleny) + '; width:' + velikost
-        + 'px; height:' + velikost + 'px; font-size:' + pismo + 'px"><b>' + n + '</b></span>',
+      html: '<span class="pk-shluk pk-shluk-nazev" style="--sh:' + shlukBarva(cleny)
+        + '; font-size:' + pismo + 'px">' + nazev + '</span>',
       iconSize: [plocha, plocha], iconAnchor: [plocha / 2, plocha / 2]
     });
     var mk = L.marker([lat, lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
@@ -4874,7 +4934,32 @@
   function fitAllCZ() {
     if (!map) return;
     if (!czBounds) czBounds = L.latLngBounds(DATA.map(function (d) { return [d.lat, d.lng]; }));
-    if (czBounds.isValid()) map.fitBounds(czBounds, { padding: [12, 12], maxZoom: 9 });
+    if (!czBounds.isValid()) return;
+    /* REPUBLIKA MÁ VYPLNIT RÁMEC, NE PLAVAT V EVROPĚ (27. 12.).
+       Majitel poslal snímek z telefonu: polovinu mapy zabíraly Lipsko,
+       Vídeň, Budapešť a Záhřeb, republika seděla uprostřed jako
+       ostrůvek. Nebyla to náhoda, byla to matematika fitBounds:
+       Česko je 490 km široké a 280 km vysoké, tedy na ležato, kdežto
+       mapa na telefonu stojí (350 × 625 px). fitBounds hledá zoom,
+       při kterém se rozloha vejde do OBOU rozměrů — a protože užší je
+       šířka, vyjde zoom podle ní a nad i pod republikou zbude přes
+       200 px cizí krajiny.
+       Velké realitní weby to dělají opačně: území vyplní rámec a co
+       přeteče, se ořízne. Zoom se proto počítá ze ŠÍŘKY (bounds
+       zúžený na vodorovný pruh), svisle se přetečení nechá uříznout.
+       Strop 9 zůstává — výš by přehled přestal být přehledem. */
+    var sirkovy = L.latLngBounds(
+      [czBounds.getCenter().lat - 0.02, czBounds.getWest()],
+      [czBounds.getCenter().lat + 0.02, czBounds.getEast()]);
+    var zc = 7;
+    /* Záporné odsazení: republika smí o kousek přetéct do stran.
+       Na telefonu je mapa vysoká 608 px a republika při přesném
+       vejití vysoká jen 200 — zbytek je prázdno. Patnáct pixelů
+       přetečení na každé straně ji zvětší, Cheb i Ostrava zůstanou
+       vidět (oba leží přes 30 km od hranice výřezu). */
+    try { zc = map.getBoundsZoom(sirkovy, false, L.point(-15, -15)); } catch (e) { zc = 7; }
+    zc = Math.max(6, Math.min(9, zc));
+    map.setView(czBounds.getCenter(), zc, { animate: false });
   }
   azBudeMapa(fitAllCZ);
 
@@ -5384,7 +5469,14 @@
       zoomControl: false, attributionControl: false, preferCanvas: true,
       zoomSnap: 0.25, zoomDelta: 1,
     }).setView([start.lat, start.lng], zoomStart);
-    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(m);
+    /* TLAČÍTKA +/− DOLEVA (27. 12.). Měřicí čára okruhu míří od
+       špendlíku NA VÝCHOD a její štítek („50 km") končí u pravého
+       okraje — přesně tam, kde stála tlačítka. Na snímku od majitele
+       z popisku koukala jen „50" a zbytek byl pod tlačítky.
+       Překlápění štítku dovnitř (vm-meritko-dovnitr) tomu nezabrání:
+       hlídá okraj MAPY, o tlačítkách neví. Levý dolní roh je prázdný,
+       tak tam ovládání patří. */
+    L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(m);
     // Stejné okno ven jako u hlavní mapy (PK_MAPA) — testy se odsud musí umět
     // přesunout jinam, když v panelu není žádné hledání.
     try { window.PK_VM_MAPA = m; } catch (e) {}
@@ -5445,9 +5537,16 @@
          nechá vyniknout to jediné, co je tu barevné: špendlík a kruh
          okruhu. Druh se barví na hlavní mapě, kde se podle něj vybírá
          a kde k tomu je legenda. */
+      /* 27. 12.: 0,40 → 0,20. Tahle mapa jich kreslí přes tři tisíce
+         na výřez 390 × 480 px a při čtyřicetiprocentním krytí z nich
+         byla zelená vyrážka přes celou plochu — majitel to poslal se
+         slovy „je to totálně na picu". Má pravdu: v tomhle okně se
+         nevybírá nabídka, vybírá se MÍSTO, a tečky mají jen napovědět,
+         kde toho je hodně. Nádech to zvládne; vyrážka přebíjí kruh
+         i špendlík, tedy to jediné, co se tu ovládá. */
       vrstvaTecek.addLayer(L.circleMarker([d.lat, d.lng], {
-        radius: 2.2, weight: 0, fillColor: '#2F6B4F',
-        fillOpacity: 0.4, interactive: false
+        radius: 2, weight: 0, fillColor: '#2F6B4F',
+        fillOpacity: 0.2, interactive: false
       }));
     });
 
@@ -5509,7 +5608,12 @@
        kraji kruhu táhne čára a na ní visí číslo — stejně, jako se měří na
        papírové mapě. Teprve tím je velikost okruhu doopravdy vidět. */
     var meritko = L.polyline([[start.lat, start.lng], [start.lat, start.lng]], {
-      renderer: L.svg(), color: '#8A5512', weight: 2.5, opacity: 0.95, interactive: false
+      /* HNĚDÁ TU NEMÁ CO DĚLAT (27. 12.). Čára měřítka byla zapsaná
+         natvrdo hnědě, zatímco kruh kolem ní je zelený — a hnědá je
+         na webu barva varování. O pár řádků výš je přesně tenhle
+         důvod vypsaný u kruhu, jen se tehdy opravil kruh a na čáru
+         se zapomnělo. Jedna barva: barvaOkruhu(). */
+      renderer: L.svg(), color: barvaOkruhu(), weight: 2.5, opacity: 0.95, interactive: false
     }).addTo(m);
     var stitek = L.marker([start.lat, start.lng], {
       interactive: false, keyboard: false,
@@ -6467,8 +6571,18 @@
     // Čím víc přiblíženo, tím výrazně větší tečka → snadné klepnutí prstem.
     return Math.max(3.6, Math.min(16, 3.6 + (z - 8) * 1.5));
   }
+  var posledniPolomer = -1, posledniRezim = null;
   function resizeDots() {
     var r = dotRadiusForZoom();
+    /* NIC SE NEZMĚNILO, NIC SE NEPŘEKRESLUJE. Smyčka pod tím projde
+       všechny tečky (dnes 3 259) a u každé sahá na styl — to je při
+       každém zoomu znát. Jenže poloměr se mění po skocích: mezi
+       zoomem 13 a 17 je pořád 6 px, takže se ta smyčka v polovině
+       případů protočila pro nic. Hlídá se i režim barev, protože
+       v režimu „podle ceny" se mění výplň, ne poloměr. */
+    if (r === posledniPolomer && rezimBarvy === posledniRezim
+        && selMarkerId == null) return;
+    posledniPolomer = r; posledniRezim = rezimBarvy;
     DOT_R = r; DOT_R_SEL = r + 2.6;
     for (var i = 0; i < markers.length; i++) {
       var m = markers[i]; if (!m || !m._d || !m.setRadius) continue;
@@ -6496,7 +6610,29 @@
      pixelech, takže tažení mapy na výsledku nic nemění — a překreslovat
      tisíce značek při každém tažení by mapu zaseklo. */
   azBudeMapa(function () {
-    map.on('zoomend', function () { resizeDots(); prekresliRadar(); renderDots(lastVis); });
+    /* PŘEPOČÍTAT AŽ KDYŽ ČLOVĚK DOZOOMUJE (27. 12.).
+       Stížnost zněla „proč se to tak seká, skáče to když přibližuju"
+       a měřením to sedělo: na telefonu (procesor zpomalený 4×) stálo
+       každé přiblížení jednu dlouhou úlohu 439 ms a nejhorší snímek
+       trval 458 ms — tedy skoro půl sekundy, kdy mapa nereaguje.
+       Čas spolykalo shlukování (hromadky + shlukni, 200 ms na čtyři
+       kroky) a stavba odznaků (createIcon, 100 ms), a běželo to po
+       KAŽDÉM kroku: kdo třikrát ťukne na +, zaplatí to třikrát,
+       přestože první dva výsledky nikdo neuvidí.
+       Teď se práce odloží o 90 ms a každý další zoom ji posune dál,
+       takže se při rychlém přibližování spočítá JEDNOU, až se mapa
+       zastaví. Mezitím zůstanou na mapě staré značky — Leaflet je
+       při zoomu sám posouvá, takže to není prázdná mapa, jen o chlup
+       starší rozmístění. */
+    var zoomUkol = null;
+    function poZoomu() {
+      if (zoomUkol) clearTimeout(zoomUkol);
+      zoomUkol = setTimeout(function () {
+        zoomUkol = null;
+        resizeDots(); prekresliRadar(); renderDots(lastVis);
+      }, 90);
+    }
+    map.on('zoomend', poZoomu);
     resizeDots();
   });
 

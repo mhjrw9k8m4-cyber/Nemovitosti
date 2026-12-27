@@ -181,7 +181,7 @@ const ikona = (jm) => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><u
 
 export const NAV_HTML = `<nav id="nav" aria-label="Hlavní navigace">
       <div class="nav-hlava"><span class="logo-mark" aria-hidden="true"></span><span class="nav-znacka">Parcelka</span></div>
-      <a href="${NAV_MAPA}">${ikona('mapa')}Hledat na mapě${pocet('vse')}</a>
+      <a href="${NAV_MAPA}">${ikona('seznam')}Nabídky${pocet('vse')}</a>
       <a href="cena-pozemku.html">${ikona('cena')}Ceny pozemků</a>
       <span class="nav-del" aria-hidden="true"></span>
       <details class="nav-sk nav-ucet-sk"><summary id="nav-sk-ucet"><span class="nav-ucet-t">Můj profil</span><span class="nav-stav" id="nav-stav">Nepřihlášeno</span></summary><div class="nav-sk-panel">
@@ -269,7 +269,16 @@ export function sjednotHlavicku(html, soubor) {
      relativní „#mapa" by jinde skočil na místo, které tam není. */
   const naMape = /(^|\/)index\.html$/.test(String(soubor || ''));
   const bezCta = html.replace(CTA_PRYC, '');
-  const sListou = bezCta.replace(VZOR, NAV_HTML.replace(NAV_MAPA, naMape ? '#mapa' : 'index.html#mapa'));
+  /* MAPA UŽ NENÍ HLAVNÍ, TAK NA NI NABÍDKA NEMÍŘÍ (27. 12.).
+     Majitel: „proč mám v menu hledat na mapě, když mapa není dávno
+     hlavní." Měl pravdu: řádek odkazoval na #mapa, tedy rovnou do
+     mapového pohledu, zatímco web je dávno postavený na VÝPISU
+     a mapa je jen jeden z jeho pohledů. Kdo si otevřel nabídku, aby
+     se dostal „domů", skončil v mapě.
+     Položka nepřibyla ani neubyla, jen míří tam, kam web patří —
+     na výpis — a jmenuje se podle toho. Mapa je o klepnutí dál,
+     přepínačem nad výpisem. */
+  const sListou = bezCta.replace(VZOR, NAV_HTML.replace(NAV_MAPA, naMape ? 'index.html' : 'index.html'));
   /* JMÉNO ZNAČKY V LIŠTĚ DO VLASTNÍHO <span>.
      V odkazu .logo leželo slovo „Parcelka" jako holý textový uzel ve
      2 460 stránkách, takže mu nešlo nastavit velikost ani nic jiného

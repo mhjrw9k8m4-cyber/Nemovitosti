@@ -514,11 +514,15 @@ pravda('každá nabídka ví, kdy ji robot viděl poprvé', bezData.length === 0
        lišta oddíly a účet stojí vzadu u „Přidat pozemek", kam patří —
        vepředu je to, proč na web lidé chodí. Je to ROZHODNUTÍ MAJITELE
        o podobě nabídky, ne závěr z měření, takže kontrola hlídá jeho:
-       první odkaz je hledání na mapě a účet v nabídce nechybí. (Kánon
-       nabídky skládá scripts/hlavicka.mjs, hlídá ho test-menu.) */
+       první odkaz vede na VÝPIS a účet v nabídce nechybí. (Kánon
+       nabídky skládá scripts/hlavicka.mjs, hlídá ho test-menu.)
+       27. 12.: první řádek míval `#mapa` a jmenoval se „Hledat na
+       mapě". Majitel: „proč mám v menu hledat na mapě, když mapa
+       není dávno hlavní." Položka zůstala na svém místě, jen vede
+       tam, kde web začíná — na výpis nabídek. */
     const odkazy = [...nav.matchAll(/<a\s[^>]*href="([^"]*)"[^>]*>/g)].map((x) => x[1]);
     if (odkazy.length >= 2) {
-      if (!/#mapa$/.test(odkazy[0]) || !odkazy.some((x) => /muj-inzerat\.html$/.test(x))) {
+      if (!/(^|\/)index\.html$|^\/?$|#mapa$/.test(odkazy[0]) || !odkazy.some((x) => /muj-inzerat\.html$/.test(x))) {
         prvniJine.push(`${f}: 1. ${odkazy[0]}, účet ${odkazy.some((x) => /muj-inzerat\.html$/.test(x)) ? 'je' : 'CHYBÍ'}`);
       }
     }

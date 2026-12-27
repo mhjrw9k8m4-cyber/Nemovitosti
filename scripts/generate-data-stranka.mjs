@@ -180,6 +180,31 @@ export function spust() {
       + ` takže na stránkách najdete <b>${fmt(nabidek - duplicit)}</b> pozemků.` : ''}</p>
   </section>
 
+  <!-- ODKUD TO PŘIŠLO. Tahle tabulka stála do 27. 12. na úvodní
+       stránce; majitel ji odtamtud vyhodil („zabírá místo a nikoho
+       to nezajímá") a měl pravdu — kupující řeší pozemek, ne robota.
+       Patří sem, na stránku o datech: kdo si soubor stahuje, tomu
+       rozpad po zdrojích říká, co v něm vlastně je, a odznaky stavu
+       (šest stavů, přivěšuje js/main.js podle data-zdroj) říkají,
+       který zdroj zrovna nehlásí nic.
+       Počty dopisuje sestavení značkou data-pk-cislo="zdroj:<jméno>"
+       z týchž dat jako mapa — jméno, které v datech není, sestavení
+       zastaví (§228). -->
+  <section class="dt-sekce" id="zdroje">
+    <h2>Odkud data bereme</h2>
+    <p>Robot obejde osm veřejných zdrojů 4× denně. Tohle je poslední obchůzka:</p>
+<ul class="zdr-tab">
+        <li class="source-chip zdr-r" data-zdroj="Bezrealitky"><span class="s-dot" style="background:var(--c-sale);" aria-hidden="true"></span><span class="zdr-jm">Bezrealitky<span class="zdr-co">inzeráty od majitelů</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:Bezrealitky">2 988</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="SPÚ"><span class="s-dot" style="background:var(--c-sale);" aria-hidden="true"></span><span class="zdr-jm">Státní pozemkový úřad<span class="zdr-co">prodeje podle §&nbsp;12</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:SPÚ">0</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="ÚZSVM"><span class="s-dot" style="background:var(--c-sale);" aria-hidden="true"></span><span class="zdr-jm">ÚZSVM<span class="zdr-co">majetek státu v aukci</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:ÚZSVM">178</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="OK dražby"><span class="s-dot" style="background:var(--c-exekuce);" aria-hidden="true"></span><span class="zdr-jm">OK dražby<span class="zdr-co">dražby a exekuce</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:OK dražby">53</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="Nabídky státu"><span class="s-dot" style="background:var(--c-sale);" aria-hidden="true"></span><span class="zdr-jm">Nabídky státu<span class="zdr-co">portál nabidkamajetku.cz</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:Nabídky státu">7</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="Dražby"><span class="s-dot" style="background:var(--c-drazba);" aria-hidden="true"></span><span class="zdr-jm">Centrální evidence veřejných dražeb<span class="zdr-co">úřední evidence</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:Dražby">17</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="Veřejné dražby"><span class="s-dot" style="background:var(--c-drazba);" aria-hidden="true"></span><span class="zdr-jm">Veřejné dražby<span class="zdr-co">verejnedrazby.cz</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:Veřejné dražby">7</span></span></li>
+        <li class="source-chip zdr-r" data-zdroj="Farmy"><span class="s-dot" style="background:var(--c-sale);" aria-hidden="true"></span><span class="zdr-jm">Farmy.cz<span class="zdr-co">zemědělská půda</span></span><span class="zdr-cara" aria-hidden="true"></span><span class="zdr-n"><span data-pk-cislo="zdroj:Farmy">9</span></span></li>
+      </ul>
+  </section>
+
   <section class="dt-sekce">
     <h2>Co v něm NENÍ</h2>
     <p>Tohle je potřeba vědět dřív, než na datech někdo něco postaví:</p>

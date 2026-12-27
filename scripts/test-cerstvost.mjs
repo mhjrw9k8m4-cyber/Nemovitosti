@@ -97,7 +97,7 @@ async function otevri(data) {
       if (!existsSync(f)) return r.abort();
       return r.fulfill({ status: 200, contentType: f.endsWith('.css') ? 'text/css' : 'text/javascript', body: readFileSync(f) });
     });
-    await ctx.route(`${BASE}/index.html`, async (r) => {
+    await ctx.route(`${BASE}/data.html`, async (r) => {
       const o = await r.fetch();
       return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8',
         body: (await o.text()).replace(/\s+integrity="[^"]*"/g, '') });
@@ -106,7 +106,11 @@ async function otevri(data) {
   const p = await ctx.newPage();
   const chyby = [];
   p.on('pageerror', (e) => chyby.push(String(e)));
-  await p.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
+  /* TABULKA ZDROJŮ SE 27. 12. PŘESTĚHOVALA NA „ODKUD DATA BEREME".
+     Na úvodní stránce zabírala celou obrazovku telefonu a majitel ji
+     odtamtud vyhodil; odznaky stavu zdrojů (to, co tahle zkouška
+     hlídá) jedou dál, jen na data.html. */
+  await p.goto(`${BASE}/data.html`, { waitUntil: 'domcontentloaded' });
   await p.waitForTimeout(4200);
   return { ctx, p, chyby };
 }

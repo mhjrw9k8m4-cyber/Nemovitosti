@@ -34,6 +34,11 @@ function pravda(popis, vyslo, proc) {
 import { spuPosledniPocet } from './vzorek-urednich-cen.mjs';
 const cti = (f) => readFileSync(path.join(KOREN, f), 'utf8');
 const idx = cti('index.html');
+/* TABULKA ZDROJŮ JE OD 27. 12. NA „ODKUD DATA BEREME" (data.html),
+   ne na úvodní stránce — majitel ji z úvodu vyhodil, protože zabírala
+   celou obrazovku telefonu. Kontroly nad ní zůstávají beze změny, jen
+   čtou jiný soubor. */
+const dat = cti('data.html');
 const data = JSON.parse(cti('data/opportunities.json'));
 const nabidky = data.opportunities || [];
 
@@ -50,7 +55,7 @@ const nabidky = data.opportunities || [];
      proto to, co je doopravdy slib: buď zdroj dodává, nebo u něj na
      stránce stojí nula — a člověk nechodí marně. */
   const spuDodava = ma(/SPÚ|státní půd/i);
-  const spuCip = /data-zdroj="SPÚ"[\s\S]{0,400}?data-pk-cislo="zdroj:SPÚ">([\d\s\u00a0]*)</.exec(idx);
+  const spuCip = /data-zdroj="SPÚ"[\s\S]{0,400}?data-pk-cislo="zdroj:SPÚ">([\d\s\u00a0]*)</.exec(dat);
   const spuNapsano = spuCip ? Number(String(spuCip[1]).replace(/[\s\u00a0]/g, '') || '0') : null;
   pravda('… Státní pozemkový úřad — dodává, nebo u něj stránka píše nulu',
     spuDodava || spuNapsano === 0,
@@ -67,7 +72,7 @@ const nabidky = data.opportunities || [];
   /* „6 veřejných zdrojů" je v úvodu napsané natvrdo, kdežto seznam pod ním
      se vypisuje po jednom. Čísla se rozejdou tiše: přibude zdroj, číslo
      zůstane — a web tvrdí něco, co si sám pod tím vyvrací. */
-  const cipu = (idx.match(/class="source-chip[^"]*" data-zdroj=/g) || []).length;
+  const cipu = (dat.match(/class="source-chip[^"]*" data-zdroj=/g) || []).length;
   /* ČÍSLO UŽ NENÍ NAPSANÉ RUKOU, A PŘESTO SE MŮŽE ROZEJÍT.
      Do 10. 11. stálo v úvodu „<b>5</b> <span>veřejných zdrojů" natvrdo
      a seznam pod ním měl taky pět čipů — jenže zdrojů bylo osm, takže
@@ -90,7 +95,7 @@ const nabidky = data.opportunities || [];
      uspaný zdroj ze seznamu smazal — a člověk by už nevěděl, že ho
      hlídáme. Porovnává se tedy s čipy, u kterých stránka píše nenulový
      počet, a zvlášť se hlídá, že žádný čip nezůstal bez čísla. */
-  const cipyCisla = [...idx.matchAll(/class="source-chip[^"]*" data-zdroj="([^"]+)"[\s\S]{0,500}?data-pk-cislo="zdroj:[^"]*">([\d\s\u00a0]*)</g)]
+  const cipyCisla = [...dat.matchAll(/class="source-chip[^"]*" data-zdroj="([^"]+)"[\s\S]{0,500}?data-pk-cislo="zdroj:[^"]*">([\d\s\u00a0]*)</g)]
     .map((m) => ({ zdroj: m[1], kolik: Number(String(m[2]).replace(/[\s\u00a0]/g, '') || '0') }));
   const dodavajici = cipyCisla.filter((c) => c.kolik > 0).length;
   pravda(`každý čip má u sebe počet (${cipyCisla.length} z ${cipu})`,
@@ -116,7 +121,7 @@ const nabidky = data.opportunities || [];
      jedna nabídka, je to ÚŘEDNÍ OVĚŘENÍ toho, co jsme našli jinde.
      Zdroj je to, odkud data tečou; nástroj na ověření patří vedle, ne
      do počtu. */
-  const rada = idx.slice(idx.indexOf('<ul class="zdr-tab">'));
+  const rada = dat.slice(dat.indexOf('<ul class="zdr-tab">'));
   const seznamZdroju = rada.slice(0, rada.indexOf('</ul>') + 5);
   pravda('mezi zdroji nestojí nástroj na ověřování',
     !/katast/i.test(seznamZdroju),
@@ -128,7 +133,7 @@ const nabidky = data.opportunities || [];
      Přesně to se stalo, když se párovalo hádáním z názvu: „Centrální
      evidence veřejných dražeb" zůstala bez čísla a „Nucené dražby"
      ukazovaly její počet. Nic nespadlo, jen web lhal číslem. */
-  const klice = [...idx.matchAll(/class="source-chip[^"]*" data-zdroj="([^"]+)"/g)].map((m) => m[1]);
+  const klice = [...dat.matchAll(/class="source-chip[^"]*" data-zdroj="([^"]+)"/g)].map((m) => m[1]);
   const vData = (data.sources || []).map((z) => z.nazev);
   pravda('každý vypsaný zdroj má klíč ke svému stavu', klice.length === cipu,
     `čipů ${cipu}, z toho s klíčem ${klice.length}`);
