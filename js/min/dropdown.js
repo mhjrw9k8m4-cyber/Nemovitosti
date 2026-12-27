@@ -166,6 +166,13 @@
       function syncLabel() {
         var o = sel.options[sel.selectedIndex];
         lbl.textContent = o ? o.textContent : '';
+
+        var vychozi = -1;
+        for (var vi = 0; vi < sel.options.length; vi++) {
+          if (sel.options[vi].defaultSelected) { vychozi = vi; break; }
+        }
+        if (vychozi < 0) vychozi = 0;
+        btn.classList.toggle('cdd-jine', sel.selectedIndex !== vychozi);
         Array.prototype.forEach.call(seznam.children, function (it) {
           var on = it.getAttribute('data-value') === sel.value;
           it.classList.toggle('sel', on); it.setAttribute('aria-selected', on ? 'true' : 'false');

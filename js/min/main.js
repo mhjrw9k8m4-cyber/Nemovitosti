@@ -4698,14 +4698,18 @@
           '<div class="opp-cenarad">' +
             '<div class="opp-price">' + fmt(d.price) + ' Kč' + '</div>' + perM2Html +
           '</div>' +
-          (chips.length ? '<div class="opp-chips">' + chips.join('') + '</div>' : '') +
 
           (poznTxt ? '<div class="opp-pozn-radek" title="Moje poznámka k tomuhle pozemku">' +
 
             '<span class="visually-hidden">Moje poznámka: </span>' +
+            '<span class="opp-pozn-zn" aria-hidden="true">' +
+              '<svg class="ik" viewBox="0 0 24 24"><use href="#i-poznamka"/></svg>' +
+            '</span>' +
             '<span class="opp-pozn-txt">' + esc(poznTxt) + '</span>' +
             '<button type="button" class="opp-pozn-vic" aria-expanded="false">víc</button>' +
           '</div>' : '') +
+          (chips.length ? '<div class="opp-chips">' + chips.join('') + '</div>' : '') +
+
         '</div>';
 
       function openInzerat() { gotoInzerat(d); }
@@ -4848,7 +4852,11 @@
     if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); otevriRychly(); });
     pripravModulPoRuce(rb, 'rychly', 'PKRychly');
     var sb = akceEl.querySelector('#mc-skryte');
-    if (sb) sb.addEventListener('click', function (e) { e.stopPropagation(); ukazSkryte = !ukazSkryte; renderList(); });
+    if (sb) sb.addEventListener('click', function (e) {
+      e.stopPropagation(); ukazSkryte = !ukazSkryte; renderList();
+
+      try { naZacatekVypisu(); } catch (e2) {}
+    });
     var pb = akceEl.querySelector('#mc-prosle');
     if (pb) pb.addEventListener('click', function (e) { e.stopPropagation(); ukazProsle = !ukazProsle; renderList(); });
     var qb = akceEl.querySelector('#mc-podobne');
@@ -5017,7 +5025,12 @@
           + '</span>'
           + (radek ? '<span class="odesly-c mono">' + radek + '</span>' : '')
           + '<span class="odesly-d">odešlo ' + esc(denCeskyKratky(x.kdy)) + '</span>'
-          + '</a></li>';
+          + '</a>'
+
+          + '<button type="button" class="odesly-x" data-klic="' + esc(x.klic)
+          + '" aria-label="Odebrat z uložených">'
+          + '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg>'
+          + '</button></li>';
       });
       html += '</ul>';
       if (nalez.length > ukazat.length) {
@@ -5026,12 +5039,52 @@
           + 'Zobrazit všech ' + nalez.length + '</button></p>';
       }
 
+      html += '<p class="odesly-akce"><button type="button" class="odesly-vsechny" id="odesly-smaz">'
+        + 'Odebrat všechny z\u00a0uložených</button></p>';
       html += '<p class="odesly-pozn">Stránka u\u00a0každé zůstává, takže si ji můžete otevřít. '
         + 'Dál než ' + (z.dni || 90) + '\u00a0dní dozadu ale historie nejde — starší stránky se mažou.</p>';
       box.innerHTML = html;
       box.hidden = false;
       var vse = box.querySelector('#odesly-vse');
       if (vse) vse.addEventListener('click', function () { odeslyVse = true; renderOdesly(); });
+
+      function pustKlic(k) {
+        var hruby = String(k || '').split('#v')[0];
+        var zmena = false;
+        for (var i = favs.length - 1; i >= 0; i--) {
+          var f = String(favs[i]);
+          if (f === k || f.split('#v')[0] === hruby) { favs.splice(i, 1); zmena = true; }
+        }
+        if (window.PKPoznamky && PKPoznamky.vsechny) {
+          try {
+            var vse2 = PKPoznamky.vsechny();
+            for (var kl in vse2) {
+              if (kl === k || String(kl).split('#v')[0] === hruby) {
+                if (PKPoznamky.smaz) { PKPoznamky.smaz(kl); zmena = true; }
+              }
+            }
+          } catch (e) {}
+        }
+        return zmena;
+      }
+      Array.prototype.forEach.call(box.querySelectorAll('.odesly-x'), function (b2) {
+        b2.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (pustKlic(b2.getAttribute('data-klic'))) {
+            saveFavs(); refreshFavBtn(); renderList(); renderOdesly();
+            showToast('Odebráno z uložených.');
+          }
+        });
+      });
+      var smazVse = box.querySelector('#odesly-smaz');
+      if (smazVse) smazVse.addEventListener('click', function () {
+        var zmena = false;
+        nalez.forEach(function (x) { if (pustKlic(x.klic)) zmena = true; });
+        if (zmena) {
+          saveFavs(); refreshFavBtn(); renderList(); renderOdesly();
+          showToast('Odebráno ' + nalez.length + '\u00a0' + plPozemek(nalez.length) + ' z uložených.');
+        }
+      });
     });
   }
 
@@ -6356,7 +6409,21 @@
     else urgentEl.textContent = 'Končí do ' + DNI_KONCI + ' dní';
   }
   if (urgentEl) urgentEl.addEventListener('click', function () { urgentOnly = !urgentOnly; urgentEl.classList.toggle('on', urgentOnly); urgentEl.setAttribute('aria-pressed', String(urgentOnly)); renderList(); });
-  if (favEl) favEl.addEventListener('click', function () { favOnly = !favOnly; refreshFavBtn(); renderList(); });
+
+  function naZacatekVypisu() {
+    if (!listEl) return;
+    try {
+      var hd = document.querySelector('header');
+      var vys = hd ? hd.getBoundingClientRect().height : 0;
+      var cil = listEl.getBoundingClientRect().top + window.pageYOffset - vys - 12;
+      if (window.pageYOffset > cil) window.scrollTo({ top: Math.max(0, cil), behavior: 'smooth' });
+    } catch (e) {
+      try { listEl.scrollIntoView({ block: 'start' }); } catch (e2) {}
+    }
+  }
+  if (favEl) favEl.addEventListener('click', function () {
+    favOnly = !favOnly; refreshFavBtn(); renderList(); naZacatekVypisu();
+  });
   if (perm2El) perm2El.addEventListener('change', function () { maxPerM2 = parseInt(perm2El.value, 10) || 0; renderList(); });
   if (levneEl) levneEl.addEventListener('click', function () {
     levneOnly = !levneOnly;

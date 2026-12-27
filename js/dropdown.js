@@ -286,6 +286,18 @@
       function syncLabel() {
         var o = sel.options[sel.selectedIndex];
         lbl.textContent = o ? o.textContent : '';
+        /* ZAPNUTO SE MUSÍ POZNAT (26. 12.). Majitel: „když mám zapnuté
+           řazení, nejde vidět, že je zapnuté, člověk pak může být
+           zmatený." Řazení i ostatní rozbalovátka vypadala pořád
+           stejně, ať stála na výchozí volbě, nebo na osmé. Výchozí je
+           ta, která má v HTML `selected`, a když ji nikdo neoznačil,
+           tak první — stejně jako to vidí prohlížeč. */
+        var vychozi = -1;
+        for (var vi = 0; vi < sel.options.length; vi++) {
+          if (sel.options[vi].defaultSelected) { vychozi = vi; break; }
+        }
+        if (vychozi < 0) vychozi = 0;
+        btn.classList.toggle('cdd-jine', sel.selectedIndex !== vychozi);
         Array.prototype.forEach.call(seznam.children, function (it) {
           var on = it.getAttribute('data-value') === sel.value;
           it.classList.toggle('sel', on); it.setAttribute('aria-selected', on ? 'true' : 'false');

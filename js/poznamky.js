@@ -133,6 +133,33 @@
       return false;
     }
   }
+  /* SMAZÁNÍ PODLE SUROVÉHO KLÍČE (26. 12.).
+     `uloz(d, '')` umí zahodit poznámku, jenže chce celý pozemek —
+     a seznam „Odešlo z nabídky" žádný nemá: nabídka v datech už není,
+     zbyl po ní jen klíč. Bez tohohle nešlo z toho seznamu pustit
+     položku, u které je poznámka, a majitel na to ukázal: „nejdou
+     zrušit, takže by se neměly zobrazovat."
+     Maže se i starý tvar klíče (bez #v), ať po sobě nenechá dvojníka. */
+  function smaz(klic) {
+    var k = String(klic || '');
+    if (!k) return false;
+    var hruby = k.split('#v')[0];
+    var m = cti(), zmena = false;
+    for (var x in m) {
+      if (!Object.prototype.hasOwnProperty.call(m, x)) continue;
+      if (x === k || String(x).split('#v')[0] === hruby) { delete m[x]; zmena = true; }
+    }
+    if (!zmena) return false;
+    meziText = null;
+    try {
+      localStorage.setItem(KLIC, JSON.stringify(uklid(m)));
+      /* Na účtu se poznámka maže týmž zápisem prázdného textu, jakým
+         ji maže `uloz` — server zná jen „text je prázdný". */
+      try { posli(k, ''); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
   /* KOPIE, ne vnitřní objekt: dokud se parsovalo při každém volání,
      nemohl volající ničemu uškodit. S mezipamětí by jeho úprava
      přepsala to, co vidí celý zbytek webu. */
@@ -240,7 +267,7 @@
     }).catch(function () { return null; });
   }
 
-  root.PKPoznamky = { text: text, uloz: uloz, vsechny: vsechny, kolik: kolik,
+  root.PKPoznamky = { text: text, uloz: uloz, smaz: smaz, vsechny: vsechny, kolik: kolik,
     sync: sync, prihlasen: prihlasen,
     KLIC: KLIC, STROP: STROP, ZNAKU: ZNAKU };
 }(typeof window !== 'undefined' ? window : globalThis));

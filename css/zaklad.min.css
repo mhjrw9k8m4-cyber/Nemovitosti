@@ -263,6 +263,9 @@ to{opacity:1;transform:none}
 .cdd-native{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0);border:0;opacity:0;pointer-events:none}
 .cdd>select.cdd-native{width:1px;height:1px;min-width:0;max-width:none;min-height:0;flex:none;padding:0}
 .cdd>.cdd-btn{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--obrys-naradi);border-radius:var(--r-ovladani);background:var(--plocha-naradi);color:var(--text);cursor:pointer;font:inherit;font-size:16px;font-weight:700;letter-spacing:-0.01em;-webkit-tap-highlight-color:transparent;transition:var(--prechod)}
+.cdd>.cdd-btn.cdd-jine{border-color:var(--znacka-svetla);background:var(--pas-plocha);color:var(--znacka-hluboka)}
+.cdd>.cdd-btn.cdd-jine .cdd-k{color:var(--znacka-svetla)}
+.cdd>.cdd-btn.cdd-jine .cdd-sip{color:var(--znacka-svetla)}
 .cdd>.cdd-btn:hover{border-color:var(--znacka);background:var(--plocha-tlumena)}
 .cdd>.cdd-btn:focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px}
 .cdd>.cdd-btn .mcn-ic{display:inline-flex;flex:none;color:var(--znacka-svetla)}
@@ -538,7 +541,8 @@ body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,bod
 .uc-hlava>h1{margin:0;flex:0 1 auto}
 .uc-hlava>.zpet-btn{flex:none;margin-left:auto}
 .add-hero .zpet-btn{color:rgb(var(--znacka-svetla-rgb))}
-.zpet-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:var(--r-ovladani);font-size:14px;font-weight:700;color:var(--znacka-svetla);text-decoration:none;background:#fff;border:1.5px solid var(--obrys-tlacitka);box-shadow:var(--e1);transition:var(--prechod)}
+.zpet-btn{display:flex;width:100%;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border-radius:var(--r-ovladani);font-size:16px;font-weight:700;color:var(--znacka-svetla);text-decoration:none;background:#fff;border:1.5px solid var(--obrys-tlacitka);box-shadow:var(--e1);transition:var(--prechod)}
+.uc-hlava>.zpet-btn,.zpet-btn.zpet-vedle{display:inline-flex;width:auto;min-height:44px;gap:8px;padding:8px 16px 8px 12px;font-size:14px}
 .zpet-btn:hover{border-color:var(--znacka-svetla);background:var(--surface-2)}
 .zpet-btn:active{transform:translateY(1px)}
 .zpet-btn:focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px}
@@ -1457,3 +1461,4 @@ main>.st-hlava + *>:first-child{margin-top:0}
 .st-hlaska.je-ok{color:var(--c-ok)}
 .st-hlaska.je-chyba{color:var(--c-nalehave)}
 .btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
+

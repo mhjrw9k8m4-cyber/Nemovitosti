@@ -384,7 +384,7 @@ footer .wrap:not(.foot-bottom){flex-direction:column;align-items:flex-start}
 body:not(:has(.clanek)) .section.app-section:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .section.tesne-nahore:not(:has(.add-aside))>.add-wrap,body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .section.tesne-nahore>.add-wrap)>.add-wrap,.app-hero>.add-wrap{max-width:calc(var(--m-ucet) + 2 * var(--okraj-stranky))}
 
 .add-hero .zpet-btn{color:rgb(var(--znacka-svetla-rgb))}
-.zpet-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:var(--r-ovladani);font-size:14px;font-weight:700;color:var(--znacka-svetla);text-decoration:none;background:#fff;border:1.5px solid var(--obrys-tlacitka);box-shadow:var(--e1);transition:var(--prechod)}
+.zpet-btn{display:flex;width:100%;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border-radius:var(--r-ovladani);font-size:16px;font-weight:700;color:var(--znacka-svetla);text-decoration:none;background:#fff;border:1.5px solid var(--obrys-tlacitka);box-shadow:var(--e1);transition:var(--prechod)}
 .zpet-btn:hover{border-color:var(--znacka-svetla);background:var(--surface-2)}
 .zpet-btn:active{transform:translateY(1px)}
 .zpet-btn:focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px}
@@ -772,3 +772,4 @@ code,kbd,samp{font-family:var(--font-popisek)}
 
 
 .btn-primary,.nav-add,.lp-btn,.pf-add,.auth-submit,.auth-tab.active,.hl-btn,.mcf-hotovo,.filter-chip.active,.mvt-btn.active,.mcv-btn.on,.mc-prep.on,.map-nastroj[aria-pressed="true"],.map-nastroj[aria-expanded="true"],.loc-btn.primary,.opp-feat,.boost-price,.kt-mail .kt-ico,:root.pk-prihlasen .hdr-ucet,.skip-link,.vm-vetsi,.vm-ok,.reset-btn,.copy-btn,.st-btn-1,.zp-btn,.mc-toggles .mc-prep.on,.mcv-btn.mcv-nula.on,.mc-info[aria-expanded="true"] span,.map-podklad button.on,.mv-v.on,.ms-vysledky .msv-ulozene.on,.vm-km input:checked + span,.as-num,.uc-tab-pocet,.msch,.pp-titulka,.msf-badge{background-image:var(--preliv-znacka)}
+

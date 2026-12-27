@@ -8326,29 +8326,31 @@
           '<div class="opp-cenarad">' +
             '<div class="opp-price">' + fmt(d.price) + ' Kč' + '</div>' + perM2Html +
           '</div>' +
-          (chips.length ? '<div class="opp-chips">' + chips.join('') + '</div>' : '') +
-          /* MOJE POZNÁMKA — TEXTEM, NE JEN ODZNAKEM.
-             Majitel 29. 10.: „když napíšu poznámku, chci, aby mi šla
-             vidět, i když budu ven z inzerátu — a když je delší, ať se
-             dá rozkliknout rovnou ve výpisu, abych nemusel dovnitř."
-             Do té doby tu visel odznak se slovem „Poznámka". Ten řekl,
-             že poznámka existuje, ne co v ní je — a právě to je na ní
-             celé cenné: po deseti pozemcích si nikdo nepamatuje, který
-             měl rozbitý plot.
-             Je to JEDINÝ text na kartě, který napsal člověk; ostatní
-             říkají, co o pozemku víme my. Proto stojí až pod odznaky
-             (nepřerušuje cenu) a odlišuje se svislicí, ne barvou.
+          /* MOJE POZNÁMKA — HNED POD CENOU, NE AŽ ÚPLNĚ DOLE (26. 12.).
+             Majitel: „když přidám poznámku, měla by být jasně vidět
+             a bít do očí, ne takto schovaná dole." Do té doby to byl
+             třináctkový šedý text pod odznaky, na konci karty, odlišený
+             jen svislicí — na jeho snímku („Ahoj") je to poslední věc,
+             které si oko všimne. Teď stojí hned za cenou, na světle
+             zelené plošce, šestnáctkou a v plné barvě textu. Pořád je
+             to JEDINÝ text na kartě, který napsal člověk, takže se
+             odlišuje i plochou, ne jen odsazením.
              Delší poznámka se sbalí na dva řádky a rozklikne se
              tlačítkem vedle — viz pozn. o měření u poznOrez níž. */
           (poznTxt ? '<div class="opp-pozn-radek" title="Moje poznámka k tomuhle pozemku">' +
             /* ČTEČCE OBRAZOVKY SE MUSÍ ŘÍCT, ČÍ TEN TEXT JE. Vidící to
-               pozná podle svislice a tišší barvy; kdo poslouchá, slyší
-               mezi našimi údaji najednou „Plot je rozbitý" a nemá
-               podle čeho poznat, že to napsal sám. */
+               pozná podle plošky a značky; kdo poslouchá, slyší mezi
+               našimi údaji najednou „Plot je rozbitý" a nemá podle
+               čeho poznat, že to napsal sám. */
             '<span class="visually-hidden">Moje poznámka: </span>' +
+            '<span class="opp-pozn-zn" aria-hidden="true">' +
+              '<svg class="ik" viewBox="0 0 24 24"><use href="#i-poznamka"/></svg>' +
+            '</span>' +
             '<span class="opp-pozn-txt">' + esc(poznTxt) + '</span>' +
             '<button type="button" class="opp-pozn-vic" aria-expanded="false">víc</button>' +
           '</div>' : '') +
+          (chips.length ? '<div class="opp-chips">' + chips.join('') + '</div>' : '') +
+
         '</div>';
       // Ťuknutí kamkoli na kartu (i na snímek) → samostatná stránka inzerátu.
       // Na mapu se dostaneš z inzerátu (snímek nebo tlačítko „Zobrazit na mapě").
@@ -8677,7 +8679,12 @@
     if (rb) rb.addEventListener('click', function (e) { e.stopPropagation(); otevriRychly(); });
     pripravModulPoRuce(rb, 'rychly', 'PKRychly');
     var sb = akceEl.querySelector('#mc-skryte');
-    if (sb) sb.addEventListener('click', function (e) { e.stopPropagation(); ukazSkryte = !ukazSkryte; renderList(); });
+    if (sb) sb.addEventListener('click', function (e) {
+      e.stopPropagation(); ukazSkryte = !ukazSkryte; renderList();
+      /* Totéž co u „Uložené": ukázat ty inzeráty, ne nechat člověka
+         stát tam, kde byl. Funkce je o kus níž, proto přes window. */
+      try { naZacatekVypisu(); } catch (e2) {}
+    });
     var pb = akceEl.querySelector('#mc-prosle');
     if (pb) pb.addEventListener('click', function (e) { e.stopPropagation(); ukazProsle = !ukazProsle; renderList(); });
     var qb = akceEl.querySelector('#mc-podobne');
@@ -8913,7 +8920,17 @@
           + '</span>'
           + (radek ? '<span class="odesly-c mono">' + radek + '</span>' : '')
           + '<span class="odesly-d">odešlo ' + esc(denCeskyKratky(x.kdy)) + '</span>'
-          + '</a></li>';
+          + '</a>'
+          /* JDE TO ODEBRAT (26. 12.). Majitel: „ukazují se mi i inzeráty,
+             co vypršely, ve skrytých a uložených, a nejdou zrušit, takže
+             by se neměly zobrazovat." Seznam sám užitečný je — kdo si
+             pozemek uložil, má právo vědět, že zmizel z nabídky — ale
+             bez způsobu, jak ho pustit, je to vězení. Křížek odebere
+             tenhle jeden, tlačítko pod seznamem všechny najednou. */
+          + '<button type="button" class="odesly-x" data-klic="' + esc(x.klic)
+          + '" aria-label="Odebrat z uložených">'
+          + '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zavrit"/></svg>'
+          + '</button></li>';
       });
       html += '</ul>';
       if (nalez.length > ukazat.length) {
@@ -8923,12 +8940,54 @@
       }
       /* Přiznání na konci, ne drobným písmem: seznam nemůže být delší,
          než jak dlouho stránky ukončených nabídek na webu zůstávají. */
+      html += '<p class="odesly-akce"><button type="button" class="odesly-vsechny" id="odesly-smaz">'
+        + 'Odebrat všechny z\u00a0uložených</button></p>';
       html += '<p class="odesly-pozn">Stránka u\u00a0každé zůstává, takže si ji můžete otevřít. '
         + 'Dál než ' + (z.dni || 90) + '\u00a0dní dozadu ale historie nejde — starší stránky se mažou.</p>';
       box.innerHTML = html;
       box.hidden = false;
       var vse = box.querySelector('#odesly-vse');
       if (vse) vse.addEventListener('click', function () { odeslyVse = true; renderOdesly(); });
+      /* Odebrání nesahá na data nabídek — jen na uložené klíče
+         v prohlížeči (a na poznámky u téhož pozemku, aby po něm
+         nezbyl osiřelý zápisek, který by ho do seznamu vrátil). */
+      function pustKlic(k) {
+        var hruby = String(k || '').split('#v')[0];
+        var zmena = false;
+        for (var i = favs.length - 1; i >= 0; i--) {
+          var f = String(favs[i]);
+          if (f === k || f.split('#v')[0] === hruby) { favs.splice(i, 1); zmena = true; }
+        }
+        if (window.PKPoznamky && PKPoznamky.vsechny) {
+          try {
+            var vse2 = PKPoznamky.vsechny();
+            for (var kl in vse2) {
+              if (kl === k || String(kl).split('#v')[0] === hruby) {
+                if (PKPoznamky.smaz) { PKPoznamky.smaz(kl); zmena = true; }
+              }
+            }
+          } catch (e) {}
+        }
+        return zmena;
+      }
+      Array.prototype.forEach.call(box.querySelectorAll('.odesly-x'), function (b2) {
+        b2.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (pustKlic(b2.getAttribute('data-klic'))) {
+            saveFavs(); refreshFavBtn(); renderList(); renderOdesly();
+            showToast('Odebráno z uložených.');
+          }
+        });
+      });
+      var smazVse = box.querySelector('#odesly-smaz');
+      if (smazVse) smazVse.addEventListener('click', function () {
+        var zmena = false;
+        nalez.forEach(function (x) { if (pustKlic(x.klic)) zmena = true; });
+        if (zmena) {
+          saveFavs(); refreshFavBtn(); renderList(); renderOdesly();
+          showToast('Odebráno ' + nalez.length + '\u00a0' + plPozemek(nalez.length) + ' z uložených.');
+        }
+      });
     });
   }
   /* „1. 11." místo „2026-11-01". Datum je ze sestavení, tedy vždy
@@ -10922,7 +10981,28 @@
     else urgentEl.textContent = 'Končí do ' + DNI_KONCI + ' dní';
   }
   if (urgentEl) urgentEl.addEventListener('click', function () { urgentOnly = !urgentOnly; urgentEl.classList.toggle('on', urgentOnly); urgentEl.setAttribute('aria-pressed', String(urgentOnly)); renderList(); });
-  if (favEl) favEl.addEventListener('click', function () { favOnly = !favOnly; refreshFavBtn(); renderList(); });
+  /* KLEPNUTÍ NA „ULOŽENÉ" NEBO „SKRYTÉ" MÁ UKÁZAT TY INZERÁTY (26. 12.).
+     Majitel: „když člověk klikne na uložené a skryté, měly by se mu
+     zobrazit přímo ty inzeráty, ne že se zobrazí někde náhodně, kde byl
+     předtím." Výpis se přepnul, jenže stránka zůstala odrolovaná tam,
+     kde zrovna byla — u dvacáté karty, která po přepnutí patří něčemu
+     jinému. Posouvá se tedy na začátek výpisu, pod lepivou hlavičku;
+     když už je člověk výš, nikam se nehýbe (skákat NAHORU by bylo
+     stejně nepříjemné jako zůstat dole). */
+  function naZacatekVypisu() {
+    if (!listEl) return;
+    try {
+      var hd = document.querySelector('header');
+      var vys = hd ? hd.getBoundingClientRect().height : 0;
+      var cil = listEl.getBoundingClientRect().top + window.pageYOffset - vys - 12;
+      if (window.pageYOffset > cil) window.scrollTo({ top: Math.max(0, cil), behavior: 'smooth' });
+    } catch (e) {
+      try { listEl.scrollIntoView({ block: 'start' }); } catch (e2) {}
+    }
+  }
+  if (favEl) favEl.addEventListener('click', function () {
+    favOnly = !favOnly; refreshFavBtn(); renderList(); naZacatekVypisu();
+  });
   if (perm2El) perm2El.addEventListener('change', function () { maxPerM2 = parseInt(perm2El.value, 10) || 0; renderList(); });
   if (levneEl) levneEl.addEventListener('click', function () {
     levneOnly = !levneOnly;

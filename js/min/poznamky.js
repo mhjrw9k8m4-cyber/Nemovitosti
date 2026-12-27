@@ -74,6 +74,25 @@
     }
   }
 
+  function smaz(klic) {
+    var k = String(klic || '');
+    if (!k) return false;
+    var hruby = k.split('#v')[0];
+    var m = cti(), zmena = false;
+    for (var x in m) {
+      if (!Object.prototype.hasOwnProperty.call(m, x)) continue;
+      if (x === k || String(x).split('#v')[0] === hruby) { delete m[x]; zmena = true; }
+    }
+    if (!zmena) return false;
+    meziText = null;
+    try {
+      localStorage.setItem(KLIC, JSON.stringify(uklid(m)));
+
+      try { posli(k, ''); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
   function vsechny() {
     var m = cti(), out = {};
     Object.keys(m).forEach(function (k) {
@@ -147,7 +166,7 @@
     }).catch(function () { return null; });
   }
 
-  root.PKPoznamky = { text: text, uloz: uloz, vsechny: vsechny, kolik: kolik,
+  root.PKPoznamky = { text: text, uloz: uloz, smaz: smaz, vsechny: vsechny, kolik: kolik,
     sync: sync, prihlasen: prihlasen,
     KLIC: KLIC, STROP: STROP, ZNAKU: ZNAKU };
 }(typeof window !== 'undefined' ? window : globalThis));

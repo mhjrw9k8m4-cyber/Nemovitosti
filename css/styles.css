@@ -3806,6 +3806,15 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
   background:var(--plocha-naradi); color:var(--text); cursor:pointer;
   font:inherit; font-size:16px; font-weight:700; letter-spacing:-0.01em;
   -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
+/* VYBRANÁ VOLBA SE POZNÁ NA PRVNÍ POHLED (26. 12.).
+   Zapnuté rozbalovátko dostane zelený obrys, zelenou plochu a zelený
+   popisek — tentýž recept, jakým se na webu hlásí každý jiný zapnutý
+   ovladač (.map-near-btn.on, .mvt-btn.on). Výchozí volba zůstává
+   tichá: kdyby svítilo i „Doporučené", nesvítilo by nic. */
+.cdd > .cdd-btn.cdd-jine{border-color:var(--znacka-svetla);
+  background:var(--pas-plocha); color:var(--znacka-hluboka);}
+.cdd > .cdd-btn.cdd-jine .cdd-k{color:var(--znacka-svetla);}
+.cdd > .cdd-btn.cdd-jine .cdd-sip{color:var(--znacka-svetla);}
 .cdd > .cdd-btn:hover{border-color:var(--znacka); background:var(--plocha-tlumena);}
 .cdd > .cdd-btn:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
 .cdd > .cdd-btn .mcn-ic{display:inline-flex; flex:none; color:var(--znacka-svetla);}
@@ -3983,6 +3992,13 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
   background:var(--plocha-jemna); color:var(--text); cursor:pointer;
   font:inherit; font-size:16px; font-weight:700; letter-spacing:-0.01em;
   -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
+/* Zapnuté řazení nad výpisem — týž recept jako u ostatních
+   rozbalovátek, jen o třídu silněji, protože tahle větev má
+   vlastní povrch (viz komentář nahoře). */
+.ms-vysledky > .cdd > .cdd-btn.cdd-jine{border-color:var(--znacka-svetla);
+  background:var(--pas-plocha); color:var(--znacka-hluboka);}
+.ms-vysledky > .cdd > .cdd-btn.cdd-jine .cdd-k,
+.ms-vysledky > .cdd > .cdd-btn.cdd-jine .cdd-sip{color:var(--znacka-svetla);}
 .ms-vysledky > .cdd > .cdd-btn:hover{border-color:var(--znacka); background:var(--plocha-tlumena);}
 .ms-vysledky > .cdd > .cdd-btn .mcn-ic{display:inline-flex; flex:none; color:var(--znacka-svetla);}
 .ms-vysledky > .cdd > .cdd-btn .mcn-ic .ik{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
@@ -4917,10 +4933,20 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    což je horší vzhled, ale ne ztracený text. Tlačítko „víc" se
    objeví jen tam, kde text opravdu přetekl; měří to js/main.js
    v jednom průchodu po vykreslení. */
-.opp-pozn-radek{display:flex; align-items:flex-start; gap:8px; margin-top:8px;
-  padding-left:8px; border-left:2px solid var(--znacka-svetla);}
-.opp-pozn-txt{flex:1 1 auto; min-width:0; font-size:13px; line-height:1.4;
-  color:var(--popisek); overflow:hidden; display:-webkit-box;
+/* POZNÁMKA MÁ BÝT VIDĚT (26. 12.). Byla to svislice a třináctkový
+   šedý text na konci karty — majitel poslal snímek se slovem „Ahoj"
+   dole pod cenou: „měla by být jasně vidět a bít do očí, ne takhle
+   schovaná dole." Teď je to ploška: světle zelená, se značkou tužky
+   a šestnáctkovým textem v plné barvě, hned pod cenou. */
+.opp-pozn-radek{display:flex; align-items:flex-start; gap:8px; margin:8px 0 0;
+  padding:8px 12px; border-left:3px solid var(--znacka-svetla);
+  border-radius:var(--r-xs); background:var(--pas-plocha);}
+.opp-pozn-zn{display:inline-flex; flex:none; align-items:center; color:var(--znacka-svetla);
+  margin-top:1px;}
+.opp-pozn-zn .ik{width:var(--ik-xs); height:var(--ik-xs); stroke-width:var(--ik-xs-tah);
+  fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round;}
+.opp-pozn-txt{flex:1 1 auto; min-width:0; font-size:16px; line-height:1.4;
+  font-weight:600; color:var(--text); overflow:hidden; display:-webkit-box;
   -webkit-box-orient:vertical; -webkit-line-clamp:2;}
 .opp-pozn-radek.je-cele .opp-pozn-txt{-webkit-line-clamp:none; display:block;}
 /* Tlačítko se ukáže jen na kartě, kde se poznámka nevešla. Nestojí
@@ -5503,6 +5529,27 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
 .odesly-h{margin:0 0 12px; font-family:var(--font-ui); font-size:16px; font-weight:600;
   color:var(--text);}
 .odesly-list{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+/* KŘÍŽEK VEDLE ODKAZU (26. 12.). Položka je odkaz na stránku, která
+   po nabídce zůstala; odebrat se ale musí dát taky, jinak seznam
+   nejde vyprázdnit — majitel: „nejdou zrušit". Řádek je proto mřížka
+   odkaz + křížek, ne samotný odkaz. */
+.odesly-i{display:grid; grid-template-columns:1fr auto; align-items:stretch; gap:4px;}
+.odesly-x{display:inline-flex; align-items:center; justify-content:center;
+  width:44px; min-height:44px; flex:none;
+  background:none; border:1px solid var(--line); border-radius:var(--r-ovladani);
+  color:var(--popisek); cursor:pointer; transition:var(--prechod);}
+.odesly-x:hover{background:var(--plocha-zapustena); color:var(--text); border-color:var(--znacka-svetla);}
+.odesly-x:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
+.odesly-x .ik{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);
+  fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round;}
+.odesly-akce{margin:12px 0 0;}
+.odesly-vsechny{display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:8px 16px; border-radius:var(--r-ovladani);
+  font:inherit; font-size:16px; font-weight:700; color:var(--znacka-svetla);
+  background:var(--plocha-karta); border:1px solid var(--obrys-naradi);
+  cursor:pointer; transition:var(--prechod);}
+.odesly-vsechny:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
+.odesly-vsechny:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
 .odesly-i a{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px;
   min-height:44px; padding:8px 12px; text-decoration:none;
   border:1px solid var(--line); border-radius:var(--r-md);
@@ -7658,11 +7705,26 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    obrazovku, a tou je na každé z těch stránek něco jiného (přidat
    pozemek, uložit, odeslat). Návrat je vedlejší akce — ale vedlejší
    akce, která vypadá jako tlačítko. */
-.zpet-btn{display:inline-flex; align-items:center; gap:8px; min-height:44px;
-  padding:8px 16px 8px 12px; border-radius:var(--r-ovladani);
-  font-size:14px; font-weight:700; color:var(--znacka-svetla); text-decoration:none;
+/* CELÝ HORNÍ ŘÁDEK, NE PILULKA V ROHU (26. 12.).
+   Majitel poslal snímek s tlačítkem obtaženým žlutě: „zpět na nabídky
+   by mělo pokrývat celý horní řádek, mělo by to být velké tlačítko,
+   udělej ho po celém webu." Do té doby to bylo 44 px vysoké tlačítko
+   na 150 px z 430 — vedle něj prázdno a pod ním rovnou fotka. Teď
+   bere celou šířku sloupce, je 52 px vysoké a mluví šestnáctkou,
+   takže se trefí palcem bez míření a je to první, co na stránce je.
+   Šipka zůstává vlevo u textu; zarovnat text na střed by z toho
+   udělalo nadpis, ne návrat.
+   PLNÁ ZELEŇ TU POŘÁD BÝT NESMÍ: hlavní akce na obrazovku je jedna
+   a je jí něco jiného (přidat pozemek, uložit, odeslat). */
+.zpet-btn{display:flex; width:100%; align-items:center; gap:8px; min-height:52px;
+  padding:8px 16px; border-radius:var(--r-ovladani);
+  font-size:16px; font-weight:700; color:var(--znacka-svetla); text-decoration:none;
   background:#fff; border:1.5px solid var(--obrys-tlacitka); box-shadow:var(--e1);
   transition:var(--prechod);}
+/* Kde stojí v ŘÁDKU s něčím dalším (hlavička účtu), zůstává pilulkou —
+   roztažené na celou šířku by vytlačilo nadpis vedle sebe. */
+.uc-hlava > .zpet-btn, .zpet-btn.zpet-vedle{display:inline-flex; width:auto; min-height:44px;
+  gap:8px; padding:8px 16px 8px 12px; font-size:14px;}
 .zpet-btn:hover{border-color:var(--znacka-svetla); background:var(--surface-2);}
 .zpet-btn:active{transform:translateY(1px);}
 .zpet-btn:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
@@ -13012,7 +13074,9 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    (hlídá scripts/test-vlozeny-styl.mjs). Okraj je přesně tím,
    o kolik sloupec uhnul při vystřeďování; na telefonu vyjde nula. */
 .pz-wrap:has(> #pz-detail > .pz-staticky) > .pz-back{
-  margin-left:max(0px, calc((100% - var(--m-sloupec)) / 2));}
+  width:auto;
+  margin-left:max(0px, calc((100% - var(--m-sloupec)) / 2));
+  margin-right:max(0px, calc((100% - var(--m-sloupec)) / 2));}
 
 /* ROZCESTÍ NAHOŘE, ZÁZNAM POD NÍM. Kdo sem přijde z uloženého odkazu,
    má jedinou užitečnou otázku: co místo toho. Odpověď na ni (tři
@@ -13232,3 +13296,41 @@ main > .st-hlava + * > :first-child{margin-top:0;}
    odznak místo tří a nadpis na jeden řádek. Na svislé kartě nedává nic
    z toho smysl: náhled má 358×224 px, takže se na něm všechny tři
    prvky zase rozejdou, jak to bylo do 10. 11. */
+
+/* =====================================================================
+   SLOUPEC OVLADAČŮ NAD VÝPISEM — JEDNA SESTAVA, NE ŠEST NÁHODNÝCH PRUHŮ
+   =====================================================================
+   26. 12., majitel o horní části úvodní stránky: „něco tam chybí,
+   nevím co, ale působí to neprofesionálně, potřebuje to nějakou
+   změnu." Změřeno na 430 px, šest pruhů pod sebou:
+     hledání        44 px, obrys rgba(16,21,19,0.55)  — šedý
+     Seznam / Mapa  44 px, bez obrysu
+     Nabídky v okolí 46 px, obrys rgba(18,70,50,0.70) — zelený
+     Procházet po jednom 44 px, obrys rgba(18,70,50,0.65)
+     Uložené        44 px, obrys rgba(18,70,50,0.65)
+     Řazení         44 px, obrys rgba(18,70,50,0.65)
+   Tři různé obrysy, jedna výška navíc a každý nápis na STŘEDU. Právě
+   to dělá z řady ovladačů hromadu: oko nemá kam se opřít, protože
+   každý řádek začíná jinde.
+   Spraví to tři věci, žádná z nich nepřeskládává (majitel si přeje
+   vizuál, ne jiné pořadí):
+     1. JEDEN OBRYS. Předlohou je řazení (--obrys-naradi), protože
+        těch řádků je nejvíc a je to nejstarší zápis.
+     2. JEDNA VÝŠKA. „Nabídky v okolí" srovnány ze 46 na 44 px.
+     3. JEDEN ZAČÁTEK. Značka vlevo a nápis hned za ní, místo nápisu
+        plovoucího uprostřed. Čte se to jako sloupec, ne jako šest
+        samostatných tlačítek. (Počet si každý ovladač nese v nápisu —
+        „Uložené (3)" —, takže se nikam odsouvat nemusí.)
+   Hledání zůstává o stupeň vyšší (52 px): je to jediné pole, do
+   kterého se píše, a sloupec potřebuje mít začátek. */
+.map-controls-panel .map-search input{min-height:52px;}
+.map-controls-panel .map-search input,
+.map-controls-panel .map-okoli .map-near-btn{border-color:var(--obrys-naradi);}
+.map-controls-panel .map-okoli .map-near-btn{min-height:44px;}
+/* Značka vlevo, nápis za ní, počet vpravo. Platí jen pro ŠIROKÉ
+   ovladače ve sloupci; v řadě vedle sebe (monitor) zůstává střed. */
+@media (max-width:720px){
+  .map-controls-panel .map-okoli .map-near-btn,
+  .ms-vysledky .mc-nastroj,
+  .ms-vysledky .mc-prep.msv-siroky{justify-content:flex-start; gap:8px; padding-left:12px;}
+}
