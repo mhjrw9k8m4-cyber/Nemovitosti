@@ -421,6 +421,31 @@
     return 'v prodeji';
   }
 
+  /* JAKÝM SLOVEM SE TA NABÍDKA POČÍTÁ (27. 12.).
+     Karta i mapa psaly u KAŽDÉ nabídky „levnější než 92 % pozemků
+     téhož druhu v prodeji v okrese Praha" — i u bytu, i u domu,
+     i u garáže. V datech je dnes 994 bytů, 260 domů, 43 garáží
+     a 33 chat, tedy skoro třetina webu, a u všech ta věta tvrdila,
+     že se cena srovnává s pozemky. Nesrovnává: percentil se počítá
+     v přihrádce `type|skupina|okres`, tedy byt proti bytům.
+     Slovo je ve druhém pádě množného čísla, protože tak se do té
+     věty hodí („levnější než 92 % BYTŮ"). Táž slova jako ve
+     slovníku rádce (js/radce.js), jen jedno místo pro celý web. */
+  var SLOVO_2P = { pozemek: 'pozemků', dum: 'domů', byt: 'bytů', chata: 'chat',
+    garaz: 'garáží', areal: 'areálů', komercni: 'komerčních objektů',
+    farma: 'usedlostí', jine: 'nemovitostí' };
+  function slovoNabidky(o) {
+    var k = o && o.kat ? String(o.kat) : 'pozemek';
+    return SLOVO_2P[k] || 'nemovitostí';
+  }
+  /* A jestli má u toho slova smysl dodávat „téhož druhu". U pozemku
+     ano: druh (orná půda, les, zahrada) mění cenu o řády a přihrádka
+     ho rozlišuje. U bytu je „druh" prázdné slovo — přihrádka je
+     prostě „byt". */
+  function druhNabidky(o) {
+    return (!o || !o.kat || o.kat === 'pozemek') ? ' téhož druhu' : '';
+  }
+
   function median(serazene) {
     if (!serazene.length) return null;
     var n = serazene.length, p = Math.floor(n / 2);
@@ -1725,6 +1750,7 @@
     rozbalModel: rozbalModel, druhGroup: druhGroup, median: median, OKRES_KRAJ: OKRES_KRAJ,
     MEZ_PRIZNAT_INZERENTA: MEZ_PRIZNAT_INZERENTA,
     kdeText: kdeText, skupinaText: skupinaText, blokOdhadu: blokOdhadu,
+    slovoNabidky: slovoNabidky, druhNabidky: druhNabidky,
     zlomekPodilu: zlomekPodilu, vymeraVCene: vymeraVCene, zaMetr: zaMetr, zaMetrPopis: zaMetrPopis,
     zaMetrKratce: zaMetrKratce,
     /* Ven kvůli generátoru stránek: kdo vydává „obvyklou cenu", musí

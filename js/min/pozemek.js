@@ -528,9 +528,14 @@
 
     var stupen = cenovyStupen(d, pc);
     cls = stupen.cls; badge = stupen.badge;
-    if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
-    else if (pct >= 65) { text = 'Dražší než <b>' + pct + '\u00a0%</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
-    else { text = 'Cena za m² je zhruba <b>uprostřed</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
+
+    var slovo = (window.PK_CENY && window.PK_CENY.slovoNabidky)
+      ? window.PK_CENY.slovoNabidky(d) : 'pozemků';
+    var tehoz = (window.PK_CENY && window.PK_CENY.druhNabidky)
+      ? window.PK_CENY.druhNabidky(d) : ' téhož druhu';
+    if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
+    else if (pct >= 65) { text = 'Dražší než <b>' + pct + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
+    else { text = 'Cena za m² je zhruba <b>uprostřed</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
 
     var mezPriznat = (window.PK_CENY && window.PK_CENY.MEZ_PRIZNAT_INZERENTA) || 0.5;
     var odJednoho = (pc.podilInz > mezPriznat)

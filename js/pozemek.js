@@ -929,9 +929,16 @@
        zůstává jen VĚTA, protože tu odznak u ceny nenese. */
     var stupen = cenovyStupen(d, pc);
     cls = stupen.cls; badge = stupen.badge;
-    if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
-    else if (pct >= 65) { text = 'Dražší než <b>' + pct + '\u00a0%</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
-    else { text = 'Cena za m² je zhruba <b>uprostřed</b> pozemků téhož druhu ' + typeWord + kdeTxt + zKolika + '.'; }
+    /* 27. 12.: i tady slovo podle toho, co se prodává. U bytu se
+       percentil počítá proti bytům, ne proti pozemkům — a věta to
+       musí říct stejně jako karta ve výpisu (js/ceny.js). */
+    var slovo = (window.PK_CENY && window.PK_CENY.slovoNabidky)
+      ? window.PK_CENY.slovoNabidky(d) : 'pozemků';
+    var tehoz = (window.PK_CENY && window.PK_CENY.druhNabidky)
+      ? window.PK_CENY.druhNabidky(d) : ' téhož druhu';
+    if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
+    else if (pct >= 65) { text = 'Dražší než <b>' + pct + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
+    else { text = 'Cena za m² je zhruba <b>uprostřed</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
     /* A S ČÍM SE TO SROVNÁVALO. Naměřeno 23. 10.: jeden velkoobchodník
        drží 900 z 1 932 nabídek (47 %) a u 563 z 876 verdiktů je nad
        polovinou srovnávaných nabídek od něj — v některých okresech

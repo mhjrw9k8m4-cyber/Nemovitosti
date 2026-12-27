@@ -150,6 +150,18 @@
     return 'v prodeji';
   }
 
+  var SLOVO_2P = { pozemek: 'pozemků', dum: 'domů', byt: 'bytů', chata: 'chat',
+    garaz: 'garáží', areal: 'areálů', komercni: 'komerčních objektů',
+    farma: 'usedlostí', jine: 'nemovitostí' };
+  function slovoNabidky(o) {
+    var k = o && o.kat ? String(o.kat) : 'pozemek';
+    return SLOVO_2P[k] || 'nemovitostí';
+  }
+
+  function druhNabidky(o) {
+    return (!o || !o.kat || o.kat === 'pozemek') ? ' téhož druhu' : '';
+  }
+
   function median(serazene) {
     if (!serazene.length) return null;
     var n = serazene.length, p = Math.floor(n / 2);
@@ -671,6 +683,7 @@
     rozbalModel: rozbalModel, druhGroup: druhGroup, median: median, OKRES_KRAJ: OKRES_KRAJ,
     MEZ_PRIZNAT_INZERENTA: MEZ_PRIZNAT_INZERENTA,
     kdeText: kdeText, skupinaText: skupinaText, blokOdhadu: blokOdhadu,
+    slovoNabidky: slovoNabidky, druhNabidky: druhNabidky,
     zlomekPodilu: zlomekPodilu, vymeraVCene: vymeraVCene, zaMetr: zaMetr, zaMetrPopis: zaMetrPopis,
     zaMetrKratce: zaMetrKratce,
 

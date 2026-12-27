@@ -92,8 +92,8 @@ na webu vidět.
 | 57 | Rozbor A3: družstevní byty dostávají „Výhodná cena" (22 z 30) | — v řadě |
 | 58 | Rozbor A4: adresy pro Google vedou na přesměrování (.html proti cleanUrls) | — v řadě |
 | 59 | Rozbor A5: výpadek jednoho skriptu schová všechny nabídky (6 z 27) | — v řadě |
-| 60 | Rozbor B1: graf vývoje ceny ukazuje jiný druh nemovitosti (2 671 z 3 301) | — v řadě |
-| 61 | Rozbor B2: byty a domy web popisuje jako pozemky | — v řadě |
+| 60 | Rozbor B1: graf vývoje ceny ukazuje jiný druh nemovitosti (2 671 z 3 301) | ✓ řada se hledá podle skupiny nabídky; byty dostaly 30 vlastních řad, kde řada není, nekreslí se nic |
+| 61 | Rozbor B2: byty a domy web popisuje jako pozemky | ✓ z části — karta, tipy i detail mluví o bytech, domech a garážích (jedno místo: PK_CENY.slovoNabidky) |
 | 62 | Rozbor B3: ochrana Vercelu možná blokuje i běžné návštěvníky (k ověření majitelem) | — v řadě |
 | 63 | Rozbor B4: projekt tvrdí GitHub Pages, web běží na Vercelu | — v řadě |
 | 64 | Rozbor B5: chybí bezpečnostní hlavičky (vercel.json) | — v řadě |

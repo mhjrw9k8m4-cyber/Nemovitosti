@@ -8238,15 +8238,24 @@
          u orné půdy za 6 Kč/m² jde skoro jistě o spoluvlastnický podíl,
          jinou výměru v dražbě nebo špatně načtenou cenu. Dřív měly tyhle
          nabídky zelený odznak se slevou a sedávaly úplně nahoře. */
+      /* SLOVO PODLE TOHO, CO SE PRODÁVÁ (27. 12.). Všechny věty níž
+         mluvily o „pozemcích" — i u bytu, domu nebo garáže, kterých
+         je v datech třetina. Percentil i odhad se počítají
+         v přihrádce podle skupiny nabídky, takže byt se srovnává
+         s byty; věta to teď říká taky. */
+      var _slovo = (window.PK_CENY && window.PK_CENY.slovoNabidky)
+        ? window.PK_CENY.slovoNabidky(d) : 'pozemků';
+      var _tehoz = (window.PK_CENY && window.PK_CENY.druhNabidky)
+        ? window.PK_CENY.druhNabidky(d) : ' téhož druhu';
       if (_od && _od.podleVelikosti && _od.pochybna) {
         chips.push('<span class="opp-overit" title="Cena je o ' + _od.podOdhadem +
-          '\u00a0% pod obvyklou cenou podobných pozemků — to už nebývá sleva, ale spoluvlastnický podíl, jiná výměra v dražbě nebo chyba v inzerátu. Ověřte si podklady.">' +
+          '\u00a0% pod obvyklou cenou podobných ' + _slovo + ' — to už nebývá sleva, ale spoluvlastnický podíl, jiná výměra v dražbě nebo chyba v inzerátu. Ověřte si podklady.">' +
           'ověřit cenu</span>');
       } else if (_od && _od.podleVelikosti && _od.nejisty && _od.podOdhadem >= 25 && !_od.podil) {
         /* Odhad, kterému sami nevěříme (ceny srovnávaných pozemků se liší
            násobky). Zelený odznak by tvrdil jistotu, kterou nemáme. */
         chips.push('<span class="opp-overit" title="Cena vychází o ' + _od.podOdhadem +
-          '\u00a0% pod obvyklou, jenže ceny podobných pozemků v okolí se mezi sebou liší násobky — odhad je proto jen hrubý. Ověřte si podklady.">' +
+          '\u00a0% pod obvyklou, jenže ceny podobných ' + _slovo + ' v okolí se mezi sebou liší násobky — odhad je proto jen hrubý. Ověřte si podklady.">' +
           'cena k ověření</span>');
       } else if (_od && _od.podleVelikosti && _od.podOdhadem >= 25 && !_od.podil) {
         /* U známého podílu se o slevě nemluví: cena za metr je nízká
@@ -8263,7 +8272,7 @@
         srovnaniModel = { uroven: _od.uroven, kde: _od.kde };
         kdeKarty = kdeSrovnani(_od);
         chips.push('<span class="opp-deal" data-kde="' + esc(kdeKarty) + '" title="Cena je o ' + _od.podOdhadem +
-          '\u00a0% pod obvyklou cenou podobných pozemků ' + esc(kdeKarty || 'v okolí') + '">−' + _od.podOdhadem + '\u00a0% proti okolí</span>');
+          '\u00a0% pod obvyklou cenou podobných ' + _slovo + ' ' + esc(kdeKarty || 'v okolí') + '">−' + _od.podOdhadem + '\u00a0% proti okolí</span>');
       } else if (perM2 && dealMax && perM2 <= dealMax && !varujemeOCene && !_uredni) {
         /* `!_uredni`: u státní půdy podle § 12 je cena za metr nejnižší
            na webu z podstaty věci, takže by tahle větev („patří k těm
@@ -8314,8 +8323,8 @@
           ? ' ' + window.PK_CENY.skupinaText(d.type) : '';
         chips.push('<span class="opp-deal" data-kde="' + esc(kdeKarty) + '" title="' +
           (_di && _di.cheaper >= 70
-            ? 'Levnější než ' + _di.cheaper + '\u00a0% pozemků téhož druhu' + _skup + ' ' + esc(kdeKarty || 'v okolí') + _zKolika
-            : 'Cena za m² patří k nejnižším u pozemků téhož druhu' + _skup + ' ' + esc(kdeKarty || 'v okolí')) + '">' +
+            ? 'Levnější než ' + _di.cheaper + '\u00a0% ' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí') + _zKolika
+            : 'Cena za m² patří k nejnižším u ' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí')) + '">' +
           (_di && _di.cheaper >= 70 ? 'levnější než ' + _di.cheaper + '\u00a0%' : 'výhodná cena') + '</span>');
       }
       /* Podíl patří na kartu, ne až do detailu. Bez něj vypadá cena za
@@ -10445,7 +10454,9 @@
          skládá js/karta-nabidky.js, takže se nemají kde rozejít.
          Vlastní zůstala jedna věc: věta o tom, proč je to tip. */
       var verdiktHtml =
-          '<div class="deal-verdikt">levnější než ' + o.di.cheaper + '\u00a0% pozemků'
+          '<div class="deal-verdikt">levnější než ' + o.di.cheaper + '\u00a0% '
+            + ((window.PK_CENY && window.PK_CENY.slovoNabidky)
+              ? window.PK_CENY.slovoNabidky(d) : 'pozemků')
             + (window.PK_CENY && window.PK_CENY.skupinaText
               ? ' ' + window.PK_CENY.skupinaText(d.type) : '')
             + (kdeSrovnani(o.di) ? ' ' + esc(kdeSrovnani(o.di)) : '') + '</div>';
