@@ -770,10 +770,10 @@ to{opacity:1;transform:none}
 .pz-vyvoj-karta{padding:0 16px;border:1px solid transparent;border-top-width:0;border-bottom-width:0;border-radius:var(--r-plocha)}
 .pz-vyvoj:not(.ma-graf):not(.ceka)>.pz-sect-h,.pz-vyvoj:not(.ma-graf):not(.ceka)>.pz-vyvoj-dal{display:none}
 .pz-vyvoj.ceka>.pz-sect-h,.pz-vyvoj.ceka>.pz-vyvoj-dal{visibility:hidden}
-.pz-vyvoj-karta{min-height:348px}
-@media (max-width:480px){.pz-vyvoj-karta{min-height:384px}
+.pz-vyvoj.ceka>.pz-vyvoj-karta,.pz-vyvoj.ma-graf>.pz-vyvoj-karta{min-height:348px}
+@media (max-width:480px){.pz-vyvoj.ceka>.pz-vyvoj-karta,.pz-vyvoj.ma-graf>.pz-vyvoj-karta{min-height:384px}
 }
-@media (max-width:359px){.pz-vyvoj-karta{min-height:444px}
+@media (max-width:359px){.pz-vyvoj.ceka>.pz-vyvoj-karta,.pz-vyvoj.ma-graf>.pz-vyvoj-karta{min-height:444px}
 }
 .pz-vyvoj.ma-graf>.pz-vyvoj-karta{padding:16px;background:var(--plocha-karta);border-width:0}
 .pz-vyvoj .gc{margin:0}

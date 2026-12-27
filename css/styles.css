@@ -12389,9 +12389,25 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    TŘI PÁSMA MÍSTO TŘÍ, ale podle naměřených maxim (337 / 375 / 433)
    a s rezervou 7–11 px, protože vzorek je 14 stránek z 1 910 a nejdelší
    jména okresů a krajů lámou nadpis o řádek víc. */
-.pz-vyvoj-karta{min-height:348px;}
-@media (max-width:480px){ .pz-vyvoj-karta{min-height:384px;} }
-@media (max-width:359px){ .pz-vyvoj-karta{min-height:444px;} }
+/* A HLAVNĚ: REZERVA PLATÍ JEN TAM, KDE GRAF JE (27. 12.).
+   Tohle pravidlo nemělo před sebou ani .ceka, ani .ma-graf, takže
+   výšku drželo VŽDYCKY — i na stránkách, kde se křivka nikdy
+   nenakreslí. A těch je většina: řadu má 23 okresů ze 77. Na
+   zbylých 54 zůstala uprostřed stránky, hned pod „Co byste měli
+   vědět", díra 384 px (telefon) až 444 px (úzký displej), prázdná,
+   bez rámu, bez nadpisu — nic než vzduch. Majitel poslal její
+   snímek s jedinou větou: „a tohle ti připadá normální?"
+   Nepřipadá. Rezerva má jediný úkol — aby se tlačítko pod kartou
+   nepohnulo, než křivka dorazí — takže drží jen, dokud se čeká
+   (.ceka), a pak u karty, kde graf opravdu je (.ma-graf). Kde není,
+   nedrží nic a sekce se složí na nulu, jak to vždycky měla dělat
+   (třídy sundává a nasazuje pzVyvojCeny v js/pozemek.js). */
+.pz-vyvoj.ceka > .pz-vyvoj-karta,
+.pz-vyvoj.ma-graf > .pz-vyvoj-karta{min-height:348px;}
+@media (max-width:480px){ .pz-vyvoj.ceka > .pz-vyvoj-karta,
+  .pz-vyvoj.ma-graf > .pz-vyvoj-karta{min-height:384px;} }
+@media (max-width:359px){ .pz-vyvoj.ceka > .pz-vyvoj-karta,
+  .pz-vyvoj.ma-graf > .pz-vyvoj-karta{min-height:444px;} }
 .pz-vyvoj.ma-graf > .pz-vyvoj-karta{padding:16px;
   background:var(--plocha-karta); border-width:0;}
 /* Nadpis karty je první věc v ní, takže si horní odstup nese karta. */

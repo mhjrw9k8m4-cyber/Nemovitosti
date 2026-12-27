@@ -94,7 +94,17 @@ function hladinyZeSnimku(syrove) {
     if (o.okres) okresy.add(o.okres);
     const k = CENY.OKRES_KRAJ[o.okres];
     if (k) kraje.add(k);
-    druhy.add(CENY.druhGroup(o.druh));
+    /* SKUPINA, NE DRUH POZEMKU (27. 12.). Stálo tu druhGroup(o.druh),
+       což umí jen osm POZEMKOVÝCH skupin — jenže web má od listopadu
+       i domy a byty a klíč, kterým si graf řadu hledá, skládá
+       skupinaNabidky() (js/ceny.js): u stavby vrací „Dům", „Byt",
+       „Garáž"… Žádná taková řada v souboru nevznikla, takže na
+       stránce každého domu a bytu graf mlčel — a protože si karta
+       rezervovala výšku, zbyla po něm díra 384 px uprostřed
+       stránky. Tu rezervu jsem zúžil ve stylopisu, ale příčina je
+       tady: řady se musí počítat podle TÉŽE přihrádky, v jaké je
+       pak model i stránka hledají. */
+    druhy.add(CENY.skupinaNabidky(o));
   }
   const vloz = (uroven, nazev, g) => {
     const h = model.hladinaMista(uroven, nazev, g);

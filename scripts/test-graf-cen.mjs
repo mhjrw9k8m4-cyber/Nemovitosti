@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pricinaChyb } from './chyby-hlaska.mjs';
 import { hlasPad } from './zkouska-pad.mjs';
-import { zivaStranka, stavStranky } from './vzorek-pozemku.mjs';
+import { zivyVzorek, stavStranky } from './vzorek-pozemku.mjs';
 
 const { BASE } = await import('./falesna-supabase-chat.mjs');
 await new Promise((r) => setTimeout(r, 300));
@@ -434,7 +434,29 @@ async function otevri(okres, sirka) {
      a 266 z celé ČR — a vzorek pod mezí má 830 nabídek, tedy 43 %.
      Na těch 43 % stránek tedy čára vypadala stejně průkazně jako
      kdekoli jinde a nic neřeklo, že stojí na deseti nabídkách. */
-  const nejakyPozemek = zivaStranka();
+  /* STRÁNKA, NA KTEROU GRAF OPRAVDU JE (27. 12.). Zkouška si brala
+     PRVNÍ živou stránku v abecedě a spoléhala, že graf dostane každá
+     nabídka — to platilo, dokud web prodával jen pozemky. Dnes jsou
+     v datech i domy, byty a garáže a řada se hledá podle přihrádky
+     nabídky („Dům", „Byt"): 260 domů v ČR nestačí ani na jedinou
+     celostátní řadu, takže na stránce domu graf není, být nemá
+     a měřit se na něm nedá. Hledá se proto první živá stránka,
+     které se graf vykreslí — a kdyby se nevykreslil ani jedné,
+     ohlásí se to jako chyba, protože to by znamenalo, že graf
+     zmizel z celého webu. */
+  let nejakyPozemek = null;
+  for (const kandidat of zivyVzorek(14)) {
+    const pz = await kontext.newPage();
+    await pz.setViewportSize({ width: 1100, height: 900 });
+    await pz.goto(`${BASE}/${kandidat}`, { waitUntil: 'load' });
+    await pz.waitForTimeout(1500);
+    const ma = await pz.evaluate(() => !!document.querySelector('figure.gc'));
+    await pz.close();
+    if (ma) { nejakyPozemek = kandidat; break; }
+  }
+  pravda('aspoň jedna nabídka ze vzorku graf vývoje dostane', !!nejakyPozemek,
+    'ani jedna ze 14 živých stránek graf nevykreslila');
+  if (!nejakyPozemek) hotovo();
   const inzMale = await sVzorkem(Math.max(1, dost - 10), nejakyPozemek);
   pravda(`i na inzerátu graf výhradu napíše (${nejakyPozemek})`,
     !!inzMale && /je to málo/.test(inzMale) && /hrubé vodítko/.test(inzMale),
@@ -567,12 +589,19 @@ async function otevri(okres, sirka) {
     } catch (e) { /* okres bez vlastního souboru — zkusí se podle názvu */ }
     const predpony = [...new Set(zivé)].map((m) => `pozemek-${slug(okres)}-${slug(m)}-`);
     const nalez = [];
+    /* ŠIRŠÍ VZOREK (27. 12.): dřív jedna stránka z obce a nejvýš
+       čtyři celkem. Od chvíle, kdy jsou v datech i domy a byty, to
+       nestačí — řada okresu je vždycky o jednom DRUHU (třeba „Orná
+       půda") a ze čtyř stránek mohly být všechny čtyři o něčem
+       jiném, takže se graf kreslil z celostátní zálohy a kontrola
+       „je to řada tohohle okresu" padla. Teď až tři z obce
+       a nejvýš dvanáct celkem; hledá se mezi nimi první, které se
+       vykreslí VLASTNÍ řada okresu. */
     for (const pre of predpony) {
-      const f = souborySeznam.find((x) => x.startsWith(pre));
-      if (f) nalez.push(f);
-      if (nalez.length >= 4) break;
+      for (const f of souborySeznam.filter((x) => x.startsWith(pre)).slice(0, 3)) nalez.push(f);
+      if (nalez.length >= 12) break;
     }
-    return nalez;
+    return nalez.slice(0, 12);
   }
 
   /* OKNO JE ÚMYSLNĚ MALÉ (390 × 400). Karta stojí hned pod verdiktem
@@ -627,11 +656,18 @@ async function otevri(okres, sirka) {
     if (stavStranky(f) !== 'ziva') continue;
     const o = await otevriPozemek(f);
     const st = await o.p.evaluate(stavSekce);
-    if (st.sekce) { stranka = f; prvni = st; drzak = o; break; }
+    /* A MUSÍ TO BÝT STRÁNKA, KTERÉ SE GRAF VYKRESLIL (27. 12.).
+       Oddíl #pz-vyvoj staví js/pozemek.js každé nabídce s okresem,
+       takže `st.sekce` projde i u domu nebo bytu, kterému řada
+       chybí — a všechny kontroly pod tím pak měří prázdno. */
+    if (st.sekce && st.graf
+      && String(st.rada || '').startsWith('okres|' + sGrafem + '|')) {
+      stranka = f; prvni = st; drzak = o; break;
+    }
     await o.p.close();
   }
   // PŘEDPOKLAD: bez živé stránky v tomhle okrese by kontroly níž neměly co měřit
-  pravda(`v okrese ${sGrafem} se našla vykreslená stránka pozemku`, !!stranka,
+  pravda(`v okrese ${sGrafem} se našla stránka s vlastní řadou okresu`, !!stranka,
     `zkoušeno: ${kandidati(sGrafem).join(', ') || 'nic'}`);
 
   if (stranka) {
