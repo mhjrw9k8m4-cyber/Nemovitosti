@@ -1348,7 +1348,7 @@ to{opacity:1}
 .nav-pata{order:9;margin:0;padding:16px 20px 20px;font-size:12px;font-weight:500;color:var(--muted)}
 #nav .nav-ucet-sk{margin:16px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
 #nav .nav-del{display:none}
-:root{--oddil-y:80px}
+:root{--oddil-y:56px}
 .section-head h2{font-size:28px}
 footer .wrap:not(.foot-bottom){flex-direction:column;align-items:flex-start}
 }

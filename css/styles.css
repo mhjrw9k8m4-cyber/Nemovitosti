@@ -7622,7 +7622,18 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      nad dolním blokem — druhá by byla čára přes prázdno. */
   #nav .nav-del{display:none;}
 
-  :root{ --oddil-y:80px; }     /* o stupeň míň, ale pořád víc než dřívějších 64 */
+  /* VZDUCH MEZI ODDÍLY NA TELEFONU: 80 → 56 px (27. 12.).
+     Osmdesát nahoře a osmdesát dole je mezi dvěma oddíly 160 px —
+     na displeji vysokém 844 px pětina obrazovky jen na to, aby
+     bylo poznat, že jeden text skončil a druhý začal. Naměřeno
+     mezi rozcestníkem krajů a větou o zdrojích: 170 px prázdna,
+     ve kterém není ani čára, ani nadpis, ani nic.
+     Majitel: „celou stránku hezky zaoblit, víc spojit a udělat
+     živější." Při 56 px je hranice 112 px, pořád dvakrát víc než
+     největší mezera uvnitř oddílu, takže se nic neslepí — a celá
+     úvodní stránka se zkrátila zhruba o 290 px. Na širokém okně
+     zůstává 96 px: tam je místa dost a vzduch dělá eleganci. */
+  :root{ --oddil-y:56px; }
   /* h1 už velikost nemění skokem, nese ji --h1-stranka. */
   .section-head h2{font-size:28px;}
   footer .wrap:not(.foot-bottom){flex-direction:column; align-items:flex-start;}
