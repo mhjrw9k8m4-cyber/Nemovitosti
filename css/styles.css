@@ -498,7 +498,7 @@
      uvnitř deklarace na :root se ptá :root, ne kartičky. Kartička má
      --c-druh v atributu style, ale sem nedosáhne. Naměřeno: všech pět
      kartiček druhů mělo tentýž závan rgb(138,85,18)/0.14, tedy záložní
-     --accent-warm, ačkoli každá nese svou barvu (#4361B8, #CC6B33,
+     --accent-warm, ačkoli každá nese svou barvu (#2E8B57, #E0891F,
      #8C2F1E, #12AEBE, #8B4FE0). Komentář u toho přitom tvrdil „čtyři
      odstíny, každý svůj, tytéž jako tečky na mapě". Nebyly. Byla to
      jedna béžová šmouha pod každou. Přechod proto stojí rovnou
@@ -540,7 +540,17 @@
      zeleno-bílém webu to byla nejhlasitější barva na obrazovce — a přitom
      je to nejméně častá kategorie. Ztlumeno na 55 % ve stejném odstínu;
      proti leteckému snímku je pořád dobře vidět. */
-  --c-sale:#4361B8; --c-drazba:#CC6B33; --c-exekuce:#8C2F1E; --c-obec:#277686; --c-majitel:#8B4FE0;
+  /* TŘI BARVY, ŽÁDNÉ TVARY (26. 12., přání majitele: „dáme pryč ty
+     tvary a necháme tam jen barvy, bude zelená, oranžová a červená").
+     Do té doby byl prodej MODRÝ a druh se poznával i tvarem značky
+     (kolečko / kosočtverec / trojúhelník), protože barva sama je pro
+     zhruba každého dvanáctého muže vodítko nespolehlivé. Tvary jdou
+     pryč, takže tu práci musí zastat samy barvy — a ne odstínem, ale
+     SVĚTLOSTÍ, kterou vidí každý: zelená L* 51,5, oranžová L* 64,8,
+     červená L* 33,4. Mezi sousedy je tedy 13 až 18 stupňů, takže
+     i při splynutí odstínů do hnědé zůstane pořadí světlé → tmavé
+     čitelné. Hlídá to scripts/test-tvary.mjs. */
+  --c-sale:#2E8B57; --c-drazba:#E0891F; --c-exekuce:#8C2F1E; --c-obec:#277686; --c-majitel:#8B4FE0;
   --c-ok:#1FA363;               /* zelená = úspěch/ověřeno/„v pořádku" (NE kategorie „na prodej") */
   /* DRUHÁ ČERVENÁ, A MÁ SVOU PRÁCI. `--c-exekuce` je soud o stavu —
      zamítnuto, chyba, slabý poměr; tahle je TLAK ČASU: „Dražba dnes",
@@ -566,7 +576,7 @@
      2,5 → 6,4 : 1). U exekuce ztmavovat není co: základní #8C2F1E má na
      bílé 8,27 : 1, takže se tu jen ODKAZUJE. Dva stejné hexy vedle sebe
      by vypadaly jako překlep a mohly se rozejít. */
-  --c-sale-ink:#364E95; --c-drazba-ink:#7E3C18; --c-exekuce-ink:var(--c-exekuce);
+  --c-sale-ink:#1C5B39; --c-drazba-ink:#7E3C18; --c-exekuce-ink:var(--c-exekuce);
   --c-obec-ink:#0A626B; --c-majitel-ink:#6E3EB1; --c-ok-ink:#13663E;
   /* TÁŽ BARVA PO KANÁLECH, PRO PRŮHLEDNÉ POUŽITÍ.
      ---------------------------------------------------------------
@@ -1766,31 +1776,37 @@ body.vm-otevreno{overflow:hidden;}
    v barevném kotouči mělo podle typu kontrast 2,6 až 4,0 : 1 (viz
    test-kontrast), inkoust na ploše karty má přes 12 : 1.
    Barva se bere z --sh, jak se brala dřív — jen jinam. */
+/* SHLUK JE PLNÝ ODZNAK, NE PRÁZDNÉ KOLEČKO (26. 12.).
+   ------------------------------------------------------------------
+   Majitel: „ty shluky, ta průhlednost, jak jsou malé — to není dobré,
+   převezmi to z velkých zahraničních stránek." Měl pravdu: bílé
+   kolečko s tenkým barevným prstenem splývalo s podkladem a na
+   snímku jich bylo přes třicet, každé jako slabý obrys.
+   Velké realitní mapy (Zillow, Rightmove, Idealista, Funda) to dělají
+   opačně a všechny stejně: PLNÁ barevná bublina, bílé tučné číslo,
+   bílý prstenec kolem a měkký stín pod ní. Takový odznak drží na
+   leteckém snímku i na světlé mapě a jde po něm číst počet, ne obrys.
+   Průměr dodává js/main.js (velikostOdznaku), ať roste s počtem. */
 .pk-shluk{display:flex; align-items:center; justify-content:center;
-  border-radius:50%; background:var(--plocha-karta);
-  border:3px solid var(--sh); box-shadow:var(--e2);
-  color:var(--text); font-family:var(--font-ui); font-weight:700; letter-spacing:-0.02em;
+  border-radius:50%; background:var(--sh);
+  border:2px solid #fff; box-shadow:var(--e2);
+  color:#fff; font-family:var(--font-ui); font-weight:700; letter-spacing:-0.02em;
   font-variant-numeric:tabular-nums;
   cursor:pointer; transition:var(--prechod);}
 .pk-shluk b{font-size:inherit; line-height:1;}
-.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08);}
-/* KDYŽ SVÍTÍ CENY, SHLUK USTOUPÍ (26. 12.).
+.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.08);
+  box-shadow:var(--e3);}
+/* KDYŽ SVÍTÍ CENY, SHLUK ZESVĚTLÁ — ALE ZŮSTANE PLNÝ.
    ------------------------------------------------------------------
-   Od přiblížení 11 se jednotlivé nabídky ukazují cenovkou. Dokud měl
-   shluk týž hlas jako dřív — třípixelový prsten, stín, osmnáctkové
-   číslo —, přetahoval si pozornost: na Praze v přiblížení 12 bylo
-   třináct cenovek a pětadvacet bílých koleček, a oko šlo po kolečkách.
-   Cenovka je přitom to, kvůli čemu se na mapu kouká; shluk jen říká
-   „tady je toho víc, přibliž si". Dostane tedy tenčí prsten, menší
-   a tišší číslo a žádný stín. Zvětšit se dá pořád klepnutím.
-   Samotný průměr zůstává (sahá se na něj prstem). */
-.map-canvas.ceny-sviti .pk-shluk{border-width:2px; box-shadow:none;
-  color:var(--popisek); background:var(--plocha-karta);}
-.map-canvas.ceny-sviti .pk-shluk b{font-size:0.86em;}
-.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{box-shadow:var(--e1); color:var(--text);}
-/* TŘI PIXELY, NE DVA — jediné místo, kde je obrys silnější. Shluk
-   leží na mapových dlaždicích, tedy na pestrém a proměnlivém podkladu;
-   dvoupixelový obrys se v něm ztratí. */
+   Od přiblížení 11 jsou jednotlivé nabídky cenovkami a ty jsou to,
+   kvůli čemu se na mapu kouká; shluk jen říká „tady je toho víc".
+   Ustoupit ale neznamená zprůhlednět ani zbělet: bublina zůstane
+   plná a jen o vlas ztiší stín a prstenec. Bílá verze se zkoušela
+   a na světlém podkladu zmizela — přesně to, co majitel vytkl. */
+.map-canvas.ceny-sviti .pk-shluk{box-shadow:var(--e1);
+  border-width:2px; opacity:0.95;}
+.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{opacity:1;
+  box-shadow:var(--e2);}
 .leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla); outline-offset:2px;}
 /* (Záložní pravidlo pro prohlížeče bez color-mix už není potřeba —
    nemíchá se vůbec.) */
@@ -3035,7 +3051,7 @@ main > section > .wrap > :last-child{margin-bottom:0;}
 .pk-radar{pointer-events:none;}
 .pk-radar span{position:absolute; left:50%; top:50%; width:10px; height:10px;
   margin:-4px 0 0 -4px; border-radius:50%;
-  border:2px solid var(--c-drazba,#CC6B33);
+  border:2px solid var(--c-drazba,#E0891F);
   opacity:0; animation:pkRadar 2.6s cubic-bezier(.22,.61,.36,1) infinite;}
 .pk-radar span:nth-child(2){animation-delay:1.3s;}
 @keyframes pkRadar{
@@ -4393,7 +4409,19 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    v druhém rohu snímku. Tmavý podklad, protože leží na fotce. */
 .opp-item .opp-fav{position:absolute; top:8px; right:8px; z-index:3; min-height:32px; padding:0 12px; display:inline-flex; align-items:center; gap:4px; width:auto; height:auto; border-radius:var(--r-pill); background:rgba(var(--text-rgb),0.74); color:#fff; font:inherit; font-size:13px; font-weight:600; line-height:1;}
 .opp-item .opp-fav svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
-.opp-item .opp-fav:hover, .opp-item .opp-fav.on{color:var(--znacka-svetla);}
+/* ULOŽENO: SVĚTLÁ PILULKA, NE ZELENÝ TEXT NA TMAVÉM (26. 12.).
+   Majitel: „to zelené Uloženo působí hnusně, dej tam jinou barvu."
+   Měl pravdu — zelené písmo na tmavě průsvitném podkladu nad fotkou
+   je kalné a špatně se čte (naměřeno 2,6 : 1). Stav se proto pozná
+   OBRÁCENÍM pilulky: neuložené je tmavé s bílým písmem, uložené
+   světlé s tmavě zeleným. Je to vidět na první pohled, nic se
+   nemíchá s fotkou a zelená zůstala tam, kde má kontrast (9,0 : 1).
+   Najetí myší na NEULOŽENÉ jen zesvětlí podklad; obarvovat text
+   zeleně na tmavém je tatáž chyba, jen o stav dřív. */
+.opp-item .opp-fav:hover{background:rgba(var(--text-rgb),0.86);}
+.opp-item .opp-fav.on{background:#fff; color:var(--znacka);
+  box-shadow:var(--e2);}
+.opp-item .opp-fav.on:hover{background:#fff; color:var(--znacka-hluboka);}
 /* Tělo karty pod fotkou */
 /* TEXT POD FOTKOU V POŘADÍ SREALITY: co to je → kde to je → za kolik.
    Odsazení je nulové, protože karta nemá plochu, do které by se dalo
@@ -4653,7 +4681,6 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Bez dat se NEHÁDÁ: šedá pilulka neslibuje nic. V legendě je to
    prázdné kolečko s obrysem, tam by šedá splynula s písmem. */
 .pk-cen-nic{--cen:var(--muted);}
-.lg-cen.pk-cen-nic{background:transparent; border:1.5px solid var(--line-strong);}
 .pk-cenovka-obal:hover .pk-cenovka,
 .pk-cenovka-obal:focus-visible .pk-cenovka{box-shadow:var(--e2); border-color:var(--znacka-svetla); z-index:2;}
 
@@ -5132,15 +5159,20 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    u spodní hrany mapy: malé tečky, drobné šedé písmo, nic víc.
    Takhle: třináctka, tečky 10 px, klidná barva. Vysvětlivka se čte,
    když ji člověk hledá, a jinak nepřekáží. */
-.map-legend{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 16px;
-  padding:8px 12px; border-top:1px solid var(--line); background:none;
-  font-size:13px; font-weight:600; color:var(--muted);}
+/* JEDEN ŘÁDEK NAD MAPOU (26. 12.). Dřív to byl blok pod mapou:
+   na telefonu mřížka 2×2 s nadpisem, vysoká 150 bodů, kterou člověk
+   uviděl, až když mapu přeroloval. Teď stojí nad mapou a zalomí se
+   nejvýš do dvou řádků — výška 24 až 44 bodů podle toho, jestli
+   svítí i klíč k cenovkám. Vodorovné rolování se zkoušelo a bylo
+   horší: poslední vysvětlivka se usekla uprostřed slova. */
+.map-legend{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px 12px;
+  margin-bottom:8px; padding:0 2px; border-top:0; background:none;
+  font-size:13px; font-weight:600; color:var(--popisek);}
+.map-legend::-webkit-scrollbar{display:none;}
 .map-legend:empty{display:none;}
 /* 24. 12.: popisek legendy obyčejnou větou. Verzálky s prokladem
    („CO ZNAMENAJÍ ZNAČKY") jsou na webu, který jede ve stylu karty
    nabídky, cizí hlas — jediný verzálkový text na kartě je odznak. */
-.lg-nadpis{flex:1 1 100%; font-family:var(--font-ui); font-size:13px; font-weight:600;
-  letter-spacing:0; text-transform:none; color:var(--text);}
 .lg-item{display:flex; align-items:center; gap:8px; white-space:nowrap;}
 .lg-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(var(--plocha-tmava-rgb),0.16); flex:none;}
 .lg-ring{position:relative; background:var(--c-drazba);}
@@ -5178,11 +5210,11 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
      z ní dělají 150 px. Písmo zůstává 13 px: zmenšit ho šlo, ale
      legenda je jediné, co na mapě vysvětluje tvary, a pod 13 px ji
      hlídač sazby (scripts/test-tvary.mjs) právem nepustí. */
-  .map-legend{display:grid; grid-template-columns:1fr 1fr; align-items:center;
-    font-size:13px; padding:8px 20px 12px; gap:8px 12px;
-    border-bottom:1px solid var(--line-strong);}
-  .map-legend .lg-nadpis{grid-column:1 / -1; margin-bottom:2px;}
-  .lg-dot{width:13px; height:13px;}
+  /* Na telefonu týž jeden řádek, jen o kousek drobnější —
+     mřížka 2×2 s vlastním nadpisem tu byla od 2. 11. a padla
+     26. 12. spolu s přesunem legendy nad mapu. */
+  .map-legend{gap:4px 12px; font-size:12px;}
+  .lg-dot{width:12px; height:12px;}
 }
 /* Zámek mapy — mapa se hýbe jen když je odemčená */
 /* Lehké přepínání posouvání mapy (bez těžkého overlay) */
@@ -10102,9 +10134,9 @@ a[target="_blank"]:not(.okr-src):not(.btn-primary):not(.pz-btn):not(.no-ext)::af
 .hh-l{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600;
   color:var(--text); background:var(--plocha-karta); border:1px solid var(--line);
   padding:4px 8px; border-radius:var(--r-pill);}
-.hh-l i{width:9px; height:9px; border-radius:50%; flex:none; background:var(--b,#4361B8);}
-.hh-l[data-druh="sale"]{--b:var(--c-sale,#4361B8);}
-.hh-l[data-druh="drazba"]{--b:var(--c-drazba,#CC6B33);}
+.hh-l i{width:9px; height:9px; border-radius:50%; flex:none; background:var(--b,#2E8B57);}
+.hh-l[data-druh="sale"]{--b:var(--c-sale,#2E8B57);}
+.hh-l[data-druh="drazba"]{--b:var(--c-drazba,#E0891F);}
 .hh-l[data-druh="exekuce"]{--b:var(--c-exekuce,#8C2F1E);}
 /* 700, ne 800: osmistovka patří velkým nadpisům v hero, ne třináctce
    v proužku živých faktů — byla to jediná drobnost na webu, která ji
@@ -10782,30 +10814,13 @@ body > footer{flex:none;}
    do ní nejde napsat libovolné číslo.
    ------------------------------------------------------------------ */
 
-/* =====================================================================
-   TVARY DRUHŮ PŘÍLEŽITOSTI
-   Druh poznal jenom ten, kdo rozlišuje barvy. Zhruba každý dvanáctý muž
-   je nerozlišuje stejně — a zrovna červená proti oranžové (exekuce
-   proti dražbě) je nejčastější případ, kdy dva body splynou v jeden.
-   Barva zůstává, ale nese ji tvar. Platí všude, kde se druh ukazuje:
-   na mapě (kreslí se na plátno v js/main.js) i v její legendě.
-   NA ŠTÍTCÍCH FILTRŮ UŽ NE (29. 10.): majitel chtěl místo barevných
-   tvarů ikony a tvar se tedy učí z legendy pod mapou, kde stojí
-   hned vedle značek, kterých se týká.
-   Ořez (clip-path) potřebuje čtvercový prvek, proto se u nekruhových
-   tvarů ruší zaoblení i rámeček.
-   ------------------------------------------------------------------ */
-.tv-kruh{border-radius:50%;}
-.tv-kosoctverec, .tv-trojuhelnik, .tv-ctverec, .tv-kriz{border-radius:0; border:0; box-shadow:none;}
-.tv-kosoctverec{clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%);}
-.tv-trojuhelnik{clip-path:polygon(50% 4%, 100% 96%, 0 96%);}
-.tv-ctverec{clip-path:polygon(6% 6%, 94% 6%, 94% 94%, 6% 94%);}
-.tv-kriz{clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);}
-/* Nekruhové tvary vypadají při stejném rozměru menší — trochu se zvětší,
-   stejně jako na mapě. */
-.lg-dot.tv-trojuhelnik{transform:scale(1.18);}
-.lg-dot.tv-kosoctverec{transform:scale(1.14);}
-.lg-dot.tv-kriz{transform:scale(1.1);}
+/* TVARY DRUHŮ JSOU PRYČ (26. 12., přání majitele: „dáme pryč ty
+   tvary a necháme tam jen barvy"). Byly tu od chvíle, kdy se ukázalo,
+   že barvu nerozliší každý — kolečko, kosočtverec, trojúhelník,
+   čtverec a kříž na mapě, v legendě i u zdrojů dat. Tu práci teď
+   nesou barvy samy: zelená, oranžová a červená se liší nejen
+   odstínem, ale i světlostí (L* 51,5 / 64,8 / 33,4), takže pořadí
+   světlé → tmavé přečte i ten, komu odstíny splynou. */
 
 /* =====================================================================
    ODHAD OBVYKLÉ CENY

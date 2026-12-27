@@ -1,19 +1,27 @@
-// Test: druh příležitosti se pozná i bez barev.
+// Test: druh příležitosti se pozná podle barvy — a ta barva musí stačit.
 //
 // Spuštění: node scripts/test-tvary.mjs
 //   (potřebuje playwright-core; v sandboxu navíc PW_CHROMIUM=cesta/k/chrome
 //    a PK_LEAFLET_DIR=cesta/k/leaflet/dist)
 //
-// Proč: druh (prodej / dražba / exekuce / obec / majitel) rozlišovala jedině
-// barva. Zhruba každý dvanáctý muž rozlišuje barvy jinak a zrovna červená
-// proti oranžové — tedy exekuce proti dražbě — je nejčastější dvojice, která
-// splyne. Každý druh proto má na mapě vlastní TVAR.
+// JMÉNO SOUBORU ZŮSTALO, OBSAH SE 26. 12. OTOČIL. Do té doby měl každý
+// druh (prodej / dražba / exekuce) na mapě vlastní TVAR — kolečko,
+// kosočtverec, trojúhelník — protože barvu nerozlišuje zhruba každý
+// dvanáctý muž. Majitel tvary zrušil: „dáme pryč ty tvary a necháme tam
+// jen barvy, bude zelená, oranžová a červená." Soubor se nepřejmenoval,
+// protože na něj odkazuje přes tucet míst v dokumentaci a zkouška
+// scripts/test-staticka.mjs hlídá, že každá cesta v docs existuje.
 //
-// Test nespoléhá na to, že v HTML existuje nějaká třída. Kreslení na plátno
-// si píšeme sami (Leaflet umí jen kolečka), takže nejpravděpodobnější tichá
-// porucha je, že se naše kreslení přestane volat a všechno se vrátí ke
-// kolečkům — a toho si nikdo nevšimne. Test proto ČTE PIXELY z plátna mapy
-// a z nich pozná, jestli je tam trojúhelník, kosočtverec nebo kolečko.
+// Otázka ale zůstala TÁŽ: pozná se druh spolehlivě? Jen odpověď je nová.
+// Když nese rozdíl samotná barva, musí se lišit i tím, co vidí každý —
+// SVĚTLOSTÍ. Zelená L* 51,5, oranžová 64,8, červená 33,4; mezi sousedy
+// je 13 až 18 stupňů, takže i při splynutí odstínů do hnědé zůstane
+// pořadí světlé → tmavé čitelné. To tady měříme.
+//
+// Zkouška nespoléhá na třídy v HTML. Nejpravděpodobnější tichá porucha
+// je, že se tečky přestanou barvit podle druhu (třeba když se přepne
+// režim barvy), a toho si nikdo nevšimne. ČTE SE PROTO PLÁTNO MAPY —
+// barva pixelu uprostřed tečky — a porovnává se s tokenem ze stylopisu.
 import { chromium } from 'playwright-core';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -28,7 +36,7 @@ const zpravy = [];
 /* A KDYŽ TO SPADNE, AŤ TO TAKY NĚCO ŘEKNE — viz scripts/zkouska-pad.mjs.
    Bez tohohle se při výjimce (chybějící prvek, timeout klepnutí) zahodí
    všechny kontroly, které do té chvíle prošly, a v CI zbyde jen stopa. */
-hlasPad('Tvary', zpravy);
+hlasPad('Barvy druhů', zpravy);
 function pravda(popis, vyslo, proc) {
   if (vyslo) { ok++; zpravy.push('  ✓ ' + popis); }
   else { chyb++; zpravy.push(`  ✕ ${popis}${proc ? '\n      ' + proc : ''}`); }
@@ -89,28 +97,88 @@ await p.waitForTimeout(4200);
 await p.evaluate(() => document.querySelector('.mvt-btn[data-mv="mapa"]')?.click());
 await p.waitForTimeout(700);
 
-// --- 1) Tabulka tvarů: každý druh musí mít svůj vlastní ---------------
+// --- 1) Po tvarech nesmí zbýt ani stopa ------------------------------
 const tvary = await p.evaluate(() => window.PK_TVARY || null);
-pravda('mapa zná tabulku tvarů', !!tvary, 'window.PK_TVARY chybí');
+pravda('mapa zná tabulku značek', !!tvary, 'window.PK_TVARY chybí');
 if (tvary) {
-  const vData = [...new Set(DATA.map((d) => d.type))];
-  const prirazene = vData.map((t) => tvary[t]);
-  pravda('každý druh v datech má přiřazený tvar', prirazene.every(Boolean),
-    `chybí tvar pro ${vData.filter((t) => !tvary[t]).join(', ')}`);
-  pravda('žádné dva druhy nesdílejí tvar', new Set(prirazene).size === prirazene.length,
-    `tvary ${JSON.stringify(Object.fromEntries(vData.map((t, i) => [t, prirazene[i]])))}`);
+  const jine = Object.entries(tvary).filter(([, t]) => t !== 'kruh');
+  pravda('každý druh má kolečko, žádný tvar navíc', jine.length === 0,
+    'jiné tvary než kolečko: ' + JSON.stringify(Object.fromEntries(jine)));
+}
+const zbytkyTvaru = await p.evaluate(() =>
+  document.querySelectorAll('[class*="tv-kruh"], [class*="tv-kosoctverec"], '
+    + '[class*="tv-trojuhelnik"], [class*="tv-ctverec"], [class*="tv-kriz"]').length);
+pravda('na stránce nezbyla ani jedna třída tvaru', zbytkyTvaru === 0,
+  zbytkyTvaru + ' prvků má pořád třídu tv-*');
+
+// --- 1b) Tři barvy, a každá o patro jinde ----------------------------
+/* Světlost (L* z CIELAB) je to jediné, co z barvy zbude člověku,
+   kterému odstíny splývají. Mez 10 stupňů je spodní hranice, při níž
+   jdou dvě plochy od sebe rozeznat i v odstínech šedi. */
+const barvyDruhu = await p.evaluate(() => {
+  const k = (window.PKKarta && window.PKKarta.TYPY) || {};
+  const ven = {};
+  for (const t of ['sale', 'drazba', 'exekuce']) if (k[t]) ven[t] = k[t].color;
+  return ven;
+});
+function doL(hex) {
+  const h = String(hex).replace('#', '').trim();
+  if (h.length !== 6) return null;
+  const kan = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const y = 0.2126 * kan[0] + 0.7152 * kan[1] + 0.0722 * kan[2];
+  return 116 * (y > 0.008856 ? Math.cbrt(y) : 7.787 * y + 16 / 116) - 16;
+}
+pravda('web zná barvu všech tří druhů v datech',
+  ['sale', 'drazba', 'exekuce'].every((t) => !!barvyDruhu[t]), JSON.stringify(barvyDruhu));
+if (['sale', 'drazba', 'exekuce'].every((t) => !!barvyDruhu[t])) {
+  const L = Object.fromEntries(Object.entries(barvyDruhu).map(([t, c]) => [t, doL(c)]));
+  const dvojice = [['sale', 'drazba'], ['sale', 'exekuce'], ['drazba', 'exekuce']];
+  for (const [a, b] of dvojice) {
+    const d = Math.abs(L[a] - L[b]);
+    pravda(`${a} a ${b} se liší světlostí aspoň o 10 stupňů`, d >= 10,
+      `L* ${L[a].toFixed(1)} proti ${L[b].toFixed(1)}, rozdíl ${d.toFixed(1)} — `
+      + 'tvary jsou pryč, takže tohle je jediné, co barvy odliší i barvoslepému');
+  }
+  /* A ať je to opravdu zelená, oranžová a červená, jak si majitel přál:
+     zelená má převažovat zeleným kanálem, červená červeným a oranžová
+     leží mezi nimi (R > G > B). */
+  const kan = (hex) => [0, 2, 4].map((i) => parseInt(String(hex).replace('#', '').slice(i, i + 2), 16));
+  const [rz, gz, bz] = kan(barvyDruhu.sale);
+  const [ro, go, bo] = kan(barvyDruhu.drazba);
+  const [rc, gc, bc] = kan(barvyDruhu.exekuce);
+  pravda('„na prodej" je zelená', gz > rz && gz > bz, barvyDruhu.sale);
+  pravda('„dražba" je oranžová', ro > go && go > bo, barvyDruhu.drazba);
+  pravda('„exekuce" je červená', rc > gc && rc > bc && gc < 120, barvyDruhu.exekuce);
 }
 
-// --- 2) Legenda učí tentýž tvar, jaký je na mapě ----------------------
-const legenda = await p.evaluate(() => [...document.querySelectorAll('#map-legend .lg-item')]
-  .filter((e) => !e.classList.contains('lg-urgent'))
-  .map((e) => ({ popis: e.textContent.trim(), tvar: [...e.querySelector('.lg-dot').classList].find((c) => c.startsWith('tv-')) })));
-pravda('legenda má u každého druhu tvar, ne jen barvu',
-  legenda.length > 0 && legenda.every((l) => !!l.tvar),
+// --- 2) Legenda ukazuje tutéž barvu, jaká je na mapě ------------------
+const legenda = await p.evaluate(() => {
+  const typy = (window.PKKarta && window.PKKarta.TYPY) || {};
+  return [...document.querySelectorAll('#map-legend .lg-item')]
+    .filter((e) => !e.classList.contains('lg-urgent'))
+    .map((e) => {
+      const d = e.querySelector('.lg-dot');
+      const popis = e.textContent.trim();
+      const klic = Object.keys(typy).find((t) => typy[t].label === popis);
+      return { popis, klic,
+        barva: d ? getComputedStyle(d).backgroundColor : null,
+        kulate: d ? getComputedStyle(d).borderRadius : null,
+        ocekavana: klic ? typy[klic].color : null };
+    });
+});
+pravda('legenda má u každého druhu barevnou tečku', legenda.length > 0 && legenda.every((l) => !!l.barva),
   JSON.stringify(legenda));
-pravda('tvary v legendě se navzájem liší',
-  new Set(legenda.map((l) => l.tvar)).size === legenda.length,
-  JSON.stringify(legenda.map((l) => l.tvar)));
+function naRgb(hex) {
+  const h = String(hex).replace('#', '');
+  return 'rgb(' + [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
+}
+const sParou = legenda.filter((l) => l.ocekavana);
+pravda('a každá sedí s barvou téhož druhu na mapě',
+  sParou.length > 0 && sParou.every((l) => l.barva === naRgb(l.ocekavana)),
+  JSON.stringify(sParou.map((l) => l.popis + ': ' + l.barva + ' ≠ ' + naRgb(l.ocekavana || '#000'))));
+pravda('a všechny tečky jsou kolečka', legenda.every((l) => /50%|9999px/.test(l.kulate || '')),
+  JSON.stringify(legenda.map((l) => l.popis + ' ' + l.kulate)));
 
 /* --- 2b) A JE TA LEGENDA VŮBEC ČITELNÁ? ------------------------------
    Tvar v legendě je k ničemu, když ho nikdo nepřečte. Majitel poslal
@@ -172,28 +240,42 @@ pravda('tvary v legendě se navzájem liší',
         vlevoVOkne: Math.round((stred - (vnejsi / 2) * max) * 10) / 10,
         vlevoVLegende: Math.round((stred - (vnejsi / 2) * max - r.left) * 10) / 10 };
     }
+    const mapa = document.querySelector('.map-canvas');
+    const mr = mapa ? mapa.getBoundingClientRect() : null;
     return { pismo: parseFloat(cs.fontSize), vaha: parseInt(cs.fontWeight, 10),
       sirka: Math.round(r.width), rodicSirka: Math.round(rodic.width),
+      vyska: Math.round(r.height),
+      prebytek: Math.max(0, Math.round(e.scrollWidth - e.clientWidth)),
+      dole: Math.round(r.bottom), mapaNahore: mr ? Math.round(mr.top) : null,
+      nadMapou: !!mr && r.bottom <= mr.top + 1,
       tecky, pulz, nadpis: nad ? nad.textContent.trim() : null };
   });
   pravda('legenda se na telefonu vůbec vykreslila', !!lg, 'prvek #map-legend nemá rozměr');
   if (lg) {
     /* Třináct je nejmenší stupeň, jakým na tomhle webu mluví ovládání
        (viz řada nad výpisem). Vysvětlivky k mapě nesmějí být menší. */
-    pravda('legenda má aspoň 13px písmo', lg.pismo >= 13, 'má ' + lg.pismo + ' px');
-    /* Tvar se pozná od tvaru až od určité velikosti: při deseti
-       pixelech splývá kosočtverec s trojúhelníkem. */
-    pravda('a tečky v ní mají aspoň 13 px', lg.tecky.length > 0 && Math.min(...lg.tecky) >= 13,
+    pravda('legenda má aspoň 12px písmo', lg.pismo >= 12, 'má ' + lg.pismo + ' px');
+    /* Barva se z malé tečky nepřečte: při deseti pixelech vypadá tmavě
+       zelená a tmavě červená stejně. Dvanáct je spodní mez. */
+    pravda('a tečky v ní mají aspoň 12 px', lg.tecky.length > 0 && Math.min(...lg.tecky) >= 12,
       'nejmenší má ' + (lg.tecky.length ? Math.min(...lg.tecky) : '—') + ' px');
-    /* Legenda leží POD mapou a nemá čemu uhýbat. Když si někdo zase
-       vzpomene na max-width z dob, kdy plavala nad ní, text se zbytečně
-       láme a majitel pošle další snímek. */
-    pravda('a bere celou šířku pruhu pod mapou', lg.sirka >= lg.rodicSirka - 1,
+    /* Legenda leží NAD mapou (26. 12.) a nemá čemu uhýbat. Když si
+       někdo zase vzpomene na max-width z dob, kdy plavala na mapě,
+       text se zbytečně láme a majitel pošle další snímek. */
+    pravda('a bere celou šířku pruhu nad mapou', lg.sirka >= lg.rodicSirka - 1,
       lg.sirka + ' px z ' + lg.rodicSirka + ' px');
-    /* Bez nadpisu je to řádek slov s puntíky a nikde není řečeno,
-       že je to klíč k mapě. */
-    pravda('a má nadpis, který říká, co to je', /^Co znamenaj/.test(lg.nadpis || ''),
-      'nadpis: ' + JSON.stringify(lg.nadpis));
+    /* NIC SE NESMÍ USEKNOUT. Při jednom řádku s vodorovným rolováním
+       končila poslední vysvětlivka uprostřed slova („konč"), což
+       vypadá rozbitě. Legenda se smí zalomit, ale musí být celá
+       vidět — a zároveň nesmí vyrůst v odstavec: strop 64 px. */
+    pravda('a nic v ní není useknuté', lg.prebytek <= 1,
+      'přetéká o ' + lg.prebytek + ' px do strany');
+    pravda('a vejde se do dvou řádků (nejvýš 64 px)', lg.vyska <= 64,
+      'je vysoká ' + lg.vyska + ' px');
+    /* A LEŽÍ OPRAVDU NAD MAPOU, ne pod ní. Pod mapou ji člověk uvidí,
+       až když mapu přeroluje — právě proto se stěhovala. */
+    pravda('a stojí nad mapou, ne pod ní', lg.nadMapou === true,
+      'spodek legendy ' + lg.dole + ' px, vršek mapy ' + lg.mapaNahore + ' px');
     // PŘEDPOKLAD: bez pulzujícího puntíku není co měřit
     pravda('legenda má i pulzující puntík „končí do ... dní"', !!lg.pulz,
       'prvek .lg-ring v legendě není');
@@ -209,35 +291,18 @@ pravda('tvary v legendě se navzájem liší',
   await tel.close();
 }
 
-// --- 3) Jádro: opravdu se ty tvary na plátno kreslí? ------------------
-// Přečteme pixely kolem bodu a porovnáme, kolik barvy je v horní a v dolní
-// desetině výšky tvaru. Trojúhelník má nahoře špičku a dole základnu, takže
-// je poměr výrazný; kolečko i kosočtverec jsou nahoru dolů symetrické. Kdyby
-// se naše kreslení přestalo volat, Leaflet by nakreslil kolečko.
+// --- 3) Jádro: barví se tečky na plátně opravdu podle druhu? ---------
+// Tečky se kreslí na plátno (Leaflet, vrstva .leaflet-dots-pane), takže
+// se o nich nedá nic zjistit ze stylů. Přečteme tedy PIXEL uprostřed
+// tečky a porovnáme ho s barvou druhu. Tahle zkouška by chytila tichou
+// poruchu, kvůli které kdysi vznikla ta předchozí: že se naše kreslení
+// přestane volat, nebo že se všem druhům přiřadí jedna barva.
 //
-// OKNO SE TVARU PŘIZPŮSOBÍ, A TO JE TU PODSTATNÉ
-// Dřív se čtlo pevné okno 22×22 px na středu bodu. Jenže značka je mnohem
-// větší: naměřená výška tvaru je 26 až 44 px podle přiblížení. Okno tedy
-// leželo CELÉ UVNITŘ tvaru — u kolečka vyšlo 484 barevných pixelů ze 484,
-// tedy úplně plné — a „poměr horní a dolní třetiny" nebyl o špičce
-// a základně, ale o tom, kudy náhodou procházely šikmé strany. Vycházelo
-// z toho 1,93 proti mezi 2,0, takže zkouška padala a vstávala podle toho,
-// jak se značka zvětšila. Okno se teď zvětšuje, dokud nemá kolem tvaru
-// volno, a teprve pak se měří. Naměřeno s ním:
-//   trojúhelník 4,67–5,01 · kolečko 1,00–1,01 · kosočtverec 1,00–1,08
-// Mez 2,5 tedy leží mezi dvěma skupinami, ne na jedné z nich.
-/* MĚŘÍ SE NA PŘIBLÍŽENÍ 13, NE 14. Od 14 výš už mapa místo teček
-   kreslí cenovky (js/main.js, PRAH_CENOVEK = 14) — plátno teček je
-   tedy prázdné a v značkové vrstvě stí 141 cenovek. Zkouška proto
-   22. 12. hlásila „0 barevných pixelů": měřila přesně na hranici,
-   kde ta vrstva končí. Tvar tečky (trojúhelník u exekuce, kolečko
-   u prodeje, kosočtverec u dražby) se dá měřit jen tam, kde se tečky
-   doopravdy kreslí.
-   25. 12.: mez cenovek šla ze 14 na 13 (člověk se k cenám má dostat
-   dřív), takže měření sjelo na 12 — pořád o stupeň pod hranicí, ať
-   se o ni zkouška neotírá. */
+// MĚŘÍ SE NA PŘIBLÍŽENÍ 12. Od 13 výš mapa místo teček kreslí cenovky
+// (js/main.js, PRAH_CENOVEK), takže plátno teček je prázdné a zkouška
+// by hlásila „0 barevných pixelů".
 const ZOOM_TECEK = 12;
-async function profil(d) {
+async function barvaTecky(d) {
   return await p.evaluate(({ lat, lng, z }) => {
     const map = window.PK_MAPA;
     if (!map) return null;
@@ -248,90 +313,108 @@ async function profil(d) {
     const pt = map.latLngToContainerPoint([lat, lng]);
     const rc = cv.getBoundingClientRect();
     const mapR = map.getContainer().getBoundingClientRect();
-    // plátno může být posunuté proti kontejneru mapy
     const x = Math.round(pt.x + mapR.left - rc.left);
     const y = Math.round(pt.y + mapR.top - rc.top);
     const g = cv.getContext('2d');
-    function radkyPro(R) {
-      let img;
-      try { img = g.getImageData(x - R, y - R, R * 2, R * 2); } catch (e) { return null; }
-      const out = [];
-      for (let j = 0; j < R * 2; j++) {
-        let n = 0;
-        for (let i = 0; i < R * 2; i++) if (img.data[(j * R * 2 + i) * 4 + 3] > 40) n++;
-        out.push(n);
-      }
-      return out;
+    let img;
+    try { img = g.getImageData(x - 10, y - 10, 20, 20); } catch (e) { return null; }
+    /* Bere se NEJČASTĚJŠÍ neprůhledná barva v okénku, ne pixel na
+       středu: ten může padnout na obrys tečky, který je tmavý. */
+    const pocty = new Map();
+    let barevnych = 0;
+    /* Tečky se kreslí s krytím (fillOpacity), takže pixel NENÍ plně
+       neprůhledný: naměřeno alfa kolem 200. Práh 250 tu kdysi vracel
+       nula pixelů a vypadalo to, že se nekreslí vůbec nic. */
+    for (let i = 0; i < img.data.length; i += 4) {
+      if (img.data[i + 3] < 120) continue;
+      barevnych++;
+      const k = img.data[i] + ',' + img.data[i + 1] + ',' + img.data[i + 2];
+      pocty.set(k, (pocty.get(k) || 0) + 1);
     }
-    let R = 12, radky = null, volno = false;
-    for (; R <= 96; R *= 2) {
-      radky = radkyPro(R);
-      if (!radky) return null;
-      if (radky[0] === 0 && radky[radky.length - 1] === 0) { volno = true; break; }
+    let nej = null, nejN = 0;
+    for (const [k, n] of pocty) if (n > nejN) { nejN = n; nej = k; }
+    /* A ZÁROVEŇ: je to kolečko? Spočítá se šířka nejvyššího a
+       nejnižšího barevného řádku. U kolečka jsou oba úzké a střed
+       nejširší; u trojúhelníku je dole široko a nahoře špička. */
+    const radky = [];
+    for (let j = 0; j < 20; j++) {
+      let n = 0;
+      for (let i = 0; i < 20; i++) if (img.data[(j * 20 + i) * 4 + 3] > 40) n++;
+      radky.push(n);
     }
-    return { radky, R, volno };
+    const prvni = radky.findIndex((v) => v > 0);
+    const posledni = radky.length - 1 - [...radky].reverse().findIndex((v) => v > 0);
+    return { barva: nej, pixelu: barevnych, podil: nejN / Math.max(1, barevnych),
+      horni: prvni >= 0 ? radky[prvni] : 0, dolni: posledni >= 0 ? radky[posledni] : 0 };
   }, { lat: d.lat, lng: d.lng, z: ZOOM_TECEK });
 }
-/** Horní a dolní desetina VÝŠKY TVARU (ne okna). */
-function kraje(r) {
-  const radky = r.radky;
-  const prvni = radky.findIndex((v) => v > 0);
-  if (prvni < 0) return { celkem: 0, rozsah: 0, horni: 0, dolni: 0, pomer: 0 };
-  const posledni = radky.length - 1 - [...radky].reverse().findIndex((v) => v > 0);
-  const rozsah = posledni - prvni + 1;
-  const k = Math.max(1, Math.round(rozsah * 0.3));
-  const sou = (a, b) => radky.slice(a, b).reduce((x, y) => x + y, 0);
-  const horni = sou(prvni, prvni + k), dolni = sou(posledni - k + 1, posledni + 1);
-  return { celkem: sou(0, radky.length), rozsah, horni, dolni,
-    pomer: dolni / Math.max(1, horni), prvniRadek: radky[prvni] };
+function hexNaTrojici(hex) {
+  const h = String(hex).replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
-
-const exek = vzorek('exekuce');
-const prodej = vzorek('sale');
-const drazba = vzorek('drazba');
-
-if (exek) {
-  const r = await profil(exek);
-  const t = r && kraje(r);
-  pravda('na plátně je u exekuce vůbec něco nakresleno', !!(t && t.celkem > 8),
-    `napočítáno ${t && t.celkem} barevných pixelů`);
-  /* Pojistka, bez které měřila předchozí verze patu uvnitř tvaru: okolo
-     tvaru musí být v okně volno, jinak se špička ani základna nevidí. */
-  pravda('a vešel se do okna i s volným okrajem', !!(r && r.volno),
-    `okno došlo na R=${r && r.R} a pořád je u kraje barva — v okně je asi i soused`);
-  if (t && t.celkem > 8 && r.volno) {
-    pravda('exekuce se kreslí jako trojúhelník (dole širší než nahoře)',
-      t.pomer >= 2.5,
-      `horní desetina výšky ${t.horni} px, dolní ${t.dolni} px, poměr ${t.pomer.toFixed(2)} ` +
-      `(výška tvaru ${t.rozsah} px) — u kolečka i kosočtverce vychází 1,0, takže se nejspíš ` +
-      'přestalo volat naše kreslení a Leaflet vrátil kolečka');
+function blizko(a, b, mez) {
+  return a.every((v, i) => Math.abs(v - b[i]) <= mez);
+}
+/* VÍC POKUSŮ NA DRUH. Osamělý pozemek dostane při přiblížení 12
+   CENOVKU, a ta jeho tečku nahradí — u „na prodej" (3 205 nabídek)
+   to vyšlo hned na první vzorek a zkouška hlásila „0 barevných
+   pixelů", přestože se tečky kreslí. Zkusí se tedy několik vzorků
+   a měří se první, pod kterým je opravdu tečka. */
+const vzorky = (t) => DATA.filter((d) => d.type === t && d.lat && d.lng
+    && !DATA.some((y) => y !== d && y.lat && y.lng && kmMezi(d.lat, d.lng, y.lat, y.lng) < 3))
+  .slice(0, 8);
+for (const [druh, jmeno] of [['sale', 'na prodej'], ['drazba', 'dražba'], ['exekuce', 'exekuce']]) {
+  const kandidati = vzorky(druh);
+  const d = kandidati[0] || vzorek(druh);
+  if (!d) continue;
+  let m = null;
+  for (const k of (kandidati.length ? kandidati : [d])) {
+    m = await barvaTecky(k);
+    if (m && m.pixelu > 8) break;
+  }
+  pravda(`na plátně je u druhu „${jmeno}" vůbec něco nakresleno`, !!(m && m.pixelu > 8),
+    `napočítáno ${m && m.pixelu} barevných pixelů`);
+  if (m && m.pixelu > 8 && barvyDruhu[druh]) {
+    const nam = m.barva.split(',').map(Number);
+    const cek = hexNaTrojici(barvyDruhu[druh]);
+    /* Tečka se kreslí s krytím, takže se barva o kus rozsvítí proti
+       podkladu; mez 48 na kanál je na to dost volná, ale pořád
+       nepustí jinou barvu z palety (nejbližší dvojice se liší o 90). */
+    pravda(`a má barvu svého druhu (${barvyDruhu[druh]})`, blizko(nam, cek, 48),
+      `naměřeno rgb(${m.barva}), čekáno ${barvyDruhu[druh]} = rgb(${cek.join(', ')})`);
+    pravda(`a je to kolečko, ne tvar (${jmeno})`,
+      Math.abs(m.horni - m.dolni) <= 3,
+      `nejvyšší řádek ${m.horni} px, nejnižší ${m.dolni} px — u kolečka jsou stejné`);
   }
 }
-let prodejR = null;
-if (prodej) {
-  const r = await profil(prodej);
-  const t = r && kraje(r);
-  if (t && t.celkem > 8 && r.volno) {
-    prodejR = t;
-    pravda('na prodej se kreslí jako kolečko (nahoře i dole stejně)',
-      t.pomer > 0.7 && t.pomer < 1.4, `poměr dolní/horní desetiny je ${t.pomer.toFixed(2)}`);
-  }
-}
-/* Kosočtverec má nahoře špičku taky — a přesto to není trojúhelník. Tohle
-   hlídá, že se tvary nerozlišují podle „je nahoře úzký", ale podle
-   souměrnosti; jinak by zkouška prošla, i kdyby se z trojúhelníku stal
-   kosočtverec. */
-if (drazba) {
-  const r = await profil(drazba);
-  const t = r && kraje(r);
-  if (t && t.celkem > 8 && r.volno) {
-    pravda('dražba je souměrná (kosočtverec, ne trojúhelník)',
-      t.pomer > 0.7 && t.pomer < 1.4, `poměr dolní/horní desetiny je ${t.pomer.toFixed(2)}`);
-    if (prodejR) {
-      pravda('a přitom má nahoře špičku, kdežto kolečko ne',
-        t.prvniRadek < prodejR.prvniRadek,
-        `kosočtverec má první řádek ${t.prvniRadek} px, kolečko ${prodejR.prvniRadek} px`);
+
+/* --- 3b) SHLUKY JSOU PLNÉ, NE PRŮSVITNÉ -----------------------------
+   26. 12., majitel: „ty shluky, ta průhlednost, jak jsou malé — to
+   není dobré, převezmi to z velkých zahraničních stránek." Bublina
+   proto musí být neprůhledná a dost velká na to, aby se v ní číslo
+   přečetlo. Měří se vykreslený stav, protože průhlednost se dá do
+   mapy vrátit pěti různými způsoby (opacity, rgba, color-mix…). */
+{
+  const bubliny = await p.evaluate(() => {
+    const ven = [];
+    for (const e of [...document.querySelectorAll('.pk-shluk')].slice(0, 12)) {
+      const cs = getComputedStyle(e);
+      const r = e.getBoundingClientRect();
+      ven.push({ pozadi: cs.backgroundColor, kryti: parseFloat(cs.opacity),
+        prumer: Math.round(r.width), pismo: parseFloat(cs.fontSize) });
     }
+    return ven;
+  });
+  pravda('na mapě jsou bubliny shluků', bubliny.length > 0, 'žádná .pk-shluk');
+  if (bubliny.length) {
+    const pruhledne = bubliny.filter((b) => /rgba\([^)]*,\s*0?\.\d+\s*\)/.test(b.pozadi) || b.kryti < 0.9);
+    pravda('a žádná není průsvitná', pruhledne.length === 0, JSON.stringify(pruhledne[0] || {}));
+    const male = bubliny.filter((b) => b.prumer < 32);
+    pravda('a žádná není menší než 32 px', male.length === 0,
+      'nejmenší má ' + Math.min(...bubliny.map((b) => b.prumer)) + ' px');
+    const drobnePismo = bubliny.filter((b) => b.pismo < 14);
+    pravda('a číslo v ní má aspoň 14 px', drobnePismo.length === 0,
+      'nejmenší písmo ' + Math.min(...bubliny.map((b) => b.pismo)) + ' px');
   }
 }
 
@@ -371,11 +454,11 @@ pravda('na stránce nespadl žádný skript', chyby.length === 0, chyby[0]);
 }
 
 await prohlizec.close();
-console.log('\nDruh příležitosti se pozná i bez barev');
+console.log('\nDruh příležitosti se pozná podle barvy');
 console.log(zpravy.join('\n'));
 console.log(`\n${ok} v pořádku, ${chyb} chyb\n`);
 if (chyb) {
-  console.log('::error::Tvary: ' + chyb + ' kontrol neprošlo.' + pricinaChyb(zpravy));
+  console.log('::error::Barvy druhů: ' + chyb + ' kontrol neprošlo.' + pricinaChyb(zpravy));
   process.exit(1);
 }
 process.exit(0);

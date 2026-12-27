@@ -1666,55 +1666,16 @@
   // doplňujeme sami. Chytání kliknutí to nemění — to si mapa počítá
   // ručně podle vzdálenosti k nejbližšímu bodu.
   // ---------------------------------------------------------------
-  var TVAR = { sale: 'kruh', drazba: 'kosoctverec', exekuce: 'trojuhelnik', obec: 'ctverec', majitel: 'kriz' };
-  // Přiřazení tvarů si sahá ověřit test (scripts/test-tvary.mjs).
-  try { window.PK_TVARY = TVAR; } catch (e) {}
-  // Stejná plocha na oko: trojúhelník musí být větší, čtverec menší.
-  var TVAR_MERITKO = { kruh: 1, kosoctverec: 1.24, trojuhelnik: 1.34, ctverec: 0.92, kriz: 1.18 };
-  function kresliTvar(ctx, tvar, x, y, r) {
-    ctx.beginPath();
-    if (tvar === 'ctverec') {
-      ctx.rect(x - r, y - r, r * 2, r * 2);
-    } else if (tvar === 'kosoctverec') {
-      ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y);
-    } else if (tvar === 'trojuhelnik') {
-      // Posun dolů o osminu výšky, ať trojúhelník opticky sedí na svém místě
-      // (těžiště má jinde než střed opsané kružnice).
-      var o = r * 0.12;
-      ctx.moveTo(x, y - r + o); ctx.lineTo(x + r * 0.92, y + r * 0.72 + o); ctx.lineTo(x - r * 0.92, y + r * 0.72 + o);
-    } else if (tvar === 'kriz') {
-      var t = r * 0.42;
-      ctx.moveTo(x - t, y - r); ctx.lineTo(x + t, y - r); ctx.lineTo(x + t, y - t);
-      ctx.lineTo(x + r, y - t); ctx.lineTo(x + r, y + t); ctx.lineTo(x + t, y + t);
-      ctx.lineTo(x + t, y + r); ctx.lineTo(x - t, y + r); ctx.lineTo(x - t, y + t);
-      ctx.lineTo(x - r, y + t); ctx.lineTo(x - r, y - t); ctx.lineTo(x - t, y - t);
-    } else {
-      ctx.arc(x, y, r, 0, Math.PI * 2, false);
-    }
-    ctx.closePath();
-  }
-  var PkTvar = null;
-  azBudeMapa(function () {
-  if (L.Canvas) {
-    L.Canvas.include({
-      _updatePkTvar: function (layer) {
-        if (!this._drawing || layer._empty()) return;
-        var p = layer._point, ctx = this._ctx;
-        var tvar = layer.options.pkTvar || 'kruh';
-        var r = Math.max(layer._radius * (TVAR_MERITKO[tvar] || 1), 1);
-        kresliTvar(ctx, tvar, p.x, p.y, r);
-        this._fillStroke(ctx, layer);
-      }
-    });
-  }
-  PkTvar = L.CircleMarker ? L.CircleMarker.extend({
-    _updatePath: function () {
-      // Když by starší Leaflet naši metodu neznal, spadne to zpátky na kolečko.
-      if (this._renderer._updatePkTvar) this._renderer._updatePkTvar(this);
-      else this._renderer._updateCircle(this);
-    }
-  }) : null;
-  });
+  /* TVARY JSOU PRYČ (26. 12., přání majitele: „dáme pryč ty tvary
+     a necháme tam jen barvy"). Každý druh měl vlastní značku —
+     kolečko, kosočtverec, trojúhelník, čtverec, kříž — a kreslily se
+     ručně na plátno, protože Leaflet umí jen kolečka. Práci, kterou
+     dělal tvar, teď nesou samy barvy, a ne odstínem, ale světlostí
+     (viz --c-sale a spol. v css/styles.css). Zbyla jedna značka:
+     kolečko, které Leaflet nakreslí sám. */
+  try { window.PK_TVARY = { sale: 'kruh', drazba: 'kruh', exekuce: 'kruh',
+    obec: 'kruh', majitel: 'kruh' }; } catch (e) {}
+  var PkTvar = null;   // jedna značka = kolečko, kreslí ho Leaflet sám
   /* OVLÁDÁNÍ ZOOMU +/− JEN TAM, KDE NENÍ PRST.
      Komentář tu léta tvrdil „jen na počítačích … umístěno vlevo" —
      a lhal dvakrát: přidávalo se to vždycky a sedělo to vpravo dole
@@ -3115,7 +3076,6 @@
     }
     return {
       renderer: dotsRenderer,
-      pkTvar: TVAR[d.type] || 'kruh',
       radius: polomer,
       fillColor: col, fillOpacity: kryti,
       // Světlý podklad: tečky potřebují jemný TMAVÝ okraj (bílý by zmizel).
@@ -3706,8 +3666,14 @@
      a je to důvod, proč se tu nesmí nic „nahradit": při pohledu na celou
      republiku jich je 1 953 na mapě široké 350 px a bez teček by z ní
      zbyly balóny bez hustoty i zeměpisu. */
-  var SHLUK_OKRUH = 38;      // v pixelech: co je blíž k sobě, na to se prstem nezamíří
-  var SHLUK_MIN = 3;         // od kolika nabídek na jedné hromádce má odznak smysl
+  /* OKRUH 38 → 56 A PRÁH 3 → 4 (26. 12.). Velké realitní mapy mají
+     bublin málo a velkých; tady jich na Praze v přiblížení 12 bylo
+     přes třicet, z toho spousta se dvojkou a trojkou. Okruh je nově
+     stejný jako největší bublina, takže hromádka posbírá všechno, co
+     by jí stejně leželo pod nohama, a trojice zůstane tečkami —
+     tři tečky vedle sebe jsou čitelnější než bublina se třemi. */
+  var SHLUK_OKRUH = 56;      // v pixelech: co je blíž k sobě, na to se prstem nezamíří
+  var SHLUK_MIN = 4;         // od kolika nabídek na jedné hromádce má odznak smysl
   /* DRUHÝ PRŮCHOD NA TĚSNÉ DVOJICE. Po prvním průchodu zbývaly tečky,
      které se dotýkají, ale na tři nedosáhly: velký okruh vezme kus
      hromádky a to, co zbylo vedle, už není trojice. Naměřeno ve
@@ -3722,7 +3688,15 @@
      slučování překryvů níž — a právě to je důvod, proč je to funkce
      a ne dvě čísla opsaná vedle sebe: mez „přes sebe" se musí hýbat
      s tím, co je nakreslené, jinak se jedno z nich tiše rozejde. */
-  function velikostOdznaku(n) { return n >= 20 ? 38 : (n >= 8 ? 33 : 28); }
+  /* VĚTŠÍ BUBLINY, ZATO JICH BUDE MÍŇ (26. 12.). Stupně byly 28 / 33 /
+     38 px a majitel je právem označil za malé: na prázdném kolečku se
+     to neprojevilo, u plné bublinky s bílým číslem už vůbec ne. Velké
+     realitní mapy jedou 32 až 56 px podle počtu — a hlavně míň bublin,
+     protože mez „leží přes sebe" roste s jejich průměrem. Tady platí
+     totéž: čtyři stupně, a protože se podle téhož čísla slučuje
+     (velikostOdznaku níž v mezi překryvu), větší odznaky samy sloučí
+     sousedy a koleček na obrazovce ubude. */
+  function velikostOdznaku(n) { return n >= 200 ? 54 : (n >= 50 ? 46 : (n >= 10 ? 40 : 34)); }
   /* Barva okruhu kolem vybraného místa. Jedno místo pro tři kruhy
      (výběr okolí, uložené místo, okruh na hlavní mapě) — dokud to byly
      tři zápisy, dva z nich byly hnědé a třetí zelený. */
@@ -3730,8 +3704,14 @@
     return (window.PKKarta && window.PKKarta.tokenBarva)
       ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
   }
-  var ODZNAK_NEJVIC = 38;    // největší kolečko, jaké velikostOdznaku vrátí
-  var ODZNAK_MEZERA = 2;     // a ještě vlásek mezi nimi, ať se ani nedotknou
+  var ODZNAK_NEJVIC = 54;    // největší kolečko, jaké velikostOdznaku vrátí
+  /* MEZERA MEZI BUBLINAMI: 2 → 12 px (26. 12.). Dvě bubliny se dřív
+     směly skoro dotýkat, a tak jich na Praze v přiblížení 12 zbylo
+     přes třicet — hustá zrnitá kaše, kterou majitel právem vytkl.
+     Velké realitní mapy mají bublin málo a velkých; tahle jedna
+     konstanta to zařídí, protože mez „leží přes sebe" je zároveň
+     mez slučování: větší mezera = víc sloučení = míň bublin. */
+  var ODZNAK_MEZERA = 12;
   /* ODZNAKY SI NESMÍ LEŽET PŘES SEBE.
      Dva průchody hromádek zaručují, že každá tečka skončí nejvýš
      v jednom odznaku. O vzdálenosti STŘEDŮ nezaručují nic: první
@@ -4303,7 +4283,9 @@
        celou republiku, do 15 na okresu, do 6 na obci. */
     var velikost = velikostOdznaku(n);
     var plocha = Math.max(44, velikost);
-    var pismo = n >= 100 ? 12 : 13;
+    /* Číslo roste s bublinou, ať v ní neplave. Čtyřmístné počty
+       (celá ČR) dostanou o stupeň míň, aby se vešly i s prstencem. */
+    var pismo = n >= 1000 ? 15 : (n >= 100 ? 16 : (n >= 10 ? 16 : 15));
     var popis = n + ' ' + plPozemek(n) + ' — přiblížit';
     var ikona = L.divIcon({
       className: 'pk-shluk-obal',
@@ -5954,7 +5936,7 @@
         .filter(function (t) { return podle[t]; })
         .map(function (t) {
           return '<span class="vm-dr"><i class="vm-tecka" style="background:' +
-            (TYPE[t] ? TYPE[t].color : '#4361B8') + '"></i>' + podle[t] + ' ' +
+            (TYPE[t] ? TYPE[t].color : '#2E8B57') + '"></i>' + podle[t] + ' ' +
             esc((TYPE[t] ? TYPE[t].label : t).toLowerCase()) + '</span>';
         }).join('');
       /* NULA NESMÍ BÝT SLEPÁ ULIČKA. Pod „0 pozemků v okruhu 2 km" svítilo
@@ -6327,9 +6309,13 @@
      a nikde není řečeno, že je to klíč k mapě — majitel na to ukázal
      na snímku telefonu. Zní podle toho, co se zrovna barví: u druhů
      „značky" (liší se i tvarem), u ceny „barvy". */
-  function nadpisLegendy(cena) {
-    return '<span class="lg-nadpis">Co znamenají ' + (cena ? 'barvy' : 'značky') + '</span>';
-  }
+  /* NADPIS NAD VYSVĚTLIVKAMI UŽ NENÍ (26. 12.). Dokud legenda stála
+     pod mapou jako mřížka, dával smysl: řekl, že je to klíč k mapě.
+     V jednom řádku nad mapou ale „Co znamenají barvy" zabralo třetinu
+     šířky a poslední vysvětlivka se usekla uprostřed slova — což
+     vypadá rozbitě, ne stručně. Barevné kolečko s popiskem vedle mapy
+     je navíc značka, kterou nikdo vysvětlovat nepotřebuje. */
+  function nadpisLegendy() { return ''; }
   function prekresliLegendu() {
     if (!legendEl) return;
     if (rezimBarvy === 'cena') {
@@ -6337,7 +6323,7 @@
       for (var i = 0; i <= 4; i++) {
         kusy += '<span class="lg-dot" style="background:' + barvaCeny(i / 4) + '"></span>';
       }
-      legendEl.innerHTML = nadpisLegendy(true)
+      legendEl.innerHTML = nadpisLegendy()
         + '<span class="lg-item">levné ' + kusy + ' drahé</span>'
         + '<span class="lg-item"><span class="lg-dot" style="background:#8A9A92"></span>cena za m² neznámá</span>';
       return;
@@ -6347,8 +6333,7 @@
     var urgentN = DATA.filter(isUrgent).length;
     var lh = '';
     ['sale', 'drazba', 'exekuce', 'obec', 'majitel'].forEach(function (tp) {
-      // Legenda musí nést i TVAR, jinak se ho není kde naučit.
-      if (present2[tp]) lh += '<span class="lg-item"><span class="lg-dot tv-' + (TVAR[tp] || 'kruh') + '" style="background:' + TYPE[tp].color + '"></span>' + TYPE[tp].label + '</span>';
+      if (present2[tp]) lh += '<span class="lg-item"><span class="lg-dot" style="background:' + TYPE[tp].color + '"></span>' + TYPE[tp].label + '</span>';
     });
     if (urgentN) lh += '<span class="lg-item lg-urgent"><span class="lg-dot lg-ring"></span>končí do ' + DNI_KONCI + ' dní</span>';
     /* A KDYŽ SVÍTÍ CENOVKY, MUSÍ SE VYSVĚTLIT I JEJICH BARVY. Zelený
@@ -6358,17 +6343,21 @@
        něco, co na mapě není. Slova jsou TÁŽ jako odznak u ceny na
        stránce nabídky, aby se web neoznačoval dvěma jazyky. */
     if (cenovkyZap) {
+      /* KRATŠÍ POPISKY (26. 12.). V jednom řádku nad mapou se
+         „Výhodná cena / Průměrná cena / Vyšší cena / bez srovnání"
+         nevešlo a poslední se usekla. Slovo „cena" u všech tří je
+         přitom nadbytečné — stojí hned za slovem „Cenovky". A šedá
+         cenovka bez srovnání se nevysvětluje: je to prostě cena. */
       lh += '<span class="lg-sek">Cenovky</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>Výhodná cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>Průměrná cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>Vyšší cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-nic"></span>bez srovnání</span>';
+        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>výhodná</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>průměrná</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>vyšší</span>';
     }
     /* Nadpis se přidává AŽ TADY, ne na začátku: `lh` zůstává prázdné,
        když v datech není ani jeden druh, a prázdnou legendu schovává
        `.map-legend:empty`. Se samotným nadpisem by se ten pruh ukázal
        a nevysvětloval by nic. */
-    legendEl.innerHTML = lh ? (nadpisLegendy(false) + lh) : '';
+    legendEl.innerHTML = lh ? (nadpisLegendy() + lh) : '';
   }
   prekresliLegendu();
 

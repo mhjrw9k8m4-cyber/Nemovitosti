@@ -57,20 +57,18 @@ const SKLADANE = {
   '.leaflet-popup-tip': 'vendor/leaflet/leaflet.js, totéž',
   '.leaflet-marker-pane': 'vendor/leaflet/leaflet.js skládá jména vrstev jako \'leaflet-\' + jmeno + \'-pane\'',
   '.leaflet-marker-icon': 'vendor/leaflet/leaflet.js: v souboru stojí jen \'leaflet-marker-\', zbytek se dolepuje',
-  /* TVARY DRUHŮ VE VYSVĚTLIVCE POD MAPOU. js/main.js je skládá jako
-     'lg-dot tv-' + TVAR[tp], takže v repozitáři celé jméno nikde
-     nestojí. Do 29. 10. to nevadilo: čtvereček a křížek byly napsané
-     v index.html u filtračních pilulek. Pilulky dostaly místo
-     barevných tvarů ikony (majitel: „odeber ty barvičky") a tím
-     zůstalo skládání jediným místem, kde ta dvě jména vznikají. */
-  '.tv-ctverec': "js/main.js: '<span class=\"lg-dot tv-' + TVAR[tp] + '\">' — vysvětlivka mapy, obec",
-  '.tv-kriz': "js/main.js: totéž, přímo od majitele",
+  /* TVARY DRUHŮ UŽ NEJSOU (26. 12.). Majitel je zrušil — „dáme pryč
+     ty tvary a necháme tam jen barvy" — takže `.tv-ctverec`
+     a `.tv-kriz` z téhle tabulky zmizely spolu s pravidly v CSS. */
   /* CENOVKA NA PŘIBLÍŽENÉ MAPĚ. Stupeň se skládá jako 'pk-cen-' +
-     stupen, takže celé jméno v repozitáři nestojí. Ostatní čtyři
-     (ok, stred, vys, nic) jsou navíc napsané ve vysvětlivce pod
-     mapou a tím si život udrží samy; dražba ve vysvětlivce není,
-     protože dražby mají v legendě vlastní řádek. */
+     stupen, takže celé jméno v repozitáři nestojí. Dřív si tři
+     z nich (ok, stred, vys) život udržely tím, že stály napsané
+     ve vysvětlivce pod mapou; 26. 12. se vysvětlivka zkrátila na
+     jeden řádek nad mapou a šedá „bez srovnání" z ní vypadla —
+     v kódu ale pořád vzniká, a to jako jediná barva cenovky, která
+     nic netvrdí. Proto je tu i ona. */
   '.pk-cen-drazba': "js/main.js: '<span class=\"pk-cenovka pk-cen-' + stupen + '\">' — cenovka u dražby",
+  '.pk-cen-nic': "js/main.js: totéž — cenovka bez srovnání (stupen === 'nic')",
 };
 
 /* ---- tokeny z celého repozitáře ------------------------------------ */

@@ -889,54 +889,9 @@
   dotsRenderer = L.canvas({ pane: 'dotsPane', padding: 0.5 });
   });
 
-  var TVAR = { sale: 'kruh', drazba: 'kosoctverec', exekuce: 'trojuhelnik', obec: 'ctverec', majitel: 'kriz' };
-
-  try { window.PK_TVARY = TVAR; } catch (e) {}
-
-  var TVAR_MERITKO = { kruh: 1, kosoctverec: 1.24, trojuhelnik: 1.34, ctverec: 0.92, kriz: 1.18 };
-  function kresliTvar(ctx, tvar, x, y, r) {
-    ctx.beginPath();
-    if (tvar === 'ctverec') {
-      ctx.rect(x - r, y - r, r * 2, r * 2);
-    } else if (tvar === 'kosoctverec') {
-      ctx.moveTo(x, y - r); ctx.lineTo(x + r, y); ctx.lineTo(x, y + r); ctx.lineTo(x - r, y);
-    } else if (tvar === 'trojuhelnik') {
-
-      var o = r * 0.12;
-      ctx.moveTo(x, y - r + o); ctx.lineTo(x + r * 0.92, y + r * 0.72 + o); ctx.lineTo(x - r * 0.92, y + r * 0.72 + o);
-    } else if (tvar === 'kriz') {
-      var t = r * 0.42;
-      ctx.moveTo(x - t, y - r); ctx.lineTo(x + t, y - r); ctx.lineTo(x + t, y - t);
-      ctx.lineTo(x + r, y - t); ctx.lineTo(x + r, y + t); ctx.lineTo(x + t, y + t);
-      ctx.lineTo(x + t, y + r); ctx.lineTo(x - t, y + r); ctx.lineTo(x - t, y + t);
-      ctx.lineTo(x - r, y + t); ctx.lineTo(x - r, y - t); ctx.lineTo(x - t, y - t);
-    } else {
-      ctx.arc(x, y, r, 0, Math.PI * 2, false);
-    }
-    ctx.closePath();
-  }
+  try { window.PK_TVARY = { sale: 'kruh', drazba: 'kruh', exekuce: 'kruh',
+    obec: 'kruh', majitel: 'kruh' }; } catch (e) {}
   var PkTvar = null;
-  azBudeMapa(function () {
-  if (L.Canvas) {
-    L.Canvas.include({
-      _updatePkTvar: function (layer) {
-        if (!this._drawing || layer._empty()) return;
-        var p = layer._point, ctx = this._ctx;
-        var tvar = layer.options.pkTvar || 'kruh';
-        var r = Math.max(layer._radius * (TVAR_MERITKO[tvar] || 1), 1);
-        kresliTvar(ctx, tvar, p.x, p.y, r);
-        this._fillStroke(ctx, layer);
-      }
-    });
-  }
-  PkTvar = L.CircleMarker ? L.CircleMarker.extend({
-    _updatePath: function () {
-
-      if (this._renderer._updatePkTvar) this._renderer._updatePkTvar(this);
-      else this._renderer._updateCircle(this);
-    }
-  }) : null;
-  });
 
   azBudeMapa(function () {
     if (map.attributionControl) map.attributionControl.setPosition('bottomleft');
@@ -1705,7 +1660,6 @@
     }
     return {
       renderer: dotsRenderer,
-      pkTvar: TVAR[d.type] || 'kruh',
       radius: polomer,
       fillColor: col, fillOpacity: kryti,
 
@@ -2034,20 +1988,21 @@
     });
   }
 
-  var SHLUK_OKRUH = 38;
-  var SHLUK_MIN = 3;
+  var SHLUK_OKRUH = 56;
+  var SHLUK_MIN = 4;
 
   var SHLUK_TESNY = 16;
   var SHLUK_TESNY_MIN = 2;
 
-  function velikostOdznaku(n) { return n >= 20 ? 38 : (n >= 8 ? 33 : 28); }
+  function velikostOdznaku(n) { return n >= 200 ? 54 : (n >= 50 ? 46 : (n >= 10 ? 40 : 34)); }
 
   function barvaOkruhu() {
     return (window.PKKarta && window.PKKarta.tokenBarva)
       ? window.PKKarta.tokenBarva('--brand-live', '#2C7150') : '#2C7150';
   }
-  var ODZNAK_NEJVIC = 38;
-  var ODZNAK_MEZERA = 2;
+  var ODZNAK_NEJVIC = 54;
+
+  var ODZNAK_MEZERA = 12;
 
   var ODZNAK_KOL_STROP = 24;
   function spojPrekryvy(hrom) {
@@ -2405,7 +2360,8 @@
 
     var velikost = velikostOdznaku(n);
     var plocha = Math.max(44, velikost);
-    var pismo = n >= 100 ? 12 : 13;
+
+    var pismo = n >= 1000 ? 15 : (n >= 100 ? 16 : (n >= 10 ? 16 : 15));
     var popis = n + ' ' + plPozemek(n) + ' — přiblížit';
     var ikona = L.divIcon({
       className: 'pk-shluk-obal',
@@ -3420,7 +3376,7 @@
         .filter(function (t) { return podle[t]; })
         .map(function (t) {
           return '<span class="vm-dr"><i class="vm-tecka" style="background:' +
-            (TYPE[t] ? TYPE[t].color : '#4361B8') + '"></i>' + podle[t] + ' ' +
+            (TYPE[t] ? TYPE[t].color : '#2E8B57') + '"></i>' + podle[t] + ' ' +
             esc((TYPE[t] ? TYPE[t].label : t).toLowerCase()) + '</span>';
         }).join('');
 
@@ -3683,9 +3639,7 @@
 
   var legendEl = document.getElementById('map-legend');
 
-  function nadpisLegendy(cena) {
-    return '<span class="lg-nadpis">Co znamenají ' + (cena ? 'barvy' : 'značky') + '</span>';
-  }
+  function nadpisLegendy() { return ''; }
   function prekresliLegendu() {
     if (!legendEl) return;
     if (rezimBarvy === 'cena') {
@@ -3693,7 +3647,7 @@
       for (var i = 0; i <= 4; i++) {
         kusy += '<span class="lg-dot" style="background:' + barvaCeny(i / 4) + '"></span>';
       }
-      legendEl.innerHTML = nadpisLegendy(true)
+      legendEl.innerHTML = nadpisLegendy()
         + '<span class="lg-item">levné ' + kusy + ' drahé</span>'
         + '<span class="lg-item"><span class="lg-dot" style="background:#8A9A92"></span>cena za m² neznámá</span>';
       return;
@@ -3703,20 +3657,19 @@
     var urgentN = DATA.filter(isUrgent).length;
     var lh = '';
     ['sale', 'drazba', 'exekuce', 'obec', 'majitel'].forEach(function (tp) {
-
-      if (present2[tp]) lh += '<span class="lg-item"><span class="lg-dot tv-' + (TVAR[tp] || 'kruh') + '" style="background:' + TYPE[tp].color + '"></span>' + TYPE[tp].label + '</span>';
+      if (present2[tp]) lh += '<span class="lg-item"><span class="lg-dot" style="background:' + TYPE[tp].color + '"></span>' + TYPE[tp].label + '</span>';
     });
     if (urgentN) lh += '<span class="lg-item lg-urgent"><span class="lg-dot lg-ring"></span>končí do ' + DNI_KONCI + ' dní</span>';
 
     if (cenovkyZap) {
+
       lh += '<span class="lg-sek">Cenovky</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>Výhodná cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>Průměrná cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>Vyšší cena</span>'
-        + '<span class="lg-item"><span class="lg-cen pk-cen-nic"></span>bez srovnání</span>';
+        + '<span class="lg-item"><span class="lg-cen pk-cen-ok"></span>výhodná</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-stred"></span>průměrná</span>'
+        + '<span class="lg-item"><span class="lg-cen pk-cen-vys"></span>vyšší</span>';
     }
 
-    legendEl.innerHTML = lh ? (nadpisLegendy(false) + lh) : '';
+    legendEl.innerHTML = lh ? (nadpisLegendy() + lh) : '';
   }
   prekresliLegendu();
 
