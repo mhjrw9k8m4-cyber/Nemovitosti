@@ -28,6 +28,9 @@ a{color:inherit}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px;border-radius:2px}
 
+@keyframes kartaVstup{from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:none}
+}
 ::selection{background:var(--znacka);color:var(--plocha-zapustena)}
 section[id]{scroll-margin-top:calc(var(--vyska-hlavicky,85px) + 14px)}
 h1,h2{text-wrap:balance}
@@ -295,7 +298,10 @@ to{opacity:1;transform:none}
 @keyframes cddIn{from{opacity:0;transform:translateY(-4px)}
 to{opacity:1;transform:none}
 }
-.cdd-panel.cdd-plachta{top:var(--vyska-hlavicky,85px);left:0;right:0;bottom:0;width:auto;max-height:none;padding:8px 16px 0;border:0;border-radius:0;box-shadow:none;background:var(--plocha-vypis);animation:none}
+.cdd-panel.cdd-plachta{top:var(--vyska-hlavicky,85px);left:0;right:0;bottom:0;width:auto;max-height:none;padding:8px 16px 0;border:0;border-radius:0;box-shadow:none;background:var(--plocha-vypis);animation:plachtaIn var(--cas-zakladni) cubic-bezier(0.2,0.8,0.2,1) both}
+@keyframes plachtaIn{from{opacity:0;transform:translateY(16px)}
+to{opacity:1;transform:none}
+}
 .cdd-panel.cdd-plachta .cdd-list{padding-bottom:96px}
 .cdd-panel.cdd-plachta .cdd-opt{min-height:44px;font-size:16px;font-weight:700;padding:8px 12px;border-radius:var(--r-ovladani)}
 .cdd-panel.cdd-plachta .cdd-opt + .cdd-opt{box-shadow:0 -1px 0 0 var(--line)}
@@ -320,7 +326,7 @@ to{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.sk{animation:none}
 }
-.opp-item{position:relative;display:block;padding:0;margin-bottom:28px;cursor:pointer;transition:var(--prechod)}
+.opp-item{position:relative;display:block;padding:0;margin-bottom:40px;cursor:pointer;transition:var(--prechod)}
 .opp-item:hover .opp-media{box-shadow:var(--e2)}
 .opp-item:hover,.opp-item.hl{transform:translateY(-2px)}
 .opp-item.hl{box-shadow:var(--e3)}

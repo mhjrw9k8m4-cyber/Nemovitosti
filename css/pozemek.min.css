@@ -27,6 +27,9 @@ a{color:inherit}
 .leaflet-container:focus,.leaflet-container:focus-visible,.leaflet-container :focus,.leaflet-container :focus-visible,.leaflet-interactive:focus,.leaflet-interactive:focus-visible,path.leaflet-interactive:focus,path.leaflet-interactive:focus-visible{outline:none !important}
 .leaflet-zoom-box{display:none !important}
 
+@keyframes kartaVstup{from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:none}
+}
 ::selection{background:var(--znacka);color:var(--plocha-zapustena)}
 section[id]{scroll-margin-top:calc(var(--vyska-hlavicky,85px) + 14px)}
 h1,h2{text-wrap:balance}
@@ -222,6 +225,9 @@ to{opacity:1;transform:none}
 
 
 @keyframes cddIn{from{opacity:0;transform:translateY(-4px)}
+to{opacity:1;transform:none}
+}
+@keyframes plachtaIn{from{opacity:0;transform:translateY(16px)}
 to{opacity:1;transform:none}
 }
 

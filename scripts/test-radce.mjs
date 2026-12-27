@@ -207,7 +207,15 @@ for (const f of ['../js/main.js', '../js/pozemek.js']) {
   /* 2) DRUH PŘESNĚ. Skupina „Stavební / zastavěná" míchá 268 stavebních
      pozemků s devíti zastavěnými plochami, kde už něco stojí. */
   const stavebni = DATA.find((d) => /^stavební pozemek$/i.test(d.druh || ''));
-  const zastavena = DATA.find((d) => /^zastavěná plocha/i.test(d.druh || ''));
+  /* 27. 12.: hledá se zastavěná plocha, která je POZEMEK, ne stavba.
+     Mezi zastavěnými plochami jsou i záznamy, které rádce rozpozná
+     jako budovu (jeStavba) — ty dostávají jinou první otázku
+     („V čím je to vlastnictví?"), takže blok „Dá se tu stavět?"
+     u nich právem chybí. Zkouška na ně padla ve chvíli, kdy robot
+     přinesl novou dávku dat a jedna taková se dostala na začátek
+     seznamu. Měří se to, co měřit má: pozemek. */
+  const zastavena = DATA.find((d) => /^zastavěná plocha/i.test(d.druh || '')
+    && PK_RADCE.rady(d, M).radky.some((x) => x.klic === 'Dá se tu stavět?'));
   if (stavebni && zastavena) {
     const a = blok(stavebni, 'Dá se tu stavět?');
     const b = blok(zastavena, 'Dá se tu stavět?');

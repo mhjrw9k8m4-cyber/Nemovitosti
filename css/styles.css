@@ -1207,6 +1207,27 @@ path.leaflet-interactive:focus, path.leaflet-interactive:focus-visible{ outline:
 /* Scroll reveal */
 .reveal{opacity:0; transform:translateY(22px); transition:opacity var(--cas-pomaly) var(--ease), transform var(--cas-pomaly) var(--ease);}
 .reveal.in{opacity:1; transform:none;}
+/* ŽIVOST: KARTA NABÍDKY SE TAKY NADECHNE (27. 12.).
+   Majitel: „přidat živost na celém webu" a „často chybí animace".
+   Oddíly stránky odjakživa nabíhají (.reveal výš), ale VÝPIS — to
+   jediné, co se na webu posouvá pořád — se objevoval naráz, jako
+   když se překlopí tabulka. Karta proto při prvním zobrazení
+   nabíhá: 10 px zdola a do sytosti za 0,2 s.
+   Proč ne přes .reveal: těch karet jsou tisíce a pozorovatel na
+   každou by stál víc, než je ta animace hodná. Tohle je čistě CSS,
+   spustí se při vykreslení prvku a víc o něm prohlížeč neví.
+   Dvě pojistky: animace běží JEN pro prvních osm karet (dál už by
+   se na rolování nestíhala a dělala by trhání) a kdo má vypnuté
+   animace, nedostane nic (pravidlo prefers-reduced-motion). */
+@keyframes kartaVstup{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+.opp-list > .opp-item:nth-child(-n+8){animation:kartaVstup var(--cas-zakladni) var(--ease) both;}
+.opp-list > .opp-item:nth-child(2){animation-delay:.03s;}
+.opp-list > .opp-item:nth-child(3){animation-delay:.06s;}
+.opp-list > .opp-item:nth-child(4){animation-delay:.09s;}
+.opp-list > .opp-item:nth-child(5){animation-delay:.12s;}
+.opp-list > .opp-item:nth-child(6){animation-delay:.15s;}
+.opp-list > .opp-item:nth-child(7){animation-delay:.18s;}
+.opp-list > .opp-item:nth-child(8){animation-delay:.21s;}
 /* Postupné nabíhání karet (stagger) */
 .steps>.reveal:nth-child(2), .features>.reveal:nth-child(2), .status-grid>.reveal:nth-child(2){transition-delay:.09s;}
 .steps>.reveal:nth-child(3), .features>.reveal:nth-child(3), .status-grid>.reveal:nth-child(3){transition-delay:.18s;}
@@ -3937,7 +3958,23 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 .cdd-panel.cdd-plachta{top:var(--vyska-hlavicky, 85px); left:0; right:0; bottom:0;
   width:auto; max-height:none; padding:8px 16px 0;
   border:0; border-radius:0; box-shadow:none;
-  background:var(--plocha-vypis); animation:none;}
+  background:var(--plocha-vypis);
+  /* PLACHTA SE VYSUNE, NEPROBLIKNE (27. 12.). Majitel: „když kliknu
+     na řadit, zobrazí se mi velké okno, které problikne, to je
+     hrůza… má to být plynulé a lehce animované."
+     Měl pravdu: plachta přes celou obrazovku měla `animation:none`,
+     tedy se objevila z jednoho snímku na druhý. Drobný rozbalovací
+     seznam (cddIn, 0,12 s) si to dovolit může, protože je malý
+     a stojí u tlačítka; plocha přes celý displej ne — oko ji vnímá
+     jako bliknutí.
+     Vysouvá se proto zdola o 16 px a nabíhá do plné sytosti za
+     0,2 s (--cas-zakladni) s dojezdem. Žádné poskakování ani
+     pružení: jedno plynulé nasunutí, jak to dělají plachty v iOS
+     i v aplikacích velkých realitních webů. Kdo má v systému
+     vypnuté animace, dostane ji rovnou (pravidlo
+     prefers-reduced-motion níž). */
+  animation:plachtaIn var(--cas-zakladni) cubic-bezier(0.2, 0.8, 0.2, 1) both;}
+@keyframes plachtaIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
 .cdd-panel.cdd-plachta .cdd-list{padding-bottom:96px;}
 .cdd-panel.cdd-plachta .cdd-opt{min-height:44px; font-size:16px; font-weight:700;
   padding:8px 12px; border-radius:var(--r-ovladani);}
@@ -4364,8 +4401,18 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    To jsou věci, které Sreality na kartě nemá, a jsou to přesně ty,
    kvůli kterým na tenhle web člověk chodí. Vzhled se bere od
    předlohy, obsah ne. */
+/* RYTMUS SEZNAMU (27. 12.). Karta nemá desku — tak to majitel chtěl
+   a tak to mají i velké zahraniční weby: fotka přes celou šířku
+   a text pod ní, nic kolem. Jenže pak musí mezera MEZI nabídkami
+   výrazně přebít mezery UVNITŘ nabídky, jinak se seznam slije
+   v jeden sloupec textu a fotek. Naměřeno na telefonu před opravou:
+   uvnitř nabídky 8–16 px, mezi nabídkami 28 — rozdíl tak malý, že
+   poslední řádek jedné nabídky („Doporučujeme") seděl stejně blízko
+   cizí fotky jako své vlastní ceny.
+   Mezera mezi nabídkami je proto 40 px, tedy dvaapůlkrát větší než
+   největší mezera uvnitř. Žádná čára ani rámeček k tomu netřeba. */
 .opp-item{position:relative; display:block; padding:0;
-  margin-bottom:28px; cursor:pointer;
+  margin-bottom:40px; cursor:pointer;
   transition:var(--prechod);}
 /* Zdvih pod myší nese FOTKA, ne karta: stín kolem průhledného textu
    by obkresloval obdélník, který na stránce není vidět. */
@@ -4974,7 +5021,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    u neutrálních) a jednotlivé údaje odděluje tečka, jak se to dělá
    ve větě. Výjimka je .opp-feat (placené zvýraznění) — plný odznak
    je tam to, co si inzerent zaplatil, a musí se od textu lišit. */
-.opp-chips{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px;}
+.opp-chips{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px;}
 /* A NAKONEC ANI TEČKA. Odznaky jsem nejdřív oddělil tečkou — jenže
    tečka je taky oddělovač a zadání znělo opačně. Navíc se při
    zalomení chovala špatně: jako `::before` dalšího údaje začínala
@@ -5036,7 +5083,14 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    z různých webů — přesně ta „nesjednocenost", na kterou majitel
    webu ukázal.
    Tvar je teď jeden a jednotlivé odznaky už určují JEN barvu. */
-.opp-chips > *{display:inline-block; font-size:13px; font-weight:600;
+/* 27. 12.: 13/600 → 14/700. Majitel poslal výřez karty se slovy
+   „tohle je zase nečitelné" — a byl to právě tenhle řádek: „ověřit
+   cenu" a „podíl 4/12" pod velkou cenou, drobným polotučným písmem,
+   bez plochy, každý jinou barvou. Plochu zpátky nedostanou (celá
+   řada je od 12. 11. text, nese ji barva písma), ale o stupeň větší
+   a tučnější písmo je čitelné i na slunci a vedle 24px ceny už
+   nevypadá jako poznámka, která tam zbyla omylem. */
+.opp-chips > *{display:inline-block; font-size:14px; font-weight:700;
   letter-spacing:0; padding:0; border:0; background:none;
   border-radius:0; white-space:nowrap;}
 .opp-price + .opp-chips{margin-top:8px;}
@@ -11594,7 +11648,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    (dvanáct), takže tatáž věc křičela na dvou místech různě. Počítadla
    (.msf-badge, .chip-n) zůstávají na 700 — tam je to číslo, ne slovo,
    a při 12 px se tenčí číslice hůř čtou. */
-.opp-overit{display:inline-block; font-size:13px; font-weight:600; color:#7C5105;
+.opp-overit{display:inline-block; font-size:14px; font-weight:700; color:#7C5105;
   /* ZAOBLENÍ TU NESTOJÍ, a je to totéž poučení jako o pár řádků níž
      u .opp-podil a .opp-urad: třída žije jen uvnitř .opp-chips, kde
      tvar dává společné pravidlo rodiny (pilulka). Tohle pravidlo je
@@ -11614,8 +11668,11 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    ne varování, ne výhoda — fakt o tom, za co se prodává. Proto tentýž
    neutrální styl, ne jantar jako u „ceny k ověření". */
 .opp-podil,
-.opp-urad{display:inline-block; font-size:13px; font-weight:600;
-  color:var(--muted);
+.opp-urad{display:inline-block; font-size:14px; font-weight:700;
+  /* 27. 12.: --muted (#585F5B) → --popisek (#3A403D). Byl to
+     nejsvětlejší text na kartě a stál hned pod nejtmavším (cena
+     24 px), takže vedle sebe vypadal jako vyblitý. */
+  color:var(--popisek);
   /* ZAOBLENÍ TU UŽ NESTOJÍ. Obě třídy žijí jen uvnitř .opp-chips
      (ověřeno grepem: dvě místa v js/main.js a nikde jinde), takže
      tvar jim dává společné pravidlo rodiny — pilulka. Tahle dvě
