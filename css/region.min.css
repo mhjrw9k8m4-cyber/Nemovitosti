@@ -70,9 +70,6 @@ h1 em::after{position:absolute;left:0;right:0;bottom:-1px;height:6px;border-radi
 
 
 
-.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.06);box-shadow:var(--e2)}
-.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{opacity:1;box-shadow:var(--e2)}
-.leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla);outline-offset:2px}
 @keyframes mePulse{0%{transform:scale(1);opacity:0.7}
 70%{transform:scale(3);opacity:0}
 100%{opacity:0}

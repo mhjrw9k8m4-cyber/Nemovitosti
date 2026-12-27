@@ -1,28 +1,28 @@
-/* Test: říká barva odznaku na mapě pravdu o tom, co je pod ním?
+/* Test: říká barva CENOVKY na mapě pravdu o ceně, kterou nese?
  *
- * Spuštění: PW_CHROMIUM=… PK_LEAFLET_DIR=… node scripts/test-shluky.mjs
+ * Spuštění: PW_CHROMIUM=… PK_LEAFLET_DIR=… node scripts/test-cenovky.mjs
  *
- * SKUTEČNÁ VADA, KTERÁ TO VYVOLALA. V shlukBarva() stálo bez jakékoli
- * podmínky „dražba a exekuce mají přednost i v menšině":
- *     if (m.exekuce) return TYPE.exekuce.color;
- *     if (m.drazba)  return TYPE.drazba.color;
- * V datech je 1 852 nabídek na prodej (92 %), 127 dražeb (6 %) a 35
- * exekucí (1,7 %). Těch pětatřicet je po republice rozsypaných tak, že
- * skoro každý kraj aspoň jednu má — a stačila jedna, aby celý odznak
- * zčervenal. Dvanáct ze čtrnácti krajových odznaků proto svítilo vínově
- * nebo oranžově nad kobercem modrých teček: mapa tvrdila „tady jsou
- * dražby", zatímco pod ní bylo z devíti desetin zboží na prodej.
+ * ODKUD TO JE. Do 27. 12. tahle zkouška měřila odznaky shluků —
+ * kolečka s počtem, která stála nad hromádkami nabídek — a ptala se,
+ * jestli jejich barva (druh: prodej / dražba / exekuce) odpovídá tomu,
+ * co je pod nimi. Vzniklo to ze skutečné vady: stačila jedna exekuce
+ * z pěti set nabídek a celý odznak zčervenal, takže mapa tvrdila „tady
+ * jsou dražby" nad kobercem nabídek na prodej.
  *
- * CO SE HLÍDÁ. Ne pravidlo, ale jeho následek, a tak, aby se to dalo
- * ověřit okem na mapě: BARVA ODZNAKU MUSÍ PATŘIT DRUHU, KTERÝ MÁ ASPOŇ
- * ČTVRTINU NABÍDEK POD NÍM. Kdyby se někdo vrátil k „stačí jedna
- * exekuce", zkouška zčervená, protože exekuce je 1,7 %. A kdyby se
- * naopak zrušila přednost úplně, nestane se nic — to je v pořádku,
- * tohle není zkouška na pořadí, ale na to, aby barva nelhala.
+ * Odznaky zrušil majitel: „nejsou tam žádné počty, nechci tam ty
+ * kruhy." Jejich práci převzaly CENOVKY — štítek s cenou nad nabídkou,
+ * jak si je majitel vyžádal podle předlohy. Otázka zůstala stejná, jen
+ * se ptá na barvu štítku: tmavě zelená znamená VÝHODNOU cenu, zelená
+ * průměrnou, vínová vyšší. Kdyby se ty barvy rozešly s tím, co štítek
+ * nese, mapa by lhala na nejviditelnějším místě — a nikdo by to
+ * nepoznal, protože barevná mapa vypadá správně, ať je jakkoli.
  *
- * Druhá věc: odznaky se nesmí překrývat. Čtrnáct koleček na mapě široké
- * 350 px se bez rozestrkání překrývalo v sedmi dvojicích a jedno bylo
- * zakryté celé — prst pak mířil na jiný kraj, než na který ukazoval.
+ * CO SE HLÍDÁ:
+ *   · na přehledu republiky nestojí nad mapou vůbec nic (to je příkaz:
+ *     „má to být čisté"),
+ *   · po výběru kraje svítí cenovky,
+ *   · barva každé z nich odpovídá cenovému stupni, který web spočítal,
+ *   · žádné dvě si neleží přes sebe (dvě ceny přes sebe nepřečte nikdo).
  */
 import { chromium } from 'playwright-core';
 import { existsSync, readFileSync } from 'node:fs';
@@ -117,80 +117,51 @@ for (const [W, H] of [[390, 844], [1280, 900]]) {
   await p.waitForTimeout(2200);
 
   const v = await p.evaluate(() => {
-    const data = window.PK_SHLUKY || null;
-    const odz = [...document.querySelectorAll('.pk-shluk-obal')].map((obal) => {
-      const span = obal.querySelector('.pk-shluk');
-      if (!span) return null;
-      const q = span.getBoundingClientRect();
-      return { popis: obal.getAttribute('title') || obal.getAttribute('alt') || '',
-        n: parseInt(span.textContent.trim(), 10),
-        barva: getComputedStyle(span).getPropertyValue('--sh').trim().toUpperCase(),
-        x: q.left + q.width / 2, y: q.top + q.height / 2, r: q.width / 2 };
-    }).filter(Boolean);
-    return { data, odz };
+    const cen = window.PK_CENOVKY || null;
+    const stitky = [...document.querySelectorAll('.pk-cenovka')].map((e) => {
+      const q = e.getBoundingClientRect();
+      const tr = [...e.classList].find((c) => c.indexOf('pk-cen-') === 0 && c !== 'pk-cen-dole');
+      return { text: (e.textContent || '').trim(), trida: tr || '',
+        barva: getComputedStyle(e).backgroundColor,
+        x1: q.left, y1: q.top, x2: q.right, y2: q.bottom };
+    });
+    return { cen, stitky };
   });
 
-  /* Pojistka proti průchodu na prázdnu: bez odznaků a bez dat by všechna
+  /* Pojistka proti průchodu na prázdnu: bez štítků a bez dat by všechna
      tvrzení níž byla pravdivá o prázdné množině. */
-  pravda(`${W} px: po výběru kraje se objeví odznaky shluků`,
-    v.odz.length >= 1, `nalezeno ${v.odz.length}`);
-  pravda(`${W} px: a ke každému známe rozpad po druzích`,
-    !!(v.data && v.data.shluky && v.data.shluky.length
-       && v.data.shluky.every((s) => s.typy && Object.keys(s.typy).length)),
-    JSON.stringify(v.data && v.data.shluky && v.data.shluky.slice(0, 2)));
-  if (!v.odz.length || !(v.data && v.data.shluky)) { await ctx.close(); continue; }
+  pravda(`${W} px: po výběru kraje svítí cenovky`,
+    v.stitky.length >= 1, `nalezeno ${v.stitky.length}`);
+  pravda(`${W} px: a web o nich řekl, jaký mají cenový stupeň`,
+    !!(v.cen && v.cen.stupne && v.cen.stupne.length === v.stitky.length),
+    JSON.stringify(v.cen && { kusu: v.cen.kusu, stupne: (v.cen.stupne || []).slice(0, 6) }));
+  if (!v.stitky.length || !(v.cen && v.cen.stupne)) { await ctx.close(); continue; }
 
-  /* Druhá pojistka: kdyby v datech nebyla ani jedna dražba nebo exekuce,
-     neměla by tahle zkouška co chytat a prošla by sama od sebe. */
-  const celkem = {};
-  for (const s of v.data.shluky) for (const t in s.typy) celkem[t] = (celkem[t] || 0) + s.typy[t];
-  pravda(`${W} px: v datech jsou i dražby nebo exekuce, je tedy co plést`,
-    (celkem.drazba || 0) + (celkem.exekuce || 0) > 0, JSON.stringify(celkem));
-
-  /* Barva → druh. Čte se z palety stránky, ne z pevně opsaných řetězců,
-     aby zkouška nezastarala při změně palety.
-     POZNÁVAJÍ SE OBĚ VARIANTY. Bublina shluku nese BÍLÉ číslo, takže
-     od 17. 10. bere inkoustový odstín (-ink): na základních barvách
-     měla bílá podle typu 2,59 až 3,97 : 1, což je pod mezí 4,5 (viz
-     komentář u shlukBarva v js/main.js). Tečka jednotlivé nabídky
-     zůstává v základní barvě, protože na ní žádný text není. Zkouška
-     tedy musí znát obojí — jinak by hlásila „barva není z palety"
-     právě u opravy, kvůli které se to dělalo. */
-  const paleta = await p.evaluate(() => {
-    const st = getComputedStyle(document.documentElement);
-    const m = {};
-    for (const [t, v2] of [['sale', '--c-sale'], ['drazba', '--c-drazba'], ['exekuce', '--c-exekuce'],
-      ['obec', '--c-obec'], ['majitel', '--c-majitel']]) {
-      m[st.getPropertyValue(v2).trim().toUpperCase()] = t;
-      const ink = st.getPropertyValue(v2 + '-ink').trim().toUpperCase();
-      if (ink) m[ink] = t;
-    }
-    return m;
-  });
-
+  /* Barva → cenový stupeň. Čte se z palety stránky, ne z opsaných
+     řetězců, aby zkouška nezastarala při změně palety. */
   const lzi = [];
-  for (const o of v.odz) {
-    const jmeno = (o.popis.split('—')[0] || '').trim() || (o.n + ' nabídek');
-    const s = v.data.shluky.find((x) => x.kraj === jmeno) || v.data.shluky.find((x) => x.n === o.n);
-    if (!s) { lzi.push(`${o.popis.slice(0, 30)}: k odznaku se nenašla data`); continue; }
-    const druh = paleta[o.barva];
-    if (!druh) { lzi.push(`${jmeno}: barva ${o.barva} není z palety druhů`); continue; }
-    const podil = (s.typy[druh] || 0) / s.n;
-    if (podil < PODIL) {
-      lzi.push(`${jmeno}: odznak má barvu druhu „${druh}", ale ten je `
-        + `${(s.typy[druh] || 0)} z ${s.n} = ${(podil * 100).toFixed(1)} %`);
+  for (let i2 = 0; i2 < v.stitky.length; i2++) {
+    const ocek = 'pk-cen-' + v.cen.stupne[i2];
+    if (v.stitky[i2].trida !== ocek) {
+      lzi.push(`„${v.stitky[i2].text}": štítek má ${v.stitky[i2].trida || '(nic)'}, `
+        + `ale web ho spočítal jako ${ocek}`);
     }
   }
-  pravda(`${W} px: barva odznaku patří druhu, kterého je pod ním aspoň ${PODIL * 100} % (${v.odz.length} odznaků)`,
+  pravda(`${W} px: barva cenovky odpovídá cenovému stupni (${v.stitky.length} štítků)`,
     lzi.length === 0, lzi.slice(0, 6).join('\n      '));
 
+  /* A ŽÁDNÉ DVĚ PŘES SEBE. Dvě ceny přes sebe nepřečte nikdo —
+     rozmisťuje se proto hladově a tohle je kontrola následku. */
   const prekryvy = [];
-  for (let i = 0; i < v.odz.length; i++) for (let j = i + 1; j < v.odz.length; j++) {
-    const a = v.odz[i], b = v.odz[j];
-    const d = Math.hypot(b.x - a.x, b.y - a.y);
-    if (d < a.r + b.r) prekryvy.push(`${a.n} × ${b.n}: ${Math.round(a.r + b.r - d)} px přes sebe`);
+  for (let i2 = 0; i2 < v.stitky.length; i2++) {
+    for (let j2 = i2 + 1; j2 < v.stitky.length; j2++) {
+      const a2 = v.stitky[i2], b2 = v.stitky[j2];
+      if (!(a2.x2 < b2.x1 || a2.x1 > b2.x2 || a2.y2 < b2.y1 || a2.y1 > b2.y2)) {
+        prekryvy.push(`„${a2.text}" × „${b2.text}"`);
+      }
+    }
   }
-  pravda(`${W} px: žádné dva odznaky neleží přes sebe`, prekryvy.length === 0,
+  pravda(`${W} px: žádné dvě cenovky neleží přes sebe`, prekryvy.length === 0,
     prekryvy.slice(0, 5).join(', '));
 
   await ctx.close();

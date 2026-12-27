@@ -1324,9 +1324,9 @@ jobs:
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
         run: node scripts/test-dotyk.mjs
 
-      - name: Odznaky shluků na mapě (barva nesmí lhát)
+      - name: Cenovky na mapě (barva nesmí lhát)
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}
-        run: node scripts/test-shluky.mjs
+        run: node scripts/test-cenovky.mjs
 
       - name: Mapa s vrstvami v detailu pozemku
         if: ${{ !cancelled() && steps.priprava.outcome == 'success' }}

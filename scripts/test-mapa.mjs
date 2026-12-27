@@ -105,7 +105,11 @@ const mapaZamcena = () => p.evaluate(() =>
   !(window.PK_MAPA && window.PK_MAPA.dragging && window.PK_MAPA.dragging.enabled()));
 const klepni = async (x, y) => {
   const X = Math.round(x), Y = Math.round(y);
-  if (await mapaZamcena()) { await p.mouse.click(X, Y); await p.waitForTimeout(400); }
+  /* 700 ms, ne 400: probuzení a druhé klepnutí na stejný bod umí
+     prohlížeč spojit do dvojkliku a Leaflet pak mapu PŘIBLÍŽÍ místo
+     toho, aby otevřel nabídku. S odznaky to nevadilo (klepalo se na
+     ně, ne do mapy), bez nich ano. */
+  if (await mapaZamcena()) { await p.mouse.click(X, Y); await p.waitForTimeout(700); }
   return p.mouse.click(X, Y);
 };
 // Test nesmí sahat ven z počítače: cizí obrázky (dlaždice mapy) nahradíme
@@ -304,9 +308,13 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
     z.velkych >= 14, `dost velkých ${z.velkych} z ${z.ploch}`);
   pravda('nad mapou republiky nestojí žádný odznak',
     z.odznaku === 0, `${z.odznaku} odznaků`);
-  pravda(`sytost ploch rozlišuje, kde je nabídek víc (${Math.round(z.kryciMin * 100)}–${Math.round(z.kryciMax * 100)} %, ${z.ruznych} stupňů)`,
-    z.ruznych >= 5 && z.kryciMax - z.kryciMin >= 0.15,
-    `nejsvětlejší ${z.kryciMin}, nejtmavší ${z.kryciMax}, různých ${z.ruznych}`);
+  /* BÍLÁ, NE ZELENÁ (27. 12.). Ráno tu sytost plochy nesla počet
+     nabídek; majitel to zrušil („nechci to zelené, ať je to
+     normálně bílé"). Měří se tedy opak: že jsou plochy bílé
+     a všechny stejné — kdyby se choropleth vrátil, tahle kontrola
+     spadne. */
+  pravda(`plochy krajů jsou bílé a všechny stejné (${z.ruznych} odstín)`,
+    z.ruznych === 1 && z.kryciMin >= 0.8, `krytí ${z.kryciMin}–${z.kryciMax}, různých ${z.ruznych}`);
   pravda(`a tečky nabídek na mapě jsou (${z.tecek})`, z.tecek > 0, `teček ${z.tecek}`);
 
   /* A klepnutí na značku musí kraj VYBRAT, ne jen přiblížit.
@@ -363,13 +371,18 @@ je('na přehledu není vybraný žádný kraj', s.kraj, '');
     return { kraj: (h && !h.hidden) ? (h.textContent || '').trim() : '',
       znacekKraju: document.querySelectorAll('.pk-shluk-kraj').length,
       shluku: document.querySelectorAll('.pk-shluk-obal').length,
+      cenovek: document.querySelectorAll('.pk-cenovka').length,
       zamek: document.getElementById('leaflet-map').classList.contains('kraj-lock') };
   });
   pravda('klepnutí na plochu kraje ho vybere', po.kraj.length > 0 && po.kraj.indexOf('kraj') > 0,
     `hlavička: „${po.kraj}"`);
   pravda('a tečky se tím odemknou (dají se rozklikávat)', po.zamek === false, 'mapa zůstala zamčená');
-  pravda('a objeví se shluky uvnitř kraje', po.znacekKraju === 0 && po.shluku > 0,
-    `krajových značek ${po.znacekKraju}, shluků ${po.shluku}`);
+  /* Po výběru kraje nenastupují odznaky s počty — ty majitel zrušil
+     („nejsou tam žádné počty, nechci tam ty kruhy") — ale CENOVKY.
+     Měří se obojí: že odznaky nejsou a že ceny jsou. */
+  pravda('po výběru kraje nejsou na mapě žádné odznaky s počty',
+    po.shluku === 0, `odznaků ${po.shluku}`);
+  pravda('a místo nich svítí cenovky', po.cenovek > 0, `cenovek ${po.cenovek}`);
 
   // „Celá ČR" musí přehled vrátit — tedy plochy krajů a nic nad nimi.
   await p.evaluate(() => { const b = document.getElementById('map-reset'); if (b) b.click(); });
@@ -449,7 +462,21 @@ pravda('našel se kraj, ve kterém se dá zkoušet klepání'
 if (!vyber || vyber.x == null) { console.log(zpravy.join('\n')); await prohlizec.close(); process.exit(1); }
 
 const zoom0 = s.zoom;
-await klepni(vyber.x, vyber.y);
+/* PO PROBUZENÍ SE MÍŘÍ ZNOVU (27. 12.).
+   Na dotyku první klepnutí mapu jen probudí — a probuzení s mapou
+   pohne (srovná rozměry, případně znovu usadí republiku). Dokud se
+   klepalo na odznak kraje, nevadilo to: měl 48 px a pár pixelů
+   posunu nepřekáželo. Teď se klepe do PLOCHY kraje a u malého kraje
+   je terč klidně jen pár pixelů od okraje — naměřeno: bod [18, 473]
+   na západním cípu Karlovarského kraje byl po probuzení už mimo
+   obrys. Souřadnice se proto po probuzení spočítají znovu. */
+if (await mapaZamcena()) {
+  await p.mouse.click(Math.round(vyber.x), Math.round(vyber.y));
+  await p.waitForTimeout(700);
+  const znovu = await vyberKraj(0);
+  if (znovu && znovu.x != null) { vyber.x = znovu.x; vyber.y = znovu.y; }
+}
+await p.mouse.click(Math.round(vyber.x), Math.round(vyber.y));
 await p.waitForTimeout(1000);
 
 await priprav();   // výběr kraje stránkou pohne, mapa musí zůstat celá vidět
@@ -458,27 +485,25 @@ je('první klepnutí neotevřelo inzerát, jen vybralo kraj', new URL(p.url()).p
 pravda('po prvním klepnutí je vybraný kraj', s.kraj.indexOf(vyber.kraj) === 0, `hlavička: „${s.kraj}"`);
 pravda('mapa se ke kraji přiblížila', s.zoom > zoom0, `${zoom0} → ${s.zoom}`);
 
-/* ---------- 1a. odznaky s počtem patří DO vybraného kraje ----------
+/* ---------- 1a. cenovky patří DO vybraného kraje ----------
    Tečky mimo vybraný kraj se ztlumí schválně: nejdou rozkliknout, takže
    by jen přetahovaly pozornost (viz dotStyle v js/main.js). Když přibylo
    shlukování, počítalo se ze všech viditelných nabídek — a vybraný kraj
    pak zůstal z drobných teček, kdežto kolem něj svítilo přes čtyřicet
-   výrazných koleček s počty. Reflektor přesně naopak, než má být. */
+   výrazných koleček s počty. Reflektor přesně naopak, než má být.
+   27. 12. odznaky s počty skončily („nejsou tam žádné počty, nechci
+   tam ty kruhy") a jejich práci převzaly CENOVKY. Otázka je stejná:
+   svítí to, co patří do vybraného kraje? */
 {
-  const odznaky = await p.evaluate(() => {
-    const m = window.PK_MAPA;
-    const r = m.getContainer().getBoundingClientRect();
-    return [...document.querySelectorAll('.pk-shluk')].map((e) => {
-      const b2 = e.getBoundingClientRect();
-      if (!b2.width) return null;
-      const ll = m.containerPointToLatLng([b2.left + b2.width / 2 - r.left, b2.top + b2.height / 2 - r.top]);
-      return { lat: ll.lat, lng: ll.lng, n: +e.textContent || 0 };
-    }).filter(Boolean);
-  });
+  /* Bere se poloha NABÍDKY, ne štítku: štítek stojí nad svým bodem,
+     takže jeho střed u hranice kraje vyjde za ní. Web ty body hlásí
+     v PK_CENOVKY.body právě kvůli tomuhle. */
+  const odznaky = await p.evaluate(() =>
+    ((window.PK_CENOVKY && window.PK_CENOVKY.body) || []).slice());
   /* Pojistka: bez jediného odznaku by kontrola prošla, ať se shlukuje
      jak chce. Ve vybraném kraji jich pár být musí — jinak se měří nic. */
-  pravda('ve vybraném kraji jsou nějaké odznaky s počtem (jinak zkouška nic neměří)',
-    odznaky.length > 0, 'žádný .pk-shluk — shlukování se nespustilo');
+  pravda('ve vybraném kraji svítí cenovky (jinak zkouška nic neměří)',
+    odznaky.length > 0, 'žádná .pk-cenovka — cenovky se nerozmístily');
   if (odznaky.length) {
     /* Hranice krajů čte test z týchž dat jako web; „uvnitř" se posuzuje
        stejným způsobem (bod v polygonu), ne podle názvu okresu. */
@@ -505,9 +530,9 @@ pravda('mapa se ke kraji přiblížila', s.zoom > zoom0, `${zoom0} → ${s.zoom}
       !!jmeno, `kraj „${vyber.kraj}" není v data/kraje.json (klíče: ${Object.keys(geo).slice(0, 4).join(', ')}…)`);
     if (jmeno) {
       const venku = odznaky.filter((o) => !vGeom(o.lng, o.lat, geo[jmeno]));
-      pravda('a žádný z nich neleží mimo vybraný kraj', venku.length === 0,
-        `${venku.length} z ${odznaky.length} odznaků je mimo kraj (např. ${venku.slice(0, 3)
-          .map((o) => o.n + '× na ' + o.lat.toFixed(2) + ',' + o.lng.toFixed(2)).join('; ')})`);
+      pravda('a žádná z nich neleží mimo vybraný kraj', venku.length === 0,
+        `${venku.length} z ${odznaky.length} cenovek je mimo kraj (např. ${venku.slice(0, 3)
+          .map((o) => o.lat.toFixed(2) + ',' + o.lng.toFixed(2)).join('; ')})`);
     }
   }
 }
@@ -534,9 +559,12 @@ pravda('mapa se ke kraji přiblížila', s.zoom > zoom0, `${zoom0} → ${s.zoom}
   const v = await p.evaluate(() => {
     const m = window.PK_MAPA;
     const r = m.getContainer().getBoundingClientRect();
-    const odz = [...document.querySelectorAll('.pk-shluk')].map((e) => {
+    /* 27. 12.: kolečka s počty zrušena, přes sebe si nesmí ležet
+       CENOVKY. Měří se obdélníky, ne kruhy — štítek je pilulka. */
+    const odz = [...document.querySelectorAll('.pk-cenovka')].map((e) => {
       const b2 = e.getBoundingClientRect();
-      return { x: b2.left + b2.width / 2 - r.left, y: b2.top + b2.height / 2 - r.top, d: b2.width, n: +e.textContent || 0 };
+      return { x1: b2.left - r.left, y1: b2.top - r.top, x2: b2.right - r.left, y2: b2.bottom - r.top,
+        x: b2.left + b2.width / 2 - r.left, y: b2.top + b2.height / 2 - r.top, d: b2.width };
     }).filter((o) => o.d > 0);
     /* Co je samotná tečka a co je ve shluku, se z poloh odhadnout NEDÁ:
        člen shluku leží až na okraji okruhu, tedy daleko za kolečkem
@@ -550,7 +578,9 @@ pravda('mapa se ke kraji přiblížila', s.zoom > zoom0, `${zoom0} → ${s.zoom}
       for (let j = i + 1; j < odz.length; j++) {
         const dist = Math.hypot(odz[i].x - odz[j].x, odz[i].y - odz[j].y);
         if (dist < nejblizsi) nejblizsi = dist;
-        if (dist < (odz[i].d + odz[j].d) / 2) kolize++;
+        const prekryv = !(odz[i].x2 < odz[j].x1 || odz[i].x1 > odz[j].x2
+          || odz[i].y2 < odz[j].y1 || odz[i].y1 > odz[j].y2);
+        if (prekryv) kolize++;
       }
     }
     const PRST = 16;
@@ -572,10 +602,10 @@ pravda('mapa se ke kraji přiblížila', s.zoom > zoom0, `${zoom0} → ${s.zoom}
   /* Tři pojistky, aby zkouška neprošla naprázdno. */
   pravda('web říká, co spočítalo shlukování (window.PK_SHLUKY)', v.prohled,
     'PK_SHLUKY chybí — kontroly níž by neměly co měřit');
-  pravda(`shlukování něco pobralo (${v.vShlucich} nabídek v ${v.odznaku} odznacích)`,
-    v.odznaku > 1 && v.vShlucich > 2, 'málo odznaků — překryv se nedá změřit');
-  pravda('žádné dva odznaky si neleží přes sebe', v.kolize === 0,
-    `${v.kolize} párů se překrývá, nejbližší dva jsou ${v.nejblizsi} px od sebe`);
+  pravda(`shlukování něco pobralo (${v.vShlucich} nabídek) a svítí ${v.odznaku} cenovek`,
+    v.odznaku > 1 && v.vShlucich > 2, 'málo cenovek — překryv se nedá změřit');
+  pravda('žádné dvě cenovky si neleží přes sebe', v.kolize === 0,
+    `${v.kolize} párů se překrývá, nejbližší dvě jsou ${v.nejblizsi} px od sebe`);
   /* A JAK se k tomu došlo, ne jen ŽE se k tomu došlo. Odznaky, které by
      si ležely přes sebe, slévá web dohromady ve smyčce, která končí
      kolem bez jediného sloučení — teprve to je důkaz, že nezbyl žádný
@@ -664,6 +694,17 @@ async function najdiBod(dalsi) {
       const c = m.latLngToContainerPoint(l.getLatLng());
       t.push({ x: c.x + r.left, y: c.y + r.top, kraj: l._d._gkraj });
     });
+    /* I NABÍDKY, KTERÝM SVÍTÍ CENOVKA (27. 12.). Komu se rozmístil
+       štítek, tomu se tečka z mapy vyjme — koukala by zpod rohu jako
+       smítko. Pro klepání ale pořád existuje: mapa se k ní přiblíží
+       stejně jako k tečce. Zkouška, která o ní neví, pak hledá
+       „prázdné místo" tam, kde nabídka je, a diví se, že se mapa
+       hnula. Naměřeno: bod 160 px od nejbližší TEČKY ležel 40 px od
+       nabídky s cenovkou. */
+    for (const b3 of ((window.PK_CENOVKY && window.PK_CENOVKY.body) || [])) {
+      const c = m.latLngToContainerPoint([b3.lat, b3.lng]);
+      t.push({ x: c.x + r.left, y: c.y + r.top, kraj: b3.kraj });
+    }
     const sel = t.map((q) => q.kraj).find((k) => k && jmeno.indexOf(k) === 0);
     const moje = t.filter((q) => q.kraj === sel);
     // Stejná čísla jako v main.js: tolerance trefy a okolí, ve kterém má smysl přiblížit.
@@ -681,9 +722,22 @@ async function najdiBod(dalsi) {
       const x = Math.round(q.x + sm[0] * d), y = Math.round(q.y + sm[1] * d);
       if (x < r.left + 14 || x > r.right - 14) { proc.mimoRam++; continue; }
       if (y < Math.max(r.top, hl) + 24 || y > r.bottom - 24) { proc.mimoRam++; continue; }
+      /* „Daleko od všech pozemků" znamená opravdu od VŠECH, ne jen od
+         těch ve vybraném kraji. Dokud se členové hromádek z mapy
+         mazali (kreslilo se místo nich kolečko s počtem), bylo to
+         skoro totéž; od 27. 12. zůstávají všechny tečky na mapě,
+         takže soused z vedlejšího kraje umí ležet pár pixelů od
+         bodu, který zkouška pokládala za prázdný — a klepnutí pak
+         mapu správně přiblížilo, zatímco zkouška čekala klid. */
       let min = Infinity;
-      for (const u of moje) { const dd = Math.hypot(u.x - x, u.y - y); if (dd < min) min = dd; }
-      if (dalsi ? !(min > okoli + 20) : !(min > tol + 10 && min < okoli - 10)) { proc.vzdalenost++; continue; }
+      const proti = dalsi ? t : moje;
+      for (const u of proti) { const dd = Math.hypot(u.x - x, u.y - y); if (dd < min) min = dd; }
+      /* „Daleko" má být daleko s rezervou. Od 27. 12. zůstávají na
+         mapě i tečky, které dřív schovával odznak shluku, takže
+         dvacet pixelů rezervy nestačilo: bod vyšel sotva za okolím
+         jedné tečky a rovnou v okolí jiné, kterou zkouška chvíli
+         předtím neviděla. Šedesát pixelů je přes půl prstu a drží. */
+      if (dalsi ? !(min > okoli + 60) : !(min > tol + 10 && min < okoli - 10)) { proc.vzdalenost++; continue; }
       const el = document.elementFromPoint(x, y);
       const jm = el ? (el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')
         + (el.classList && el.classList[0] ? '.' + el.classList[0] : '')) : 'nic';
@@ -783,12 +837,34 @@ if (daleko) {
     const m = window.PK_MAPA;
     const r = m.getContainer().getBoundingClientRect();
     const bod = (o) => { const q = m.latLngToContainerPoint([o.lat, o.lng]); return { x: q.x + r.left, y: q.y + r.top }; };
-    return { samotne: d.samotne.map(bod), shluku: d.shluky.length };
+    /* Nabídka, které svítí cenovka, se sem nehodí: její tečka se
+       z mapy vyjímá (štítek by měl pod rohem puntík), takže „trefa
+       do tečky" by měřila trefu do štítku — a to zkouší jiný oddíl.
+       Měří se tedy tečka, která štítek nemá. */
+    const steky = ((window.PK_CENOVKY && window.PK_CENOVKY.body) || [])
+      .map((x) => x.lat.toFixed(5) + ',' + x.lng.toFixed(5));
+    const bezStitku = d.samotne.filter((o) =>
+      steky.indexOf(o.lat.toFixed(5) + ',' + o.lng.toFixed(5)) < 0);
+    return { samotne: bezStitku.map(bod), shluku: d.shluky.length };
   });
   pravda('web řekl, které tečky jsou samotné (jinak zkouška nic neměří)', !!rozdeleni,
     'PK_SHLUKY chybí');
   if (rozdeleni) {
-    const samotnaVOkne = rozdeleni.samotne.filter((t) => vOkne({ x: t.x, y: t.y }));
+    /* A TEČKA MUSÍ BÝT ODKRYTÁ. Nad mapou plave hlavička kraje
+       (šipka zpět, počet, „Jen tenhle kraj ve výpisu"), nápověda
+       a lišta nástrojů; tečka pod nimi se klepnutím trefit nedá
+       a zkouška by měřila tlačítko. Naměřeno 27. 12.: první
+       samotná tečka Karlovarského kraje ležela přesně pod šipkou
+       zpět, takže „trefa do tečky" vracela na přehled republiky. */
+    const samotnaVOkne = [];
+    for (const t of rozdeleni.samotne.filter((q) => vOkne({ x: q.x, y: q.y }))) {
+      const volno = await p.evaluate(([x, y]) => {
+        const e = document.elementFromPoint(x, y);
+        if (!e) return false;
+        return !e.closest('.kraj-head, .kraj-hint, .map-nastroj, .leaflet-control, header, .mv-toggle');
+      }, [Math.round(t.x), Math.round(t.y)]);
+      if (volno) { samotnaVOkne.push(t); break; }
+    }
     if (samotnaVOkne.length) {
       await klepni(Math.round(samotnaVOkne[0].x), Math.round(samotnaVOkne[0].y));
       await p.waitForTimeout(1500);
@@ -984,8 +1060,8 @@ for (const [jm, sirka, vyska, mob, strop] of [
     `${t.netrefene} ploch se netrefilo`);
   pravda(`${jm}: a nic nad nimi neleží (${t.cizi})`, t.cizi === 0,
     `${t.cizi} ploch má nad sebou odznak`);
-  pravda(`${jm}: sytost ploch rozlišuje, kde je nabídek víc (${t.stupnu} stupňů)`,
-    t.stupnu >= 5, `stupňů ${t.stupnu}`);
+  pravda(`${jm}: plochy krajů jsou bílé a všechny stejné (${t.stupnu} odstín)`,
+    t.stupnu === 1, `stupňů ${t.stupnu}`);
   await ctx3.close();
 }
 

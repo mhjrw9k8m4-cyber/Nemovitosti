@@ -5583,7 +5583,7 @@ Elegantnější cesta — psát barvu po kanálech a hex z nich dopočítat
 (`--c-ok:rgb(var(--c-ok-rgb))`) — se neudělala z téhož důvodu jako
 `color-mix`: změnila by to, co vrací `getPropertyValue('--c-ok')`,
 z `#1FA363` na `rgb(31,163,99)`. To čtou čtyři zkoušky
-(`test-barvy`, `test-hlavicka`, `test-shluky`, `test-zaobleni`).
+(`test-barvy`, `test-hlavicka`, `test-cenovky`, `test-zaobleni`).
 
 ### Co měření našlo navíc, a co se v tomhle oddílu NEDĚLÁ
 

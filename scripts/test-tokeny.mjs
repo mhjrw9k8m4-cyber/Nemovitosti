@@ -59,7 +59,10 @@ pravda(`a odvolávky taky (${new Set(pouzite).size} různých)`, new Set(pouzite
    si to ověří, takže tahle tabulka nemůže zestárnout nepozorovaně. */
 const ZJS = {
   '--c-druh': 'barva druhu pozemku na odznaku nabídky',
-  '--sh': 'barva shluku na mapě',
+  /* '--sh' (barva odznaku shluku) tu byl do 27. 12. Odznaky s počty
+     majitel zrušil („nejsou tam žádné počty, nechci tam ty kruhy")
+     a jejich práci převzaly cenovky, které si barvu berou z tříd
+     .pk-cen-*, tedy ze stylopisu. Nikdo už --sh nenastavuje. */
   /* '--vc' (barva verdiktu o ceně) tu chvíli byl, a neprávem: výchozí
      hodnotu má od té doby v paletce v css/styles.css a vložený styl
      v pozemek.html ji jen přebíjí podle toho, jak nabídka vyšla.

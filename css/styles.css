@@ -1792,99 +1792,16 @@ body.vm-otevreno{overflow:hidden;}
    ani s tečkami pozemků. Kolem ní je čárkovaný kruh s hlídaným okruhem. */
 .pk-misto-wrap{background:none; border:0;}
 /* =====================================================================
-   SHLUK TEČEK NA MAPĚ
-   Při pohledu na celou republiku leželo 58 % teček pod jinou (1 149
-   z 1 971 při zoomu 7, v nejhustším místě 24 přes sebe). Shluk to řekne
-   číslem místo tmavší skvrny a dá se do něj vejít.
-   Barva je táž jako u teček a v legendě, ať se nemusí luštit, co která
-   znamená. Průsvitnost je mírná: pod shlukem má být vidět, kde na mapě
-   leží, ale číslo v něm musí zůstat čitelné i nad tmavým podkladem.
+   ODZNAKY SHLUKŮ SKONČILY (27. 12.)
+   Tady stálo přes osmdesát řádků o bublině, která na mapě nesla počet
+   nabídek: barva podle druhu, velikost podle počtu, bílý prstenec,
+   stín, chování při najetí myší i to, jak ustupuje cenovkám.
+   Majitel to zrušil: „nejsou tam žádné počty, nechci tam ty kruhy."
+   Na mapě jsou teď tečky nabídek a nad nimi CENOVKY (.pk-cenovka) —
+   štítek s cenou místo kolečka s počtem. Pravidla se smazala, aby za
+   sebou nenechala jména, pod kterými nic není (hlídá
+   scripts/test-mrtve-styly.mjs). Historie je v gitu.
    ===================================================================== */
-.pk-shluk-obal{background:none; border:0; display:flex; align-items:center; justify-content:center;}
-/* BEZ MÍCHÁNÍ S BÍLOU. Bublina měla `color-mix(… 82%, #fff)`, což ji
-   o pětinu zesvětlilo — a bílé číslo v ní tím kleslo pod čitelnou mez
-   (naměřeno 2,59 až 3,97 : 1 podle typu, mez je 4,5). Barva teď chodí
-   z js/main.js rovnou inkoustová (-ink) a nemíchá se. */
-/* SVĚTLÝ ODZNAK S BAREVNÝM PRSTENCEM (25. 12. 2026).
-   ====================================================================
-   Do 24. 12. to byl plný tmavý kotouč v barvě převažujícího druhu.
-   Na pohledu na celou republiku jich je čtrnáct a největší má 62 px:
-   naměřeno na 430 px obrazovce, že samotné odznaky pokryjí 11 % plochy
-   mapy a leží na místech, kde je pod nimi nejvíc nabídek — tedy zakryjí
-   právě to, kvůli čemu se tam člověk dívá. Majitel: „mapa vypadá fakt
-   na picu."
-   Odznak je teď PLOCHA STRÁNKY s barevným prstencem: barva (druh) se
-   neztratila, jen se z výplně přesunula do obrysu, číslo je inkoustové
-   místo bílého a mapa pod odznakem prosvítá. Vedlejší zisk: bílé číslo
-   v barevném kotouči mělo podle typu kontrast 2,6 až 4,0 : 1 (viz
-   test-kontrast), inkoust na ploše karty má přes 12 : 1.
-   Barva se bere z --sh, jak se brala dřív — jen jinam. */
-/* SHLUK JE PLNÝ ODZNAK, NE PRÁZDNÉ KOLEČKO (26. 12.).
-   ------------------------------------------------------------------
-   Majitel: „ty shluky, ta průhlednost, jak jsou malé — to není dobré,
-   převezmi to z velkých zahraničních stránek." Měl pravdu: bílé
-   kolečko s tenkým barevným prstenem splývalo s podkladem a na
-   snímku jich bylo přes třicet, každé jako slabý obrys.
-   Velké realitní mapy (Zillow, Rightmove, Idealista, Funda) to dělají
-   opačně a všechny stejně: PLNÁ barevná bublina, bílé tučné číslo,
-   bílý prstenec kolem a měkký stín pod ní. Takový odznak drží na
-   leteckém snímku i na světlé mapě a jde po něm číst počet, ne obrys.
-   Průměr dodává js/main.js (velikostOdznaku), ať roste s počtem. */
-/* ODZNAK MÁ BÝT Z TÉŽE RODINY JAKO CENOVKA (27. 12.).
-   ------------------------------------------------------------------
-   Majitel: „chápeš, jak má ta mapa vypadat, chápeš, co je design,
-   styling?" Měl pravdu a tohle je to místo. Na jedné mapě stály dvě
-   různé řeči: přiblížená mapa mluví PILULKAMI (nízká pilulka, bílý
-   vlas kolem, náš stín --e1, písmo 12/700) — tak si to majitel
-   vyžádal podle předlohy 24. 12. — a oddálená mapa KOLEČKY (kruh
-   s dvoupixelovým bílým prstencem a stínem --e2). Dvě řeči na jedné
-   ploše jsou přesně ten „několikerý design", na který si stěžuje.
-   Odznak je proto odteď pilulka: stejný poloměr, stejný bílý vlas,
-   stejný stín, stejné písmo jako cenovka. Kruhový tvar drží jen tam,
-   kde je v pilulce samotné číslo a vyjde čtvercová — o to se postará
-   min-width a stejné odsazení z obou stran.
-   Co se tím NEMĚNÍ: barva (nese druh nabídky), velikost podle počtu
-   ani chování při klepnutí. */
-.pk-shluk{display:flex; align-items:center; justify-content:center;
-  border-radius:var(--r-pill); background:var(--sh);
-  border:1px solid var(--plocha-karta); box-shadow:var(--e1);
-  color:var(--text-ondeep); font-family:var(--font-ui); font-weight:700; letter-spacing:-0.01em;
-  font-variant-numeric:tabular-nums;
-  cursor:pointer; transition:var(--prechod);}
-.pk-shluk b{font-size:inherit; line-height:1;}
-.leaflet-marker-icon:hover .pk-shluk{transform:scale(1.06);
-  box-shadow:var(--e2);}
-/* KDYŽ SVÍTÍ CENY, SHLUK ZESVĚTLÁ — ALE ZŮSTANE PLNÝ.
-   ------------------------------------------------------------------
-   Od přiblížení 11 jsou jednotlivé nabídky cenovkami a ty jsou to,
-   kvůli čemu se na mapu kouká; shluk jen říká „tady je toho víc".
-   Ustoupit ale neznamená zprůhlednět ani zbělet: bublina zůstane
-   plná a jen o vlas ztiší stín a prstenec. Bílá verze se zkoušela
-   a na světlém podkladu zmizela — přesně to, co majitel vytkl. */
-.map-canvas.ceny-sviti .pk-shluk{box-shadow:var(--e1);
-  border-width:2px; opacity:0.95;}
-.map-canvas.ceny-sviti .leaflet-marker-icon:hover .pk-shluk{opacity:1;
-  box-shadow:var(--e2);}
-.leaflet-marker-icon:focus-visible .pk-shluk{outline:3px solid var(--znacka-svetla); outline-offset:2px;}
-/* JMÉNO KRAJE POD ODZNAKEM (27. 12.).
-   Popisek mapy, ne součást tlačítka: visí pod kolečkem, nic nezabírá
-   (pointer-events:none, absolutně umístěný mimo tok) a čte se i nad
-   lesem díky bílé svatozáři ze čtyř stínů. Proč vůbec: odznaky nesly
-   jen číslo a majitel právem namítl, že „565" nic neříká.
-   Celá značka se kreslí jako sloupec — kolečko a pod ním jméno —
-   takže se jméno drží svého kraje i po rozestrčení odznaků. */
-.pk-shluk-obal.pk-shluk-kraj{display:flex; align-items:center; justify-content:center;}
-/* PILULKA SE JMÉNEM KRAJE. Šířka podle textu, výška pevná — čtrnáct
-   odznaků tak tvoří jednu řadu, ne čtrnáct různě velkých koleček.
-   Rozestrkání (rozestrcKraje v js/main.js) počítá s pevnou velikostí
-   ikony, proto pilulka přetéká na obě strany symetricky. */
-.pk-shluk.pk-shluk-nazev{width:auto; height:auto; min-height:36px;
-  padding:0 12px; white-space:nowrap; letter-spacing:-0.01em;}
-/* (Popisek pod odznakem tu stál jen pár hodin 27. 12.: nejdřív
-   kolečko s počtem a jméno pod ním, pak si majitel vyžádal jméno
-   samo — nese ho přímo pilulka .pk-shluk-nazev výš.) */
-/* (Záložní pravidlo pro prohlížeče bez color-mix už není potřeba —
-   nemíchá se vůbec.) */
 .pk-misto{display:block; width:18px; height:18px; border-radius:50%;
   background:var(--c-warn); border:3px solid #fff; box-shadow:var(--e2);}
 
@@ -5429,10 +5346,8 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    Značky mají v Leafletu vlastní pointer-events, proto je nutné je přebít napřímo. */
 .kraj-lock .leaflet-marker-pane{pointer-events:none;}
 .kraj-lock .leaflet-marker-icon, .kraj-lock .leaflet-marker-icon *{pointer-events:none !important;}
-/* Značky krajů jsou z toho zámku vyňaté — ony JSOU tím, na co se na
-   přehledu klepe. Zámek vypíná tečky, aby klepnutí do mapy vybralo kraj;
-   tahle značka kraj vybírá taky, jen na ni jde zamířit prstem. */
-.kraj-lock .pk-shluk-kraj, .kraj-lock .pk-shluk-kraj *{pointer-events:auto !important;}
+/* (Značky krajů tu měly výjimku ze zámku — od 27. 12. žádné nejsou,
+   na přehledu se klepe rovnou do plochy kraje.) */
 /* Nápověda „vyberte kraj" (fáze 1) */
 .kraj-hint{position:absolute; top:12px; left:12px; z-index:600; display:grid;
   align-items:center; row-gap:2px;
@@ -5490,6 +5405,14 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    v prohlížeči: tři různé rodiny na jedné stránce, kde má být jedna.
    Vendorový soubor se nesáhne (přepisuje ho aktualizace knihovny),
    přebíjí se tady. */
+/* Uvedení zdroje dat je povinné, ale je to poznámka pod čarou, ne
+   nápis: 10px, barva popisku, bez rámečku a bez bílého pruhu přes
+   celou šířku. Dřív to byl na čistém přehledu druhý nejnápadnější
+   text na obrazovce. */
+.leaflet-container .leaflet-control-attribution{
+  background:transparent; color:var(--popisek); font-size:11px;
+  padding:0 8px 2px; box-shadow:none; opacity:0.7;}
+.leaflet-container .leaflet-control-attribution a{color:var(--popisek); text-decoration:none;}
 .leaflet-container, .leaflet-container .leaflet-control,
 .leaflet-container .leaflet-control-attribution,
 .leaflet-container .leaflet-control-zoom-in,

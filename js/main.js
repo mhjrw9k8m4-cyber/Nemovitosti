@@ -1705,7 +1705,16 @@
      protože tam kolečko myši mapu záměrně nepřibližuje
      (scrollWheelZoom:false, ať stránka pod kurzorem neuskakuje). */
   azBudeMapa(function () {
-    if (map.attributionControl) map.attributionControl.setPosition('bottomleft'); // ať se nekryje s tlačítky
+    if (map.attributionControl) {
+      map.attributionControl.setPosition('bottomleft'); // ať se nekryje s tlačítky
+      /* 27. 12.: JEN ZDROJ DAT, ŽÁDNÁ REKLAMA NA KNIHOVNU. Leaflet si
+         do patičky psal „Leaflet | © OpenStreetMap" a k tomu ukrajinskou
+         vlajku — na čistém přehledu („má to být čisté") je to vedle
+         jmen měst druhý nejnápadnější text na obrazovce a ani jedno
+         z toho není náš obsah. Uvedení OpenStreetMap je povinné
+         a zůstává; odkaz na knihovnu povinný není. */
+      map.attributionControl.setPrefix('');
+    }
     var prst = false;
     try { prst = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     if (!prst) L.control.zoom({ position: 'bottomright', zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(map);
@@ -1735,6 +1744,26 @@
     return zakladniDef;
   }
   var podkladVrstva = null;
+  var podkladId = 'zakladni';
+  /* DLAŽDICE NA PŘEHLEDU REPUBLIKY NESVÍTÍ (27. 12.).
+     Po zrušení krajských odznaků zbyl na přehledu jediný text —
+     a byl cizí: OpenStreetMap si při tomhle přiblížení sám vypisuje
+     „Ústecký kraj", „Liberecký kraj", „Moravskoslezský kraj", tedy
+     přesně to, co majitel zakázal („nechci tam nápisy krajů, má to
+     být čisté"), a k tomu Lipsko, Vídeň a Bratislavu za hranicí.
+     Přehled republiky proto dlaždice nemá: je to plochá kresba —
+     tvar země, hranice krajů a jejich sytost podle počtu nabídek.
+     Jakmile si člověk vybere kraj, dlaždice se vrátí, protože od té
+     chvíle jde o to, KDE nabídka leží: ulice, řeka, les, cesta.
+     Vedlejší zisk je rychlost: přehled nestahuje ani jednu dlaždici
+     z cizího serveru, takže se otevře okamžitě a neškube sebou. Na
+     leteckém snímku se nic neschovává — ten si člověk zapnul sám. */
+  function ladPodklad(prehled) {
+    if (!map || !podkladVrstva) return;
+    var schovat = prehled && podkladId === 'zakladni';
+    if (schovat) { if (map.hasLayer(podkladVrstva)) map.removeLayer(podkladVrstva); }
+    else if (!map.hasLayer(podkladVrstva)) { podkladVrstva.addTo(map); podkladVrstva.bringToBack(); }
+  }
   function nastavPodklad(id, ulozit) {
     var def = podkladDef(id);
     /* Dlaždice potřebují mapu; přepínač nad mapou ne (je to obyčejný
@@ -1759,6 +1788,7 @@
        maxNativeZoom drží hloubku, pro kterou dlaždice existují; za ní
        Leaflet poslední úroveň zvětší, místo aby si říkal o prázdno. */
     var ostre = def.id !== 'zakladni';
+    podkladId = def.id;
     podkladVrstva = L.tileLayer(def.url, {
       attribution: def.uvedeni, subdomains: 'abc', maxZoom: def.max || 19,
       detectRetina: ostre, maxNativeZoom: def.max || 19,
@@ -1776,6 +1806,7 @@
       className: def.id === 'zakladni' ? 'pk-basemap' : 'pk-basemap-foto'
     }).addTo(map);
     podkladVrstva.bringToBack();
+    ladPodklad(typeof dotsLocked === 'undefined' ? true : dotsLocked);
     });
     var ovl = document.getElementById('map-podklad');
     if (ovl) {
@@ -3467,32 +3498,12 @@
   var krajByName = {};
   // Na dotykových zařízeních není „myš pryč" → popisek kraje sám plynule zmizí.
   var isTouch = (typeof matchMedia === 'function' && matchMedia('(hover: none)').matches) || ('ontouchstart' in window);
-  /* Obrys kraje. Tenká šedá čára pod stovkami teček prakticky zmizela —
-     mapa pak nebyla mapa republiky, ale rozsypaný čaj. Dvě změny:
-     čára je značkově zelená a o něco silnější, a hlavně KAŽDÝ KRAJ MÁ
-     VÝPLŇ PODLE TOHO, KOLIK V NĚM JE POZEMKŮ. Z mapy je tím na první
-     pohled poznat, kde se něco děje, ještě než se člověk začte do teček.
-     Krytí jde přes odmocninu, ne přímo úměrně: Středočeský se 413 pozemky
-     by jinak byl skoro neprůhledný a zbytek republiky bílý. */
-  function krajKrytí(k) {
-    var o = krajCounts[k];
-    var n = o ? o.total : 0;
-    if (!n) return 0.02;
-    var max = 0;
-    for (var x in krajCounts) if (krajCounts[x].total > max) max = krajCounts[x].total;
-    if (max <= 0) return 0.02;
-    /* SYTOST TEĎ NESE CELOU ZPRÁVU (27. 12.). Rozsah byl 0,03 až
-       0,17 — čtrnáct skoro stejně bledých ploch, mezi nejprázdnějším
-       a nejbohatším krajem rozdíl, který oko nepozná. Dokud nad
-       mapou stála kolečka s počty, nevadilo to; teď, když na
-       přehledu žádné odznaky nejsou („nechci tam nápisy krajů, má to
-       být čisté"), je barva jediné, co o rozložení nabídek mluví.
-       Rozsah je proto 0,08 až 0,46: nejsvětlejší kraj je pořád
-       jen nádech, přes nejtmavší je vidět podklad i hranice, ale
-       mezi nimi je pět rozlišitelných stupňů. Odmocnina zůstává —
-       bez ní by Středočeský kraj utekl všem ostatním. */
-    return 0.08 + 0.38 * Math.sqrt(n / max);
-  }
+  /* Obrys kraje. Dřív tu byla i výplň podle počtu nabídek (čím víc,
+     tím tmavší zelená). Majitel ji 27. 12. zrušil — „nechci to
+     zelené, ať je to normálně bílé" — a s ní zmizela i funkce
+     krajKrytí, která tu sytost počítala. Nezůstala tu zakomentovaná:
+     mrtvý kód se nechává jen tam, kde se k němu někdo vrátí, a sem
+     se vrátit nemá. */
   /* OBRYS MUSÍ BÝT VIDĚT, JINAK ČESKO NENÍ TVAR, ALE SKVRNA.
      Naměřeno 26. 10. na telefonu 390×844: republika zabírá 94 %
      šířky rámce, ale jen 40 % výšky (367×210 px v rámci 390×531) —
@@ -3503,9 +3514,19 @@
      na podkladu OSM ztrácela (majitel: „ta mapa prostě potřebuje
      nějaký říz"). Silnější a sytější obrys drží republiku pohromadě
      i v menšině záběru. */
-  function styleKraj(k) {
-    return { color: 'rgba(31,81,56,0.72)', weight: 1.7, fill: true,
-      fillColor: '#0F5C3B', fillOpacity: krajKrytí(k) };
+  /* BÍLÁ MAPA, NE ZELENÁ (27. 12.).
+     Ráno tu byla zelená sytost podle počtu nabídek (choropleth):
+     čím víc nabídek, tím tmavší kraj. Majitel: „nechci to zelené,
+     ať je to normálně bílé." Je to jeho web a má pravdu i v tom,
+     že zelená je značka Parcelky — když ji nese i mapa, nenese už
+     nic, co by se dalo odlišit, a celá obrazovka je jedna barva.
+     Mapa je proto bílá: plochy krajů bílé, hranice tenká šedá
+     linka. Kde jsou nabídky, ukazují jejich vlastní tečky; kolik
+     jich je, řekne hlavička po výběru kraje. Zelená zůstala tomu,
+     co je ovládání — tlačítkům, hlavičce, odkazům. */
+  function styleKraj() {
+    return { color: 'rgba(30,38,66,0.22)', weight: 1, fill: true,
+      fillColor: '#FFFFFF', fillOpacity: 0.92 };
   }
   /* OKOLÍ SE ZTLUMÍ, ABY ČESKO VYSTOUPILO.
    *
@@ -3571,7 +3592,18 @@
          do mléka, hranice zůstane ostrá a Česko je tvar, ne skvrna.
          Měřeno na výřezu 390×608: jas v rozích 243 proti 214 uvnitř,
          takže uvnitř je kresba a venku klid — obráceně než dřív. */
-      stroke: false, fill: true, fillColor: '#EDF2EE', fillOpacity: 0.94,
+      /* 27. 12.: ZÁVOJ KRYJE ÚPLNĚ. Na 0,94 pod ním pořád prosvítala
+         cizí jména — na snímku 390×844 se daly přečíst Berlin,
+         Chemnitz, Zielona Góra, Wien i Bratislava. Dokud nad mapou
+         stály odznaky krajů, nikdo si jich nevšiml; na čistém
+         přehledu („nechci tam nápisy krajů, má to být čisté") je
+         to jediný text na obrazovce, a je celý o cizích zemích.
+         Krytí je proto 1: venku je plocha stránky, uvnitř kresba.
+         Česko tím přestalo být skvrna na mapě střední Evropy a je
+         tvar ležící na stránce — a jména měst uvnitř (Praha, Brno,
+         Ostrava) zůstala, protože po zrušení krajských popisků jsou
+         jediné, podle čeho se člověk na mapě zorientuje. */
+      stroke: false, fill: true, fillColor: '#EDF2EE', fillOpacity: 1,
       fillRule: 'evenodd', interactive: false, className: 'pk-maska'
     });
   }
@@ -3594,7 +3626,10 @@
           if (selectedKraj !== f.properties.kraj) krajJustSelected = true; // přepnutí kraje neotevírá detail
           selectKraj(f.properties.kraj, false, true);   // jen mapa, karty zůstávají
         });
-        layer.on('mouseover', function () { if (selectedKraj !== f.properties.kraj) { layer.setStyle({ weight: 2.4, color: '#0F5C3B', fillColor: '#0F5C3B', fillOpacity: krajKrytí(f.properties.kraj) + 0.09 }); layer.bringToFront(); } });
+        /* Myš nad krajem: jen silnější obrys. Dřív se kraj podbarvil
+           zeleně — to s bílou mapou nejde dohromady („nechci to
+           zelené"), a zvýraznit se dá i tvarem. */
+        layer.on('mouseover', function () { if (selectedKraj !== f.properties.kraj) { layer.setStyle({ weight: 2.4, color: '#1F5138', fillColor: '#FFFFFF', fillOpacity: 1 }); layer.bringToFront(); } });
         layer.on('mouseout', function () { prekresliKraje(); });
         // Dotyk: po 2 s popisek plynule zhasne, ať nezůstane „viset" a nebrání dalšímu klikání.
         layer.on('tooltipopen', function (e) {
@@ -3651,20 +3686,11 @@
     krajCounts = {};
     vis.forEach(function (d) { var k = d._gkraj; if (!k) return; var o = krajCounts[k] || (krajCounts[k] = { total: 0 }); o.total++; o[d.type] = (o[d.type] || 0) + 1; });
     Object.keys(krajByName).forEach(function (k) {
-      /* SYTOST KRAJE SE MUSÍ PŘEBARVIT, NE JEN SPOČÍTAT.
-         Kraje se stylují v krajKrytí(k) ve chvíli, kdy vrstva vznikne —
-         tedy v postavMapu(). Jenže krajCounts plní teprve první
-         renderList(), takže záleželo na tom, co se stihne dřív: když
-         byla mapa postavená první, dostaly VŠECHNY kraje 0.015 (což
-         krajKrytí vrací pro „žádné nabídky") a nic je už nepřebarvilo.
-         Sytost podle počtu nabídek tím zmizela — a nepoznalo se to,
-         protože plochá mapa vypadá jako mapa.
-         Naměřeno: na mapě stálo u všech čtrnácti krajů krytí 0.015,
-         kdežto spočítané hodnoty jsou 0,082 až 0,168. Vyšlo to najevo
-         teprve ve chvíli, kdy předpočítané skóre pořadí (oddíl 162)
-         zrychlilo výpis a pořadí se obrátilo.
-         Teď se tedy nic na pořadí neopírá: s každým novým počtem se
-         kraje přebarví. Vybraný kraj se vynechává — ten má vlastní
+      /* Kraje se přebarvují při každé změně počtů. Od 27. 12. je
+         výplň bílá pro všechny („nechci to zelené"), takže na
+         počtech nezáleží — přebarvení tu zůstává kvůli VYBRANÉMU
+         kraji a kvůli závoji přes ostatní, které se po každém
+         filtru musí srovnat. Vybraný kraj se vynechává: má vlastní
          styl (styleSelectedKraj) a přebarvení by ho smazalo. */
       if (k !== selectedKraj && krajByName[k] && krajByName[k].setStyle) {
         krajByName[k].setStyle(styleKraj(k));
@@ -3741,7 +3767,10 @@
      těsně u sebe stačí dvě. */
   var SHLUK_TESNY = 16;      // co je blíž než tohle, to se prstem nerozliší
   var SHLUK_TESNY_MIN = 2;
-  /* VELIKOST ODZNAKU NA JEDNOM MÍSTĚ. Čte ji kreslení (vyrobShluk) i
+  /* VELIKOST HROMÁDKY NA JEDNOM MÍSTĚ. Odznaky se od 27. 12. nekreslí,
+     ale slučování hromádek pořád potřebuje vědět, jak velké místo
+     hromádka zabírá — podle toho se pozná, že by si dvě ležely přes
+     sebe. Čte to slučování (viz spojPrekryvy) i
      slučování překryvů níž — a právě to je důvod, proč je to funkce
      a ne dvě čísla opsaná vedle sebe: mez „přes sebe" se musí hýbat
      s tím, co je nakreslené, jinak se jedno z nich tiše rozejde. */
@@ -3889,8 +3918,20 @@
      a cenovky jen když se prokliká až do ulic. Strop 70 štítků
      a vyhýbání se překryvu zůstávají, takže kde by z toho byla kaše,
      spadne to zpátky na tečky samo. */
-  var PRAH_CENOVEK = 11;        // od jakého přiblížení se místo teček ukazují ceny
-  var STROP_CENOVEK = 70;       // víc štítků už je kaše, ne mapa
+  /* CENOVKY NASTOUPILY MÍSTO KOLEČEK S POČTY (27. 12.).
+     Majitel: „nejsou tam žádné počty, nechci tam ty kruhy." Odznaky
+     shluků („157", „115", „85") tím skončily — a s nimi by z mapy po
+     výběru kraje zbyly jen tečky, tedy právě ta „kaše", kvůli které
+     odznaky kdysi vznikly. Nastupuje na jejich místo to, co si majitel
+     sám vyžádal podle předlohy: CENA. Štítek řekne víc než počet —
+     číslo v kolečku je o mapě, cena je o nabídce.
+     Práh je proto 9 (hned po výběru kraje, dřív 11) a strop se
+     nepoužívá na vypnutí, ale na výběr: rozmisťuje se nejvýš 140
+     nejzajímavějších nabídek ve výřezu a vejde se jich tolik, kolik
+     je místa. Dřív se nad 70 nabídkami ve výřezu štítky VYPNULY
+     úplně — a to je přesně ten případ, kdy by se hodily nejvíc. */
+  var PRAH_CENOVEK = 9;         // od jakého přiblížení se místo teček ukazují ceny
+  var STROP_CENOVEK = 140;      // kolik nabídek se vůbec zkouší rozmístit
   /* Svítí teď cenovky? Drží se to tady, protože o tom musí vědět
      legenda pod mapou: dokud se barvy štítků nevysvětlí, je to jen
      barevná veselice. Překresluje se jen při ZMĚNĚ stavu — legenda se
@@ -3999,8 +4040,18 @@
   function renderCenovky(singles, shluky) {
     if (!cenovkyLayer) return [];
     cenovkyLayer.clearLayers();
+    /* CENOVKY SVÍTÍ OD VÝBĚRU KRAJE, NE OD ČÍSLA (27. 12.).
+       Práh na přiblížení byl 11, pak 9 — a pořád pozdě: výběr kraje
+       přiblíží jen na 7,75 (naměřeno na 390 px, Středočeský kraj),
+       takže po klepnutí na kraj nebylo na mapě nic než tečky. Dokud
+       nad nimi stála kolečka s počty, nevadilo to; ta ale skončila
+       („nechci tam ty kruhy"), a tečky samy jsou přesně ta kaše,
+       kvůli které kolečka kdysi vznikla.
+       Rozhoduje proto ZÁMĚR, ne číslo: jakmile si člověk vybere kraj,
+       ptá se na nabídky, a odpovědí je cena. Na přehledu republiky
+       (zamčené tečky) se nekreslí nic — tam se ptá, kde hledat. */
     var zap = false;
-    try { zap = map.getZoom() >= PRAH_CENOVEK; } catch (e) { zap = false; }
+    try { zap = !dotsLocked || map.getZoom() >= PRAH_CENOVEK; } catch (e) { zap = false; }
     if (!zap || !singles || !singles.length) {
       if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
       oznamCenovky(false);
@@ -4020,11 +4071,11 @@
       if (ram && !ram.contains([d.lat, d.lng])) continue;
       vidno.push(d);
     }
-    if (!vidno.length || vidno.length > STROP_CENOVEK) {
+    if (!vidno.length) {
       if (map.hasLayer(cenovkyLayer)) map.removeLayer(cenovkyLayer);
       oznamCenovky(false);
-      try { window.PK_CENOVKY = { zap: false, kusu: 0, veVyrezu: vidno.length,
-        duvod: vidno.length ? 'nad stropem' : 'nic ve výřezu' }; } catch (e) {}
+      try { window.PK_CENOVKY = { zap: false, kusu: 0, veVyrezu: 0,
+        duvod: 'nic ve výřezu' }; } catch (e) {}
       return [];
     }
     /* ŠTÍTKY SE NESMÍ PŘEKRÝVAT. Dvě ceny přes sebe nepřečte nikdo —
@@ -4049,6 +4100,12 @@
       if (a1 !== b1) return a1 - b1;
       return (x.d.price || 0) - (y.d.price || 0);
     });
+    /* Rozmisťuje se jen začátek pořadí. Projít pět set nabídek
+       a u každé zkoušet, jestli se vejde, stojí čas při každém
+       posunu mapy — a vejde se jich stejně tolik, kolik je místa.
+       Pořadí je podle toho, co člověk hledá (výhodné ceny napřed),
+       takže se uříznou ty nejméně zajímavé. */
+    if (kandidati.length > STROP_CENOVEK) kandidati = kandidati.slice(0, STROP_CENOVEK);
     /* MÍSTO POD ODZNAKY JE ZABRANÉ. Odznak shluku („11") se kreslí na
        tytéž souřadnice a štítek přes něj by schoval počet — vidět na
        snímku z Prahy, kde „10,5 mil. Kč" leželo přes jedenáctku.
@@ -4145,7 +4202,12 @@
            se rozmisťování zaseklo. */
         skryto: vidno.length - ozna.length,
         prah: PRAH_CENOVEK, strop: STROP_CENOVEK,
-        stupne: ozna.map(function (x) { return stupenCenovky(x); }) };
+        stupne: ozna.map(function (x) { return stupenCenovky(x); }),
+        /* Kde štítek patří. Z DOM se to spočítat nedá: štítek se
+           kreslí NAD svým bodem, takže jeho střed leží o kus výš —
+           u kraje to vyjde za hranicí a zkouška by hlásila „cenovka
+           mimo kraj" tam, kde je všechno v pořádku. */
+        body: ozna.map(function (x) { return { lat: x.lat, lng: x.lng, kraj: x._gkraj || null }; }) };
     } catch (e) {}
     return ozna;
   }
@@ -4300,219 +4362,8 @@
      nabídka by průměr utáhla a bublina nad čtyřmi sty pozemky by
      lhala. Členové bez ceny za metr se do mediánu nepočítají; když
      ji nemá nikdo, zůstane šedá — táž, jakou mají jejich tečky. */
-  function shlukBarvaCena(cleny) {
-    var p = [];
-    for (var i = 0; i < cleny.length; i++) {
-      var t = cenovaPoloha(cleny[i]);
-      if (t != null) p.push(t);
-    }
-    if (!p.length) return SHLUK_NEZNAMO;
-    p.sort(function (a, b) { return a - b; });
-    var med = p.length % 2 ? p[(p.length - 1) / 2] : (p[p.length / 2 - 1] + p[p.length / 2]) / 2;
-    return barvaShlukuCena(med);
-  }
 
-  function shlukBarva(cleny) {
-    if (rezimBarvy === 'cena') return shlukBarvaCena(cleny);
-    var m = {}, n = cleny.length;
-    for (var i = 0; i < cleny.length; i++) m[cleny[i].type] = (m[cleny[i].type] || 0) + 1;
-    if ((m.exekuce || 0) / n >= SHLUK_MENSINA) return TYPE.exekuce.ink || TYPE.exekuce.color;
-    if ((m.drazba || 0) / n >= SHLUK_MENSINA) return TYPE.drazba.ink || TYPE.drazba.color;
-    var nej = null, nejN = 0;
-    for (var t in m) if (m[t] > nejN) { nejN = m[t]; nej = t; }
-    return (TYPE[nej] && (TYPE[nej].ink || TYPE[nej].color)) || TYPE.sale.ink || TYPE.sale.color;
-  }
 
-  function vyrobShluk(s) {
-    var n = s.cleny.length;
-    /* Velikost roste s počtem, ale jen po stupních — plynulý průměr by
-       znamenal, že dvě skoro stejná čísla mají viditelně jiné kolečko,
-       a to mate víc, než pomáhá.
-       Kolečko pro DVĚ nabídky bylo stejně velké jako pro čtyřicet a mapa
-       z toho byla samý balón (viz snímek: 34 koleček v okně, z podkladu
-       nebylo vidět nic). Malé shluky jsou proto malé.
-       Trefit se do nich přesto musí jít prstem: plocha na chytání je
-       vždycky aspoň 48 px, jen je kolem menšího kolečka průhledná —
-       hlídá to zkouška na velikost ovládání a tohle je způsob, jak jí
-       vyhovět, aniž by dvě nabídky vypadaly jako čtyřicet. */
-    /* Odznak leží NA tečkách, které zastupuje, takže nemusí být velký —
-       má je označit, ne přebít. Naměřené počty: do 46 při pohledu na
-       celou republiku, do 15 na okresu, do 6 na obci. */
-    var velikost = velikostOdznaku(n);
-    var plocha = Math.max(44, velikost);
-    /* Číslo roste s bublinou, ať v ní neplave. Čtyřmístné počty
-       (celá ČR) dostanou o stupeň míň, aby se vešly i s prstencem. */
-    var pismo = n >= 1000 ? 15 : (n >= 100 ? 16 : (n >= 10 ? 16 : 15));
-    var popis = n + ' ' + plPozemek(n) + ' — přiblížit';
-    var ikona = L.divIcon({
-      className: 'pk-shluk-obal',
-      html: '<span class="pk-shluk" style="--sh:' + shlukBarva(s.cleny) + '; width:' + velikost
-        + 'px; height:' + velikost + 'px; font-size:' + pismo + 'px"><b>' + n + '</b></span>',
-      iconSize: [plocha, plocha], iconAnchor: [plocha / 2, plocha / 2]
-    });
-    var mk = L.marker([s.lat, s.lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
-      riseOnHover: true, zIndexOffset: 400 });
-    mk.on('click', function (e) {
-      if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
-      if (probudMapu()) return;   // první dotek mapu jen probudí
-      otevriShluk(s);
-    });
-    mk.on('keypress', function (e) {
-      if (e.originalEvent && (e.originalEvent.key === 'Enter' || e.originalEvent.key === ' ')) otevriShluk(s);
-    });
-    return mk;
-  }
-
-  /* Značka kraje na přehledu republiky. Vypadá jako shluk (je to táž věc:
-     „tolik nabídek je tady"), ale klepnutí nezoomuje o kus — vybere kraj,
-     protože přesně to dělá klepnutí do mapy na přehledu. Kdyby jen
-     přiblížila, musel by člověk kraj vybírat ještě jednou. */
-  /* Na úzké mapě (telefon) je republika široká sotva 300 px a čtrnáct
-     koleček po 42 px je přes sebe. Kolečko se proto zmenší — ale plocha
-     na chytání zůstává 48 px, ta se zmenšit nesmí. */
-  function krajUzka() { try { return map.getSize().x < 520; } catch (e) { return false; } }
-  /* KOLEČKO MÁ ŘÍCT, KOLIK TOHO TAM JE — a tři roky neříkalo.
-     Naměřeno 26. 10. na telefonu 390 px: Středočeský kraj se 406
-     nabídkami měl kolečko 34 px, Karlovarský s devatenácti 27 px.
-     Sedm pixelů rozdílu na dvacetinásobek nabídek: mapa vypadala jako
-     čtrnáct stejných puntíků a číslo v nich se muselo přečíst, aby
-     člověk poznal, kde se něco děje. Majitel: „ta mapa prostě
-     potřebuje nějaký říz."
-     Stupnice je teď pětistupňová a jde přes dvojnásobek (27 → 51 px
-     na telefonu). Plocha kolečka tím roste zhruba se čtvrtou odmocninou
-     počtu — poloměr přímo úměrný počtu by z Prahy udělal balón přes
-     půl republiky, a kdo kreslí bubliny plochou úměrnou hodnotě, dělá
-     přesně to, co se v grafech doporučuje. Tady stačí, že je rozdíl
-     VIDĚT; přesné číslo je v kolečku napsané.
-     Rozestrčení (rozestrcKraje níž) počítá s touhle velikostí, takže
-     větší kolečka se o sebe neopřou — hlídá to scripts/test-mapa.mjs. */
-  function krajVelikost(n) {
-    /* UŽŠÍ ROZSAH (27. 12.). Kolečka šla od 33 do 62 px, tedy skoro
-       dvojnásobek — a protože každé stálo jinde, vypadala ta řada
-       náhodně, ne jako stupnice. Velké realitní weby drží odznaky
-       skoro stejné a rozdíl nechávají na čísle v nich. 40–56 px je
-       pořád vidět (největší kraj je o třetinu větší než nejmenší),
-       ale řada už působí jako jedna sada. */
-    var z = n >= 300 ? 56 : (n >= 150 ? 51 : (n >= 60 ? 46 : (n >= 20 ? 43 : 40)));
-    return krajUzka() ? Math.round(z * 0.82) : z;
-  }
-
-  /* ROZESTRČENÍ ZNAČEK. Čtrnáct koleček na mapě široké 350 px leželo přes
-     sebe: naměřeno 7 dvojic, u kterých se kolečka překrývala, a jedno bylo
-     zakryté celé (1 089 px² = celá jeho plocha). Prst pak mířil na jiný
-     kraj, než na který ukazoval.
-     Značky se proto v pixelech rozestrčí, ale jen o kus: posun je shora
-     omezený, aby kolečko zůstalo u svého kraje. Dvě kolečka o tři pixely
-     vedle sebe jsou lepší než jedno přes druhé — ale kolečko Ústeckého
-     kraje nad Prahou by byla lež. */
-  /* 26 → 30 PX (24. 12. 2026). Praha a Středočeský kraj mají obě
-     kolečka na stropu velikosti (62 px) a těžiště Prahy leží uvnitř
-     Středočeského, takže se musí rozejít o 66 px. Naměřeno na 1 280 px:
-     rozešly se o 60 a překrývaly se o 2 px — a bylo to přesně o tenhle
-     strop: obě kolečka na něm stála (8 px mezi těžišti + 2 × 26). Se
-     třiceti vyjde 68 px a překryv je nula. Výš to nejde: kolečko má
-     zůstat nad svým krajem. */
-  var KRAJ_POSUN_MAX = 30;
-  /* ROZESTRKUJE SE CHYTACÍ PLOCHA, NE KOLEČKO.
-     Tohle počítalo s poloměrem VIDITELNÉHO kolečka (krajVelikost/2),
-     jenže klepá se do značky, a ta má vždycky aspoň 48 px
-     (`plocha = Math.max(48, velikost)` ve vyrobKrajovyShluk). Na
-     telefonu je většina koleček menší než 48, takže si rozestrkání
-     myslelo, že má odstup, zatímco chytací plochy ležely přes sebe.
-     Naměřeno 26. 10. na 390 px v režimu mapy: ŠEST dvojic přes sebe,
-     z toho Pardubický × Královéhradecký o 31 px a Středočeský × Praha
-     o 39 px. Prst pak mířil na jiný kraj, než na který ukazoval —
-     a hlídač to neviděl, protože měřil jen monitor (viz test-mapa). */
-  function krajChytaciR(n) { return Math.max(48, krajVelikost(n)) / 2 + 2; }
-  function rozestrcKraje(zn) {
-    if (zn.length < 2) return;
-    var b = zn.map(function (k) {
-      var p = map.latLngToContainerPoint([k.lat, k.lng]);
-      return { x: p.x, y: p.y, x0: p.x, y0: p.y, r: krajChytaciR(k.cleny.length) };
-    });
-    for (var it = 0; it < 24; it++) {
-      var hnulo = false;
-      for (var i = 0; i < b.length; i++) {
-        for (var j = i + 1; j < b.length; j++) {
-          /* ROZESTRKUJÍ SE KOLEČKA, radiálně — nejkratší cestou od
-             sebe. Zkusil jsem 24. 12. 2026 odstrkávat i chytací
-             ČTVERCE (jejich rohy se u Prahy a Středočeského kraje
-             překrývají z 9 %), ale posun je shora omezený, aby
-             kolečko zůstalo nad svým krajem, a odstrčení kvůli rohům
-             to místo sebralo kolečkům: ta se pak překrývala o 1–3 px,
-             tedy viditelně. Kolečka mají přednost; o rozích čtverců
-             a o tom, proč jsou v mezi, je psáno v scripts/test-mapa. */
-          var dx = b[j].x - b[i].x, dy = b[j].y - b[i].y;
-          var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-          var min = b[i].r + b[j].r;
-          if (d >= min) continue;
-          var posun = (min - d) / 2, ux = dx / d, uy = dy / d;
-          b[i].x -= ux * posun; b[i].y -= uy * posun;
-          b[j].x += ux * posun; b[j].y += uy * posun;
-          hnulo = true;
-        }
-      }
-      for (var m2 = 0; m2 < b.length; m2++) {
-        var ex = b[m2].x - b[m2].x0, ey = b[m2].y - b[m2].y0;
-        var ed = Math.sqrt(ex * ex + ey * ey);
-        if (ed > KRAJ_POSUN_MAX) {
-          b[m2].x = b[m2].x0 + ex / ed * KRAJ_POSUN_MAX;
-          b[m2].y = b[m2].y0 + ey / ed * KRAJ_POSUN_MAX;
-        }
-      }
-      if (!hnulo) break;
-    }
-    for (var q = 0; q < zn.length; q++) {
-      var ll = map.containerPointToLatLng(L.point(b[q].x, b[q].y));
-      zn[q].lat = ll.lat; zn[q].lng = ll.lng;
-    }
-  }
-
-  function vyrobKrajovyShluk(nazev, cleny, lat, lng) {
-    var n = cleny.length;
-    var velikost = krajVelikost(n);
-    var plocha = Math.max(44, velikost);
-    var pismo = krajUzka() ? 12 : 13;
-    var popis = nazev + ' — ' + n + ' ' + plPozemek(n) + ', vybrat kraj';
-    /* NA PŘEHLEDU REPUBLIKY JMÉNO KRAJE, ŽÁDNÁ ČÍSLA (27. 12.).
-       Nejdřív tu byla tmavá kolečka s počtem (660, 567, 480…) a pod
-       nimi drobný popisek se jménem kraje. Majitel to utnul: „ty
-       číslice nad tím tam nechci, je to hnus."
-       Má pravdu i věcně: na přehledu republiky se nikdo nerozhoduje
-       podle toho, jestli je v kraji 480 nebo 567 nabídek — vybírá si
-       KRAJ, ve kterém chce hledat, a číslo tam jen dělalo hluk nad
-       jménem. Odznak je proto pilulka se jménem kraje, jedna velikost
-       pro všechny, a počet se dozví ten, kdo kraj vybere (stojí nad
-       výpisem a v nápovědě mapy).
-       Pilulka unese i „Královéhradecký": jméno je jediné, co v ní je,
-       takže není s čím soupeřit o šířku. */
-    var ikona = L.divIcon({
-      className: 'pk-shluk-obal pk-shluk-kraj',
-      html: '<span class="pk-shluk pk-shluk-nazev" style="--sh:' + shlukBarva(cleny)
-        + '; font-size:' + pismo + 'px">' + nazev + '</span>',
-      iconSize: [plocha, plocha], iconAnchor: [plocha / 2, plocha / 2]
-    });
-    var mk = L.marker([lat, lng], { icon: ikona, keyboard: true, title: popis, alt: popis,
-      riseOnHover: true, zIndexOffset: 400 });
-    function vyber(e) {
-      if (e && e.originalEvent) L.DomEvent.stop(e.originalEvent);
-      /* PRVNÍ DOTEK MAPU JEN PROBUDÍ — i na krajském kolečku.
-         Tři místa výš (obrys kraje, špendlík, plocha mapy) se na to
-         ptají odjakživa, tohle ne: kolečka se shluky přibyla později
-         a pravidlo se k nim nedoplnilo. Zamčená mapa tím uměla přesně
-         to, čemu mělo probuzení zabránit — na první ťuknutí skočit na
-         kraj. NAMĚŘENO 28. 10. na 390×844: střed 49,838/15,484 →
-         50,065/14,467 a přiblížení 6,25 → 7,75 hned napoprvé.
-         Ohlásil to scripts/test-probuzeni.mjs. */
-      if (probudMapu()) return;
-      selectKraj(nazev, false, true);   // shluk v mapě je taky jen mapa
-    }
-    mk.on('click', vyber);
-    mk.on('keypress', function (e) {
-      if (e.originalEvent && (e.originalEvent.key === 'Enter' || e.originalEvent.key === ' ')) vyber(e);
-    });
-    return mk;
-  }
 
   /* Klepnutí na shluk mapu PŘIBLÍŽÍ NA JEHO ČLENY, ne o pevný počet
      stupňů: shluk může být dvě tečky vedle sebe i dvacet roztažených přes
@@ -4579,6 +4430,7 @@
        kraj, takže značka nedělá nic navíc: dělá TOTÉŽ, jen je vidět,
        nese počet a trefí se do ní prst.
        Tečky zůstávají všechny: hustota a zeměpis jsou to, proč mapa je. */
+    ladPodklad(dotsLocked);     // přehled republiky je bez dlaždic, viz ladPodklad
     if (dotsLocked) {
       renderCenovky(null);        // přehled republiky: ceny nemají co říct
       lastSingles = vis; lastShluky = []; lastCleny = [];
@@ -4608,13 +4460,12 @@
          pilulek potřebuje přes 37 000 px² → majitel: „nechci tam
          nápisy krajů, má to být čisté."
          Čisté to tedy je. Na přehledu republiky nestojí nad mapou
-         nic: kde jsou nabídky, říká SYTOST PLOCHY kraje (viz
-         krajKrytí), jak se kraj jmenuje, ukáže popisek při klepnutí,
+         nic: kde jsou nabídky, ukazují jejich vlastní tečky,
+         jak se kraj jmenuje, ukáže popisek při klepnutí,
          a co je v něm, se dozví ten, kdo ho vybere. Shluky se
          odznakem se kreslí až po výběru kraje, tedy od přiblížení,
          kde je na ně místo.
-         `rozestrcKraje` se tím nepoužije — zůstává pro shluky
-         v přiblížení, kde se odznaky kreslí dál. */
+         Odznaky nejsou ani v přiblížení: tam mluví cenovky. */
       /* JEDNA VÝJIMKA: PRAHA (a každý kraj, který je na displeji
          menší než prst). Naměřeno na 390 px: pražský obrys má
          11 × 9 px. Dokud nad ní stál odznak, měla Praha terč 48 px;
@@ -4649,9 +4500,9 @@
       });
       if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
       try {
-        /* Rozpad po druzích je tu kvůli zkoušce scripts/test-shluky.mjs:
-           ta se ptá, jestli barva odznaku odpovídá tomu, co je pod ním.
-           Bez něj by se to z DOM nedalo zjistit — odznak nese jen číslo. */
+        /* Rozpad po druzích. Odznaky nad kraji už nejsou, ale tohle
+           je jediné místo, kde se zvenčí dá zjistit, co v kterém
+           kraji leží — čtou to zkoušky mapy. */
         window.PK_SHLUKY = { krajove: true, shluky: Object.keys(podleKraje).map(function (kn) {
           var t = {};
           for (var q = 0; q < podleKraje[kn].length; q++) {
@@ -4690,7 +4541,16 @@
        koukala zpod jeho rohu jako smítko, takže komu štítek vznikl,
        tomu se tečka z vrstvy vyjme. Zbytek (nad stropem, mimo výřez,
        bez ceny) zůstává tečkou — mapa nemá nikdy zmizet. */
-    var sCenovkou = renderCenovky(lastSingles, v.shluky);
+    /* ŠTÍTEK SMÍ DOSTAT I TO, CO JE V HROMÁDCE (27. 12.).
+       Dřív se cenovky nabízely jen samotným tečkám (lastSingles),
+       protože nad hromádkami stála kolečka s počty a štítek by jim
+       ležel přes číslo. Kolečka skončila — a s nimi ten důvod.
+       Naměřeno hned po jejich zrušení: ve Středočeském kraji se
+       rozmístila JEDINÁ cenovka z 572 nabídek, protože 560 z nich
+       bylo v hromádkách a do výběru se vůbec nedostalo.
+       Nabídnou se proto všechny; kolik se jich vejde, rozhodne
+       rozmisťování, které hlídá, aby si štítky neležely přes sebe. */
+    var sCenovkou = renderCenovky(klikatelne);
     for (var qi = 0; qi < sCenovkou.length; qi++) {
       var mq = markers[sCenovkou[qi]._id];
       if (mq && dotLayer.hasLayer(mq)) dotLayer.removeLayer(mq);
@@ -4721,22 +4581,24 @@
        jen číslem místo skvrny. Co do shluku nespadlo (samotné nabídky),
        tečku má dál — a po přiblížení se shluky rozpadají, takže teček
        přibývá přesně tak, jak jich ubývá v odznacích. */
+    /* ODZNAKY SE NEKRESLÍ (27. 12.) — „nejsou tam žádné počty,
+       nechci tam ty kruhy". Shlukování ale zůstává: drží se v něm,
+       co leží na sobě, takže klepnutí do hromádky pořád ví, co pod
+       ním je (lastCleny), a cenovky se podle něj rozmisťují. Co se
+       změnilo, je vykreslení — místo kolečka s počtem je nad
+       hromádkou cena, a tečky členů proto zůstávají na mapě.
+       Dřív se mazaly, protože je kolečko stejně zakrylo. */
     for (var cq = 0; cq < lastCleny.length; cq++) {
       var mc = markers[lastCleny[cq].d._id];
-      if (mc && dotLayer.hasLayer(mc)) dotLayer.removeLayer(mc);
+      if (mc && !dotLayer.hasLayer(mc)) dotLayer.addLayer(mc);
     }
-    v.shluky.forEach(function (s) { shlukLayer.addLayer(vyrobShluk(s)); });
     if (!map.hasLayer(shlukLayer)) shlukLayer.addTo(map);
     try {
       window.PK_SHLUKY = {
-        /* ROZPAD PO DRUZÍCH I TADY (27. 12.). Barva odznaku musí
-           odpovídat tomu, co je pod ním, a hlídá to
-           scripts/test-shluky.mjs. Dřív to měřil na krajových
-           odznacích na přehledu republiky — jenže tam od 27. 12.
-           žádné odznaky nejsou („nechci tam nápisy krajů, má to
-           být čisté"), takže se totéž měří na shlucích
-           v přiblížení. Bez tohohle rozpadu by to z DOM nešlo:
-           odznak nese jen číslo. */
+        /* ROZPAD PO DRUZÍCH I TADY (27. 12.). Hromádky se nekreslí —
+           odznaky s počty majitel zrušil — ale pořád drží, co leží
+           na sobě. Zvenčí se to z DOM poznat nedá, takže to web
+           hlásí sám; čte to scripts/test-mapa.mjs. */
         shluky: v.shluky.map(function (x) {
           var t = {};
           for (var i = 0; i < x.cleny.length; i++) {
@@ -5020,7 +4882,36 @@
        vejití vysoká jen 200 — zbytek je prázdno. Patnáct pixelů
        přetečení na každé straně ji zvětší, Cheb i Ostrava zůstanou
        vidět (oba leží přes 30 km od hranice výřezu). */
-    try { zc = map.getBoundsZoom(sirkovy, false, L.point(-15, -15)); } catch (e) { zc = 7; }
+    /* ZOOM SE POČÍTÁ, NE HÁDÁ (27. 12.). getBoundsZoom zaokrouhluje
+       DOLŮ na krok zoomSnap (0,25), takže uměl republiku zmenšit až
+       o 16 % — na snímku 390 px byla široká 365 px a po stranách
+       zbývalo prázdno, přestože se o patnáct pixelů směla přetéct.
+       Měřítko se proto spočítá přímo z šířky: kolik pixelů má
+       republika při zoomu 8 a kolikrát se to musí zvětšit, aby
+       vyplnila okno. Zaokrouhluje se na NEJBLIŽŠÍ čtvrtstupeň, ne
+       dolů, takže se republika spíš o kousek přetáhne, než aby
+       plavala. Strop 9 zůstává — výš by přehled přestal být
+       přehledem. */
+    try {
+      /* Měří se OBRYS, který se kreslí, ne poloha nabídek: v Aši ani
+         na Jablunkovsku žádná být nemusí, a republika by se pak
+         ořízla přesně tam, kde ji oko hledá. Teprve když obrysy
+         nejsou po ruce, rozhodnou data. */
+      var ram = czBounds;
+      try { if (krajLayer && krajLayer.getBounds && krajLayer.getBounds().isValid()) ram = krajLayer.getBounds(); }
+      catch (e) {}
+      var stred = ram.getCenter();
+      var zap = map.project(L.latLng(stred.lat, ram.getWest()), 8);
+      var vych = map.project(L.latLng(stred.lat, ram.getEast()), 8);
+      var siroko = Math.abs(vych.x - zap.x);
+      /* Celá šířka minus 8 px na každé straně, a ŽÁDNÉ zaokrouhlení:
+         Leaflet umí i zlomkový stupeň, tak ať republika sedne na
+         pixel přesně. Zaokrouhlení dolů na čtvrtstupeň ji zmenšovalo
+         až o 16 %, nahoru zas uřízlo Aš i Ostravu. */
+      var okno = Math.max(120, map.getSize().x - 16);
+      zc = siroko > 0 ? 8 + Math.log(okno / siroko) / Math.LN2 : 7;
+      czBounds = ram;
+    } catch (e) { zc = 7; }
     zc = Math.max(6, Math.min(9, zc));
     map.setView(czBounds.getCenter(), zc, { animate: false });
   }
@@ -5082,7 +4973,7 @@
      „pozor, chyba" tam, kde se nic nestalo. Výběr se pozná sytější
      zelenou a tlustší čarou; odlišení od nevybraných krajů dělá závoj
      přes ně (styleKrajMimo), ne jiná barva. */
-  function styleSelectedKraj(layer) { layer.setStyle({ weight: 3, color: '#0F5C3B', fillColor: '#0F5C3B', fillOpacity: 0.07 }); layer.bringToFront(); }
+  function styleSelectedKraj(layer) { layer.setStyle({ weight: 2.6, color: '#1F5138', fillColor: '#FFFFFF', fillOpacity: 0 }); layer.bringToFront(); }
   // Ostatní kraje, když je nějaký vybraný: překryjeme je světlým závojem.
   // Podklad pod nimi zešedne a oko jde samo tam, kde jsou nabídky.
   function styleKrajMimo() { return { color: 'rgba(30,38,66,0.16)', weight: 1, fill: true, fillColor: '#F4F2ED', fillOpacity: 0.42 }; }
