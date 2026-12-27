@@ -4666,9 +4666,13 @@
           ? ' ' + window.PK_CENY.skupinaText(d.type) : '';
         chips.push('<span class="opp-deal" data-kde="' + esc(kdeKarty) + '" title="' +
           (_di && _di.cheaper >= 70
-            ? 'Levnější než ' + _di.cheaper + '\u00a0% ' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí') + _zKolika
+            ? (_di.nejlevnejsi
+                ? 'Nejlevnější z\u00a0' + _di.sample + '\u00a0' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí')
+                : 'Levnější než ' + _di.cheaper + '\u00a0% ' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí') + _zKolika)
             : 'Cena za m² patří k nejnižším u ' + _slovo + _tehoz + _skup + ' ' + esc(kdeKarty || 'v okolí')) + '">' +
-          (_di && _di.cheaper >= 70 ? 'levnější než ' + _di.cheaper + '\u00a0%' : 'výhodná cena') + '</span>');
+          (_di && _di.cheaper >= 70
+            ? (_di.nejlevnejsi ? 'nejlevnější v\u00a0okolí' : 'levnější než ' + _di.cheaper + '\u00a0%')
+            : 'výhodná cena') + '</span>');
       }
 
       if (d.podil) {
@@ -5948,7 +5952,10 @@
       var d = o.d;
 
       var verdiktHtml =
-          '<div class="deal-verdikt">levnější než ' + o.di.cheaper + '\u00a0% '
+          '<div class="deal-verdikt">'
+            + (o.di.nejlevnejsi
+              ? 'nejlevnější z\u00a0' + o.di.sample + '\u00a0'
+              : 'levnější než ' + o.di.cheaper + '\u00a0% ')
             + ((window.PK_CENY && window.PK_CENY.slovoNabidky)
               ? window.PK_CENY.slovoNabidky(d) : 'pozemků')
             + (window.PK_CENY && window.PK_CENY.skupinaText

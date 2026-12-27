@@ -1274,6 +1274,19 @@
         }
         var pct = Math.round(pod / arr.length * 100);
         var levnejsich = Math.round(nad / arr.length * 100);
+        /* STO PROCENT SE NEŘÍKÁ (27. 12.). Na kartě stálo „levnější
+           než 100 % bytů v prodeji v okrese Praha" — nesmysl, do
+           kterého se počítá i ta nabídka sama. Vzniklo to
+           zaokrouhlením: 199 dražších z 200 je 99,5 %, a to se
+           zaokrouhlí na sto.
+           Procento se proto zastaví na 99 a pro tu jedinou nabídku,
+           pod kterou už žádná levnější není, jde ven příznak
+           `nejlevnejsi` — věta o ní pak zní „nejlevnější z 34
+           bytů", což je totéž tvrzení, jen pravdivé. Zrcadlově
+           i nahoře: `pct` 100 by znamenalo „dražší než všechny
+           včetně sebe". */
+        if (levnejsich > 99) levnejsich = 99;
+        if (pct > 99) pct = 99;
         /* A CO KDYŽ SI TA DVĚ ČÍSLA ODPORUJÍ? Percentil srovnává cenu za
            metr s místními nabídkami; odhad navíc PŘEPOČÍTÁVÁ NA VELIKOST,
            protože cena za metr s rostoucí výměrou klesá. Malý pozemek
@@ -1325,6 +1338,7 @@
            NESMÍ do něj sahat. Kopírovat ho pro každou z 1 957 nabídek
            by bylo plýtvání pamětí za nic. */
         return { pct: pct, cheaper: levnejsich, sample: arr.length,
+          nejlevnejsi: pod === 0, nejdrazsi: nad === 0,
           uroven: zdroje[z].uroven, kde: zdroje[z].kde, hodnoty: arr,
           /* Kolik ze srovnávaných nabídek je od jednoho inzerenta.
              Posílá se vždycky; co s tím stránka udělá, rozhoduje

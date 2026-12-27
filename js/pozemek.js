@@ -936,7 +936,12 @@
       ? window.PK_CENY.slovoNabidky(d) : 'pozemků';
     var tehoz = (window.PK_CENY && window.PK_CENY.druhNabidky)
       ? window.PK_CENY.druhNabidky(d) : ' téhož druhu';
-    if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
+    /* Krajní případ se pojmenuje, ne opíše procentem: „nejlevnější
+       z 34 bytů" místo „levnější než 100 % bytů", což by zahrnovalo
+       i tuhle nabídku samu (viz js/ceny.js). */
+    if (pc.nejlevnejsi) { text = '<b>Nejlevnější</b> z\u00a0' + pc.sample + '\u00a0' + slovo + tehoz + ' ' + typeWord + kdeTxt + '.'; }
+    else if (pc.nejdrazsi) { text = '<b>Nejdražší</b> z\u00a0' + pc.sample + '\u00a0' + slovo + tehoz + ' ' + typeWord + kdeTxt + '.'; }
+    else if (pct <= 35) { text = 'Levnější než <b>' + pc.cheaper + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
     else if (pct >= 65) { text = 'Dražší než <b>' + pct + '\u00a0%</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
     else { text = 'Cena za m² je zhruba <b>uprostřed</b> ' + slovo + tehoz + ' ' + typeWord + kdeTxt + zKolika + '.'; }
     /* A S ČÍM SE TO SROVNÁVALO. Naměřeno 23. 10.: jeden velkoobchodník

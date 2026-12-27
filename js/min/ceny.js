@@ -467,6 +467,9 @@
         var pct = Math.round(pod / arr.length * 100);
         var levnejsich = Math.round(nad / arr.length * 100);
 
+        if (levnejsich > 99) levnejsich = 99;
+        if (pct > 99) pct = 99;
+
         var od = odhad(d);
         if (od && od.podleVelikosti && !od.podil) {
           if (pct > 35 && od.podOdhadem >= 15) return null;
@@ -474,6 +477,7 @@
         }
 
         return { pct: pct, cheaper: levnejsich, sample: arr.length,
+          nejlevnejsi: pod === 0, nejdrazsi: nad === 0,
           uroven: zdroje[z].uroven, kde: zdroje[z].kde, hodnoty: arr,
 
           podilInz: podilNejvetsiho[zdroje[z].klic] || 0 };
