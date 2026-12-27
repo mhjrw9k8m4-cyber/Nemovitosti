@@ -1188,8 +1188,6 @@ path.leaflet-interactive:focus, path.leaflet-interactive:focus-visible{ outline:
 .kraj-item:active{transform:translateY(1px);}
 .kj-n{font-family:var(--font-ui); font-weight:600; letter-spacing:-0.01em;
   max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.kj-c{ color:var(--muted); font-variant-numeric:tabular-nums;}
-.kj-c.is-zero{opacity:0.6;}
 /* „Všechny okresy" býval kachlík s čárkovaným rámečkem a vlastní plochou.
    Když se seznam krajů překreslil na prostý seznam (viz blok níž
    u .kraj-grid), dostal .kraj-item `background:none; border:0;` — a tím
@@ -1200,9 +1198,6 @@ path.leaflet-interactive:focus, path.leaflet-interactive:focus-visible{ outline:
    barva názvu: přebíjí ji pravidlo v přestavěné části souboru. Po
    kachlíku „Všechny kraje" tu proto nezůstalo nic, a je to v pořádku:
    co platí, stojí níž. */
-@media (max-width:880px){
-  .kj-c{font-size:12px;}
-}
 
 /* Scroll reveal */
 .reveal{opacity:0; transform:translateY(22px); transition:opacity var(--cas-pomaly) var(--ease), transform var(--cas-pomaly) var(--ease);}
@@ -9766,7 +9761,6 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
   box-shadow:none; color:var(--znacka);}
 .kraj-item:hover .kj-n{color:inherit;}
 .kj-n{font-size:16px;}
-.kj-c{font-family:var(--font-popisek); font-size:12px;}
 .kraj-vse{background:none; border-style:none; border-top:1px solid var(--line-strong);}
 .kraj-vse .kj-n{color:var(--plocha-znacka);}
 @media (max-width:880px){
@@ -9774,9 +9768,14 @@ footer a:focus-visible{outline-color:var(--pas-nadpis);}
   .kraj-item{padding:8px 1px;}
   .kj-n{font-size:14px;}
 }
-/* Pod 620 px je na dva sloupce málo místa: „Královéhradecký" a počet vedle
-   sebe se do 170 px nevejdou a název by se ořízl. Radši jeden sloupec. */
-@media (max-width:620px){
+/* JEDEN SLOUPEC TU BYL KVŮLI POČTŮM (27. 12. zrušeno).
+   Stálo tu: „Pod 620 px je na dva sloupce málo místa: Královéhradecký
+   a počet vedle sebe se do 170 px nevejdou." Počty jsou pryč, takže
+   v řádku zůstalo jen jméno — a nejdelší z nich, „Královéhradecký",
+   měří při 14px písmu 108 px. Dva sloupce se tedy vejdou i na
+   nejužší telefon a rozcestník spadl ze 748 px na zhruba 400.
+   Jeden sloupec zůstává opravdu jen tam, kde by i jméno těsnalo. */
+@media (max-width:360px){
   .kraj-grid{grid-template-columns:1fr;}
 }
 

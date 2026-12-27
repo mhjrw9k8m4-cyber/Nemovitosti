@@ -35,10 +35,6 @@ a{color:inherit}
 .kraj-item{display:flex;min-height:44px;text-decoration:none;color:var(--text);transition:var(--prechod)}
 .kraj-item:active{transform:translateY(1px)}
 .kj-n{font-family:var(--font-ui);font-weight:600;letter-spacing:-0.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kj-c{color:var(--muted);font-variant-numeric:tabular-nums}
-.kj-c.is-zero{opacity:0.6}
-@media (max-width:880px){.kj-c{font-size:12px}
-}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity var(--cas-pomaly) var(--ease),transform var(--cas-pomaly) var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @keyframes kartaVstup{from{opacity:0;transform:translateY(10px)}
@@ -1422,14 +1418,13 @@ footer a:focus-visible{outline-color:var(--pas-nadpis)}
 .kraj-item:hover{background:none;border-color:var(--znacka-svetla);transform:none;box-shadow:none;color:var(--znacka)}
 .kraj-item:hover .kj-n{color:inherit}
 .kj-n{font-size:16px}
-.kj-c{font-family:var(--font-popisek);font-size:12px}
 .kraj-vse{background:none;border-style:none;border-top:1px solid var(--line-strong)}
 .kraj-vse .kj-n{color:var(--plocha-znacka)}
 @media (max-width:880px){.kraj-grid{grid-template-columns:1fr 1fr;gap:0 20px}
 .kraj-item{padding:8px 1px}
 .kj-n{font-size:14px}
 }
-@media (max-width:620px){.kraj-grid{grid-template-columns:1fr}
+@media (max-width:360px){.kraj-grid{grid-template-columns:1fr}
 }
 
 

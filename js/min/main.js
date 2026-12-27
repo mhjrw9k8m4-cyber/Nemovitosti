@@ -681,18 +681,6 @@
   })();
 
   (function () {
-    var bunky = document.querySelectorAll('.kj-c[data-kraj]');
-    if (!bunky.length) return;
-    var poc = {};
-    DATA.forEach(function (d) { var k = krajOf(d); if (k) poc[k] = (poc[k] || 0) + 1; });
-    bunky.forEach(function (el) {
-      var n = poc[el.getAttribute('data-kraj')] || 0;
-      el.textContent = n ? (n + ' ' + plPozemek(n)) : 'zatím žádné';
-      if (!n) el.classList.add('is-zero');
-    });
-  })();
-
-  (function () {
     var appEl = document.querySelector('.map-app');
     var mvBtns = document.querySelectorAll('.mv-toggle .mvt-btn');
     if (!appEl || !mvBtns.length) return;

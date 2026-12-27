@@ -122,15 +122,15 @@ const LEAFLET = process.env.PK_LEAFLET_DIR || '';
      „1900+" a u krajů pomlčky — a vyhledávač, který skript nespouští,
      viděl totéž. Navíc „1900+" nesedělo s živým počtem. */
   const idx = readFileSync(path.join(KOREN, 'index.html'), 'utf8');
-  /* Kontrola „počet pozemků je přímo v HTML" tu byla kvůli uvítacímu
-     bloku („1 955 pozemků na jedné mapě"). Ten je pryč — na přání
-     majitele webu, protože to bylo číslo, které hned pod ním rozepisovaly
-     pilulky. Zůstávají počty u krajů v rozcestníku, a ty se měří dál:
-     tam má číslo smysl i pro vyhledávač, který skript nespouští. */
-  const pomlcky = [...idx.matchAll(/<span class="kj-c mono" data-kraj="[^"]+">([^<]*)<\/span>/g)]
-    .filter((m) => !/\d/.test(m[1]) && !/žádné/.test(m[1]));
-  pravda('ani u krajů nejsou místo čísel pomlčky', pomlcky.length === 0,
-    `${pomlcky.length} krajů bez čísla`);
+  /* Počty u krajů tu bývaly měřené („ať tam nejsou místo čísel
+     pomlčky"). Od 27. 12. v rozcestníku žádné počty nejsou — majitel
+     na snímek toho seznamu: „tyhle počítadla dej pryč z celého webu,
+     zabírají místo, nedělají se čistá, a nikoho to nezajímá." Měří se
+     tedy opak: že tam žádné nepřibyly zpátky. Odkazy na všech
+     čtrnáct krajů zůstávají povinné (viz kontrola níž). */
+  const zpatky = [...idx.matchAll(/<span class="kj-c[^"]*"[^>]*>/g)];
+  pravda('v rozcestníku krajů nejsou počty', zpatky.length === 0,
+    `${zpatky.length} počítadel se vrátilo`);
 
   /* SLIB Z ČASTÝCH DOTAZŮ. „U každé lokality vidíte, kdy proběhla poslední
      aktualizace" — musí to být čím podepřít. */

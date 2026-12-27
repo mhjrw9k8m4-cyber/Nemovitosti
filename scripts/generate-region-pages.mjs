@@ -3168,56 +3168,19 @@ write('sitemap.xml', sm);
 console.log(`Vygenerováno: ${okresPages.length} okresních + ${krajPages.length} krajských + ${druhStranky.length} podle druhu + ${rozpocetStranky.length} podle rozpočtu + dražby (${drazby.length}) + rozcestník. Sitemap: ${staticUrls.length+krajPages.length+okresPages.length+druhStranky.length+rozpocetStranky.length} URL.`);
 
 /* =====================================================================
-   ČÍSLA PŘÍMO V HTML ÚVODNÍ STRÁNKY
-   V index.html stálo natvrdo „1900+" a v rozcestníku krajů samé pomlčky
-   („Praha —"). Skript je při načtení přepsal, jenže:
-     · než se skript stihne spustit, vidí člověk „1900+" a pomlčky,
-     · vyhledávač, který stránku čte bez skriptu, vidí totéž — tedy
-       u každého kraje prázdno,
-     · a „1900+" navíc nesedělo s živým počtem, takže na jedné obrazovce
-       byla dvě různá čísla o téže věci.
-   Čísla se proto zapisují do HTML při každém běhu robota. Skript je pak
-   jen potvrdí, místo aby je doplňoval.
+   ČÍSLA PŘÍMO V HTML ÚVODNÍ STRÁNKY — UŽ TAM ŽÁDNÁ NEJSOU
+   Tady robot dopisoval do index.html dvě věci: počet nabídek
+   u každého ze čtrnácti krajů v rozcestníku a počet novinek za
+   sedm dní. Dělal to proto, že stránku čte i vyhledávač, který
+   skript nespouští, a ten by jinak viděl samé pomlčky.
+   27. 12. ta čísla z rozcestníku zmizela celá. Majitel poslal
+   snímek toho seznamu — čtrnáct řádků „Praha 660 nemovitostí,
+   Středočeský 1 034 nemovitostí…" — se slovy: „tyhle počítadla
+   dej pryč z celého webu, zabírají místo, nedělají se čistá,
+   a nikoho to nezajímá." Rozcestník je od té doby seznam jmen;
+   co je kde k mání, říká výpis a mapa, ne rejstřík pod nimi.
+   Doplňovat tedy není co a tenhle krok robota odešel s nimi.
    ===================================================================== */
-{
-  const idx = path.join(ROOT, 'index.html');
-  let h = fs.readFileSync(idx, 'utf8');
-  const pred = h;
-  /* `aktualni` je už bez duplicit (odstraňují se při načtení, stejně jako
-     v aplikaci) a bez dražeb po termínu — a to druhé je tu podstatné:
-     tohle číslo stojí v úvodu jako „1 996 pozemků na jedné mapě", kdežto
-     mapa pod ním si prošlé dražby odečítá. Dvě různá čísla o téže věci
-     na téže obrazovce. */
-  const bezDup = aktualni;
-  const celkem = bezDup.length;
-  const okresu = new Set(bezDup.map((o) => o.okres).filter(Boolean)).size;
-  /* MÍSTO ČÍSEL MNOŽINY. Počet je délka, slovo se vybírá z téže
-     množiny (§ 420) — jinak by se u kraje psalo „pozemků" i tam, kde
-     v tom čísle nějaká nepozemková nabídka je. */
-  const nabidkyKraj = {};
-  for (const o of bezDup) {
-    const k = OKRES_KRAJ[o.okres];
-    if (k) (nabidkyKraj[k] = nabidkyKraj[k] || []).push(o);
-  }
-
-  /* Uvítací blok s počtem pozemků z index.html zmizel (na přání majitele
-     webu: bylo to číslo, které hned pod ním rozepisovaly pilulky, a věta
-     o webu nad nástrojem). Doplňování těch dvou čísel tedy taky padá —
-     zbyly počty u krajů v rozcestníku, kde jsou pořád na místě. */
-  h = h.replace(/(<span class="kj-c mono" data-kraj=")([^"]+)(">)[^<]*(<\/span>)/g,
-    (_, a, kraj, b, c) => {
-      const n = (nabidkyKraj[kraj] || []).length;
-      return a + kraj + b + (n ? `${fmt(n)} ${pluralNabidky(n, nabidkyKraj[kraj] || [])}` : 'zatím žádné') + c;
-    });
-  /* Dlaždice „Co je nového" nese počet za posledních sedm dní — týž,
-     jaký stojí na té stránce. Bere se z jedné proměnné, ne z druhého
-     výpočtu. */
-  h = h.replace(/(<span class="kj-c mono" data-novinky="7">)[^<]*(<\/span>)/,
-    (_, a, b) => a + (novychZaTyden
-      ? `${fmt(novychZaTyden)} ${pluralNabidky(novychZaTyden, novychZaTydenNabidky)} za 7 dní`
-      : 'za posledních 7 dní') + b);
-  if (h !== pred) { fs.writeFileSync(idx, h, 'utf8'); console.log('Čísla v index.html doplněna: ' + fmt(celkem) + ' pozemků, ' + okresu + ' okresů.'); }
-}
 
 /* =====================================================================
    SEZNAM OKRESŮ DO 404.html

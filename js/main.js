@@ -1189,20 +1189,12 @@
     });
   })();
 
-  // Počty u krajů v rozcestníku. Berou se ze stejných dat jako mapa, aby
-  // se čísla nerozcházela — ručně psané počty by zastaraly hned po prvním
-  // běhu robota.
-  (function () {
-    var bunky = document.querySelectorAll('.kj-c[data-kraj]');
-    if (!bunky.length) return;
-    var poc = {};
-    DATA.forEach(function (d) { var k = krajOf(d); if (k) poc[k] = (poc[k] || 0) + 1; });
-    bunky.forEach(function (el) {
-      var n = poc[el.getAttribute('data-kraj')] || 0;
-      el.textContent = n ? (n + ' ' + plPozemek(n)) : 'zatím žádné';
-      if (!n) el.classList.add('is-zero');
-    });
-  })();
+  /* POČTY U KRAJŮ UŽ NEJSOU (27. 12.). Pod každým jménem v rozcestníku
+     stálo „660 nemovitostí", „1 034 nemovitostí" a tenhle kus skriptu
+     ta čísla po načtení přepisoval podle dat. Majitel na snímek toho
+     seznamu: „tyhle počítadla dej pryč z celého webu, zabírají místo,
+     nedělají se čistá, a nikoho to nezajímá." Rozcestník je od té
+     doby jen jména krajů; odkazy zůstaly všechny. */
 
   /* Přepínač Seznam / Mapa (mobil): zobrazí jedno místo obojího nad sebou.
      VÝCHOZÍ JE SEZNAM. Na úvodní stránce mají být hned vidět nabídky,

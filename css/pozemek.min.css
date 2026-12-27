@@ -26,7 +26,6 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px;border-radius:2px}
 .leaflet-container:focus,.leaflet-container:focus-visible,.leaflet-container :focus,.leaflet-container :focus-visible,.leaflet-interactive:focus,.leaflet-interactive:focus-visible,path.leaflet-interactive:focus,path.leaflet-interactive:focus-visible{outline:none !important}
 .leaflet-zoom-box{display:none !important}
-
 @keyframes kartaVstup{from{opacity:0;transform:translateY(10px)}
 to{opacity:1;transform:none}
 }

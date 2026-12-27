@@ -328,66 +328,20 @@ pravda('každá nabídka ví, kdy ji robot viděl poprvé', bezData.length === 0
   pravda('ani míň, než kolik jich po odečtení prošlých dražeb zbývá',
     hero >= skutecne, `na stránce ${hero}, po odečtení ${skutecne}`);
 
-  /* A po krajích taky — součet přes kraje nesmí být jiný než celek. */
-  const CEN = pozadavek('../js/ceny.js');
-  const KR = (CEN && CEN.OKRES_KRAJ) || (globalThis.PK_CENY && globalThis.PK_CENY.OKRES_KRAJ) || {};
-  const poKraji = {};
-  /* Totéž pravidlo jako u celkového čísla: dražba po termínu se nepočítá. */
-  for (const d of bezDuplicit) { if (poTerminu(d)) continue; const k = KR[d.okres]; if (k) poKraji[k] = (poKraji[k] || 0) + 1; }
-  const naStrance = [...idx.matchAll(/data-kraj="([^"]+)">([^<]*)</g)]
-    .map((m) => [m[1], cislo(m[2])]).filter(([, n]) => n > 0);
-  pravda('na úvodu jsou vypsané kraje', naStrance.length >= 10, `jen ${naStrance.length}`);
-  /* Totéž pásmo jako u celkového čísla: stránka je snímek z chvíle
-     sestavení, kdežto „po termínu" se posouvá každou půlnocí. Nikdy
-     víc než kolik je v datech, nikdy míň než po odečtení prošlých. */
-  const poKrajiVse = {};
-  for (const d of bezDuplicit) { const k = KR[d.okres]; if (k) poKrajiVse[k] = (poKrajiVse[k] || 0) + 1; }
-  const neshody = naStrance
-    .filter(([k, n]) => n > (poKrajiVse[k] || 0) || n < (poKraji[k] || 0))
-    .map(([k, n]) => `${k}: na stránce ${n}, v datech ${poKrajiVse[k] || 0}, po odečtení prošlých ${poKraji[k] || 0}`);
-  pravda('a u každého sedí počet', neshody.length === 0, neshody.slice(0, 5).join('; '));
-
-  /* A robot ta čísla musí taky opravdu zveřejnit.
-     Tohle je ta tichá půlka téže chyby. Generátor do index.html čísla
-     dopisuje (poslední krok, řádek s writeFileSync), jenže úloha
-     update-data.yml zařazovala do commitu ručně psaný seznam souborů —
-     a index.html v něm nebyl. Robot tedy čtyřikrát denně čísla přepočítal
-     a tu změnu zahodil: v repozitáři leželo 1 954, z dat vycházelo 1 958.
-     Úvodní stránka se takhle sama vracela k zastaralému číslu, i když
-     kontrola výš byla zelená v okamžiku, kdy ji spustil člověk. */
-  const gen = readFileSync(new URL('../scripts/generate-region-pages.mjs', import.meta.url), 'utf8');
-  const uloha = readFileSync(new URL('../.github/workflows/update-data.yml', import.meta.url), 'utf8');
-  const pisemeUvod = /writeFileSync\(\s*idx\b/.test(gen);
-  pravda('generátor dopisuje čísla do index.html', pisemeUvod,
-    'kdyby přestal, je kontrola výš bezpředmětná');
-  if (pisemeUvod) {
-    /* ZAŘAZOVÁNÍ SE PŘESTĚHOVALO DO AKCE. Od 3. 11. úloha nemá vlastní
-       `git add` — commit i odeslání dělá .github/actions/commit-a-push
-       (kvůli opakování při cizím pushi, §347) a úloha jí jen řekne
-       `co:`. Hlídač se napoprvé díval jen do YAMLu úlohy, nenašel nic
-       a ohlásil, že se index.html nezařazuje. Měl pravdu v tom, že se
-       to z úlohy nedočte — tak se teď dočte i z té akce. */
-    const sCo = [...uloha.matchAll(/^\s*co:\s*(.+)$/gm)].map((m) => m[1].trim());
-    /* Úloha, která `co:` NENAPÍŠE, zařazuje to, co má akce jako
-       výchozí — a právě tak to update-data dělá. Číst jen napsané
-       `co:` by znamenalo tvrdit, že nezařazuje nic. */
-    if (/uses:\s*\.\/\.github\/actions\/commit-a-push/.test(uloha) && !sCo.length) {
-      const vychoziAkce = readFileSync(new URL('../.github/actions/commit-a-push/action.yml', import.meta.url), 'utf8');
-      const vychozi = (vychoziAkce.match(/co:[\s\S]*?default:\s*'([^']+)'/) || [])[1];
-      if (vychozi) sCo.push(vychozi);
-    }
-    const pridani = [...uloha.matchAll(/^\s*git add (.+)$/gm)].map((m) => m[1].trim())
-      .concat(sCo);
-    /* A ať „co: -A" opravdu znamená „zařaď všechno": kdyby akce
-       přestala `git add $CO` volat, byl by ten vstup jen ozdoba. */
-    const teloAkce = readFileSync(new URL('../.github/actions/commit-a-push/action.yml', import.meta.url), 'utf8');
-    pravda('a akce ten vstup opravdu použije (git add $CO)',
-      /git add \$CO/.test(teloAkce), 'bez toho je `co:` jen ozdoba');
-    const berevse = pridani.some((r) => /^-A\s*$/.test(r));
-    const jmenujeUvod = pridani.some((r) => /\bindex\.html\b/.test(r));
-    pravda('a robot index.html opravdu commitne', berevse || jmenujeUvod,
-      `v update-data.yml se zařazuje: ${pridani.join(' | ') || '(nic)'} — index.html mezi tím není, takže se přepočet zahodí`);
-  }
+  /* POČTY U KRAJŮ UŽ NA ÚVODU NEJSOU (27. 12.).
+     Tady se měřilo, že u každého ze čtrnácti krajů stojí počet
+     nabídek, že sedí s daty, že ho robot dopisuje do HTML (kvůli
+     vyhledávači, který skript nespouští) a že ho úloha opravdu
+     commitne. Majitel poslal snímek toho rozcestníku — „Praha 660
+     nemovitostí, Středočeský 1 034 nemovitostí…" — se slovy: „tyhle
+     počítadla dej pryč z celého webu, zabírají místo, nedělají se
+     čistá, a nikoho to nezajímá."
+     Místo čtyř kontrol o číslech tedy jedna o tom, že se nevrátila;
+     že odkazy na všech čtrnáct krajů na úvodu zůstaly, hlídá
+     test-rozvrzeni. */
+  const pocitadla = [...idx.matchAll(/<span class="kj-c[^"]*"[^>]*>/g)];
+  pravda('v rozcestníku krajů na úvodu nejsou počty', pocitadla.length === 0,
+    `${pocitadla.length} počítadel se vrátilo`);
 }
 
 /* --- Co stránky slibují, to musí platit -------------------------------

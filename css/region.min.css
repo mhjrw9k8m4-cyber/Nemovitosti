@@ -25,7 +25,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,[role="button"]:focus-
 a{color:inherit}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--znacka-svetla);outline-offset:2px;border-radius:2px}
-
 @keyframes kartaVstup{from{opacity:0;transform:translateY(10px)}
 to{opacity:1;transform:none}
 }

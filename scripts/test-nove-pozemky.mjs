@@ -352,17 +352,15 @@ for (const odkud of ['pozemky-podle-okresu.html', 'pozemky-do-500-tisic.html', '
   pravda(`${odkud} na ni odkazuje`,
     readFileSync(U(odkud), 'utf8').includes(`href="${SOUBOR}"`));
 }
-/* ÚVODNÍ STRÁNKA ŘÍKÁ TOTÉŽ ČÍSLO. Dlaždice „Co je nového" nese počet
-   za posledních sedm dní a doplňuje ho týž generátor. Kdyby se ty dvě
-   cesty rozešly, slíbí úvod jiné číslo, než jaké pak člověk najde —
-   a je to první věc, kterou na webu uvidí. */
+/* ODKAZ Z ÚVODU ANO, POČET UŽ NE (27. 12.).
+   Dlaždice „Co je nového" nesla počet za posledních sedm dní a
+   kontrolovalo se, že sedí s tím na cílové stránce. Počty z
+   rozcestníku na úvodu zmizely celé — majitel na jeho snímek:
+   „tyhle počítadla dej pryč z celého webu, zabírají místo,
+   nedělají se čistá, a nikoho to nezajímá." Zůstala cesta, a ta
+   se měří dál: z úvodu na stránku novinek musí vést odkaz. */
 {
   const uvod = readFileSync(U('index.html'), 'utf8').replace(/\u00a0/g, ' ');
-  const m = new RegExp('data-novinky="7">([\\d\\s]+) ' + kmenSlova(noveZa(7))).exec(uvod);
-  pravda('úvodní stránka má dlaždici „Co je nového"', !!m,
-    'v index.html není span s data-novinky="7"');
-  if (m) pravda(`a uvádí týž počet za 7 dní (${n7})`, cislo(m[1]) === n7,
-    `úvod ${cislo(m[1])}, přepočítáno ${n7}`);
   pravda('a dlaždice na tu stránku opravdu vede',
     /href="nove-pozemky\.html"[^>]*>[\s\S]{0,120}Co je nového/.test(uvod));
 }
