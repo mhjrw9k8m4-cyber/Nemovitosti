@@ -4572,7 +4572,12 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    prodává, a doplňkem byl rozdíl jednoho pixelu a hierarchie na kartě
    stála jen na tučnosti. Druh je teď o dva stupně výš (18 px) a váhu má
    600, ne 700: velikost nese pořadí, tučnost ať nekřičí dvakrát. */
-.opp-druh{font-family:var(--font-ui); font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--text);}
+/* 27. 12.: 18/600 → 20/700. Majitel: „celkově by to chtělo udělat
+   větší text v inzerátech, a tučný a více stručný." Nadpis karty je
+   to první, co se na nabídce čte, a stál o jediný stupeň nad
+   doplňkovými čísly. Teď je o dva a drží váhu 700 jako každý jiný
+   nadpis na webu. */
+.opp-druh{font-family:var(--font-ui); font-size:20px; font-weight:700; letter-spacing:-0.02em; color:var(--text);}
 /* ODKAZ PŘES CELOU KARTU.
    ------------------------------------------------------------------
    Karta se dřív otvírala jen JavaScriptem a byla `role="button"` —
@@ -4909,7 +4914,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    prodává), obec a okres jsou řádek pod ním — tak to má Sreality a dává
    to smysl i tady: ve výpisu jednoho okresu stálo dvacetkrát pod sebou
    totéž jméno obce vysázené jako nadpis. */
-.opp-place{font-family:var(--font-ui); font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:0; color:var(--text); max-width:100%;}/* Barevná odrážka podle kategorie (prodej/dražba/exekuce…) — rychlá orientace v seznamu */
+.opp-place{font-family:var(--font-ui); font-size:16px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:0; color:var(--text); max-width:100%;}/* Barevná odrážka podle kategorie (prodej/dražba/exekuce…) — rychlá orientace v seznamu */
 
 /* Podřádek „co to je" — jeden řádek, konzistentní, ořízne se tečkami */
 /* Řádek s okresem (poloha) — víc informací, jemně pod názvem */
@@ -6886,7 +6891,12 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      370 × 231 px místo dřívějších 116 × 128 — tedy 5,7× větší plocha.
      Karta vyroste zhruba ze 148 na 390 px, takže na obrazovku se
      vejdou dvě místo pěti. */
-  .opp-item{display:block; margin-bottom:12px;}
+  /* 27. 12.: 12 → 32 px. Na telefonu má karta fotku přes celou
+     šířku a čtyři řádky textu pod ní, mezi nimiž jsou mezery 4–16
+     px — proti tomu je 12 px mezi dvěma NABÍDKAMI méně než uvnitř
+     jedné, takže se seznam slil a poslední řádek jedné nabídky
+     seděl blíž cizí fotce než své ceně. Rozdíl dělá seznam. */
+  .opp-item{display:block; margin-bottom:32px;}
   .opp-media{width:auto; aspect-ratio:16/10; min-height:0;}
   /* ODZNAK ZŮSTÁVÁ DOLE VLEVO. Zkusil jsem ho posunout nahoru doleva
      (na velké fotce je tam místa dost) a zkouška test-rozvrzeni to
@@ -6923,9 +6933,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
   /* Cena je největší písmo na kartě — na širší kartě je na ni místo,
      tak je větší než v řádkové podobě (20 px). */
   .opp-price{font-size:24px; margin-top:4px;}
-  /* Na širší kartě je místo na větší nadpis i na větší cenu. */
-  .opp-druh{font-size:16px;}
-  .opp-place{font-size:14px;}
+  /* Na širší kartě je místo na větší nadpis i na větší cenu.
+     27. 12. o stupeň výš (16→18, 14→16): majitel „celkově by to
+     chtělo udělat větší text v inzerátech, a tučný a více
+     stručný". Na 390px displeji se „Prodej trvalého travního
+     porostu" při 18 px pořád vejde na dva řádky jako dřív. */
+  .opp-druh{font-size:18px;}
+  .opp-place{font-size:16px;}
   .opp-meta{margin-top:2px;}
   .opp-meta .opp-loc, .opp-meta .opp-sub{font-size:14px;}
   /* VÝPIS BEZ ZÁPORNÝCH OKRAJŮ. Jsou tam jen proto, aby `overflow-y:auto`

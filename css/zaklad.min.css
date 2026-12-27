@@ -341,7 +341,7 @@ to{opacity:1;transform:none}
 
 .opp-body{padding:8px 0 0}
 .opp-nadpis{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
-.opp-druh{font-family:var(--font-ui);font-size:18px;font-weight:600;letter-spacing:-0.01em;color:var(--text)}
+.opp-druh{font-family:var(--font-ui);font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--text)}
 .opp-price{font-family:var(--font-ui);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-0.02em;color:var(--text);font-variant-numeric:tabular-nums;margin-top:8px}
 @keyframes rvPocet{0%{transform:scale(1)}
 40%{transform:scale(1.28)}
@@ -367,7 +367,7 @@ to{opacity:1;transform:none}
 }
 
 
-.opp-place{font-family:var(--font-ui);font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;color:var(--text);max-width:100%}
+.opp-place{font-family:var(--font-ui);font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;color:var(--text);max-width:100%}
 .opp-loc{font-size:12px;color:var(--muted)}
 .opp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:4px 0 0}
 .opp-place::before{content:"";display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;background:var(--znacka-svetla);-webkit-mask:var(--ikona-spendlik) center/contain no-repeat;mask:var(--ikona-spendlik) center/contain no-repeat}
@@ -457,7 +457,7 @@ to{opacity:1;transform:none}
 .mf-panel.map-controls{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 20px}
 }
 @media (max-width:1040px){
-.opp-item{display:block;margin-bottom:12px}
+.opp-item{display:block;margin-bottom:32px}
 .opp-media{width:auto;aspect-ratio:16/10;min-height:0}
 .opp-badge{top:auto;bottom:9px;left:9px;font-size:13px;padding:4px 8px 4px 8px;gap:4px}
 .opp-badge::before{width:7px;height:7px}
@@ -465,8 +465,8 @@ to{opacity:1;transform:none}
 .opp-body{padding:8px 0 0}
 .opp-figures{gap:4px 8px}
 .opp-price{font-size:24px;margin-top:4px}
-.opp-druh{font-size:16px}
-.opp-place{font-size:14px}
+.opp-druh{font-size:18px}
+.opp-place{font-size:16px}
 .opp-meta{margin-top:2px}
 .opp-meta .opp-loc,.opp-meta .opp-sub{font-size:14px}
 .opp-item::after{display:none}

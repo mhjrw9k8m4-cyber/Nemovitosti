@@ -134,6 +134,35 @@ Co se tím našlo a spravilo:
   dostalo písmo webu,
 - **nadpis v bočním sloupci menší než běžný text** (14 px) — 16 px.
 
+## Hotovo 27. prosince
+
+- **Mapa bez číslic.** Krajské odznaky jsou pilulky se jménem kraje,
+  ne tmavá kolečka s počtem („ty číslice nad tím tam nechci, je to
+  hnus"). Cizina je vybledlá do mlíka, republika vyplní rámec,
+  tečky na přehledu jsou jen nádech hustoty.
+- **Mapa se už neotevírá sama.** Jakmile sis ji jednou otevřel,
+  vracela se při každém načtení úvodu — i po šipce zpět.
+- **Položka v nabídce** se jmenuje „Nabídky" a vede na výpis, ne
+  na mapu („proč mám v menu hledat na mapě, když mapa není dávno
+  hlavní").
+- **Plachta „Řazení" se vysouvá** místo bliknutí: 16 px zdola za
+  0,2 s s dojezdem.
+- **Karty se při vykreslení nadechnou** (prvních osm, 10 px zdola,
+  po 30 ms za sebou).
+- **Štítky v kartě jsou čitelné**: 14/700 místo 13/600, „podíl"
+  a „úřední cena" z nejsvětlejší šedi do tmavší.
+- **Mezera mezi nabídkami** 28 → 40 px, ať se seznam neslije.
+- **Zaoblení o stupeň výš** na celém webu: 6→8, 10→12, 14→18 px.
+- **Tabulka osmi zdrojů** s počty je ze úvodu pryč, na stránce
+  „Odkud data bereme" (data.html) zůstala celá.
+- **Počty u krajů jsou pryč** a rozcestník se tím zkrátil ze 748
+  na 396 px („tyhle počítadla dej pryč z celého webu").
+- **Díra po grafu** na stránkách domů a bytů: 384 px prázdna hned
+  pod „Co byste měli vědět" („a tohle ti připadá normální?").
+  Příčina byla dvojí — rezerva výšky platila i tam, kde graf není,
+  a generátor historie cen neuměl jiné nemovitosti než pozemky.
+  Byty teď graf vývoje ceny dostaly (30 nových řad).
+
 ## Pravidla, která z tvých zpráv platí pořád
 
 - **Nepředělávat, co jsi už schválil nebo sám vrátil zpátky.**
