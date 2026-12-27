@@ -14,5 +14,9 @@
     "axe-core": "^4.14.1",
     "jpeg-js": "^0.4.4",
     "stripe": "^17.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0",
+    "svgo": "^3.3.5"
   }
 }

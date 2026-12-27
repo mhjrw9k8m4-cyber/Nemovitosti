@@ -648,7 +648,20 @@
      12. 11. odmítl („tohle se nedá pozerat"): žádný přeliv, žádný stín,
      pořád jedna plošná výplň a hairline. */
   --plocha-naradi: #F8FAF9;
-  --obrys-naradi: rgba(var(--znacka-hluboka-rgb),0.65);
+  /* JEDEN OBRYS NA CELÝ WEB (27. 12.).
+     Měřilka scripts/jednota-designu.mjs našla na osmi stránkách TŘI
+     různé obrysy na téže věci — na tlačítku: zelený 0,65 (nářadí nad
+     výpisem), zelený 0,70 (vedlejší tlačítka, „Zpět na nabídky")
+     a neutrální 0,55 (burger, „Kopírovat" na stránce dat). Vedle
+     sebe to vypadá jako tři různé návrhy jednoho webu — a přesně
+     tohle majitel vidí, když píše „pořád je na webu několik designů
+     naráz". Dvě zelené, které se liší o pět setin krytí, nerozezná
+     nikdo, ale dohromady působí nedodělaně.
+     --obrys-naradi je proto odteď TÁŽ hodnota jako --obrys-tlacitka.
+     Jméno zůstává, protože říká, kde se obrys bere; hodnota je
+     jedna. Kontrast se tím zvedá (3,80 : 1 → 4,10 : 1), takže
+     scripts/test-okraje.mjs projde se zásobou. */
+  --obrys-naradi: var(--obrys-tlacitka);
   --plocha-jemna-vic: rgba(var(--text-rgb),0.075);
   --line: rgba(var(--text-rgb),0.14);
   /* Špendlík místa u obce na kartě (.opp-place::before). Jako maska,
@@ -662,6 +675,12 @@
      scripts/test-okraje.mjs. */
   /* Zeleň je světlejší než původní navy, takže stejné krytí dalo jen
      2,96 : 1 a test okrajů spadl. Zesíleno na 0,54. */
+  /* POLÍČKO ANO, TLAČÍTKO NE (27. 12.). Tenhle neutrální obrys patří
+     POLÍČKŮM, do kterých se píše a vybírá — tam odlišuje místo pro
+     vstup od plochy kolem. Tlačítka od něj 27. 12. přešla na jediný
+     zelený --obrys-tlacitka: měřilka scripts/jednota-designu.mjs
+     napočítala na osmi stránkách 24 různých podob tlačítka a tři
+     z nich se lišily jen tím, že měly jiný obrys než sousední. */
   --line-ui: rgba(var(--text-rgb),0.55);
   /* VLASOVÁ LINKA PLOVOUCÍCH PANELŮ NAD MAPOU. Panely, které leží
      na mapě (ovládání přiblížení, zámek kraje, nápověda, pilulky) měly
@@ -1529,7 +1548,7 @@ body.vm-otevreno{overflow:hidden;}
 .vm-gps{flex:none; display:inline-flex; align-items:center; gap:4px;
   /* Stejná výška jako pole vedle, ať řádek nedrží dva různě vysoké prvky. */
   min-height:46px; padding:0 12px;
-  background:var(--plocha-karta); border:1px solid var(--line-ui);
+  background:var(--plocha-karta); border:1px solid var(--obrys-tlacitka);
   border-radius:var(--r-ovladani); box-shadow:var(--e1); font:inherit; font-size:14px;
   font-weight:600; color:var(--text); cursor:pointer;
   transition:var(--prechod);}
@@ -2171,7 +2190,7 @@ header .wrap{display:flex; align-items:center; justify-content:space-between; ga
    první auto si vezme volné místo. */
 .hdr-hledat{flex:none; margin-left:auto; display:inline-flex; align-items:center;
   justify-content:center; gap:8px; min-height:44px; padding:0 12px;
-  border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
+  border:1px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani);
   /* 25. 12.: zapuštěná plocha jako hamburger a profil — tři ovladače
      na jedné desce lišty mluví jedním jazykem. */
   background:var(--plocha-zapustena); color:var(--text); font-family:inherit;
@@ -3108,7 +3127,7 @@ main > section > .wrap > :last-child{margin-bottom:0;}
      rozdíl zapnuto/vypnuto se tím nestírá; obrys --line-ui zůstává,
      protože tichá výplň má na bílé jen 1,11 : 1 a ovladač se musí od
      pozadí odlišit (WCAG 1.4.11, hlídá test-okraje). */
-  border:1px solid var(--line-ui); background:var(--plocha-karta); color:var(--text);
+  border:1px solid var(--obrys-tlacitka); background:var(--plocha-karta); color:var(--text);
   /* Jediné `transition:all` na webu bylo tady — a mělo následek: animoval
      se i OBRYS, takže prstenec po stisku tabulátoru nenaskočil, ale
      dojížděl. Kdo prochází web klávesnicí rychle, nevidí, kde stojí.
@@ -3496,7 +3515,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 .mcv-btn, .mc-toggles .mc-prep, .hl-dlazdice-b, .hl-prep, .chip-check{display:flex; align-items:center; gap:8px; width:100%; text-align:left;
   font:inherit; font-size:14px; font-weight:600;
   cursor:pointer; min-height:44px; padding:8px 12px; border-radius:var(--r-ovladani);
-  border:1px solid var(--line-ui); background:var(--plocha-karta); color:var(--text);
+  border:1px solid var(--obrys-tlacitka); background:var(--plocha-karta); color:var(--text);
   box-sizing:border-box; transition:var(--prechod);}
 .mcv-btn:hover, .mc-toggles .mc-prep:hover, .hl-dlazdice-b:hover, .hl-prep:hover, .chip-check:hover{border-color:var(--znacka); background:var(--plocha-zapustena);}
 .mcv-btn.on, .mc-toggles .mc-prep.on, .hl-dlazdice-b.on, .hl-prep.on,
@@ -3988,7 +4007,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
 /* Řazení patří do téže tiché rodiny jako filtry a nářadí (viz
    .mf-btn): světlá výplň, žádná linka. */
 .ms-vysledky > .cdd > .cdd-btn{display:inline-flex; align-items:center; gap:8px;
-  min-height:44px; height:auto; padding:4px 8px; border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
+  min-height:44px; height:auto; padding:4px 8px; border:1px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani);
   background:var(--plocha-jemna); color:var(--text); cursor:pointer;
   font:inherit; font-size:16px; font-weight:700; letter-spacing:-0.01em;
   -webkit-tap-highlight-color:transparent; transition:var(--prechod);}
@@ -4768,7 +4787,7 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
      tedy šedozelená určená pro popisky — vedle ostatních tlačítek to
      byl jediný rámeček jiné barvy (změřeno 22. 12.: rgb(88,95,91)
      proti rgba(16,21,19,0.55) u všech ostatních ovládacích prvků). */
-  border:1px solid var(--line-ui); background:transparent; color:var(--text);
+  border:1px solid var(--obrys-tlacitka); background:transparent; color:var(--text);
   font:inherit; font-size:16px; font-weight:700; letter-spacing:0;
   display:inline-flex; align-items:center; gap:8px;}
 .ops-btn:hover:not(:disabled){border-color:var(--znacka-svetla); color:var(--znacka-svetla);}
@@ -5578,7 +5597,7 @@ h1.uvod-nadpis{font-family:var(--font-nadpis); font-size:var(--h1-domu); font-we
    a cesta ke zbytku je ovladač jako každý jiný — terč 44 px, plocha,
    obtažení. Je jedno, jestli je to odkaz nebo tlačítko. */
 .vic-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:44px; padding:0 16px; border:1px solid var(--line-ui);
+  min-height:44px; padding:0 16px; border:1px solid var(--obrys-tlacitka);
   border-radius:var(--r-ovladani); background:var(--plocha-karta);
   color:var(--znacka); font:inherit; font-size:16px; font-weight:700;
   text-decoration:none; cursor:pointer; transition:var(--prechod);}
@@ -6786,6 +6805,11 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      a vypadalo to, že přetéká přes okraj karty (naměřeno: tlačítko
      38 px, samotné slovo v něm 36 px). */
   .opp-item .opp-fav{min-height:38px; top:10px; right:10px;}
+  /* A KŘÍŽEK STEJNĚ VYSOKÝ JAKO SRDÍČKO. Na jedné fotce stály vedle
+     sebe dvě pilulky, 38 px a 32 px — na dotykovém displeji je obě
+     srovná blok (hover:none) na 44, ale v úzkém okně na stole byla
+     jedna o šest pixelů nižší než druhá. Změřeno 27. 12. */
+  .opp-item .opp-skryt{min-height:38px;}
   .opp-item .opp-fav svg{width:var(--ik-s); height:var(--ik-s); stroke-width:var(--ik-s-tah);}
   .opp-body{padding:8px 0 0;}
   .opp-chips{gap:4px;}
@@ -6981,8 +7005,13 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      hlídá scripts/test-okraje.mjs — sama plocha má proti bílé 1,08). */
   .nav-burger{order:0; flex:none; display:inline-flex; align-items:center; justify-content:center;
     width:44px; height:44px; margin-right:4px; padding:0;
-    border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
+    border:1px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani);
     background:var(--plocha-zapustena); color:var(--text); cursor:pointer;
+    /* Výchozí písmo prohlížeče (13,33 px Arial) tu zůstalo viset
+       od začátku: tlačítko je sice jen ikona, ale z měřilky
+       jednoty designu vypadalo jako jediný prvek na webu bez
+       našeho písma. */
+    font:inherit; font-size:16px; font-weight:700;
     transition:var(--prechod);}
   .nav-burger svg{width:var(--ik-m); height:var(--ik-m); stroke-width:var(--ik-m-tah);}
   .nav-burger:hover{border-color:var(--znacka-svetla); color:var(--znacka);}
@@ -7752,10 +7781,16 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
   font-size:16px; font-weight:700; color:var(--znacka-svetla); text-decoration:none;
   background:#fff; border:1.5px solid var(--obrys-tlacitka); box-shadow:var(--e1);
   transition:var(--prechod);}
-/* Kde stojí v ŘÁDKU s něčím dalším (hlavička účtu), zůstává pilulkou —
-   roztažené na celou šířku by vytlačilo nadpis vedle sebe. */
-.uc-hlava > .zpet-btn, .zpet-btn.zpet-vedle{display:inline-flex; width:auto; min-height:44px;
-  gap:8px; padding:8px 16px 8px 12px; font-size:14px;}
+/* JEDNO „ZPĚT", VŠUDE STEJNÉ (27. 12., přání majitele: „zpět na
+   nabídku by mělo pokrývat celý horní řádek, mělo by to být velké
+   tlačítko, udělej ho po celém webu").
+   Dřív tu stála výjimka: v hlavičce účtu (Zprávy, Hlídání) bylo totéž
+   tlačítko pilulka 44 px s písmem 14 px, zatímco na ostatních
+   stránkách pruh 52 px s písmem 16 px. Měřilka jednoty designu je
+   našla jako dvě různá tlačítka téhož jména. Výjimka je pryč:
+   tlačítko si bere celý řádek a nadpis jde pod něj — stejně jako na
+   stránce pozemku, odkud majitel ten tvar chtěl. */
+.uc-hlava > .zpet-btn, .zpet-btn.zpet-vedle{flex:1 0 100%; order:-1;}
 .zpet-btn:hover{border-color:var(--znacka-svetla); background:var(--surface-2);}
 .zpet-btn:active{transform:translateY(1px);}
 .zpet-btn:focus-visible{outline:2px solid var(--znacka-svetla); outline-offset:2px;}
@@ -8051,7 +8086,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .auth-sent{text-align:center; animation:authFade var(--cas-zakladni) ease both;}
 .auth-sent-ico{width:60px; height:60px; margin:2px auto 12px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(var(--plocha-znacka-svetla-rgb),0.12); border:1px solid var(--line-strong);}
 .auth-sent-ico svg{width:var(--ik-l); height:var(--ik-l); color:var(--text); stroke-width:var(--ik-l-tah);}
-.auth-sent h3{font-family:var(--font-ui); font-size:20px; font-weight:600; color:var(--text); margin:0 0 8px;}
+.auth-sent h3{font-family:var(--font-ui); font-size:20px; font-weight:700; color:var(--text); margin:0 0 8px;}
 .auth-sent p{font-size:14px; line-height:1.6; color:var(--muted); margin:0 auto 8px; max-width:var(--m-popisek);}
 .auth-sent .auth-sent-note{font-size:13px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:8px 12px; max-width:none;}
 .auth-sent .lp-btn{margin-top:4px;}
@@ -8186,7 +8221,10 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 /* 24. 12.: bez rámu, jako každá deska na webu od přestavby do stylu
    karty nabídky. */
 .aside-card{background:var(--plocha-karta); border:0; border-radius:var(--r-md); padding:16px;}
-.aside-card > h3{font-size:14px; margin-bottom:16px; letter-spacing:0;}
+/* 16 px, ne 14: pod šestnáctkou už to není nadpis, ale popisek,
+   a vedle šestnáctkových nadpisů v sousední kartě to vypadalo jako
+   jiný web (změřeno scripts/jednota-designu.mjs 27. 12.). */
+.aside-card > h3{font-size:16px; margin-bottom:16px; letter-spacing:0;}
 .benefit{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
 .benefit:last-child{margin-bottom:0;}
 .benefit .rc-ico{flex:none; margin-bottom:0; width:38px; height:38px;}
@@ -8508,7 +8546,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
    i zarovnání jako hlavní tlačítko; liší se jen vahou plochy, což
    je přesně to, co má druhé tlačítko říkat. */
 .btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:44px; background:none; border:1px solid var(--line-ui); color:var(--text);
+  min-height:44px; background:none; border:1px solid var(--obrys-tlacitka); color:var(--text);
   border-radius:var(--r-ovladani); padding:8px 20px; font-family:inherit; font-weight:700;
   font-size:16px; line-height:1.2; text-decoration:none; cursor:pointer; transition:var(--prechod);}
 .btn-ghost:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
@@ -8536,7 +8574,7 @@ body:not(:has(.clanek)) .add-hero:not(:has(~ .section .add-aside)):has(+ .sectio
 .okr-vic > summary{list-style:none; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
   min-height:44px; padding:0 16px;
-  border:1px solid var(--line-ui); border-radius:var(--r-ovladani);
+  border:1px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani);
   background:var(--plocha-karta); transition:var(--prechod);
   font-size:16px; font-weight:700; color:var(--znacka);
   text-decoration:none;}
@@ -11561,7 +11599,7 @@ body.vybiram-misto .leaflet-container{cursor:crosshair;}
    čtrnáctku — v jedné sestavě tím byly dva různé tvary. */
 .pz-sour-kop, .pz-sour-nav{display:inline-flex; align-items:center; gap:4px;
   min-height:44px; padding:0 12px; border-radius:var(--r-ovladani);
-  border:1px solid var(--line-ui); background:var(--plocha-zapustena);
+  border:1px solid var(--obrys-tlacitka); background:var(--plocha-zapustena);
   font:inherit; font-size:13px; font-weight:600; color:var(--text);
   text-decoration:none; cursor:pointer;
   transition:var(--prechod);}
@@ -12319,7 +12357,7 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
    pilulka na tlačítku, které není odznak. Pravidlo zní jedno zaoblení
    (--r-ovladani) na všechno, čím se ovládá; pilulka patří odznakům. */
 .md-smaz-skup{min-height:36px; padding:0 12px;
-  border:1px solid var(--line-ui); border-radius:var(--r-ovladani); background:none;
+  border:1px solid var(--obrys-tlacitka); border-radius:var(--r-ovladani); background:none;
   font:inherit; font-size:14px; font-weight:700; color:var(--muted);
   cursor:pointer; transition:var(--prechod);}
 .md-smaz-skup:hover{border-color:var(--c-exekuce); color:var(--c-exekuce);}
@@ -12336,7 +12374,7 @@ main > .md-uvod{max-width:62ch; margin:20px auto 0; padding:0 20px;}
 /* Drobná tichá akce ze soustavy: 36 px, 14/700, průhledná. Stálo tu
    13/600 na zapuštěné ploše — třetí recept téže role na webu. */
 .md-smaz{flex:none; min-height:36px; padding:0 12px; border-radius:var(--r-ovladani);
-  border:1px solid var(--line-ui); background:none; font:inherit;
+  border:1px solid var(--obrys-tlacitka); background:none; font:inherit;
   font-size:14px; font-weight:700; color:var(--text); cursor:pointer;
   transition:var(--prechod);}
 .md-smaz:hover{border-color:var(--c-exekuce); color:var(--c-exekuce);}
@@ -12390,9 +12428,9 @@ code, kbd, samp{font-family:var(--font-popisek);}
   font-size:14px; overflow-wrap:anywhere; transition:var(--prechod);}
 .dt-adresa a:hover code{border-color:var(--znacka-svetla); color:var(--znacka);}
 .dt-kopie{flex:none; display:inline-flex; align-items:center; justify-content:center;
-  min-height:44px; padding:0 16px; border:1px solid var(--line-ui);
+  min-height:44px; padding:0 16px; border:1px solid var(--obrys-tlacitka);
   border-radius:var(--r-ovladani); background:var(--plocha-karta);
-  font-family:var(--font-ui); font-size:14px; font-weight:700; color:var(--znacka);
+  font-family:var(--font-ui); font-size:16px; font-weight:700; color:var(--znacka);
   cursor:pointer; transition:var(--prechod);}
 .dt-kopie:hover{border-color:var(--znacka-svetla); background:var(--plocha-zapustena);}
 .dt-kopie:active{transform:translateY(1px);}

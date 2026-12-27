@@ -100,6 +100,11 @@ na webu vidět.
 | 65 | Rozbor B6: interní soubory (docs, scripts, CLAUDE.md) jsou veřejně na webu | — v řadě |
 | 66 | Rozbor B7: Státní pozemkový úřad mylně označený „nedostupný" místo „teď nenabízí" | — v řadě |
 | 67 | Rozbor C1–C9: drobnosti (cache, komentáře v HTML, VERZÁLKY v názvech obcí a další) | — v řadě |
+| 68 | „Porovnat (3)" a „Stáhnout výběr" úplně smazat | hotovo 27. 12. |
+| 69 | Klik na Uložené/Skryté ukáže rovnou inzeráty, ne hlášku | hotovo 27. 12. |
+| 70 | Požádat o další přístupy na weby s designem a grafy | hotovo 27. 12. — přibylo 9 adres (Zillow, Redfin, Rightmove, Idealista, Funda, ImmoScout, Mapbox, Leaflet, MapLibre) |
+| 71 | Požádat o další mechanické nástroje | hotovo 27. 12. — svgo (čištění ikon) a vlastní měřilka jednoty designu |
+| 72 | Zkontrolovat, že celý web má JEDEN design (grafika, kompozice) | v řadě — měřilka zavedena, 51 → 47 podob |
 
 ## Co nově hlídá robot, aby se to nevrátilo
 
@@ -109,6 +114,25 @@ na webu vidět.
   každým oddílem vlasovku i číslo zároveň a dva měsíce si toho nikdo
   nevšiml. Teď to měří zkouška na 134 nadpisech ve 23 stránkách a
   web se bez ní nenasadí.
+
+## Měřilka jednoty designu (27. 12.)
+
+`node scripts/jednota-designu.mjs` projde hlavní stránky v prohlížeči
+a spočítá, kolik RŮZNÝCH podob má na webu karta, tlačítko, nadpis
+a velká plocha. Dokud jich jsou desítky, web vypadá jako několik
+návrhů slepených dohromady — přesně to, co píšeš. První měření:
+51 podob. Po prvním sjednocení 47.
+
+Co se tím našlo a spravilo:
+- **tři různé obrysy na tlačítku** (zelený 0,65, zelený 0,70,
+  neutrální 0,55) — teď jeden,
+- **„Zpět na nabídky" ve dvou velikostech** (52 px na jedné stránce,
+  44 px s menším písmem na druhé) — teď všude velké přes celý řádek,
+  nad nadpisem,
+- **srdíčko a křížek na fotce různě vysoké** (38 a 32 px) — srovnáno,
+- **tlačítko menu s výchozím písmem prohlížeče** (Arial 13,33 px) —
+  dostalo písmo webu,
+- **nadpis v bočním sloupci menší než běžný text** (14 px) — 16 px.
 
 ## Pravidla, která z tvých zpráv platí pořád
 
