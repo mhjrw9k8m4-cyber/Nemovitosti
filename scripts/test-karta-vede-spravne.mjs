@@ -117,8 +117,11 @@ async function otevri(d) {
        Nejdřív jsem ho hledal podle textu rovného „Inzerát" — a nenašel
        nic, protože za popiskem je ještě značka „odkaz mimo web". */
     const a = document.querySelector('a.pz-btn.primary[target="_blank"]');
+    const h1 = document.querySelector('h1.pz-place');
+    const kde = document.querySelector('.pz-okres');
     return { cena: cis((document.querySelector('.pz-price .pv') || {}).textContent), vymera: vym,
-      odkaz: a ? a.getAttribute('href') : null, popisek: a ? (a.textContent || '').trim() : null };
+      odkaz: a ? a.getAttribute('href') : null, popisek: a ? (a.textContent || '').trim() : null,
+      h1: h1 ? (h1.textContent || '').trim() : '', kde: kde ? (kde.textContent || '').trim() : '' };
   });
   await page.close();
   return r;
@@ -136,6 +139,18 @@ for (const skupina of skupiny.slice(0, 8)) {
       `stránka ukazuje ${r.cena} Kč`);
     pravda(`${jm}: a tutéž výměru`, r.vymera === Math.round(d.area),
       `stránka ukazuje ${r.vymera} m²`);
+    /* NADPIS MUSÍ ŘÍKAT, CO SE PRODÁVÁ (27. 12. 2026).
+       Nabídka bez předem sestavené stránky se otevírá dynamicky a jako
+       nadpis tam zbývala OBEC: nad dražbou bytu v Mostě stálo
+       „tř. Budovatelů", ačkoli karta, ze které se kleplo, nese
+       „Dražba bytu · 76 m²". Karta a stránka za ní mají mluvit stejně. */
+    pravda(`${jm}: nadpis říká, co se prodává, ne jen kde to je`,
+      !!r.h1 && r.h1 !== d.place,
+      `nadpis zní „${r.h1}", obec je „${d.place}"`);
+    /* A obec se tím nesmí ztratit — jen se přesouvá o řádek níž. */
+    pravda(`${jm}: a obec zůstala na stránce`,
+      (r.h1 + ' ' + r.kde).indexOf(d.place) >= 0,
+      `nadpis „${r.h1}", řádek místa „${r.kde}"`);
     /* A to hlavní, co člověk opravdu zmáčkne: odkaz na zdroj. */
     if (d.url) {
       pravda(`${jm}: tlačítko „${r.popisek}" vede na JEHO inzerát`, r.odkaz === d.url,

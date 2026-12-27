@@ -388,6 +388,20 @@
       + '</section>';
   }
 
+  function hlavaZDat(d) {
+    if (!d) return '';
+    var co = '';
+    try {
+      var kat = window.PKKategorie ? window.PKKategorie.nadpisKategorie(d) : null;
+      var zaklad = kat || (d.druh ? d.druh.charAt(0).toUpperCase() + d.druh.slice(1) : '') || 'Pozemek';
+      co = window.PKCisteni ? window.PKCisteni.hlavaNabidky(zaklad, d.type) : zaklad;
+    } catch (e) { co = ''; }
+    if (!co) return d.place || '';
+
+    if (d.area > 0) co += ' ' + String(d.area).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0m²';
+    return co;
+  }
+
   function titulCasti() {
     var t = titulStranky();
     if (!t) return { co: '', kde: '' };
@@ -1354,13 +1368,20 @@
 
       '<div class="pz-head">' +
 
-        '<h1 class="pz-place">' + esc(titulCasti().co || titulStranky() || d.place).replace(/(\d)\s+(m²|ha)\b/g, '$1\u00a0$2') + '</h1>' +
+        '<h1 class="pz-place">' + esc(titulCasti().co || titulStranky() || hlavaZDat(d)).replace(/(\d)\s+(m²|ha)\b/g, '$1\u00a0$2') + '</h1>' +
 
         '<div class="pz-head-radek">' +
 
           (function () {
-            var kde = titulCasti().kde || mistoRadek(d, '');
-            return kde ? '<div class="pz-okres">' + PIN_SVG + esc(kde) + '</div>' : '';
+
+            var kde = titulCasti().kde;
+            if (!kde) {
+              var zbytek = mistoRadek(d, '');
+              kde = [esc(d.place || ''), zbytek].filter(Boolean).join(' · ');
+            }
+
+            return kde ? '<div class="pz-okres">' + PIN_SVG
+              + (titulCasti().kde ? esc(kde) : kde) + '</div>' : '';
           }()) +
         '</div>' +
 

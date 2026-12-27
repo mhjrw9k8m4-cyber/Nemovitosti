@@ -694,6 +694,32 @@
      řádek říká kde („Na Vyhlídce, Kaplice, okres Český Krumlov").
      Dělí se na pomlčce, kterou tam dal generátor; když v titulku není,
      zůstane všechno v nadpisu jako dřív. */
+  /* NADPIS, KDYŽ STRÁNKA NENÍ PŘEDEM SESTAVENÁ (27. 12. 2026).
+     Většina nabídek má svou vlastní stránku a v ní ostrůvek s titulkem
+     („Prodej trvalého travního porostu 24 m² — Dýšina, okres
+     Plzeň-město"). Nabídka, která ji nemá, se otevírá dynamicky přes
+     pozemek.html?p=… — a tam zbývala jako nadpis OBEC, protože to byla
+     poslední záloha v řadě. U dražby bytu v Mostě tak stálo nahoře
+     „tř. Budovatelů", ačkoli karta, ze které se na stránku kleplo,
+     nese „Dražba bytu · 76 m²" a obec má až v řádku pod sebou.
+     Záloha proto skládá nadpis TOUTÉŽ cestou jako karta
+     (PKKategorie → PKCisteni.hlavaNabidky) a připojí výměru.
+     Obec se neztratí: stojí v řádku „kde to je" hned pod nadpisem. */
+  function hlavaZDat(d) {
+    if (!d) return '';
+    var co = '';
+    try {
+      var kat = window.PKKategorie ? window.PKKategorie.nadpisKategorie(d) : null;
+      var zaklad = kat || (d.druh ? d.druh.charAt(0).toUpperCase() + d.druh.slice(1) : '') || 'Pozemek';
+      co = window.PKCisteni ? window.PKCisteni.hlavaNabidky(zaklad, d.type) : zaklad;
+    } catch (e) { co = ''; }
+    if (!co) return d.place || '';
+    /* Nezlomitelná mezera i před jednotkou: „24 m²" se nesmí zlomit
+       mezi číslo a m², stejně jako nikde jinde na webu. */
+    if (d.area > 0) co += ' ' + String(d.area).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0m²';
+    return co;
+  }
+
   function titulCasti() {
     var t = titulStranky();
     if (!t) return { co: '', kde: '' };
@@ -2477,7 +2503,7 @@
            zaostří ho a na chvíli ho zvýrazní, aby bylo vidět, kam
            člověk přistál. Vyrábí se skryté a odkryje ho až skript,
            který ví, že políčko na stránce opravdu je. */
-        '<h1 class="pz-place">' + esc(titulCasti().co || titulStranky() || d.place).replace(/(\d)\s+(m²|ha)\b/g, '$1\u00a0$2') + '</h1>' +
+        '<h1 class="pz-place">' + esc(titulCasti().co || titulStranky() || hlavaZDat(d)).replace(/(\d)\s+(m²|ha)\b/g, '$1\u00a0$2') + '</h1>' +
         /* ŘÁDEK „KDE TO JE". Tlačítko k poznámce odsud 26. 10. odešlo
            pod cenu (viz komentář u .pz-priceblock níž), takže v řádku
            zůstal jediný prvek. Obal zůstává: drží odsazení i ikonu
@@ -2496,8 +2522,22 @@
              umí jen čtvrť a okres a vznikl v době, kdy obec nesl nadpis.
              Když titulek pomlčku nemá, platí dál původní cesta. */
           (function () {
-            var kde = titulCasti().kde || mistoRadek(d, '');
-            return kde ? '<div class="pz-okres">' + PIN_SVG + esc(kde) + '</div>' : '';
+            /* Bez sestaveného titulku nese nadpis druh a výměru
+               (viz hlavaZDat), takže obec a ulice z něj zmizely —
+               v řádku „kde to je" proto musí stát. Jinak by u dražby
+               bytu v Mostě zbylo jen „okres Most" a adresa
+               „tř. Budovatelů" by na stránce nebyla vůbec. */
+            var kde = titulCasti().kde;
+            if (!kde) {
+              var zbytek = mistoRadek(d, '');
+              kde = [esc(d.place || ''), zbytek].filter(Boolean).join(' · ');
+            }
+            /* `kde` z titulku je holý text, kdežto složená záloha má
+               části už prohnané escapem (mistoRadek je tak vrací).
+               Druhý escape by z „&" udělal „&amp;amp;", takže se
+               escapuje jen ta cesta, která ho ještě neviděla. */
+            return kde ? '<div class="pz-okres">' + PIN_SVG
+              + (titulCasti().kde ? esc(kde) : kde) + '</div>' : '';
           }()) +
         '</div>' +
         /* NEJDŘÍV ÚDAJ, AŽ POTOM VÝHRADA. Řádek začínal slovy
