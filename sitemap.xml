@@ -1044,6 +1044,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-cejc-349oov</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-domazlice-horsovsky-tyn-vodni-plocha-1dkv5nk</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
@@ -1462,6 +1468,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.parcelaka.cz/pozemek-pribram-vilasova-lhota-4hnygp</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.parcelaka.cz/pozemek-pribram-stryckovy-1c3vfb</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1546,6 +1558,12 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-usti-nad-orlici-a-obci-zamberk-szvuy6</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.parcelaka.cz/pozemek-nachod-stary-ples-u6xssc</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1823,7 +1841,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-16xohwy</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-19mjf2i</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -4493,7 +4511,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-benesov-bernartice-1lzbv84</loc>
+    <loc>https://www.parcelaka.cz/pozemek-trutnov-bernartice-1im3oka</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5219,7 +5237,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-1wx48gk</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-cozfji</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5249,7 +5267,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-1ref9yu</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-6t66f4</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5339,7 +5357,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-1macwou</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-1eyjgp0</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5375,7 +5393,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-n66wpg</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-1e3ytye</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -5675,7 +5693,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-blansko-louka-1t3q0t2</loc>
+    <loc>https://www.parcelaka.cz/pozemek-hodonin-louka-1hbuk22</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -19973,13 +19991,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-breclav-breclav-10ffjt6</loc>
+    <loc>https://www.parcelaka.cz/pozemek-kromeriz-libosvary-u-bystrice-pod-hostynem-wbj2e7</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.parcelaka.cz/pozemek-kromeriz-libosvary-u-bystrice-pod-hostynem-wbj2e7</loc>
+    <loc>https://www.parcelaka.cz/pozemek-breclav-breclav-10ffjt6</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -20089,12 +20107,6 @@
   <url>
     <loc>https://www.parcelaka.cz/pozemek-hodonin-sobulky-il2u7w</loc>
     <lastmod>2026-11-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.parcelaka.cz/pozemek-usti-nad-labem-usti-nad-labem-1c5zzbp</loc>
-    <lastmod>2026-11-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
