@@ -254,6 +254,11 @@
    "prokazanych": 31,
    "slepych": 18,
    "nalezu": 1
+  },
+  "2026-12-28": {
+   "prokazanych": 32,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -1482,7 +1487,7 @@
    "poznamka": ""
   },
   "test-karta-nabidky.mjs": {
-   "kdy": "2026-11-13",
+   "kdy": "2026-12-28",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -1492,7 +1497,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "73c8f9ef3af8",
+   "otisk": "637ad680cde6",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-karta-vede-spravne.mjs": {
@@ -1963,7 +1968,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-maska.mjs": {
-   "kdy": "2026-11-13",
+   "kdy": "2026-12-28",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -1973,7 +1978,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "3338c53ba92a",
+   "otisk": "63c13bfb6a08",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-menu.mjs": {
@@ -2007,7 +2012,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-mericka-odhadu.mjs": {
-   "kdy": "2026-11-16",
+   "kdy": "2026-12-28",
    "hlidá": 3,
    "chytila": 1,
    "nechytila": 5,
@@ -2023,8 +2028,10 @@
    ],
    "nedorucene": [],
    "nelzeTady": false,
-   "pomucky": [],
-   "otisk": "85fb8f93ae7c",
+   "pomucky": [
+    "scripts/vzorek-urednich-cen.mjs"
+   ],
+   "otisk": "4ebeb996156a",
    "poznamka": ""
   },
   "test-meze.mjs": {
@@ -2048,7 +2055,7 @@
    "poznamka": ""
   },
   "test-minifikace.mjs": {
-   "kdy": "2026-11-16",
+   "kdy": "2026-12-28",
    "hlidá": 2,
    "chytila": 4,
    "nechytila": 2,
@@ -2056,12 +2063,12 @@
    "slepa": [],
    "mlcela": [
     "zahozená pojistka (if … continue) v scripts/minifikace.mjs",
-    "obrácená rovnost (=== na !==) v scripts/rozdel-styly.mjs"
+    "obrácené porovnání (>= na >) v scripts/rozdel-styly.mjs"
    ],
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "40b605d8a5cd",
+   "otisk": "bd0634bce0ba",
    "poznamka": ""
   },
   "test-mira.mjs": {
@@ -2100,18 +2107,25 @@
    "poznamka": ""
   },
   "test-misto-prahy.mjs": {
-   "kdy": "2026-11-17",
+   "kdy": "2026-12-28",
    "hlidá": 2,
    "chytila": 0,
-   "nechytila": 0,
+   "nechytila": 6,
    "rovnocenne": [],
    "slepa": [],
-   "mlcela": [],
+   "mlcela": [
+    "obrácené porovnání (>= na >) v scripts/generate-parcel-pages.mjs",
+    "obrácené porovnání (<= na <) v scripts/generate-parcel-pages.mjs",
+    "obrácená rovnost (=== na !==) v scripts/generate-parcel-pages.mjs",
+    "zahozená pojistka (if … continue) v scripts/generate-parcel-pages.mjs",
+    "a místo nebo (&& na ||) v scripts/generate-parcel-pages.mjs",
+    "posunutá konstanta (+1) v scripts/generate-parcel-pages.mjs"
+   ],
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "0a5fa2842d96",
-   "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: 17 v pořádku, 1 chyb  "
+   "otisk": "556d649932a0",
+   "poznamka": ""
   },
   "test-mnozstvi.mjs": {
    "kdy": "2026-11-18",
@@ -3730,7 +3744,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
@@ -3804,7 +3818,8 @@
      "test-nove-pozemky.mjs",
      "test-odhad-regiony.mjs",
      "test-okres-stranka.mjs",
-     "test-podil-v-nazvu.mjs"
+     "test-podil-v-nazvu.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    },
@@ -3818,7 +3833,8 @@
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
      "test-okres-stranka.mjs",
-     "test-podil-v-nazvu.mjs"
+     "test-podil-v-nazvu.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    },
@@ -3832,7 +3848,8 @@
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
      "test-okres-stranka.mjs",
-     "test-podil-v-nazvu.mjs"
+     "test-podil-v-nazvu.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    },
@@ -3846,7 +3863,8 @@
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
      "test-okres-stranka.mjs",
-     "test-podil-v-nazvu.mjs"
+     "test-podil-v-nazvu.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    },
@@ -3860,7 +3878,8 @@
      "test-nabidka-pro-stroje.mjs",
      "test-odhad-regiony.mjs",
      "test-okres-stranka.mjs",
-     "test-podil-v-nazvu.mjs"
+     "test-podil-v-nazvu.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    },
@@ -3874,7 +3893,8 @@
      "test-json-ve-strance.mjs",
      "test-mapa-webu.mjs",
      "test-nabidka-pro-stroje.mjs",
-     "test-odhad-regiony.mjs"
+     "test-odhad-regiony.mjs",
+     "test-misto-prahy.mjs"
     ],
     "hlidacu": 26
    }
@@ -5067,6 +5087,13 @@
      "test-mrtve-styly.mjs",
      "test-pisma.mjs",
      "test-predloha.mjs"
+    ],
+    "hlidacu": 6
+   },
+   "obrácené porovnání (>= na >)": {
+    "chytily": [],
+    "mlcely": [
+     "test-minifikace.mjs"
     ],
     "hlidacu": 6
    }
