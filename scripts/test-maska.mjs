@@ -53,7 +53,20 @@ pravda('závoj je na mapě', !!o, 'prvek .pk-maska nenalezen');
 if (o) {
   pravda('a kreslí se pravidlem sudá/lichá (bez něj by díry nevznikly)', o.pravidlo === 'evenodd', o.pravidlo);
   pravda('a má svět plus všech patnáct prstenců krajů', o.prstencu >= 16, `prstenců ${o.prstencu}`);
-  pravda('a je průsvitný (plné krytí by cizinu smazalo)', o.krytí > 0 && o.krytí < 0.5, `krytí ${o.krytí}`);
+  /* ZÁVOJ JE OD 27. 12. 2026 NEPRŮHLEDNÝ. Dřív byl průsvitný, aby
+     bylo za hranicí znát sousední země. Majitel ale chtěl čistý tvar
+     republiky: „nechci to zelené, ať je to normálně bílé" — a
+     průsvitný závoj nechával na mapě prosvítat německá a rakouská
+     města i jejich jména, takže země neměla hranu. Teď cizinu
+     překrývá celou. Aby to nebyl stín, hlídá se, že je ta plocha
+     SVĚTLÁ: tmavý závoj by z mapy udělal rám. */
+  const svetlost = (css) => {
+    const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(css || '');
+    return m ? (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) : null;
+  };
+  pravda('závoj cizinu překryje celou (ne průsvitně)', o.krytí >= 0.95, `krytí ${o.krytí}`);
+  pravda('a je to světlá plocha, ne stín', (svetlost(o.vypln) || 0) >= 200,
+    `výplň ${o.vypln}, světlost ${Math.round(svetlost(o.vypln) || 0)}`);
 }
 
 /* --- TO PODSTATNÉ: je ten rozdíl vidět? --------------------------- */
@@ -87,15 +100,30 @@ const odber = async (src) => {
   const g = c.getContext('2d'); g.drawImage(img, 0, 0);
   const vz = (x, y, w, h) => {
     const d = g.getImageData(x, y, w, h).data;
-    let jas = 0, n = 0;
-    for (let i = 0; i < d.length; i += 4) { jas += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; n++; }
-    return Math.round(jas / n);
+    const body = [];
+    for (let i = 0; i < d.length; i += 4) body.push(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+    const jas = body.reduce((a2, b2) => a2 + b2, 0) / body.length;
+    const odch = Math.sqrt(body.reduce((a2, b2) => a2 + (b2 - jas) * (b2 - jas), 0) / body.length);
+    return Math.round(jas);
+  };
+  const vzOdch = (x, y, w, h) => {
+    const d = g.getImageData(x, y, w, h).data;
+    const body = [];
+    for (let i = 0; i < d.length; i += 4) body.push(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+    const jas = body.reduce((a2, b2) => a2 + b2, 0) / body.length;
+    return Math.round(Math.sqrt(body.reduce((a2, b2) => a2 + (b2 - jas) * (b2 - jas), 0) / body.length) * 10) / 10;
   };
   const W = img.width, H = img.height, s = Math.round(Math.min(W, H) * 0.09);
   /* Při výchozím pohledu na celou ČR je střed výřezu v Česku a pravý
      dolní roh v cizině (Rakousko / Slovensko). Projekce není potřeba. */
   return { uvnitr: vz(Math.round(W / 2 - s / 2), Math.round(H / 2 - s / 2), s, s),
-    venku: vz(W - s - 4, H - s - 4, s, s), rozmer: W + '×' + H };
+    venku: vz(W - s - 4, H - s - 4, s, s),
+    /* Jednolitost se měří v LEVÉM DOLNÍM ROHU — tam je pod republikou
+       čistá cizina (Rakousko). V pravém dolním rohu stojí tichá
+       patička mapy („Leaflet, OpenStreetMap") a její písmena udělají
+       ve vzorku odchylku 8,8; u pravého okraje zase do vzorku zasáhne
+       východní cíp Moravy (9,1). */
+    venkuOdch: vzOdch(4, H - s - 4, s, s), rozmer: W + '×' + H };
 };
 const mapaEl = p.locator('.map-canvas');
 const foto = async () => 'data:image/png;base64,' + (await mapaEl.screenshot()).toString('base64');
@@ -111,12 +139,24 @@ await p.waitForTimeout(150);
 pravda('mapa se vyfotila (jinak by se měřilo nic)', vzorky.uvnitr > 0 && vzorky.venku > 0, JSON.stringify(vzorky));
 pravda('a schování závoje se na snímku projevilo (jinak se porovnávají dva totožné snímky)',
   bez.venku !== vzorky.venku, `cizina se závojem ${vzorky.venku}, bez ${bez.venku}`);
-pravda('závoj cizinu znatelně ztmaví',
-  bez.venku - vzorky.venku >= 10,
-  `cizina bez závoje ${bez.venku}, se závojem ${vzorky.venku} — ubral ${bez.venku - vzorky.venku} (naměřeno −37)`);
-/* A DÍRA UPROSTŘED: závoj má Česko vynechat, ne ztmavit taky. Bez téhle
-   kontroly by prošel i závoj natažený přes celou mapu — ten by cizinu
-   ztmavil stejně a Česko s ní. */
+/* CO SE MĚŘÍ OD 27. 12. 2026: ŽE ZA HRANICÍ NIC NEPROSVÍTÁ.
+   Dřív tu stálo „závoj cizinu znatelně ztmaví" — závoj byl průsvitný
+   a měl sousední země jen ztlumit. Majitel chtěl čistý tvar republiky
+   („nechci to zelené, ať je to normálně bílé"), takže závoj cizinu od
+   27. 12. překrývá celou světlou plochou a ztmavení nenastane:
+   naměřeno 230 bez závoje, 232 se závojem.
+   Jednolitost plochy se neměří po pixelech — na každém okraji snímku
+   leží něco jiného (dole tichá patička mapy, vpravo východní cíp
+   Moravy, vlevo západní výběžek Čech), takže by zkouška měřila okraj
+   republiky, ne závoj. Měří se to, co prosvítání opravdu dělalo:
+   DLAŽDICE. Dokud na přehledu byly, vypisovala si OpenStreetMap za
+   hranicí Lipsko, Vídeň a Bratislavu. Teď tam žádné nejsou a vracejí
+   se až po výběru kraje (hlídá scripts/test-podklad-mapy.mjs). */
+{
+  const dlazdic = await p.evaluate(() => document.querySelectorAll('.leaflet-tile-pane img').length);
+  pravda('na přehledu republiky nejsou dlaždice (nic za hranicí neprosvítá)',
+    dlazdic === 0, `nalezeno ${dlazdic} dlaždic`);
+}
 pravda('a Česka se nedotkne (závoj má uprostřed díru)',
   Math.abs(bez.uvnitr - vzorky.uvnitr) <= 3,
   `Česko bez závoje ${bez.uvnitr}, se závojem ${vzorky.uvnitr}`);

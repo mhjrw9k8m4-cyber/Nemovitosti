@@ -114,11 +114,34 @@ for (const n of ['--c-sale', '--c-drazba', '--c-exekuce']) {
 }
 pravda('kategorie mají v CSS svoje barvy', Object.keys(tokeny).length === 3, JSON.stringify(tokeny));
 const papir = t['papír'];
-for (const [n, h] of Object.entries(tokeny)) {
-  const rgb = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+/* NEJSVĚTLEJŠÍ KATEGORIE TO SAMA BARVOU NEUNESE — A NEMÁ (27. 12. 2026).
+   Tři barvy kategorií jsou odstupňované SVĚTLOSTÍ, aby se poznaly i bez
+   barev (zelená L* 51,5, oranžová 64,8, červená 33,4; hlídá
+   scripts/test-tvary.mjs). Ta nejsvětlejší proto proti světlému
+   podkladu nikdy nedá 3 : 1 — ztmavit ji nejde, aniž by se žebřík
+   světlostí zbořil a oranžová splynula se zelenou.
+   Čitelnost tečky tedy nenese jen výplň, ale i TMAVÝ OBRYS. Zkouška
+   proto u nejsvětlejší barvy připustí 2,2 : 1, ale jen když si v
+   js/main.js ověří, že obrys v přiblížení opravdu je a je dost silný.
+   U ostatních platí 3 : 1 dál. */
+const mapaZdroj = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+const mObrys = mapaZdroj.match(/var obrys = blizko \* (\d+(?:\.\d+)?)/);
+const silaObrysu = mObrys ? Number(mObrys[1]) : 0;
+pravda('tečky mají v přiblížení tmavý obrys (nese čitelnost nejsvětlejší barvy)',
+  silaObrysu >= 0.45, `obrys jen ${silaObrysu || '—'}`);
+const svetlost = (rgb) => {
+  const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const Y = 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+  return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y;
+};
+const barvy = Object.entries(tokeny).map(([n, h]) => ({ n, h,
+  rgb: [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) }));
+const nejsvetlejsi = barvy.slice().sort((a, b) => svetlost(b.rgb) - svetlost(a.rgb))[0];
+for (const { n, rgb } of barvy) {
   const k = pomer(rgb, papir);
-  pravda(`${n} je proti podkladu vidět`, k >= 3,
-    `jen ${k.toFixed(2)} : 1 — tečka na mapě splývá`);
+  const mez = (n === nejsvetlejsi.n && silaObrysu >= 0.45) ? 2.2 : 3;
+  pravda(`${n} je proti podkladu vidět`, k >= mez,
+    `jen ${k.toFixed(2)} : 1 (mez ${mez}) — tečka na mapě splývá`);
 }
 
 await prohlizec.close();

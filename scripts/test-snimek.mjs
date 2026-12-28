@@ -114,7 +114,10 @@ const v = await p.evaluate(() => {
     spendlik: !!s.querySelector('path[d^="M0 0C-7"]'),
     popisText: pop ? pop.textContent.replace(/\s+/g, ' ').trim() : null,
     popisSkryty: pop ? pop.getAttribute('aria-hidden') === 'true' : false,
-    nadpis: (document.querySelector('h1.pz-place') || {}).textContent || '',
+    /* Hlavička je od 27. 12. 2026 dvouřádková jako karta v nabídce:
+       v H1 stojí, CO se prodává, pod ním v .pz-okres, KDE to je. */
+    nadpis: [(document.querySelector('h1.pz-place') || {}).textContent || '',
+      (document.querySelector('.pz-okres') || {}).textContent || ''].join(' · '),
     vymera: [...document.querySelectorAll('.pz-klic')]
       .map((e) => e.textContent).filter((t) => /Výměra/.test(t)).join(' '),
   };
@@ -129,8 +132,9 @@ pravda('pod snímkem stojí, kde je přesný obrys',
   /katastr/.test(v.popisText || ''), `popisek: „${v.popisText}"`);
 /* JMÉNO OBCE A VÝMĚRA V POPISKU UŽ NEJSOU, A JE TO ZÁMĚR.
    Stály tam, dokud byl snímek jediné, co se na stránce ukázalo hned.
-   Dnes je o řádek níž nadpis „Ostatní plocha 6 336 m² — Benešov,
-   okres Benešov", takže popisek přes fotku říkal totéž podruhé.
+   Dnes je o řádek níž hlavička „Prodej ostatní plochy 6 336 m²" a
+   pod ní „Benešov, okres Benešov", takže popisek přes fotku říkal
+   totéž podruhé.
    Hlídá se tedy, že z TOHO pozemku pochází NADPIS (to je ta past na
    napevno napsanou hodnotu) a že popisek nese jedinou věc, kterou ze
    snímku poznat nelze — kde je přesný obrys. */

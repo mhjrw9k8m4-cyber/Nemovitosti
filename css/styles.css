@@ -4387,7 +4387,12 @@ body:has(.map-controls-panel details.mf[open], .map-controls-panel details.ms-fi
    Hlídá scripts/test-odstiny.mjs. */
 .opp-mgrad{position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--text-rgb),0.3) 0%, rgba(var(--text-rgb),0) 30%, rgba(var(--text-rgb),0) 56%, rgba(var(--text-rgb),0.55) 100%); pointer-events:none; z-index:1;}
 /* Odznak kategorie na fotce (vlevo nahoře) */
-.opp-badge{position:absolute; top:10px; left:10px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; letter-spacing:0.02em; padding:4px 8px 4px 8px; border-radius:var(--r-sm); color:#fff; background:rgba(var(--text-rgb),0.74);}
+/* ODZNAK NA SNÍMKU MLUVÍ TÝMŽ HLASEM JAKO ODZNAKY POD CENOU
+   (27. 12. 2026): 14 px / 700, stejně jako `.opp-chips > *`. Dřív tu
+   stálo 13 px / 600 a karta pak měla dva recepty na jednu věc —
+   „Dražba" na fotce drobnější a slabší než „−48 % proti okolí" pod
+   cenou. Hlídá scripts/test-tvary.mjs. */
+.opp-badge{position:absolute; top:10px; left:10px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:4px; font-size:14px; font-weight:700; letter-spacing:0.02em; padding:4px 8px 4px 8px; border-radius:var(--r-sm); color:#fff; background:rgba(var(--text-rgb),0.74);}
 .opp-badge::before{content:""; width:8px; height:8px; border-radius:50%; flex:none;}
 /* Puntík u odznaku nese barvu kategorie — a BERE SI JI OD KARTY, ne ze
    seznamu pravidel. Vypsané byly čtyři kategorie z pěti a na „Přímo od
@@ -6842,7 +6847,7 @@ footer .wrap:not(.foot-bottom){display:flex; justify-content:space-between; alig
      je to jediný roh, který není ani u srdíčka, ani ve středu fotky,
      kam míří prst (celé zdůvodnění je u .opp-skryt níž). Dole vlevo
      se nebije s ničím a je to i to, co na snímku z telefonu stojí. */
-  .opp-badge{top:auto; bottom:9px; left:9px; font-size:13px; padding:4px 8px 4px 8px; gap:4px;}
+  .opp-badge{top:auto; bottom:9px; left:9px; font-size:14px; padding:4px 8px 4px 8px; gap:4px;}
   .opp-badge::before{width:7px; height:7px;}
   /* POČET FOTEK JDE DOPRAVA, ODZNAK KATEGORIE MÁ LEVÝ DOLNÍ ROH.
      Oba seděly dole vlevo a lezly přes sebe — bylo to vidět na snímku

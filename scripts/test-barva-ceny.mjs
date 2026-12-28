@@ -293,49 +293,31 @@ try {
     }
   }
 
-  /* --- BUBLINY SHLUKŮ SE V CENOVÉM REŽIMU ŘÍDÍ CENOU ---------------
-   * Majitel: „když rozkliknu podle ceny, neočekávám, že tam zůstanou
-   * bubliny [podle druhu], ale sladí se to dle ceny."
-   * Byla to tichá vada: tečky se přebarvily, ale patnáct největších
-   * bublin zůstalo modrých „na prodej" — a právě ty jsou v
-   * celostátním pohledu nejvíc vidět, takže režim vypadal rozbitě.
-   * Kontroly výš to minuly, protože čtou PLÁTNO (tečky kreslí canvas),
-   * kdežto bublina je HTML značka vedle plátna.
+  /* --- MÍSTO BUBLIN SHLUKŮ JSOU NA MAPĚ CENOVKY (27. 12. 2026) -----
+   * Majitel chtěl kdysi, aby se v cenovém režimu „sladily dle ceny" i
+   * bubliny shluků — tedy kolečka s počtem nabídek v kraji. Ta kolečka
+   * jsou od 27. 12. pryč, a to na jeho přímý pokyn: „nechci tam ty
+   * kruhy", „nechci tam žádné počty". Místo nich na mapě stojí CENOVKY:
+   * štítek s cenou za metr u obce. Tím je původní stížnost vyřešená ze
+   * základu — na mapě už není nic, co by se mohlo barvit podle druhu,
+   * když se dívám na ceny.
+   * Zkouška tedy hlídá dvě věci: že se bubliny nevrátily a že cenovky
+   * opravdu jsou. Kdyby se někdy shluky vrátily, musí si k nim někdo
+   * dopsat kontrolu barev znovu — proto ta první věta tady zůstává.
    */
   {
-    await p.evaluate(() => window.PK_BARVY.prepni('druh'));
-    await p.waitForTimeout(1500);
-    const cti = () => p.evaluate(() => [...document.querySelectorAll('.pk-shluk')]
-      .map((e) => e.style.getPropertyValue('--sh').trim()).filter(Boolean));
-    const podleDruhu = await cti();
-    pravda(`na mapě jsou bubliny shluků (${podleDruhu.length})`, podleDruhu.length >= 5,
-      `nalezeno ${podleDruhu.length}`);
     await p.evaluate(() => window.PK_BARVY.prepni('cena'));
     await p.waitForTimeout(1800);
-    const podleCeny = await cti();
-    if (podleDruhu.length >= 5 && podleCeny.length >= 5) {
-      const spolecne = podleCeny.filter((b) => podleDruhu.indexOf(b) >= 0);
-      pravda('po přepnutí na cenu se bubliny opravdu přebarví',
-        spolecne.length === 0, `beze změny zůstalo ${spolecne.length} z ${podleCeny.length}`);
-      /* A ne všechny na jednu barvu: to by znamenalo, že se počítá
-         něco, co u všech shluků vychází stejně. */
-      pravda('a nemají všechny tutéž barvu (cena se mezi kraji liší)',
-        new Set(podleCeny).size >= 3, `různých barev ${new Set(podleCeny).size}`);
-      /* V bublině stojí BÍLÉ ČÍSLO. Tohle je důvod, proč nemůže vzít
-         barvu tečky rovnou: levný konec stupnice má s bílou kontrast
-         1,6. */
-      const jas = (css) => {
-        const m = /rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(css);
-        if (!m) return null;
-        const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-        return 0.2126 * lin(+m[1]) + 0.7152 * lin(+m[2]) + 0.0722 * lin(+m[3]);
-      };
-      const slabe = podleCeny.map((b) => ({ b, k: jas(b) == null ? 99 : 1.05 / (jas(b) + 0.05) }))
-        .filter((x) => x.k < 4.5);
-      pravda('a bílé číslo je na nich čitelné (kontrast aspoň 4,5)',
-        slabe.length === 0,
-        slabe.slice(0, 3).map((x) => `${x.b} má ${x.k.toFixed(2)}`).join('; '));
-    }
+    const stav = await p.evaluate(() => ({
+      shluky: document.querySelectorAll('.pk-shluk').length,
+      cenovky: document.querySelectorAll('.pk-cenovka').length,
+      hlaseno: (window.PK_CENOVKY || {}).kusu || 0,
+    }));
+    pravda('bubliny shluků se na mapu nevrátily', stav.shluky === 0,
+      `nalezeno ${stav.shluky} bublin`);
+    pravda(`místo nich jsou na mapě cenovky (${stav.cenovky})`,
+      stav.cenovky >= 3 || stav.hlaseno >= 3,
+      `v DOM ${stav.cenovky}, mapa hlásí ${stav.hlaseno}`);
     await p.evaluate(() => window.PK_BARVY.prepni('druh'));
     await p.waitForTimeout(1200);
   }

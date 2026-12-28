@@ -96,6 +96,33 @@ const otevriPanel = async (p) => {
   await p.waitForTimeout(300);
   return otevreno;
 };
+/* NA PŘEHLEDU REPUBLIKY ŽÁDNÉ DLAŽDICE NEJSOU (od 27. 12. 2026).
+   Při tom přiblížení si OpenStreetMap sama vypisuje jména krajů
+   a k tomu Lipsko, Vídeň a Bratislavu — majitel chtěl čistý tvar
+   země, takže se podklad na přehledu odpojí a vrací se až po výběru
+   kraje, kde o to jde: kde nabídka leží. Zkouška proto nejdřív
+   klepne doprostřed mapy (tam je vždycky nějaký kraj) a teprve pak
+   se ptá na podkladovou vrstvu. Bez toho měřila prázdno a hlásila,
+   že se „základní podklad vůbec nenašel". */
+const vyberKraj = async (p) => {
+  const r = await p.evaluate(() => {
+    const m = document.getElementById('mapa');
+    if (!m) return null;
+    const b = m.getBoundingClientRect();
+    return { x: Math.round(b.left + b.width / 2), y: Math.round(b.top + b.height / 2) };
+  });
+  if (!r) return false;
+  /* Na dotyku je mapa po načtení ZAMČENÁ (bere rolování stránky) a první
+     klepnutí ji jen probudí — člověk to na telefonu dělá stejně: klepne,
+     nic se nestane, klepne znovu. Bez toho vybere kraj až druhé volání
+     a zkouška měří prázdno (js/main.js, probudMapu). */
+  const zamcena = await p.evaluate(() =>
+    !(window.PK_MAPA && window.PK_MAPA.dragging && window.PK_MAPA.dragging.enabled()));
+  if (zamcena) { await p.mouse.click(r.x, r.y); await p.waitForTimeout(700); }
+  await p.mouse.click(r.x, r.y);
+  await p.waitForTimeout(1400);
+  return p.evaluate(() => !!document.querySelector('.leaflet-tile-pane img'));
+};
 const stav = (p) => p.evaluate(() => {
   const b = [...document.querySelectorAll('#map-podklad button')];
   const o = document.querySelector('#map-podklad');
@@ -125,9 +152,15 @@ const stav = (p) => p.evaluate(() => {
 
   pravda('začíná se ZÁKLADNÍ mapou (na celé ČR je letecký snímek kaše)',
     s0.zapnuta === 'zakladni', `zapnuto: ${s0.zapnuta}`);
+  /* Teď do kraje, kde dlaždice jsou — viz poznámka u vyberKraj. */
+  const dlazdiceJsou = await vyberKraj(p);
+  pravda('po výběru kraje se podkladová mapa vrátí', dlazdiceJsou === true,
+    'po klepnutí do kraje se nenačetla ani jedna dlaždice');
+  await otevriPanel(p);
+  const sK = await stav(p);
   pravda('a základní mapa je stažená do palety webu (filtr)',
-    /grayscale|saturate/.test(s0.filtr || ''), `filtr: ${s0.filtr}`);
-  pravda('a bere se z OpenStreetMap', /openstreetmap/i.test(s0.dlazdice || ''), s0.dlazdice);
+    /grayscale|saturate/.test(sK.filtr || ''), `filtr: ${sK.filtr}`);
+  pravda('a bere se z OpenStreetMap', /openstreetmap/i.test(sK.dlazdice || ''), sK.dlazdice);
 
   await otevriPanel(p);
   await p.click('#map-podklad button[data-podklad="letecka"]');
@@ -204,6 +237,12 @@ const stav = (p) => p.evaluate(() => {
       posun: vrstva.options.zoomOffset || 0 };
   });
 
+  /* Na telefonu je výchozí pohled SEZNAM, takže se nejdřív musí
+     přepnout na mapu — jinak má #mapa nulovou velikost a nedá se do ní
+     klepnout. A pak teprve do kraje: na přehledu republiky žádná
+     dlaždicová vrstva k mapě připojená není (viz vyberKraj výš). */
+  await naMapu(p, 1600);
+  await vyberKraj(p);
   const zakl = await zjisti();
   pravda('základní podklad se vůbec našel', !!zakl, 'žádná dlaždicová vrstva');
   pravda('základní mapa ostré dlaždice NEžádá (jede z veřejných dlaždic OSM)',

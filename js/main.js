@@ -3096,7 +3096,16 @@
        a mají co říct. Hustota se tím čte LÍP: světlejší tečky se
        sčítají postupně, místo aby se slily do desky. */
     var kryti = 0.34 + blizko * 0.58;                         // 0,34 → 0,92
-    var obrys = blizko * 0.34;                                // 0 → 0,34
+    /* OBRYS JE SILNĚJŠÍ, PROTOŽE NA SVĚTLÉ MAPĚ NESE ČITELNOST
+       (27. 12. 2026). Tři barvy kategorií jsou schválně odstupňované
+       SVĚTLOSTÍ (zelená L* 51,5, oranžová 64,8, červená 33,4 — viz
+       css/styles.css u --c-sale), aby se poznaly i bez barev. Jenže
+       ta nejsvětlejší, oranžová dražba, má proti odbarvenému podkladu
+       jen 2,5 : 1 — sama o sobě na mapě splývá. Nést to musí tedy
+       obrys, ne barva: tmavý prstenec 0,5 místo 0,34. Platí až
+       v přiblížení, kde tečky stojí samostatně; na přehledu republiky
+       je obrys dál nulový, tam jsou tečky jen nádech hustoty. */
+    var obrys = blizko * 0.5;                                 // 0 → 0,50
     var zmenseni = 0.62 + blizko * 0.38;                      // 0,62 → 1
     /* PŘEHLED REPUBLIKY JE JEDEN TICHÝ TÓN, NE ČTYŘI BARVY (26. 12.).
        ----------------------------------------------------------------

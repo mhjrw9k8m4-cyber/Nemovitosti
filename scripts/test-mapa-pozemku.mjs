@@ -1233,7 +1233,14 @@ if (DRAZBA) {
     const q = await ctxK.newPage();
     await q.goto(`${BASE}/pozemek.html?p=` + encodeURIComponent(klic), { waitUntil: 'domcontentloaded' });
     await q.waitForTimeout(2800);
-    const nadpis = await q.evaluate(() => ((document.querySelector('h1') || {}).textContent || '').trim());
+    /* HLAVIČKA STRÁNKY JE OD 27. 12. 2026 DVOUŘÁDKOVÁ, jako na kartě
+       v nabídce: v H1 stojí, CO se prodává („Prodej vodní plochy
+       660 m²"), a hned pod ním v .pz-okres, KDE to je. Název místa
+       se proto hledá v celé hlavičce, ne jen v H1. */
+    const nadpis = await q.evaluate(() => [
+      (document.querySelector('h1') || {}).textContent || '',
+      (document.querySelector('.pz-okres') || {}).textContent || '',
+    ].join(' · ').trim());
     pravda('pozemek se najde podle klíče z adresy i bez souřadnic',
       nadpis.indexOf(cekanaObec) >= 0,
       `čekáno „${cekanaObec}", na stránce „${nadpis.slice(0, 60)}"`);
@@ -1351,12 +1358,13 @@ if (DRAZBA) {
   const { ctx, p } = await detail({ cil: `pozemek.html?l=${LID}` });
   await p.waitForTimeout(1200);
   const videt = await p.evaluate(() => ({
-    nadpis: (document.querySelector('.pz-place') || {}).textContent || '',
+    /* Místo stojí od 27. 12. 2026 v .pz-okres pod nadpisem (viz výš). */
+    nadpis: (document.querySelector('.pz-okres') || {}).textContent || '',
     telo: document.body.innerText,
     kanonicka: (document.querySelector('link[rel="canonical"]') || {}).href || '',
   }));
   pravda('inzerát od majitele se otevře i z holého odkazu (bez předání z mapy)',
-    videt.nadpis.trim() === MAJITEL.place, `nadpis: „${videt.nadpis.trim()}"`);
+    videt.nadpis.indexOf(MAJITEL.place) >= 0, `v hlavičce stojí: „${videt.nadpis.trim()}"`);
   pravda('a není to nejbližší stažený pozemek 200 m vedle',
     videt.nadpis.indexOf(soused.place) < 0, `nadpis: „${videt.nadpis.trim()}", soused: „${soused.place}"`);
   pravda('je na ní cena z inzerátu', /999\s* ?\s*000|999 000/.test(videt.telo.replace(/ /g, ' ')),
@@ -1397,9 +1405,9 @@ if (DRAZBA) {
     MAJITEL.lat.toFixed(3), MAJITEL.lng.toFixed(3)].join('|');
   const b = await detail({ cil: `pozemek.html?p=${encodeURIComponent(klic)}&ll=${MAJITEL.lat},${MAJITEL.lng}` });
   await b.p.waitForTimeout(1200);
-  const nadpis2 = await b.p.evaluate(() => (document.querySelector('.pz-place') || {}).textContent || '');
+  const nadpis2 = await b.p.evaluate(() => (document.querySelector('.pz-okres') || {}).textContent || '');
   pravda('a stejně tak přes starší odkaz „?p=" s klíčem místa',
-    nadpis2.trim() === MAJITEL.place, `nadpis: „${nadpis2.trim()}"`);
+    nadpis2.indexOf(MAJITEL.place) >= 0, `v hlavičce stojí: „${nadpis2.trim()}"`);
   await b.ctx.close();
 }
 
@@ -1415,10 +1423,10 @@ if (DRAZBA) {
   const cil = najdi(() => true);
   const { ctx, p } = await detail({ cil: cil.url, pomaleInzeraty: true });
   // detail() sám čeká 1,5 s — tedy míň, než trvá odpověď databáze.
-  const nadpis = await p.evaluate(() => (document.querySelector('.pz-place') || {}).textContent || '');
+  const nadpis = await p.evaluate(() => (document.querySelector('.pz-okres') || {}).textContent || '');
   pravda('stažená nabídka se vykreslí, i když databáze mlčí',
-    nadpis.trim() === (cil.d.place || '').trim(),
-    `nadpis: „${nadpis.trim()}", čekáno „${cil.d.place}"`);
+    nadpis.indexOf((cil.d.place || '').trim()) >= 0,
+    `v hlavičce stojí: „${nadpis.trim()}", čekáno místo „${cil.d.place}"`);
   await ctx.close();
 }
 

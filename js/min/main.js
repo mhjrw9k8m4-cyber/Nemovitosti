@@ -1645,7 +1645,8 @@
     var blizko = Math.max(0, Math.min(1, (z - 8) / 4));
 
     var kryti = 0.34 + blizko * 0.58;
-    var obrys = blizko * 0.34;
+
+    var obrys = blizko * 0.5;
     var zmenseni = 0.62 + blizko * 0.38;
 
     var prehledCR = (typeof dotsLocked !== 'undefined' && dotsLocked) &&

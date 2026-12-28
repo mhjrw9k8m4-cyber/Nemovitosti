@@ -388,34 +388,17 @@ for (const [druh, jmeno] of [['sale', 'na prodej'], ['drazba', 'dražba'], ['exe
   }
 }
 
-/* --- 3b) SHLUKY JSOU PLNÉ, NE PRŮSVITNÉ -----------------------------
-   26. 12., majitel: „ty shluky, ta průhlednost, jak jsou malé — to
-   není dobré, převezmi to z velkých zahraničních stránek." Bublina
-   proto musí být neprůhledná a dost velká na to, aby se v ní číslo
-   přečetlo. Měří se vykreslený stav, protože průhlednost se dá do
-   mapy vrátit pěti různými způsoby (opacity, rgba, color-mix…). */
+/* --- 3b) SHLUKY UŽ NA MAPĚ NEJSOU --------------------------------
+   26. 12. majitel vytkl, že jsou bubliny shluků malé a průsvitné, a
+   zkouška tu hlídala, že jsou plné a dost velké. 27. 12. je zrušil
+   celé: „nechci to zelené, ať je to normálně bílé a nejsou tam žádné
+   počty, nechci tam ty kruhy." Na jejich místě jsou teď CENOVKY —
+   štítek s cenou za metr u obce (hlídá scripts/test-cenovky.mjs).
+   Zůstává tedy jediná kontrola: že se kolečka s počty nevrátila. */
 {
-  const bubliny = await p.evaluate(() => {
-    const ven = [];
-    for (const e of [...document.querySelectorAll('.pk-shluk')].slice(0, 12)) {
-      const cs = getComputedStyle(e);
-      const r = e.getBoundingClientRect();
-      ven.push({ pozadi: cs.backgroundColor, kryti: parseFloat(cs.opacity),
-        prumer: Math.round(r.width), pismo: parseFloat(cs.fontSize) });
-    }
-    return ven;
-  });
-  pravda('na mapě jsou bubliny shluků', bubliny.length > 0, 'žádná .pk-shluk');
-  if (bubliny.length) {
-    const pruhledne = bubliny.filter((b) => /rgba\([^)]*,\s*0?\.\d+\s*\)/.test(b.pozadi) || b.kryti < 0.9);
-    pravda('a žádná není průsvitná', pruhledne.length === 0, JSON.stringify(pruhledne[0] || {}));
-    const male = bubliny.filter((b) => b.prumer < 32);
-    pravda('a žádná není menší než 32 px', male.length === 0,
-      'nejmenší má ' + Math.min(...bubliny.map((b) => b.prumer)) + ' px');
-    const drobnePismo = bubliny.filter((b) => b.pismo < 14);
-    pravda('a číslo v ní má aspoň 14 px', drobnePismo.length === 0,
-      'nejmenší písmo ' + Math.min(...bubliny.map((b) => b.pismo)) + ' px');
-  }
+  const bubliny = await p.evaluate(() => document.querySelectorAll('.pk-shluk').length);
+  pravda('kolečka s počty se na mapu nevrátila', bubliny === 0,
+    `nalezeno ${bubliny} bublin .pk-shluk`);
 }
 
 pravda('na stránce nespadl žádný skript', chyby.length === 0, chyby[0]);
