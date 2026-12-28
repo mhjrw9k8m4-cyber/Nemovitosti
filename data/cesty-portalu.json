@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "tvaru": 29,
  "zmerenychTvaru": 8,
  "dotazu": 399,
@@ -410,7 +410,7 @@
      "oPozemku": true,
      "oPrevodu": true,
      "stav": 200,
-     "bajtu": 24882,
+     "bajtu": 24865,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1044,7 +1044,7 @@
      "oPozemku": true,
      "oPrevodu": true,
      "stav": 200,
-     "bajtu": 363189,
+     "bajtu": 363271,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1545,7 +1545,7 @@
    "kontrolaNeexistujici": {
     "adresa": "https://policie.gov.cz/__takova-cesta-tu-neni-9c3f",
     "stav": 503,
-    "bajtu": 9011
+    "bajtu": 9217
    },
    "cesty": [
     {
@@ -1556,7 +1556,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1568,7 +1568,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1580,7 +1580,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1592,7 +1592,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1604,7 +1604,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1616,7 +1616,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1628,7 +1628,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1640,7 +1640,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1652,7 +1652,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1664,7 +1664,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1676,7 +1676,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1688,7 +1688,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1700,7 +1700,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1712,7 +1712,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1724,7 +1724,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1736,7 +1736,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1748,7 +1748,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1760,7 +1760,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1772,7 +1772,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1784,7 +1784,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1796,7 +1796,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1808,7 +1808,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1820,7 +1820,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1832,7 +1832,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1844,7 +1844,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1856,7 +1856,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1868,7 +1868,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1880,7 +1880,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1892,7 +1892,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     },
@@ -1904,7 +1904,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 503",
      "stav": 503,
-     "bajtu": 9011,
+     "bajtu": 9217,
      "nabidek": 0,
      "cestaCteni": null
     }
@@ -4444,7 +4444,7 @@
    "kontrolaNeexistujici": {
     "adresa": "https://www.verejnedrazby.cz/__takova-cesta-tu-neni-9c3f",
     "stav": 404,
-    "bajtu": 22404
+    "bajtu": 22385
    },
    "cesty": [
     {
@@ -4458,10 +4458,10 @@
      "strojova": false,
      "oPozemku": true,
      "oPrevodu": true,
-     "proc": "přečteno 9 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
+     "proc": "přečteno 7 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
      "znaky": {
       "titulek": "Online Aukce | Veřejné dražby, Gaute",
-      "znaku": 2950,
+      "znaku": 2955,
       "pocty": {
        "cena": 8,
        "výměra": 10,
@@ -4476,33 +4476,8 @@
       "ukazka": "Online Aukce | Veřejné dražby, Gaute Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Vyhledat Přihlásit se Menu Přihlášení do systému Jméno Heslo Přihlásit se Zapomenuté heslo Registrace Vyhledávaní Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Aktuální aukce – dražby Pro prodej nemovitostí, automobilů, strojů, pohledáve"
      },
      "stav": 200,
-     "bajtu": 27427,
-     "nabidek": 9,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 13572000,
-      "vymera": 262,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
-     "adresa": "https://www.verejnedrazby.cz/lod/catalog",
-     "jmeno": "OFN katalog (lod)",
-     "skupina": "katalog",
-     "zmereno": true,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22376,
-     "nabidek": 6,
+     "bajtu": 27438,
+     "nabidek": 7,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
@@ -4519,6 +4494,31 @@
      }
     },
     {
+     "adresa": "https://www.verejnedrazby.cz/lod/catalog",
+     "jmeno": "OFN katalog (lod)",
+     "skupina": "katalog",
+     "zmereno": true,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22410,
+     "nabidek": 6,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 1029710,
+      "vymera": 8648,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-souboru-snezny-skutr-alpina-sherpa-1-6",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
      "adresa": "https://www.verejnedrazby.cz/katalog",
      "jmeno": "OFN katalog (katalog)",
      "skupina": "katalog",
@@ -4526,18 +4526,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22343,
+     "bajtu": 22367,
      "nabidek": 7,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13572000,
-      "vymera": 262,
+      "cena": 38448960,
+      "vymera": 2919,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4551,8 +4551,33 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22502,
-     "nabidek": 6,
+     "bajtu": 22495,
+     "nabidek": 7,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 38448960,
+      "vymera": 2919,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
+     "adresa": "https://www.verejnedrazby.cz/opendata/katalog",
+     "jmeno": "OFN katalog (opendata/katalog)",
+     "skupina": "katalog",
+     "zmereno": true,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22381,
+     "nabidek": 5,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
@@ -4569,31 +4594,6 @@
      }
     },
     {
-     "adresa": "https://www.verejnedrazby.cz/opendata/katalog",
-     "jmeno": "OFN katalog (opendata/katalog)",
-     "skupina": "katalog",
-     "zmereno": true,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22354,
-     "nabidek": 5,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 29118000,
-      "vymera": 83936,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
      "adresa": "https://www.verejnedrazby.cz/katalog.jsonld",
      "jmeno": "OFN katalog (jsonld)",
      "skupina": "katalog",
@@ -4601,7 +4601,32 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22410,
+     "bajtu": 22475,
+     "nabidek": 6,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 13572000,
+      "vymera": 262,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
+     "adresa": "https://www.verejnedrazby.cz/data.json",
+     "jmeno": "DCAT data.json",
+     "skupina": "katalog",
+     "zmereno": false,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22347,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -4619,14 +4644,14 @@
      }
     },
     {
-     "adresa": "https://www.verejnedrazby.cz/data.json",
-     "jmeno": "DCAT data.json",
+     "adresa": "https://www.verejnedrazby.cz/api/3/action/package_search?q=pozemky&rows=5",
+     "jmeno": "CKAN hledání",
      "skupina": "katalog",
      "zmereno": false,
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22367,
+     "bajtu": 22390,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -4638,31 +4663,6 @@
       "druh": null,
       "kat": null,
       "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
-     "adresa": "https://www.verejnedrazby.cz/api/3/action/package_search?q=pozemky&rows=5",
-     "jmeno": "CKAN hledání",
-     "skupina": "katalog",
-     "zmereno": false,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22395,
-     "nabidek": 7,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 13572000,
-      "vymera": 262,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4676,18 +4676,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22486,
+     "bajtu": 22343,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 29118000,
-      "vymera": 83936,
+      "cena": 38448960,
+      "vymera": 2919,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4701,33 +4701,8 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22381,
-     "nabidek": 5,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 29118000,
-      "vymera": 8648,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
-     "adresa": "https://www.verejnedrazby.cz/server/rest/services?f=json",
-     "jmeno": "ArcGIS server",
-     "skupina": "mapa",
-     "zmereno": false,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22484,
-     "nabidek": 7,
+     "bajtu": 22504,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
@@ -4744,6 +4719,31 @@
      }
     },
     {
+     "adresa": "https://www.verejnedrazby.cz/server/rest/services?f=json",
+     "jmeno": "ArcGIS server",
+     "skupina": "mapa",
+     "zmereno": false,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22363,
+     "nabidek": 7,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 12000000,
+      "vymera": 1813,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
      "adresa": "https://www.verejnedrazby.cz/geoserver/wfs?service=WFS&request=GetCapabilities",
      "jmeno": "WFS popis",
      "skupina": "mapa",
@@ -4751,8 +4751,8 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22509,
-     "nabidek": 7,
+     "bajtu": 22486,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
@@ -4776,13 +4776,13 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22482,
-     "nabidek": 7,
+     "bajtu": 22360,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
       "cena": 13700000,
-      "vymera": 3347,
+      "vymera": 8648,
       "misto": null,
       "okres": null,
       "druh": null,
@@ -4801,18 +4801,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22480,
-     "nabidek": 6,
+     "bajtu": 22377,
+     "nabidek": 7,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13990000,
-      "vymera": 5239,
+      "cena": 29118000,
+      "vymera": 83936,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-souboru-8-budov-staveb-ve-vyrobne-skla",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4826,18 +4826,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22408,
-     "nabidek": 7,
+     "bajtu": 22374,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 12000000,
-      "vymera": 1813,
+      "cena": 13700000,
+      "vymera": 3347,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-uzitna-plocha-3-347-",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4879,13 +4879,13 @@
      "strojova": false,
      "oPozemku": true,
      "oPrevodu": true,
-     "proc": "přečteno 8 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
+     "proc": "přečteno 7 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
      "znaky": {
       "titulek": "Online Aukce | Veřejné dražby, Gaute",
-      "znaku": 2955,
+      "znaku": 2946,
       "pocty": {
        "cena": 8,
-       "výměra": 10,
+       "výměra": 11,
        "výběrové řízení": 4,
        "dražba": 6
       },
@@ -4897,18 +4897,18 @@
       "ukazka": "Online Aukce | Veřejné dražby, Gaute Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Vyhledat Přihlásit se Menu Přihlášení do systému Jméno Heslo Přihlásit se Zapomenuté heslo Registrace Vyhledávaní Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Aktuální aukce – dražby Pro prodej nemovitostí, automobilů, strojů, pohledáve"
      },
      "stav": 200,
-     "bajtu": 27438,
-     "nabidek": 8,
+     "bajtu": 27413,
+     "nabidek": 7,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 38448960,
-      "vymera": 2919,
+      "cena": 12000000,
+      "vymera": 1813,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
+      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4922,18 +4922,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22372,
+     "bajtu": 22376,
      "nabidek": 5,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13990000,
-      "vymera": 5239,
+      "cena": 29118000,
+      "vymera": 8648,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-souboru-8-budov-staveb-ve-vyrobne-skla",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -4947,8 +4947,8 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22518,
-     "nabidek": 7,
+     "bajtu": 22329,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
@@ -4972,7 +4972,57 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22343,
+     "bajtu": 22377,
+     "nabidek": 7,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 38448960,
+      "vymera": 2919,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
+     "adresa": "https://www.verejnedrazby.cz/opendata",
+     "jmeno": "Otevřená data (stránka)",
+     "skupina": "stranka",
+     "zmereno": false,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22484,
+     "nabidek": 5,
+     "cestaCteni": "signál",
+     "ukazkaNabidky": {
+      "nazev": null,
+      "cena": 13700000,
+      "vymera": 3347,
+      "misto": null,
+      "okres": null,
+      "druh": null,
+      "kat": null,
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-uzitna-plocha-3-347-",
+      "dalsiPolicka": [
+       "odkud"
+      ]
+     }
+    },
+    {
+     "adresa": "https://www.verejnedrazby.cz/otevrena-data",
+     "jmeno": "Otevřená data (česky)",
+     "skupina": "stranka",
+     "zmereno": false,
+     "verdikt": "zavřená",
+     "proc": "HTTP 404",
+     "stav": 404,
+     "bajtu": 22385,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -4990,39 +5040,14 @@
      }
     },
     {
-     "adresa": "https://www.verejnedrazby.cz/opendata",
-     "jmeno": "Otevřená data (stránka)",
+     "adresa": "https://www.verejnedrazby.cz/nabidka-majetku",
+     "jmeno": "Nabídka majetku",
      "skupina": "stranka",
      "zmereno": false,
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22376,
-     "nabidek": 5,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 29118000,
-      "vymera": 83936,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-rozsahleho-arealu-se-zamkem-vlasatice-",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
-     "adresa": "https://www.verejnedrazby.cz/otevrena-data",
-     "jmeno": "Otevřená data (česky)",
-     "skupina": "stranka",
-     "zmereno": false,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22486,
+     "bajtu": 22471,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -5040,31 +5065,6 @@
      }
     },
     {
-     "adresa": "https://www.verejnedrazby.cz/nabidka-majetku",
-     "jmeno": "Nabídka majetku",
-     "skupina": "stranka",
-     "zmereno": false,
-     "verdikt": "zavřená",
-     "proc": "HTTP 404",
-     "stav": 404,
-     "bajtu": 22347,
-     "nabidek": 6,
-     "cestaCteni": "signál",
-     "ukazkaNabidky": {
-      "nazev": null,
-      "cena": 13572000,
-      "vymera": 262,
-      "misto": null,
-      "okres": null,
-      "druh": null,
-      "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
-      "dalsiPolicka": [
-       "odkud"
-      ]
-     }
-    },
-    {
      "adresa": "https://www.verejnedrazby.cz/nabidky",
      "jmeno": "Nabídky",
      "skupina": "stranka",
@@ -5072,18 +5072,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22366,
-     "nabidek": 7,
+     "bajtu": 22385,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 12000000,
-      "vymera": 1813,
+      "cena": 13700000,
+      "vymera": 3347,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-uzitna-plocha-3-347-",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -5097,7 +5097,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22358,
+     "bajtu": 22360,
      "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -5122,7 +5122,7 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22509,
+     "bajtu": 22388,
      "nabidek": 7,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
@@ -5152,13 +5152,13 @@
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13700000,
-      "vymera": 3347,
+      "cena": 12000000,
+      "vymera": 1813,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-uzitna-plocha-3-347-",
+      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -5175,14 +5175,14 @@
      "strojova": false,
      "oPozemku": true,
      "oPrevodu": true,
-     "proc": "přečteno 9 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
+     "proc": "přečteno 8 nabídek, ale jen ze signálů v textu a BEZ místa, okresu, druhu i kategorie — čísla nemusí patřit k sobě a na mapu ani do okresu by se taková nabídka nedostala; patří sem předpis pro čtení, ne řádek do registru (§447)",
      "znaky": {
       "titulek": "Online Aukce | Veřejné dražby, Gaute",
-      "znaku": 2961,
+      "znaku": 2946,
       "pocty": {
        "cena": 8,
-       "výměra": 12,
-       "výběrové řízení": 3,
+       "výměra": 11,
+       "výběrové řízení": 4,
        "dražba": 6
       },
       "odkazu": 46,
@@ -5193,18 +5193,18 @@
       "ukazka": "Online Aukce | Veřejné dražby, Gaute Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Vyhledat Přihlásit se Menu Přihlášení do systému Jméno Heslo Přihlásit se Zapomenuté heslo Registrace Vyhledávaní Vyhledat domů aukce-dražby chci prodat reference realitní kancelář kontakt registrace Aktuální aukce – dražby Pro prodej nemovitostí, automobilů, strojů, pohledáve"
      },
      "stav": 200,
-     "bajtu": 27443,
-     "nabidek": 9,
+     "bajtu": 27413,
+     "nabidek": 8,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13572000,
-      "vymera": 262,
+      "cena": 38448960,
+      "vymera": 2919,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -5218,18 +5218,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22374,
+     "bajtu": 22394,
      "nabidek": 5,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 13990000,
-      "vymera": 5239,
+      "cena": 38448960,
+      "vymera": 8648,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/prodej-souboru-8-budov-staveb-ve-vyrobne-skla",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-stavebniho-pozemku-urceneho-k-develope",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -5243,18 +5243,18 @@
      "verdikt": "zavřená",
      "proc": "HTTP 404",
      "stav": 404,
-     "bajtu": 22498,
-     "nabidek": 5,
+     "bajtu": 22484,
+     "nabidek": 6,
      "cestaCteni": "signál",
      "ukazkaNabidky": {
       "nazev": null,
-      "cena": 12000000,
-      "vymera": 1813,
+      "cena": 13572000,
+      "vymera": 262,
       "misto": null,
       "okres": null,
       "druh": null,
       "kat": null,
-      "url": "https://www.verejnedrazby.cz/aukce/vyrobni-areal-kovovyroby-v-centru-mesta-varns",
+      "url": "https://www.verejnedrazby.cz/aukce/prodej-provozniho-arealu-s-administrativni-bu",
       "dalsiPolicka": [
        "odkud"
       ]
@@ -5684,6 +5684,7 @@
   "2026-11-23": 0,
   "2026-11-30": 0,
   "2026-12-15": 0,
-  "2026-12-21": 0
+  "2026-12-21": 0,
+  "2026-12-28": 0
  }
 }
