@@ -259,6 +259,11 @@
    "prokazanych": 32,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-29": {
+   "prokazanych": 32,
+   "slepych": 19,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2183,7 +2188,7 @@
    "poznamka": ""
   },
   "test-mrtva-jmena.mjs": {
-   "kdy": "2026-11-18",
+   "kdy": "2026-12-29",
    "hlidá": 1,
    "chytila": 0,
    "nechytila": 0,
@@ -2193,7 +2198,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "86040697e380",
+   "otisk": "c8394a55a9c3",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-mrtve-styly.mjs": {
@@ -3744,7 +3749,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
