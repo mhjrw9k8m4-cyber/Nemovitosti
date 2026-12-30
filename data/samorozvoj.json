@@ -264,6 +264,11 @@
    "prokazanych": 32,
    "slepych": 19,
    "nalezu": 1
+  },
+  "2026-12-30": {
+   "prokazanych": 32,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2221,7 +2226,7 @@
    "poznamka": ""
   },
   "test-nabidka-pro-stroje.mjs": {
-   "kdy": "2026-11-19",
+   "kdy": "2026-12-30",
    "hlidá": 1,
    "chytila": 0,
    "nechytila": 6,
@@ -2238,7 +2243,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "d50369c2313f",
+   "otisk": "c1fc99fc34ae",
    "poznamka": ""
   },
   "test-nabidky-statu.mjs": {
@@ -2290,7 +2295,7 @@
    "poznamka": ""
   },
   "test-nahoru.mjs": {
-   "kdy": "2026-11-20",
+   "kdy": "2026-12-30",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2302,11 +2307,11 @@
    "pomucky": [
     "scripts/vzorek-pozemku.mjs"
    ],
-   "otisk": "e4e5e3a138a3",
+   "otisk": "103db4577de3",
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/vzorek-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-najeti.mjs": {
-   "kdy": "2026-11-20",
+   "kdy": "2026-12-30",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2316,7 +2321,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "01b3c80b1b4a",
+   "otisk": "b3ea013ea295",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-naklady.mjs": {
@@ -2431,7 +2436,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-nove-pozemky.mjs": {
-   "kdy": "2026-11-22",
+   "kdy": "2026-12-30",
    "hlidá": 4,
    "chytila": 2,
    "nechytila": 4,
@@ -2446,12 +2451,14 @@
    ],
    "nedorucene": [],
    "nelzeTady": false,
-   "pomucky": [],
-   "otisk": "365e41b0e2c5",
+   "pomucky": [
+    "scripts/adresa-v-mape.mjs"
+   ],
+   "otisk": "bf69ea68de60",
    "poznamka": ""
   },
   "test-obec.mjs": {
-   "kdy": "2026-11-22",
+   "kdy": "2026-12-30",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2463,7 +2470,7 @@
    "pomucky": [
     "scripts/rozbal-hledani.mjs"
    ],
-   "otisk": "8e874faf0d58",
+   "otisk": "77cbfe25687e",
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/rozbal-hledani.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-obrys.mjs": {
@@ -3749,7 +3756,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
