@@ -269,6 +269,11 @@
    "prokazanych": 32,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2026-12-31": {
+   "prokazanych": 32,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2568,7 +2573,7 @@
    "poznamka": "zkouška si bere jen vlastní pomůcky (scripts/adresa-pozemku.mjs) — rozbít je neměří hlídače, měří to zkoušku samu"
   },
   "test-odlozene-skripty.mjs": {
-   "kdy": "2026-11-24",
+   "kdy": "2026-12-31",
    "hlidá": 1,
    "chytila": 0,
    "nechytila": 0,
@@ -2578,7 +2583,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "04a70790d708",
+   "otisk": "23c428cb6bcb",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-odstiny.mjs": {
@@ -3756,7 +3761,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
