@@ -274,6 +274,11 @@
    "prokazanych": 32,
    "slepych": 20,
    "nalezu": 1
+  },
+  "2027-01-01": {
+   "prokazanych": 32,
+   "slepych": 20,
+   "nalezu": 1
   }
  },
  "zkousky": {
@@ -2587,7 +2592,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-odstiny.mjs": {
-   "kdy": "2026-11-25",
+   "kdy": "2027-01-01",
    "hlidá": 0,
    "chytila": 0,
    "nechytila": 0,
@@ -2597,7 +2602,7 @@
    "nedorucene": [],
    "nelzeTady": false,
    "pomucky": [],
-   "otisk": "938d4ed2d036",
+   "otisk": "518fb31dd48e",
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-odstupy.mjs": {
@@ -2789,7 +2794,7 @@
    "poznamka": "zkouška neimportuje nic z našeho kódu — mechanická sabotáž tu nemá co rozbít"
   },
   "test-okoli.mjs": {
-   "kdy": "2026-11-28",
+   "kdy": "2027-01-01",
    "hlidá": 4,
    "chytila": 0,
    "nechytila": 0,
@@ -2801,7 +2806,7 @@
    "pomucky": [
     "scripts/rozbal-hledani.mjs"
    ],
-   "otisk": "404086d110e2",
+   "otisk": "814ee7978ff3",
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu: "
   },
   "test-okraje.mjs": {
@@ -3761,7 +3766,7 @@
    "poznamka": "zkouška padá UŽ BEZ SABOTÁŽE (konec 1) — nejdřív ji opravit, prokazovat se dá jen zelená zkouška. Konec výpisu:  ::error::Rozdělení stylopisu: 1 kontrol neprošlo. Co padlo: a odpovídá css/styles.css i odkazům ve stránkách Command failed: node /home/runner/work/Nemovitosti/Nemovitosti/scripts/rozdel-styly.mjs --kontrola "
   }
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "nalezy": [
   {
    "jmeno": "hlídač, který ještě nic neprokázal",
